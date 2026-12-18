@@ -1,0 +1,145 @@
+---
+import Badge from '@atoms/Badge.astro';
+import Icon from '@atoms/Icon.astro';
+import type { BookMeta } from '@lib/books/types';
+import { withBase } from '@lib/url';
+
+export interface Props {
+  book: BookMeta;
+}
+
+const { book } = Astro.props;
+---
+
+<a href={withBase(book.entryPath)} class="mol-book-card">
+  <div class="mol-book-card__top">
+    <div class="mol-book-card__icon">
+      <Icon name="book" size={18} />
+    </div>
+    {book.originalLanguage && <Badge variant="accent">Bilíngue · PT + Latim</Badge>}
+  </div>
+
+  <div class="mol-book-card__body">
+    <h2 class="mol-book-card__title">{book.title}</h2>
+    {book.originalTitle && <p class="mol-book-card__subtitle">{book.originalTitle} — {book.author}</p>}
+    <p class="mol-book-card__desc">{book.description}</p>
+  </div>
+
+  <div class="mol-book-card__footer">
+    <div class="mol-book-card__stats">
+      {book.stats.map((st) => (
+        <div class="mol-book-card__stat">
+          <span class="mol-book-card__stat-val">{st.value}</span>
+          <span class="mol-book-card__stat-lbl">{st.label}</span>
+        </div>
+      ))}
+    </div>
+    <span class="mol-book-card__cta">
+      Abrir obra <Icon name="arrow-right" size={14} />
+    </span>
+  </div>
+</a>
+
+<style>
+  .mol-book-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .mol-book-card:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-elevated);
+    transform: translateY(-1px);
+  }
+
+  .mol-book-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .mol-book-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent);
+  }
+
+  .mol-book-card__title {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .mol-book-card__subtitle {
+    margin: 0 0 0.75rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+
+  .mol-book-card__desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .mol-book-card__footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .mol-book-card__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .mol-book-card__stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mol-book-card__stat-val {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .mol-book-card__stat-lbl {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .mol-book-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+</style>

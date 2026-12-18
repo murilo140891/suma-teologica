@@ -1,0 +1,80 @@
+---
+import Icon from '@atoms/Icon.astro';
+import type { BreadcrumbItem } from '@lib/books/types';
+import { withBase } from '@lib/url';
+
+export interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Caminho de navegação" class="mol-breadcrumb">
+  <ol class="mol-breadcrumb__list">
+    {items.map((item, idx) => (
+      <li class="mol-breadcrumb__item">
+        {idx > 0 && <Icon name="chevron-right" size={13} class="mol-breadcrumb__sep" />}
+        {item.href ? (
+          <a href={withBase(item.href)} class="mol-breadcrumb__link">
+            {item.label}
+          </a>
+        ) : (
+          <span class="mol-breadcrumb__current" aria-current="page">
+            {item.label}
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .mol-breadcrumb {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .mol-breadcrumb__list {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mol-breadcrumb__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mol-breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .mol-breadcrumb__sep {
+    color: var(--text-muted);
+    opacity: 0.7;
+  }
+
+  .mol-breadcrumb__link {
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+  }
+
+  .mol-breadcrumb__link:hover {
+    color: var(--text-primary);
+  }
+
+  .mol-breadcrumb__current {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+</style>

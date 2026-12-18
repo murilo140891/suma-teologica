@@ -1,0 +1,34 @@
+<!-- ST Suppl., q. 18, a. 1 -->
+# Articulus 1
+
+***Utrum potestas clavium se extendat ad remissionem culpae***
+
+Ad primum sic proceditur. Videtur quod potestas clavium se extendat ad remissionem culpae. Ioan. 20 dicitur discipulis: *quorum remiseritis peccata, remittuntur eis*. Sed hoc non dicitur quantum ad manifestationem tantum, ut Magister in littera dicit: quia sic sacerdos novi Testamenti non haberet maiorem potestatem quam sacerdos veteris. Ergo exercet potestatem in culpae remissionem.
+
+Praeterea, in poenitentia datur gratia ad remissionem peccati. Sed huius sacramenti dispensator est sacerdos ex vi clavium. Ergo, cum gratia non opponatur peccato ex parte poenae, sed ex parte culpae, videtur quod sacerdos ad remissionem culpae operetur ex vi clavium.
+
+Praeterea, maiorem virtutem recipit sacerdos ex sua consecratione quam aqua baptismi ex sua sanctificatione. Sed aqua baptismi vim accipit *ut corpus tangat et cor abluat*, secundum Augustinum. Ergo multo fortius sacerdos in sui consecratione hanc potestatem accipit ut cor a culpae macula abluere possit.
+
+Sed contra: Supra Magister dixit quod Deus hanc potestatem non contulit ministro quod ad interiorem mundationem cooperaretur ei. Sed, si peccata quoad culpam remittat, cooperaretur ei in mundatione interiori. Ergo potestas clavium non extendit se ad culpae dimissionem.
+
+Praeterea, peccatum non remittitur nisi per Spiritum Sanctum. Sed dare Spiritum Sanctum non est alicuius hominis: ut in Libro Primo Magister dixit. Ergo nec peccata remittere quoad culpam.
+
+Respondeo dicendum quod *sacramenta*, secundum Hugonem, *ex sanctificatione invisibilem gratiam continent*. Sed haec sanctificatio quandoque ad necessitatem sacramenti requiritur tam in materia quam in ministro, sicut patet in confirmatione: et tunc vis sacramentalis est in utroque coniunctim. Quandoque autem ex necessitate sacramenti non requiritur nisi sanctificatio materiae, sicut est in baptismo, quia non habet ministrum determinatum, quantum ad sui necessitatem: et tunc tota vis sacramentalis consistit in materia. Quandoque vero de necessitate sacramenti requiritur consecratio vel sanctificatio ministri sine aliqua sanctificatione materiae: et tunc tota vis sacramentalis consistit in ministro, sicut est in poenitentia. Unde eodem modo se habet potestas clavium quae est in sacerdote ad effectum sacramenti poenitentiae, sicut se habet virtus quae est in aqua baptismi ad effectum baptismi. Baptismus autem et sacramentum poenitentiae conveniunt quodammodo in effectu: quia utrumque contra culpam ordinatur directe, quod non est de aliis sacramentis.
+
+Sed in hoc differunt, quia sacramentum poenitentiae, eo quod habet actus suscipientis quasi materiales, non potest dari nisi adultis, in quibus requiritur praeparatio ad suscipiendum effectum sacramentorum. Sed baptismus quandoque datur adultis, et quandoque pueris et aliis carentibus usu rationis: et ideo per baptismum datur gratia et remissio peccatorum pueris sine aliqua sui praeparatione praecedente; non autem adultis, in quibus praeexigitur praeparatio removens fictionem. Quae quidem praeparatio quandoque praecedit sufficieris ad gratiae susceptionem antequam baptismus actu percipiatur, sed non ante votum baptismi, post tempus propalatae veritatis. Quandoque autem talis praeparatio tempore non praecedit, sed est simul cum baptismi susceptione: et tunc per baptismi susceptionem gratia remissionis culpae confertur. Sed per poenitentiae sacramentum nunquam datur gratia nisi praeparatio adsit, vel prius fuerit. Unde virtus clavium operatur ad culpae remissionem, vel in voto existens vel in actu se exercens, sicut et aqua baptismi.
+
+Sed, sicut baptismus non agit sicut principale agens, sed sicut instrumentum, non quidem pertingeris ad ipsam gratiae susceptionem creandam, etiam instrumentaliter, sed disponens ad gratiam, per quam fit remissio culpae, ita est de potestate clavium. Unde solus Deus remittit per se culpam; et in virtute eius agit instrumentaliter et baptismus ut instrumentum inanimatum, et sacerdos ut *instrumentum animatum*, quod dicitur servus, secundum Philosophum, in VIII *Ethic*. 6. Et ideo sacerdos agit ut minister.
+
+Et sic patet quod potestas clavium ordinatur aliquo modo ad remissionem culpae, non sicut causans, sed sicut disponens ad eam. Unde, si ante absolutionem aliquis non fuisset perfecte dispositus ad gratiam suscipiendam, in ipsa confessione et absolutione sacramentali gratiam consequeretur, si obicem non poneret. Si enim clavis nullo modo ad culpae remissionem ordinaretur, sed ad dimissionem poenae tantum ut quidam dicunt, non exigeretur votum recipiendi effectum clavium ad culpae remissionem: sicut non exigitur votum suscipiendi alia sacramenta, quae non ordinantur ad culpam sed contra poenam. Sed hoc facit videri quod non ordinantur ad culpae dimissionem: quia semper usus clavium, ad hoc quod effectum habeat, requirit praeparationem ex parte recipientis sacramentum. Et similiter videretur de baptismo, si nunquam daretur nisi adultis.
+
+Ad primum ergo dicendum quod, sicut Magister dicit in littera, sacerdotibus commissa est potestas remittendi peccata, non ut propria virtute remittant, quia hoc Dei est; sed ut operationem Dei remittentis ostendant tanquam ministri. Sed hoc contingit tribus modis. Uno modo, ut ostendant eam non praesentem, sed promittant eam futuram, sine hoc quod aliquid operentur ad ipsam. Et sic sacramenta veteris legis operationem Dei significabant. Unde et sacerdos veteris legis ostendebat tantum, et nihil operabatur.
+
+Alio modo, ut significent praesentem, et nihil ad eam operentur. Et sic quidam dicunt quod sacramenta novae legis significant collationem gratiae, quam Deus in ipsa sacramentorum collatione dat, sine hoc quod in sacramentis sit aliqua virtus operans ad gratiam. Et secundum hanc opinionem etiam potestas clavium esset tantum ostendens divinam operationem in culpae remissione in ipsa sacramentali collatione facta.
+
+Tertio modo, ut significent divinam operationem in remissionem culpae praesentem, et ad ipsam aliquid dispositive et instrumentaliter operentur. Et sic, secundum aliam opinionem, quae sustinetur communius, sacramenta novae legis emundationem ostendunt divinitus factam. Et hoc modo etiam sacerdos novi Testamenti ostendit absolutos a culpa: quia proportionaliter oportet loqui de sacramentis, et potestate ministrorum. Nec obstat quin claves Ecclesiae ad remissionem culpae disponant quia culpa iam est remissa: sicut nec quod baptismus disponat, quantum in se est, in eo qui iam sanctificatus est.
+
+Ad secundum dicendum quod neque sacramentum poenitentiae, neque sacramentum baptismi, operando pertingit directe ad gratiam nec ad culpae remissionem: sed dispositive.
+
+Unde etiam patet responsio ad tertium.
+
+Aliae rationes ostendunt quod ad remissionem culpae directe clavium potestas non operetur. Quod concedendum est.

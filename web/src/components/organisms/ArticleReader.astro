@@ -1,0 +1,231 @@
+---
+import Badge from '@atoms/Badge.astro';
+import Icon from '@atoms/Icon.astro';
+import Prose from '@atoms/Prose.astro';
+import ArticleNavButtons from '@molecules/ArticleNavButtons.astro';
+import LatinDrawer from '@molecules/LatinDrawer.astro';
+import SectionHeader from '@molecules/SectionHeader.astro';
+import type { BookPageData } from '@lib/books/types';
+import { withBase } from '@lib/url';
+
+export interface Props {
+  page: BookPageData;
+}
+
+const { page } = Astro.props;
+const isDirectory = page.sections.length === 0 && page.childItems && page.childItems.length > 0;
+---
+
+<article
+  class="org-article"
+  data-pagefind-body
+  data-pagefind-filter={page.partCode ? `parte:${page.partCode}` : undefined}
+>
+  <header class="org-article__header">
+    <div class="org-article__badges">
+      <Badge variant="accent">
+        <span data-pagefind-meta="ref">{page.reference}</span>
+      </Badge>
+      {page.partTitle && <span class="org-article__context">{page.partTitle}</span>}
+      {page.treatyTitle && (
+        <>
+          <span class="org-article__dot">·</span>
+          <span class="org-article__context">{page.treatyTitle}</span>
+        </>
+      )}
+    </div>
+
+    <h1 class="org-article__title" data-pagefind-meta="title">{page.title}</h1>
+
+    {page.latinTitle && (
+      <p class="org-article__latin-title" lang="la">
+        {page.latinTitle}
+      </p>
+    )}
+  </header>
+
+  {isDirectory ? (
+    <div class="org-directory" data-pagefind-ignore>
+      {page.childItems!.map((item) => (
+        <a href={withBase(item.href)} class="org-directory__row">
+          <div class="org-directory__main">
+            {item.code && <span class="org-directory__code">{item.code}</span>}
+            <div class="org-directory__titles">
+              <span class="org-directory__title">{item.title}</span>
+              {item.latinTitle && (
+                <span class="org-directory__latin" lang="la">
+                  {item.latinTitle}
+                </span>
+              )}
+            </div>
+          </div>
+          <div class="org-directory__right">
+            {item.countLabel && <span class="org-directory__count">{item.countLabel}</span>}
+            <Icon name="chevron-right" size={14} class="org-directory__arrow" />
+          </div>
+        </a>
+      ))}
+    </div>
+  ) : (
+    <div class="org-article__body">
+      {page.sections.map((section) => (
+        <section class="org-article__section" aria-labelledby={section.id}>
+          {page.sections.length > 1 && (
+            <SectionHeader
+              id={section.id}
+              title={section.title}
+              latinLabel={section.latinLabel}
+            />
+          )}
+
+          <Prose variant="reading">
+            <Fragment set:html={section.ptHtml} />
+          </Prose>
+
+          {section.laHtml && (
+            <LatinDrawer
+              laHtml={section.laHtml}
+              label={
+                section.latinLabel
+                  ? `Consultar Latim — ${section.latinLabel}`
+                  : 'Consultar original em Latim'
+              }
+            />
+          )}
+        </section>
+      ))}
+    </div>
+  )}
+
+  <ArticleNavButtons prev={page.prev} next={page.next} />
+</article>
+
+<style>
+  .org-article {
+    width: 100%;
+    max-width: var(--reading-measure);
+    margin: 0 auto;
+    padding: 2.25rem 0 4rem;
+  }
+
+  .org-article__header {
+    margin-bottom: 2rem;
+  }
+
+  .org-article__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .org-article__context {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .org-article__dot {
+    color: var(--text-muted);
+    opacity: 0.5;
+  }
+
+  .org-article__title {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+    color: var(--text-primary);
+  }
+
+  .org-article__latin-title {
+    margin: 0.45rem 0 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+  }
+
+  .org-article__section + .org-article__section {
+    margin-top: 0.5rem;
+  }
+
+  .org-directory {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .org-directory__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background-color var(--transition-fast);
+  }
+
+  .org-directory__row:last-child {
+    border-bottom: none;
+  }
+
+  .org-directory__row:hover {
+    background-color: var(--bg-hover);
+  }
+
+  .org-directory__main {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .org-directory__code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    flex-shrink: 0;
+    min-width: 3.4rem;
+  }
+
+  .org-directory__titles {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .org-directory__title {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .org-directory__latin {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .org-directory__right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .org-directory__count {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .org-directory__arrow {
+    color: var(--text-muted);
+  }
+</style>

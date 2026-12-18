@@ -1,0 +1,22 @@
+<!-- ST I, q. 107, a. 1 -->
+# Articulus 1
+
+***Utrum unus angelus alteri loquatur***
+
+Ad primum sic proceditur. Videtur quod unus angelus alteri non loquatur. Dicit enim Gregorius, XVIII *Moral*., quod *in statu resurrectionis uniuscuiusque mentem ab alterius oculis membrorum corpulentia non abscondit*. Multo igitur minus mens unius angeli absconditur ab altero. Sed locutio est ad manifestandum alteri quod latet in mente. Non igitur oportet quod unus angelus alteri loquatur.
+
+Praeterea, duplex est locutio, interior, per quam aliquis sibi ipsi loquitur; et exterior, per quam aliquis loquitur alteri. Exterior autem locutio fit per aliquod sensibile signum, puta voce vel nutu vel aliquo corporis membro, puta lingua vel digito, quae angelis competere non possunt. Ergo unus angelus alteri non loquitur.
+
+Praeterea, loquens excitat audientem ut attendat suae locutioni. Sed non videtur per quid unus angelus excitet alium ad attendendum, hoc enim fit apud nos aliquo sensibili signo. Ergo unus angelus non loquitur alteri.
+
+Sed contra est quod dicitur I Cor. XIII, *si linguis hominum loquar et angelorum*.
+
+Respondeo dicendum quod in angelis est aliqua locutio, sed, sicut dicit Gregorius II *Moral*., *dignum est ut mens nostra, qualitatem corporeae locutionis excedens, ad sublimes atque incognitos modos locutionis intimae suspendatur*.
+
+Ad intelligendum igitur qualiter unus angelus alii loquatur, considerandum est quod, sicut supra diximus cum de actibus et potentiis animae ageretur, voluntas movet intellectum ad suam operationem. Intelligibile autem est in intellectu tripliciter, primo quidem, habitualiter, vel secundum memoriam, ut Augustinus dicit; secundo autem, ut in actu consideratum vel conceptum; tertio, ut ad aliud relatum. Manifestum est autem quod de primo gradu in secundum transfertur intelligibile per imperium voluntatis, unde in definitione habitus dicitur, quo quis utitur cum voluerit. Similiter autem et de secundo gradu transfertur in tertium per voluntatem, nam per voluntatem conceptus mentis ordinatur ad alterum, puta vel ad agendum aliquid, vel ad manifestandum alteri. Quando autem mens convertit se ad actu considerandum quod habet in habitu, loquitur aliquis sibi ipsi, nam ipse conceptus mentis interius verbum vocatur. Ex hoc vero quod conceptus mentis angelicae ordinatur ad manifestandum alteri, per voluntatem ipsius angeli, conceptus mentis unius angeli innotescit alteri, et sic loquitur unus angelus alteri. Nihil est enim aliud loqui ad alterum, quam conceptum mentis alteri manifestare.
+
+Ad primum ergo dicendum quod in nobis interior mentis conceptus quasi duplici obstaculo clauditur. Primo quidem, ipsa voluntate, quae conceptum intellectus potest retinere interius, vel ad extra ordinare. Et quantum ad hoc, mentem unius nullus alius potest videre nisi solus Deus; secundum illud I Cor. II, *quae sunt hominis, nemo novit nisi spiritus hominis, qui in ipso est*. Secundo autem clauditur mens hominis ab alio homine per grossitiem corporis. Unde cum etiam voluntas ordinat conceptum mentis ad manifestandum alteri, non statim cognoscitur ab alio, sed oportet aliquod signum sensibile adhibere. Et hoc est quod Gregorius dicit, II *Moral*., *alienis oculis intra secretum mentis, quasi post parietem corporis stamus, sed cum manifestare nosmetipsos cupimus, quasi per linguae ianuam egredimur, ut quales sumus intrinsecus, ostendamus*. Hoc autem obstaculum non habet angelus. Et ideo quam cito vult manifestare suum conceptum, statim alius cognoscit.
+
+Ad secundum dicendum quod locutio exterior quae fit per vocem, est nobis necessaria propter obstaculum corporis. Unde non convenit angelo, sed sola locutio interior; ad quam pertinet non solum quod loquatur sibi interius concipiendo, sed etiam quod ordinet per voluntatem ad alterius manifestationem. Et sic lingua angelorum metaphorice dicitur ipsa virtus angeli, qua conceptum suum manifestat.
+
+Ad tertium dicendum quod, quantum ad angelos bonos, qui semper se invicem vident in verbo, non esset necessarium ponere aliquid excitativum, quia sicut unus semper videt alium, ita semper videt quidquid in eo est ad se ordinatum. Sed quia etiam in statu naturae conditae sibi invicem loqui poterant, et mali angeli etiam nunc sibi invicem loquuntur; dicendum est quod, sicut sensus movetur a sensibili, ita intellectus movetur ab intelligibili. Sicut ergo per signum sensibile excitatur sensus, ita per aliquam virtutem intelligibilem potest excitari mens angeli ad attendendum.

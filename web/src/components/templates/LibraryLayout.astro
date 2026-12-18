@@ -1,0 +1,26 @@
+---
+import TopBar from '@organisms/TopBar.astro';
+import BaseShell from './BaseShell.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseShell title={title} description={description}>
+  <TopBar breadcrumbs={[{ label: 'Biblioteca' }]} showSidebarToggle={false} />
+  <main class="tpl-library">
+    <slot />
+  </main>
+</BaseShell>
+
+<style>
+  .tpl-library {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+  }
+</style>

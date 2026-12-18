@@ -1,0 +1,17 @@
+---
+export interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<hr class:list={['atom-divider', className]} />
+
+<style>
+  .atom-divider {
+    border: 0;
+    height: 1px;
+    background-color: var(--border-subtle);
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,34 @@
+<!-- ST Suppl., q. 74, a. 5 -->
+# Articulus 5
+
+***Utrum ignis ille alia elementa consumpturus sit***
+
+Ad quintum sic proceditur. Videtur quod ignis ille alia elementa consumet. Quia, ut dicit Glossa Bedae, II Petr. [3, 10], *elementa quatuor, quibus mundus consistit, ille maximus ignis absumet. Nec cuncta in tantum consumet ut non sint: sed duo ex toto consumet, duo vero in meliorem restituet faciem*. Ergo videtur quod ad minus duo elementa per ignem illum destruenda sint totaliter.
+
+Praeterea, Apoc. 21, [1]: *primum caelum et prima terra abiit, et mare iani non est*. Sed per caelum aer intelligitur, ut Augustinus dicit. Mare autem est *aquarum congregatio*. Ergo videtur quod illa tria elementa totaliter destruentur.
+
+Praeterea, ignis non purgat nisi secundum hoc quod alia efficiuntur materia eius. Si ergo ignis purgat alia elementa, oportet quod eius materia efficiantur. Ergo oportet quod in naturam ignis transeant. Et sic a natura sua corrumpentur.
+
+Praeterea, forma ignis est nobilissima formarum ad quam perduci possit elementaris materia. Sed per illam purgationem omnia in nobilissimum statum mutabuntur. Ergo alia elementa in ignem totaliter convertentur.
+
+Sed contra: Est quod dicitur I Cor. 7, super illud [v. 31], *praeterit figura huius mundi*: *pulchritudo, non substantia praeterit*. Sed ipsa substantia elementorum pertinet ad perfectionem mundi. Ergo elementa non consumentur secundum suam substantiam.
+
+Praeterea, illa finalis purgatio, quae fiet per ignem, respondebit primae purgationi, quae facta est per aquam. Sed illa non corrupit elementorum substantiam. Ergo nec illa quae fiet per ignem corrumpet.
+
+Respondeo dicendum quod circa hanc quaestionem est multiplex opinio. Quidam enim dicunt quod omnia elementa manebunt quantum ad materiam, omnia autem mutabuntur quantum ad imperfectionem; sed duo eorum retinebunt propriam formam substantialem, scilicet aer et terra; in duobus vero, scilicet in igne et aqua, nori remanebit forma substantialis eorum, sed mutabuntur ad formam caeli; et sic tria elementa, scilicet ignis, aer et aqua, caelum dicentur; quamvis aer retineat formam substantialem eandem quam nunc habet, quia nunc etiam caelum dicitur. Unde etiam Apoc. 21, [1] non fit mentio nisi de caelo et terra: *vidi*, inquit, *caelum novum et terram novam*.
+
+Sed haec opinio est omnino absurda. Repugnat enim et philosophiae, secundum quam poni non potest quod corpora inferiora sint in potentia ad formam caeli, cum nec materiam habeant communem, nec contrarietatem ad invicem; et etiam theologiae, quia secundum hanc propositionem non salvabitur perfectio universi cum integritate suarum partium, duobus elementis sublatis. Unde per hoc quod dicit *caelum*, intelligitur quintum corpus; omnia vero elementa intelliguntur per terram, sicut in Psalmo [148, 7–8]: *laudate Dominum de terra, et sequitur, ignis, grando, nix, glacies*, etc.
+
+Et ideo alii dicunt quod omnia elementa manebunt secundum substantiam, sed qualitates activae et passivae ab eis removebuntur. Sicut etiam ponunt quod in corpore mixto elementa salvantur secundum suas formas substantiales sine hoc quod proprias qualitates habeant: cum sint in medium reductae, et medium neutrum extremorum est. Et huic etiam videtur consonare quod, Augustinus dicit, XX *de Civ. Dei* 4: *Illa conflagratione mundana elementorum corruptibilium qualitates quae corporibus nostris congruebant, ardendo penitus interibunt, atque ipsa substantia eas qualitates habebit quae corporibus immortalibus mirabili mutatione conveniant*.
+
+Sed illud non videtur probabile, cum qualitates propriae elementorum sint effectus formarum substantialium, quod, formis substantialibus manentibus, qualitates praedictae possunt mutari, nisi per actionem violentam ad tempus: sicut in aqua calefacta videmus quod ex vi suae speciei frigiditatem recuperat, quam per actionem ignis amisit, dummodo species aquae remaneat. Et praeterea ipsae qualitates elementares sunt de perfectione secunda elementorum, sicut propriae passiones eorum: nec est probabile quod in illa finali consummatione aliquid perfectionis naturalis ab elementis tollatur.
+
+Et ideo videtur dicendum quod manebunt elementa quantum ad substantiam et qualitates eorum proprias, sed purgabuntur ab infectione quam ex peccatis hominum contraxerunt, et ab impuritate quae per actionem et passionem mutuam in eis accidit: quia iam, cessante motu primi mobilis, in inferioribus elementis mutua actio et passio esse non poterit. Et hoc Augustinus appellat *qualitates corruptibilium elementorum*, scilicet innaturales dispositiones eorum, secundum quas corruptioni appropinquant.
+
+Ad primum ergo dicendum quod ignis ille dicitur quatuor elementa absumere, inquantum ea aliquo modo purgabit. Quod autem sequitur, *duo ex toto consumet*, non est intelligendum quod duo elementa secundum substantiam destruantur: sed quia duo magis removebuntur a proprietate quam nunc habent. Quae quidem duo a quibusdam dicuntur esse ignis et aqua, quae maxime excedunt in qualitatibus activis, scilicet calore et frigore, quae sunt maxime corruptionis principia in aliis corporibus. Et quia tunc non erit actio ignis et aquae, quae sunt maxime activa, maxime immutari videbuntur a virtute quam nunc habent. Alii vero dicunt haec duo esse aerem et aquam, propter varios motus istorum duorum elementorum, quos consequuntur ex motu corporum caelestium. Et quia isti motus non erunt, sicut fluxus et refluxus maris et commotiones ventorum et huiusmodi, ideo ista elementa maxime mutabuntur a proprietate quam nunc habent.
+
+Ad secundum dicendum quod, sicut dicit Augustinus XX *de Civ. Dei*, cum dicitur*, et mare iam non est*, per mare potest intelligi praesens saeculum, de quo supra parum ante dixerat, *mare dedit mortuos suos*. Si tamen ad mare ad litteram referamus, tunc est dicendum quod in mari duo intelliguntur: scilicet substantia aquarum; et earum dispositio quantum ad salsedinem et commotiones fluctuum. Et quantum ad hoc secundum mare non remanebit, remanebit autem quantum ad primum.
+
+Ad tertium dicendum quod ignis ille non aget nisi ut instrumentum providentiae et virtutis divinae. Unde non aget in alia elementa usque ad eorum consumptionem, sed solum usque ad purgationem. Nec oportet quod illud quod efficitur materia ignis, totaliter a specie propria corrumpatur: sicut patet in ferro ignito, quod, a loco ignitionis remotum, ex virtute speciei remanentis ad proprium statum et pristinum redit. Et ita etiam erit de elementis per ignem purgatis.
+
+Ad quartum dicendum quod in partibus elementorum non oportet considerari solum quid congruat alicui parti secundum se acceptae: sed etiam quid congruat secundum ordinem ad totum. Dico ergo quod, quamvis aqua esset nobilior, si haberet formam ignis, similiter terra et aer, universum tamen esset imperfectius si tota elementorum materia formam ignis assumeret.

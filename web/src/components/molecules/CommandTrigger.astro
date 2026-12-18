@@ -1,0 +1,70 @@
+---
+import Icon from '@atoms/Icon.astro';
+import Kbd from '@atoms/Kbd.astro';
+---
+
+<button
+  type="button"
+  class="mol-cmd-trigger"
+  data-cmd-open
+  aria-label="Abrir busca rápida e salto por referência (Ctrl+K ou Cmd+K)"
+>
+  <span class="mol-cmd-trigger__left">
+    <Icon name="search" size={14} />
+    <span class="mol-cmd-trigger__text">Buscar texto ou ir para (ex: I q2 a3)...</span>
+  </span>
+  <span class="mol-cmd-trigger__keys">
+    <Kbd>⌘K</Kbd>
+  </span>
+</button>
+
+<style>
+  .mol-cmd-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: 30px;
+    padding: 0 0.55rem 0 0.65rem;
+    min-width: 240px;
+    max-width: 340px;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .mol-cmd-trigger:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-hover);
+    color: var(--text-secondary);
+  }
+
+  .mol-cmd-trigger__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .mol-cmd-trigger__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 768px) {
+    .mol-cmd-trigger {
+      min-width: 0;
+      padding: 0 0.5rem;
+    }
+
+    .mol-cmd-trigger__text,
+    .mol-cmd-trigger__keys {
+      display: none;
+    }
+  }
+</style>

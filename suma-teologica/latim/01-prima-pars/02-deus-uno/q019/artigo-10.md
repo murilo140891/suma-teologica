@@ -1,0 +1,16 @@
+<!-- ST I, q. 19, a. 10 -->
+# Articulus 10
+
+***Utrum Deus habeat liberum arbitrium***
+
+Ad decimum sic proceditur. Videtur quod Deus non habeat liberum arbitrium. Dicit enim Hieronymus, in homilia de filio prodigo, *solus Deus est, in quem peccatum non cadit, nec cadere potest; cetera, cum sint liberi arbitrii, in utramque partem flecti possunt*.
+
+Praeterea, liberum arbitrium est facultas rationis et voluntatis, qua bonum et malum eligitur. Sed Deus non vult malum, ut dictum est. Ergo liberum arbitrium non est in Deo.
+
+Sed contra est quod dicit Ambrosius, in libro de fide, *Spiritus Sanctus dividit singulis prout vult, idest pro liberae* *voluntatis arbitrio, non necessitatis obsequio*.
+
+Respondeo dicendum quod liberum arbitrium habemus respectu eorum quae non necessario volumus, vel naturali instinctu. Non enim ad liberum arbitrium pertinet quod volumus esse felices, sed ad naturalem instinctum. Unde et alia animalia, quae naturali instinctu moventur ad aliquid, non dicuntur libero arbitrio moveri. Cum igitur Deus ex necessitate suam bonitatem velit, alia vero non ex necessitate, ut supra ostensum est; respectu illorum quae non ex necessitate vult, liberum arbitrium habet.
+
+Ad primum ergo dicendum quod Hieronymus videtur excludere a Deo liberum arbitrium, non simpliciter, sed solum quantum ad hoc quod est deflecti in peccatum.
+
+Ad secundum dicendum quod, cum malum culpae dicatur per aversionem a bonitate divina, per quam Deus omnia vult, ut supra ostensum est, manifestum est quod impossibile est eum malum culpae velle. Et tamen ad opposita se habet, inquantum velle potest hoc esse vel non esse. Sicut et nos, non peccando, possumus velle sedere, et non velle sedere.

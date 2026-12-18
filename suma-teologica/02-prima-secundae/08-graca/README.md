@@ -1,0 +1,66 @@
+# Tratado da Graça (*De Gratia*)
+
+- **Parte:** Primeira Seção da Segunda Parte (*Prima Secundae*, `ST I-II`)
+- **Abrangência:** Questões 109–114 (6 questões, 44 artigos — tradução integral concluída)
+- **Texto original em Latim:** [`latim/02-prima-secundae/08-graca/`](../../latim/02-prima-secundae/08-graca/)
+## Questão 109 — Da necessidade da graça
+- [Proêmio](./q109/prooemium.md)
+- [Artigo 1 — Se o homem pode conhecer alguma verdade sem a graça](./q109/artigo-01.md)
+- [Artigo 2 — Se o homem pode querer e fazer o bem sem a graça](./q109/artigo-02.md)
+- [Artigo 3 — Se o homem pode amar a Deus sobre todas as coisas apenas por suas forças naturais sem a graça](./q109/artigo-03.md)
+- [Artigo 4 — Se o homem, sem a graça, pode cumprir os preceitos da lei por suas forças naturais](./q109/artigo-04.md)
+- [Artigo 5 — Se o homem pode merecer a vida eterna sem a graça](./q109/artigo-05.md)
+- [Artigo 6 — Se o homem pode preparar-se a si mesmo para a graça por si mesmo, sem o auxílio exterior da graça](./q109/artigo-06.md)
+- [Artigo 7 — Se o homem pode ressurgir do pecado sem o auxílio da graça](./q109/artigo-07.md)
+- [Artigo 8 — Se o homem pode não pecar sem a graça](./q109/artigo-08.md)
+- [Artigo 9 — Se aquele que já alcançou a graça pode por si mesmo operar o bem e evitar o pecado, sem outro auxílio da graça](./q109/artigo-09.md)
+- [Artigo 10 — Se o homem constituído em graça necessita do auxílio da graça para perseverar](./q109/artigo-10.md)
+
+## Questão 110 — Da graça de Deus quanto à sua essência
+- [Proêmio](./q110/prooemium.md)
+- [Artigo 1 — Se a graça põe algo na alma](./q110/artigo-01.md)
+- [Artigo 2 — Se a graça é uma qualidade da alma](./q110/artigo-02.md)
+- [Artigo 3 — Se a graça é o mesmo que a virtude](./q110/artigo-03.md)
+- [Artigo 4 — Se a graça está na essência da alma como em seu sujeito, ou em alguma das potências](./q110/artigo-04.md)
+
+## Questão 111 — Da divisão da graça
+- [Proêmio](./q111/prooemium.md)
+- [Artigo 1 — Se a graça se divide convenientemente em graça gratificante e graça gratuitamente dada](./q111/artigo-01.md)
+- [Artigo 2 — Se a graça se divide convenientemente em operante e cooperante](./q111/artigo-02.md)
+- [Artigo 3 — Se a graça se divide convenientemente em preveniente e subsequente](./q111/artigo-03.md)
+- [Artigo 4 — Se a graça gratuitamente dada é convenientemente distinguida pelo Apóstolo](./q111/artigo-04.md)
+- [Artigo 5 — Se a graça gratuitamente dada é mais digna do que a graça gratificante](./q111/artigo-05.md)
+
+## Questão 112 — Da causa da graça
+- [Proêmio](./q112/prooemium.md)
+- [Artigo 1 — Se somente Deus é a causa da graça](./q112/artigo-01.md)
+- [Artigo 2 — Se é requerida alguma preparação ou disposição para a graça da parte do homem](./q112/artigo-02.md)
+- [Artigo 3 — Se a graça é dada necessariamente àquele que se prepara para a graça ou que faz o que está em si](./q112/artigo-03.md)
+- [Artigo 4 — Se a graça é maior em um do que em outro](./q112/artigo-04.md)
+- [Artigo 5 — Se o homem pode saber que tem a graça](./q112/artigo-05.md)
+
+## Questão 113 — Da justificação do ímpio
+- [Proêmio](./q113/prooemium.md)
+- [Artigo 1 — Se a justificação do ímpio é a remissão dos pecados](./q113/artigo-01.md)
+- [Artigo 2 — Se para a remissão da culpa, que é a justificação do ímpio, se requer a infusão da graça](./q113/artigo-02.md)
+- [Artigo 3 — Se para a justificação do ímpio se requer o movimento do livre-arbítrio](./q113/artigo-03.md)
+- [Artigo 4 — Se para a justificação do ímpio se requer o movimento da fé](./q113/artigo-04.md)
+- [Artigo 5 — Se para a justificação do ímpio se requer o movimento do livre-arbítrio contra o pecado](./q113/artigo-05.md)
+- [Artigo 6 — Se a remissão dos pecados deve ser enumerada entre as coisas que se requerem para a justificação do ímpio](./q113/artigo-06.md)
+- [Artigo 7 — Se a justificação do ímpio se faz em um instante ou sucessivamente](./q113/artigo-07.md)
+- [Artigo 8 — Se a infusão da graça é a primeira na ordem da natureza entre as coisas que se requerem para a justificação do ímpio](./q113/artigo-08.md)
+- [Artigo 9 — Se a justificação do ímpio é a máxima obra de Deus](./q113/artigo-09.md)
+- [Artigo 10 — Se a justificação do ímpio é obra milagrosa](./q113/artigo-10.md)
+
+## Questão 114 — Do mérito
+- [Proêmio](./q114/prooemium.md)
+- [Artigo 1 — Se o homem pode merecer algo de Deus](./q114/artigo-01.md)
+- [Artigo 2 — Se alguém, sem a graça, pode merecer a vida eterna](./q114/artigo-02.md)
+- [Artigo 3 — Se o homem constituído em graça pode merecer a vida eterna de condigno](./q114/artigo-03.md)
+- [Artigo 4 — Se a graça é princípio do mérito mais principalmente pela caridade do que pelas outras virtudes](./q114/artigo-04.md)
+- [Artigo 5 — Se o homem pode merecer para si a primeira graça](./q114/artigo-05.md)
+- [Artigo 6 — Se o homem pode merecer para outro a primeira graça](./q114/artigo-06.md)
+- [Artigo 7 — Se alguém pode merecer para si mesmo a reparação após a queda](./q114/artigo-07.md)
+- [Artigo 8 — Se o homem pode merecer o aumento da graça ou da caridade](./q114/artigo-08.md)
+- [Artigo 9 — Se alguém pode merecer a perseverança](./q114/artigo-09.md)
+- [Artigo 10 — Se os bens temporais caem sob o mérito](./q114/artigo-10.md)

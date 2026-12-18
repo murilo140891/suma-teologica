@@ -1,0 +1,118 @@
+---
+export interface Props {
+  variant?: 'reading' | 'latin' | 'glossary';
+  class?: string;
+}
+
+const { variant = 'reading', class: className = '' } = Astro.props;
+---
+
+<div class:list={['atom-prose', `atom-prose--${variant}`, className]}>
+  <slot />
+</div>
+
+<style>
+  .atom-prose {
+    font-family: var(--font-reading);
+    font-size: var(--reading-size);
+    line-height: var(--reading-line-height);
+    color: var(--text-primary);
+    max-width: var(--reading-measure);
+  }
+
+  .atom-prose--latin {
+    font-size: calc(var(--reading-size) * 0.94);
+    line-height: 1.68;
+    color: var(--text-secondary);
+  }
+
+  .atom-prose--glossary {
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    max-width: 78ch;
+  }
+
+  .atom-prose :global(p) {
+    margin: 0 0 1.15em;
+  }
+
+  .atom-prose :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .atom-prose :global(em) {
+    font-style: italic;
+  }
+
+  .atom-prose :global(strong) {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .atom-prose :global(ul),
+  .atom-prose :global(ol) {
+    margin: 0.75em 0 1.25em;
+    padding-left: 1.35em;
+  }
+
+  .atom-prose :global(li) {
+    margin-bottom: 0.45em;
+  }
+
+  .atom-prose :global(blockquote) {
+    margin: 1.25em 0;
+    padding: 0.25em 0 0.25em 1rem;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text-secondary);
+  }
+
+  .atom-prose :global(h2) {
+    font-family: var(--font-ui);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 2rem 0 0.75rem;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .atom-prose :global(h3) {
+    font-family: var(--font-ui);
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--text-primary);
+  }
+
+  .atom-prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.75rem;
+    font-size: 0.875rem;
+    font-family: var(--font-ui);
+  }
+
+  .atom-prose :global(th),
+  .atom-prose :global(td) {
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+
+  .atom-prose :global(th) {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background-color: var(--bg-surface);
+  }
+
+  .atom-prose :global(hr) {
+    border: 0;
+    height: 1px;
+    background-color: var(--border-subtle);
+    margin: 1.75rem 0;
+  }
+</style>

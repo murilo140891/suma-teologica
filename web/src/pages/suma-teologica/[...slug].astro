@@ -1,0 +1,39 @@
+---
+import ArticleReader from '@organisms/ArticleReader.astro';
+import ReaderLayout from '@templates/ReaderLayout.astro';
+import { sumaTeologicaAdapter, sumaTeologicaMeta } from '@lib/books/adapters/suma-teologica';
+import type { BookPageData, TreeNode } from '@lib/books/types';
+
+export async function getStaticPaths() {
+  const [pages, tree] = await Promise.all([
+    sumaTeologicaAdapter.getAllPages(),
+    sumaTeologicaAdapter.getTree(),
+  ]);
+
+  return pages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page, tree },
+  }));
+}
+
+interface Props {
+  page: BookPageData;
+  tree: TreeNode[];
+}
+
+const { page, tree } = Astro.props;
+---
+
+<ReaderLayout
+  title={`${page.title} (${page.reference}) — Suma Teológica`}
+  description={`${page.reference} — ${page.title}${page.latinTitle ? ` (${page.latinTitle})` : ''}`}
+  breadcrumbs={page.breadcrumbs}
+  tree={tree}
+  currentPath={page.path}
+  sections={page.sections}
+  hasLatin={page.hasLatin}
+  edition={page.edition || sumaTeologicaMeta.baseEdition}
+  bookTitle={sumaTeologicaMeta.title}
+>
+  <ArticleReader page={page} />
+</ReaderLayout>

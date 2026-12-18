@@ -1,0 +1,71 @@
+---
+import Icon from '@atoms/Icon.astro';
+
+export interface Props {
+  id: string;
+  title: string;
+  latinLabel?: string;
+}
+
+const { id, title, latinLabel } = Astro.props;
+---
+
+<header class="mol-sec-header">
+  <h2 id={id} class="mol-sec-header__title">
+    <a href={`#${id}`} class="mol-sec-header__anchor" aria-label={`Link para ${title}`}>
+      <Icon name="hash" size={14} />
+    </a>
+    <span>{title}</span>
+  </h2>
+  {latinLabel && <span class="mol-sec-header__latin">{latinLabel}</span>}
+</header>
+
+<style>
+  .mol-sec-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2.25rem 0 0.9rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border-subtle);
+    max-width: var(--reading-measure);
+    scroll-margin-top: calc(var(--topbar-height) + 1.5rem);
+  }
+
+  .mol-sec-header__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  .mol-sec-header__anchor {
+    color: var(--text-muted);
+    opacity: 0;
+    transition: opacity var(--transition-fast), color var(--transition-fast);
+    margin-left: -1.25rem;
+  }
+
+  .mol-sec-header:hover .mol-sec-header__anchor,
+  .mol-sec-header__anchor:focus-visible {
+    opacity: 1;
+  }
+
+  .mol-sec-header__anchor:hover {
+    color: var(--accent);
+  }
+
+  .mol-sec-header__latin {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+</style>

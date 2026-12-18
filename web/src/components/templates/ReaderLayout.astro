@@ -1,0 +1,65 @@
+---
+import SidebarTree from '@organisms/SidebarTree.astro';
+import TableOfContents from '@organisms/TableOfContents.astro';
+import TopBar from '@organisms/TopBar.astro';
+import type { BreadcrumbItem, ParsedSection, TreeNode } from '@lib/books/types';
+import BaseShell from './BaseShell.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  breadcrumbs: BreadcrumbItem[];
+  tree: TreeNode[];
+  currentPath: string;
+  sections?: ParsedSection[];
+  hasLatin?: boolean;
+  edition?: string;
+  bookTitle?: string;
+}
+
+const {
+  title,
+  description,
+  breadcrumbs,
+  tree,
+  currentPath,
+  sections = [],
+  hasLatin = false,
+  edition,
+  bookTitle,
+} = Astro.props;
+---
+
+<BaseShell title={title} description={description}>
+  <TopBar breadcrumbs={breadcrumbs} hasLatin={hasLatin} />
+
+  <div class="tpl-reader">
+    <SidebarTree tree={tree} currentPath={currentPath} bookTitle={bookTitle} />
+
+    <main class="tpl-reader__main">
+      <slot />
+    </main>
+
+    <TableOfContents sections={sections} hasLatin={hasLatin} edition={edition} />
+  </div>
+</BaseShell>
+
+<style>
+  .tpl-reader {
+    display: flex;
+    align-items: flex-start;
+    min-height: calc(100vh - var(--topbar-height));
+  }
+
+  .tpl-reader__main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 2.25rem;
+  }
+
+  @media (max-width: 768px) {
+    .tpl-reader__main {
+      padding: 0 1.15rem;
+    }
+  }
+</style>

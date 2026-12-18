@@ -1,0 +1,111 @@
+---
+import Icon from '@atoms/Icon.astro';
+import Kbd from '@atoms/Kbd.astro';
+import type { NavLink } from '@lib/books/types';
+import { withBase } from '@lib/url';
+
+export interface Props {
+  prev?: NavLink;
+  next?: NavLink;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{(prev || next) && (
+  <nav class="mol-art-nav" aria-label="Navegação entre artigos" data-pagefind-ignore>
+    {prev ? (
+      <a href={withBase(prev.href)} class="mol-art-nav__card" data-nav-prev>
+        <div class="mol-art-nav__meta">
+          <Icon name="arrow-left" size={14} />
+          <span>Anterior</span>
+          <Kbd>J</Kbd>
+        </div>
+        <div class="mol-art-nav__title">{prev.title}</div>
+        {prev.reference && <div class="mol-art-nav__ref">{prev.reference}</div>}
+      </a>
+    ) : (
+      <div />
+    )}
+
+    {next ? (
+      <a href={withBase(next.href)} class="mol-art-nav__card mol-art-nav__card--next" data-nav-next>
+        <div class="mol-art-nav__meta">
+          <Kbd>K</Kbd>
+          <span>Próximo</span>
+          <Icon name="arrow-right" size={14} />
+        </div>
+        <div class="mol-art-nav__title">{next.title}</div>
+        {next.reference && <div class="mol-art-nav__ref">{next.reference}</div>}
+      </a>
+    ) : (
+      <div />
+    )}
+  </nav>
+)}
+
+<style>
+  .mol-art-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border-subtle);
+    max-width: var(--reading-measure);
+  }
+
+  .mol-art-nav__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.85rem 1rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .mol-art-nav__card:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-hover);
+  }
+
+  .mol-art-nav__card--next {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .mol-art-nav__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .mol-art-nav__title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.35;
+  }
+
+  .mol-art-nav__ref {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .mol-art-nav {
+      grid-template-columns: 1fr;
+    }
+
+    .mol-art-nav__card--next {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+</style>

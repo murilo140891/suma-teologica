@@ -1,0 +1,33 @@
+---
+obra: "Suma Teológica"
+autor: "Santo Tomás de Aquino"
+idioma: "pt-BR"
+status: "traduzido"
+tipo: "prooemium"
+referencia: "ST II-II, q. 170, Proêmio"
+edicao_base: "Edição Leonina (1888)"
+parte_numero: 3
+parte_codigo: "ST II-II"
+parte_slug: "03-secunda-secundae"
+parte_titulo: "Segunda Seção da Segunda Parte"
+parte_latim: "Secunda Secundae"
+tratado_numero: 7
+tratado_slug: "07-temperanca"
+tratado_titulo: "Tratado da Temperança"
+tratado_latim: "De Temperantia"
+questao_numero: 170
+questao_slug: "q170"
+questao_titulo: "Dos preceitos da temperança"
+total_artigos: 2
+fonte_latim: "latim/03-secunda-secundae/07-temperanca/q170/prooemium.md"
+---
+
+# Questão 170 — Dos preceitos da temperança
+
+> **Referência:** *Summa Theologiae*, Secunda Secundae, q. 170, Proêmio  
+> **Texto original em Latim:** [`latim/03-secunda-secundae/07-temperanca/q170/prooemium.md`](../../../latim/03-secunda-secundae/07-temperanca/q170/prooemium.md)
+
+Em seguida, deve-se considerar acerca dos preceitos da temperança:
+
+- Primeiro, dos preceitos da própria temperança.
+- Segundo, dos preceitos das suas partes.

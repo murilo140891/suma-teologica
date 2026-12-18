@@ -1,0 +1,485 @@
+---
+import Icon from '@atoms/Icon.astro';
+import Kbd from '@atoms/Kbd.astro';
+import { withBase } from '@lib/url';
+
+const refIndexUrl = withBase('/ref-index.json');
+const pagefindUrl = withBase('/pagefind/pagefind.js');
+---
+
+<dialog
+  id="cmd-palette"
+  class="org-cmd"
+  aria-label="Pesquisa e salto rápido"
+  data-ref-index-url={refIndexUrl}
+  data-pagefind-url={pagefindUrl}
+  data-base-url={withBase('/')}
+>
+  <div class="org-cmd__box">
+    <div class="org-cmd__input-row">
+      <Icon name="search" size={16} class="org-cmd__search-icon" />
+      <input
+        id="cmd-input"
+        type="text"
+        class="org-cmd__input"
+        placeholder="Digite referência (ex: I q2 a3, II-II 23 1) ou pesquise em PT / Latim..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="button" class="org-cmd__close" data-cmd-close aria-label="Fechar">
+        <Kbd>Esc</Kbd>
+      </button>
+    </div>
+
+    <div class="org-cmd__filters" role="tablist" aria-label="Filtrar por parte">
+      <button type="button" class="cmd-filter is-active" data-part="">Todas</button>
+      <button type="button" class="cmd-filter" data-part="ST I">ST I</button>
+      <button type="button" class="cmd-filter" data-part="ST I-II">ST I-II</button>
+      <button type="button" class="cmd-filter" data-part="ST II-II">ST II-II</button>
+      <button type="button" class="cmd-filter" data-part="ST III">ST III</button>
+      <button type="button" class="cmd-filter" data-part="ST Suppl.">Suplemento</button>
+    </div>
+
+    <div id="cmd-results" class="org-cmd__results" role="listbox">
+      <div class="cmd-empty">
+        <p>Exemplos de salto rápido: <code>I q2 a3</code> · <code>I-II 90 1</code> · <code>II-II 23 1</code> · <code>suppl 1 1</code></p>
+        <p>Ou busque por qualquer termo em português ou latim (ex.: <em>cinco vias</em>, <em>habitus</em>, <em>caridade</em>).</p>
+      </div>
+    </div>
+
+    <div class="org-cmd__footer">
+      <span><Kbd>↑</Kbd> <Kbd>↓</Kbd> navegar</span>
+      <span><Kbd>Enter</Kbd> abrir</span>
+      <span><Kbd>Esc</Kbd> fechar</span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  interface RefEntry {
+    ref: string;
+    norm: string;
+    title: string;
+    latinTitle?: string;
+    href: string;
+    part?: string;
+  }
+
+  const dialog = document.getElementById('cmd-palette') as HTMLDialogElement | null;
+  const input = document.getElementById('cmd-input') as HTMLInputElement | null;
+  const resultsEl = document.getElementById('cmd-results') as HTMLElement | null;
+
+  if (dialog && input && resultsEl) {
+    const refIndexUrl = dialog.dataset.refIndexUrl || '/ref-index.json';
+    const pagefindUrl = dialog.dataset.pagefindUrl || '/pagefind/pagefind.js';
+    const baseUrl = (dialog.dataset.baseUrl || '/').replace(/\/$/, '');
+
+    let refIndex: RefEntry[] | null = null;
+    let pagefind: any = null;
+    let pagefindFailed = false;
+    let activePart = '';
+    let selectedIdx = 0;
+    let debounceTimer: number | undefined;
+
+    const withBasePath = (p: string) => {
+      if (p.startsWith('http')) return p;
+      const clean = p.startsWith('/') ? p : `/${p}`;
+      return `${baseUrl}${clean}`;
+    };
+
+    const normalizeQuery = (q: string) =>
+      q
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[.,;:*()]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    async function ensureRefIndex() {
+      if (refIndex) return refIndex;
+      try {
+        const res = await fetch(refIndexUrl);
+        if (res.ok) refIndex = await res.json();
+      } catch {
+        refIndex = [];
+      }
+      return refIndex || [];
+    }
+
+    async function ensurePagefind() {
+      if (pagefind || pagefindFailed) return pagefind;
+      try {
+        pagefind = await import(/* @vite-ignore */ pagefindUrl);
+        if (pagefind?.init) await pagefind.init();
+      } catch {
+        pagefindFailed = true;
+      }
+      return pagefind;
+    }
+
+    function matchReferences(query: string, entries: RefEntry[]): RefEntry[] {
+      const norm = normalizeQuery(query);
+      if (!norm) return [];
+
+      // Try compact pattern like "i 2 3" or "i q2 a3" or "1-2 90 1" or "ii-ii 23"
+      const tokens = norm.split(' ').filter(Boolean);
+      const compactQuery = norm
+        .replace(/(?:\b(?:st|questao|artigo)\b|\bq(?=\d)|\ba(?=\d)|\bq\b|\ba\b)/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const scored: { entry: RefEntry; score: number }[] = [];
+
+      for (const entry of entries) {
+        if (activePart && entry.part !== activePart) continue;
+        const entryCompact = entry.norm
+          .replace(/(?:\b(?:st|questao|artigo)\b|\bq(?=\d)|\ba(?=\d)|\bq\b|\ba\b)/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        const titleNorm = normalizeQuery(entry.title + ' ' + (entry.latinTitle || ''));
+
+        let score = 0;
+        if (entry.norm === norm || entryCompact === compactQuery) {
+          score = 100;
+        } else if (compactQuery && entryCompact.startsWith(compactQuery)) {
+          score = 80;
+        } else if (tokens.every((t) => entry.norm.includes(t) || titleNorm.includes(t))) {
+          score = 50;
+        }
+
+        if (score > 0) scored.push({ entry, score });
+      }
+
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, 6).map((s) => s.entry);
+    }
+
+    function renderResults(refMatches: RefEntry[], pfResults: any[], query: string) {
+      selectedIdx = 0;
+      if (!query.trim()) {
+        resultsEl!.innerHTML = `
+          <div class="cmd-empty">
+            <p>Exemplos de salto rápido: <code>I q2 a3</code> · <code>I-II 90 1</code> · <code>II-II 23 1</code> · <code>suppl 1 1</code></p>
+            <p>Ou busque por qualquer termo em português ou latim (ex.: <em>cinco vias</em>, <em>habitus</em>, <em>caridade</em>).</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+
+      if (refMatches.length > 0) {
+        html += `<div class="cmd-group-label">Salto direto por referência / título</div>`;
+        for (const item of refMatches) {
+          html += `
+            <a href="${withBasePath(item.href)}" class="cmd-item" role="option">
+              <div class="cmd-item__top">
+                <span class="cmd-item__ref">${item.ref}</span>
+                <span class="cmd-item__title">${item.title}</span>
+              </div>
+              ${item.latinTitle ? `<div class="cmd-item__excerpt">${item.latinTitle}</div>` : ''}
+            </a>
+          `;
+        }
+      }
+
+      if (pfResults.length > 0) {
+        html += `<div class="cmd-group-label">Resultados no texto (PT &amp; Latim)</div>`;
+        for (const r of pfResults) {
+          html += `
+            <a href="${r.url}" class="cmd-item" role="option">
+              <div class="cmd-item__top">
+                ${r.meta?.ref ? `<span class="cmd-item__ref">${r.meta.ref}</span>` : ''}
+                <span class="cmd-item__title">${r.meta?.title || 'Artigo'}</span>
+              </div>
+              <div class="cmd-item__excerpt">${r.excerpt || ''}</div>
+            </a>
+          `;
+        }
+      }
+
+      if (!html) {
+        html = `<div class="cmd-empty"><p>Nenhum resultado encontrado para "<strong>${query}</strong>".</p></div>`;
+      }
+
+      resultsEl!.innerHTML = html;
+      updateSelection();
+    }
+
+    function updateSelection() {
+      const items = resultsEl!.querySelectorAll('.cmd-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('is-selected', i === selectedIdx);
+      });
+      const active = items[selectedIdx] as HTMLElement | undefined;
+      active?.scrollIntoView({ block: 'nearest' });
+    }
+
+    async function runSearch() {
+      const query = input!.value.trim();
+      const entries = await ensureRefIndex();
+      const refMatches = matchReferences(query, entries);
+
+      if (!query) {
+        renderResults([], [], '');
+        return;
+      }
+
+      renderResults(refMatches, [], query);
+
+      const pf = await ensurePagefind();
+      if (pf && query.length >= 2) {
+        const searchOpts: any = {};
+        if (activePart) {
+          searchOpts.filters = { parte: activePart };
+        }
+        const search = await pf.search(query, searchOpts);
+        const top = await Promise.all(search.results.slice(0, 8).map((r: any) => r.data()));
+        if (input!.value.trim() === query) {
+          renderResults(refMatches, top, query);
+        }
+      }
+    }
+
+    function openPalette() {
+      if (!dialog!.open) {
+        dialog!.showModal();
+        input!.focus();
+        input!.select();
+        ensureRefIndex();
+      }
+    }
+
+    function closePalette() {
+      if (dialog!.open) dialog!.close();
+    }
+
+    document.querySelectorAll('[data-cmd-open]').forEach((btn) => {
+      btn.addEventListener('click', openPalette);
+    });
+    document.querySelectorAll('[data-cmd-close]').forEach((btn) => {
+      btn.addEventListener('click', closePalette);
+    });
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closePalette();
+    });
+
+    dialog.querySelectorAll('.cmd-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        dialog.querySelectorAll('.cmd-filter').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        activePart = (btn as HTMLElement).dataset.part || '';
+        runSearch();
+        input.focus();
+      });
+    });
+
+    input.addEventListener('input', () => {
+      window.clearTimeout(debounceTimer);
+      debounceTimer = window.setTimeout(runSearch, 110);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      const items = resultsEl.querySelectorAll('.cmd-item');
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (items.length) {
+          selectedIdx = (selectedIdx + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (items.length) {
+          selectedIdx = (selectedIdx - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter') {
+        const target = items[selectedIdx] as HTMLAnchorElement | undefined;
+        if (target) {
+          e.preventDefault();
+          window.location.href = target.href;
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) closePalette();
+        else openPalette();
+      }
+    });
+  }
+</script>
+
+<style>
+  .org-cmd {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: 640px;
+    width: calc(100% - 2rem);
+    margin: 10vh auto auto;
+    color: var(--text-primary);
+  }
+
+  .org-cmd::backdrop {
+    background: rgba(5, 6, 8, 0.65);
+    backdrop-filter: blur(4px);
+  }
+
+  .org-cmd__box {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-modal);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .org-cmd__input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .org-cmd__search-icon {
+    color: var(--text-muted);
+  }
+
+  .org-cmd__input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    outline: none;
+  }
+
+  .org-cmd__input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .org-cmd__filters {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+    background-color: var(--bg-canvas);
+    overflow-x: auto;
+  }
+
+  .cmd-filter {
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-xs);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .cmd-filter:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-hover);
+  }
+
+  .cmd-filter.is-active {
+    background-color: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  .org-cmd__results {
+    max-height: 52vh;
+    overflow-y: auto;
+    padding: 0.4rem;
+  }
+
+  :global(.cmd-group-label) {
+    padding: 0.45rem 0.65rem 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  :global(.cmd-item) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+
+  :global(.cmd-item:hover),
+  :global(.cmd-item.is-selected) {
+    background-color: var(--bg-hover);
+  }
+
+  :global(.cmd-item__top) {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  :global(.cmd-item__ref) {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  :global(.cmd-item__title) {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  :global(.cmd-item__excerpt) {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  :global(.cmd-empty) {
+    padding: 1.25rem 1rem;
+    font-size: 0.825rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  :global(.cmd-empty p) {
+    margin: 0 0 0.45rem;
+  }
+
+  :global(.cmd-empty code) {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background-color: var(--bg-elevated);
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--radius-xs);
+    color: var(--text-primary);
+  }
+
+  .org-cmd__footer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0.85rem;
+    border-top: 1px solid var(--border-subtle);
+    background-color: var(--bg-canvas);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+</style>

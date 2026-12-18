@@ -1,0 +1,88 @@
+---
+export interface Props {
+  variant?: 'ghost' | 'outline' | 'subtle';
+  size?: 'sm' | 'md';
+  id?: string;
+  type?: 'button' | 'submit';
+  title?: string;
+  ariaLabel?: string;
+  class?: string;
+  [key: `data-${string}`]: string | undefined;
+}
+
+const {
+  variant = 'ghost',
+  size = 'sm',
+  id,
+  type = 'button',
+  title,
+  ariaLabel,
+  class: className = '',
+  ...rest
+} = Astro.props;
+---
+
+<button
+  id={id}
+  type={type}
+  title={title}
+  aria-label={ariaLabel || title}
+  class:list={['atom-btn', `atom-btn--${variant}`, `atom-btn--${size}`, className]}
+  {...rest}
+>
+  <slot />
+</button>
+
+<style>
+  .atom-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-ui);
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: background-color var(--transition-fast), color var(--transition-fast),
+      border-color var(--transition-fast);
+    white-space: nowrap;
+  }
+
+  .atom-btn--sm {
+    height: 28px;
+    padding: 0 0.55rem;
+    font-size: 0.8125rem;
+  }
+
+  .atom-btn--md {
+    height: 34px;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .atom-btn--ghost:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .atom-btn--outline {
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+  }
+
+  .atom-btn--outline:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .atom-btn--subtle {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .atom-btn--subtle:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+</style>

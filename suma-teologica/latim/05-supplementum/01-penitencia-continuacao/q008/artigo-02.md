@@ -1,0 +1,20 @@
+<!-- ST Suppl., q. 8, a. 2 -->
+# Articulus 2
+
+***Utrum in aliquo casu liceat aliis quam sacerdotibus confiteri***
+
+Ad secundum sic proceditur. Videtur quod in nullo casu liceat aliis quam sacerdotibus confiteri. Quia confessio *sacramentalis accusatio* est: ut ex supra posita definitione habetur. Sed dispensatio sacramenti ad illum tantum pertinet qui est sacramenti minister. Cum ergo minister sacramenti poenitentiae sit sacerdos, videtur quod nulli alii sit confessio facienda.
+
+Praeterea, confessio in quolibet iudicio ad sententiam ordinatur. Sed sententia in foro contentioso non a suo iudice lata nulla est: et ideo non facienda est confessio nisi iudici. Sed iudex in foro conscientiae non est nisi sacerdos, qui habet potestatem ligandi et solvendi. Ergo non est alii confessio facienda.
+
+Praeterea, in baptismo, quia quilibet potest baptizare, si baptizat laicus, etiam absque necessitate, non debet a sacerdote baptismus iterari. Sed si aliquis confiteatur laico in casu necessitatis, iterum tenetur sacerdoti confiteri, si articulum necessitatis evadat. Ergo confessio non potest fieri laico in casu necessitatis.
+
+Sed contra est quod in littera determinatur.
+
+Respondeo dicendum quod, sicut baptismus est sacramentum necessitatis, ita et poenitentia. Baptismus autem, quia est sacramentum necessitatis, duplicem habet ministrum: unum cui ex officio baptizare incumbit, scilicet sacerdotem; alium cui ratione necessitatis dispensatio baptismi committitur. Et ita etiam minister poenitentiae cui confessio est facienda ex officio, est sacerdos: sed in necessitate etiam laicus vicem sacerdotis supplet, ut ei confessio fieri possit.
+
+Ad primum ergo dicendum quod in sacramento poenitentiae non solum est aliquid ex parte ministri, scilicet absolutio et satisfactionis iniunctio; sed etiam aliquid ex parte ipsius qui suscipit sacramentum, quod est etiam de essentia sacramenti, sicut contritio et confessio. Satisfactio autem iam incipit esse a ministro, inquantum eam iniungit; et a poenitente, inquantum eam implet. Et ad plenitudinem sacramenti utrumque debet concurrere, quando possibile est. Sed quando necessitas imminet, debet facere poenitens quod ex parte sua est, scilicet conteri et confiteri cui potest: qui quamvis sacramentum perficere non possit, ut faciat id quod ex parte sacerdotis est, absolutionem scilicet, tamen defectum sacerdotis Summus Sacerdos supplet. Nihilominus confessio laico ex desiderio sacerdotis facta sacramentalis est quodammodo: quamvis non sit sacramentum perfectum, quia deest ei id quod est ex parte sacerdotis.
+
+Ad secundum dicendum quod, quamvis laicus non sit iudex eius qui sibi confitetur absolute, tamen ratione necessitatis accipit iudicium super eum, secundum quod confitens ex desiderio sacerdotis se ei subdit.
+
+Ad tertium dicendum quod per sacramenta homo non solum Deo, sed Ecclesiae oportet quod reconcilietur. Ecclesiae autem reconciliari non potest nisi sanctificatio Ecclesiae ad eum perveniat. In baptismo autem sanctificatio Ecclesiae ad hominem pervenit per ipsum elementum exterius adhibitum, quod *verbo vitae* sanctificatur, secundum formam Ecclesiae, a quocumque. Et ideo, ex quo semel baptizatus est a quocumque, non oportet quod iterum baptizetur. Sed in poenitentia Ecclesiae sanctificatio non pervenit ad hominem nisi per ministrum: quia non est ibi aliquod elementum corporale exterius adhibitum, quod ex sanctificatione invisibilem gratiam conferat. Et ideo, quamvis ille laico confessus in articulo necessitatis consecutus sit veniam a Deo, eo quod propositum confitendi, secundum mandatum Dei quod percepit, sicut potuit implevit; non tamen adhuc Ecclesiae reconciliatus est, ut ad sacramenta Ecclesiae admitti debeat, nisi prius a sacerdote absolvatur; sicut ille qui baptismo flaminis baptizatus est, ad Eucharistiam non admittitur. Et ideo oportet quod iterum confiteatur sacerdoti, cum copiam habere, potuerit. Et praecipue quia sacramentum poenitentiae perfectum non fuit. Unde oportet quod perficiatur: ut ex ipsa perceptione sacramenti pleniorem effectum consequatur; et ut mandatum de poenitentiae sacramento recipiendo impleat.

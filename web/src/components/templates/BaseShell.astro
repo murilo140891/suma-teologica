@@ -1,0 +1,163 @@
+---
+import CommandPalette from '@organisms/CommandPalette.astro';
+import { withBase } from '@lib/url';
+import '../../styles/tokens.css';
+import '../../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Biblioteca Digital — Textos clássicos e traduções fiéis com consulta ao original.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR" data-theme="dark" data-reading-font="serif" data-reading-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (() => {
+        try {
+          const root = document.documentElement;
+          const theme = localStorage.getItem('livros:theme') || 'dark';
+          const font = localStorage.getItem('livros:font') || 'serif';
+          const size = localStorage.getItem('livros:size') || 'md';
+          root.setAttribute('data-theme', theme);
+          root.setAttribute('data-reading-font', font);
+          root.setAttribute('data-reading-size', size);
+        } catch {}
+      })();
+    </script>
+  </head>
+
+  <body>
+    <slot />
+    <CommandPalette />
+
+    <script>
+      const root = document.documentElement;
+
+      // Theme toggle
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('livros:theme', next); } catch {}
+        });
+      });
+
+      // Reading font toggle
+      const updateFontLabels = () => {
+        const current = root.getAttribute('data-reading-font') || 'serif';
+        document.querySelectorAll('[data-font-label]').forEach((el) => {
+          el.textContent = current === 'serif' ? 'Serif' : 'Sans';
+        });
+      };
+      updateFontLabels();
+
+      document.querySelectorAll('[data-font-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-reading-font') === 'serif' ? 'sans' : 'serif';
+          root.setAttribute('data-reading-font', next);
+          try { localStorage.setItem('livros:font', next); } catch {}
+          updateFontLabels();
+        });
+      });
+
+      // Font size toggle
+      const sizes = ['sm', 'md', 'lg'] as const;
+      const sizeLabels: Record<string, string> = { sm: 'A-', md: 'A', lg: 'A+' };
+      const updateSizeLabels = () => {
+        const current = root.getAttribute('data-reading-size') || 'md';
+        document.querySelectorAll('[data-size-label]').forEach((el) => {
+          el.textContent = sizeLabels[current] || 'A';
+        });
+      };
+      updateSizeLabels();
+
+      document.querySelectorAll('[data-size-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cur = root.getAttribute('data-reading-size') || 'md';
+          const next = sizes[(sizes.indexOf(cur as any) + 1) % sizes.length];
+          root.setAttribute('data-reading-size', next);
+          try { localStorage.setItem('livros:size', next); } catch {}
+          updateSizeLabels();
+        });
+      });
+
+      // Sidebar toggle (mobile drawer + desktop collapse)
+      document.querySelectorAll('[data-sidebar-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (window.innerWidth <= 1024) {
+            document.body.classList.toggle('sidebar-open');
+          } else {
+            document.body.classList.toggle('sidebar-collapsed');
+          }
+        });
+      });
+
+      // Global Latin drawers toggle
+      const toggleAllLatin = () => {
+        const drawers = Array.from(
+          document.querySelectorAll<HTMLDetailsElement>('[data-latin-drawer]')
+        );
+        if (drawers.length === 0) return;
+        const anyClosed = drawers.some((d) => !d.open);
+        drawers.forEach((d) => {
+          d.open = anyClosed;
+        });
+      };
+
+      document.querySelectorAll('[data-latin-global-toggle]').forEach((btn) => {
+        btn.addEventListener('click', toggleAllLatin);
+      });
+
+      // Keyboard navigation shortcuts (J = prev, K = next, L = toggle Latin)
+      document.addEventListener('keydown', (e) => {
+        const target = e.target as HTMLElement | null;
+        if (
+          target &&
+          (target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.isContentEditable)
+        ) {
+          return;
+        }
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        const key = e.key.toLowerCase();
+        if (key === 'j') {
+          const prev = document.querySelector<HTMLAnchorElement>('[data-nav-prev]');
+          if (prev) window.location.href = prev.href;
+        } else if (key === 'k') {
+          const next = document.querySelector<HTMLAnchorElement>('[data-nav-next]');
+          if (next) window.location.href = next.href;
+        } else if (key === 'l') {
+          toggleAllLatin();
+        }
+      });
+
+      // Scroll active sidebar item into view
+      const activeSidebarLink = document.querySelector('.org-sidebar .is-active');
+      if (activeSidebarLink) {
+        activeSidebarLink.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+      }
+    </script>
+  </body>
+</html>

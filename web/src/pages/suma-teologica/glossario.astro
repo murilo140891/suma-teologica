@@ -1,0 +1,121 @@
+---
+import Badge from '@atoms/Badge.astro';
+import Icon from '@atoms/Icon.astro';
+import Prose from '@atoms/Prose.astro';
+import ReaderLayout from '@templates/ReaderLayout.astro';
+import { getGlossaryData, sumaTeologicaAdapter, sumaTeologicaMeta } from '@lib/books/adapters/suma-teologica';
+
+const [tree, glossary] = await Promise.all([
+  sumaTeologicaAdapter.getTree(),
+  getGlossaryData(),
+]);
+---
+
+<ReaderLayout
+  title={`${glossary.title} — Suma Teológica`}
+  description="Diretrizes de tradução e vocabulário técnico filosófico-teológico tomista (Latim ↔ Português)."
+  breadcrumbs={[
+    { label: 'Biblioteca', href: '/' },
+    { label: 'Suma Teológica', href: '/suma-teologica' },
+    { label: 'Glossário' },
+  ]}
+  tree={tree}
+  currentPath="/suma-teologica/glossario"
+  edition={sumaTeologicaMeta.baseEdition}
+  bookTitle={sumaTeologicaMeta.title}
+>
+  <article class="glossario-page" data-pagefind-body data-pagefind-filter="parte:Glossário">
+    <header class="glossario-header">
+      <Badge variant="accent">Vocabulário Técnico</Badge>
+      <h1 class="glossario-title" data-pagefind-meta="title">{glossary.title}</h1>
+
+      <div class="glossario-search" data-pagefind-ignore>
+        <Icon name="search" size={15} />
+        <input
+          id="glossary-filter-input"
+          type="search"
+          placeholder="Filtrar termos no glossário (ex: habitus, ente, ser, paixão)..."
+          autocomplete="off"
+        />
+      </div>
+    </header>
+
+    <Prose variant="glossary">
+      <div id="glossary-content">
+        <Fragment set:html={glossary.html} />
+      </div>
+    </Prose>
+  </article>
+</ReaderLayout>
+
+<script>
+  const filterInput = document.getElementById('glossary-filter-input') as HTMLInputElement | null;
+  const content = document.getElementById('glossary-content');
+
+  if (filterInput && content) {
+    filterInput.addEventListener('input', () => {
+      const q = filterInput.value
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+      const tables = content.querySelectorAll('table');
+      tables.forEach((table) => {
+        const rows = table.querySelectorAll('tbody tr');
+        let visibleCount = 0;
+        rows.forEach((tr) => {
+          const text = (tr.textContent || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+          const match = !q || text.includes(q);
+          (tr as HTMLElement).style.display = match ? '' : 'none';
+          if (match) visibleCount++;
+        });
+        (table as HTMLElement).style.display = !q || visibleCount > 0 ? '' : 'none';
+      });
+    });
+  }
+</script>
+
+<style>
+  .glossario-page {
+    max-width: 78ch;
+    margin: 0 auto;
+    padding: 2.25rem 0 4rem;
+  }
+
+  .glossario-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .glossario-title {
+    margin: 0.75rem 0 1.25rem;
+    font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .glossario-search {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.8rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+  }
+
+  .glossario-search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    outline: none;
+  }
+</style>

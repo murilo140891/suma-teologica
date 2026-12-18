@@ -1,0 +1,24 @@
+<!-- ST Suppl., q. 88, a. 1 -->
+# Articulus 1
+
+***Utrum generale iudicium sit futurum***
+
+Ad primum sic proceditur. Videtur quod generale iudicium non sit futurum. Quia, ut dicitur Nahum 1, [9], *non indicabit Deus bis in idipsum*. Sed nunc Deus iudicat de singulis hominum operibus: cum post mortem unicuique poenas vel praemia pro meritis tribuit; et dum etiam quosdam in hac vita pro bonis vel malis operibus praemiat vel punit. Ergo videtur quod non sit aliud iudicium futurum.
+
+Praeterea, in nullo iudicio executio sententiae praecedit iudicium. Sed sententia divini iudicii quoad homines est de adeptione regni vel exclusione a regno, ut patet Matth. 25, [31 sqq.]. Ergo, cum modo aliqui adipiscantur regnum aeternum et quidam excludantur ab ipso perpetuo, videtur quod aliud iudicium non sit futurum.
+
+Praeterea, propter hoc aliqua in iudicium oportet adduci, quia dubium est quid de eis definiendum sit. Sed ante finem mundi determinata est unicuique damnatorum sua damnatio, et cuique sanctorum sua beatitudo. Ergo videtur quod non oporteat aliquod futurum iudicium esse.
+
+Sed contra: Matth. 12, [41] dicitur: *viri Ninivitae surgent in iudicio cum generatione ista, et condemnabunt eam*. Ergo post resurrectionem aliquod iudicium erit.
+
+Praeterea, Ioan. 5, [29] dicitur: *procedent qui bona egerunt in resurrectionem vitae; qui vero mala, in resurrectionem iudicii*. Ergo videtur quod post resurrectionem aliquod iudicium sit futurum.
+
+Respondeo dicendum quod, sicut operatio pertinet ad rerum principium, quo producuntur in esse, ita iudicium pertinet ad terminum, quo res ad suum finem perducitur. Distinguitur autem duplex Dei operatio. Una, qua res primitus in esse perduxit, instituens naturam et distinguens ea quae ad completionem ipsius pertinent: a quo quidem opera Deus dicitur *quievisse*, Genes. 2, [2]. Alia eius operatio est qua operatur in gubernatione creaturarum: de qua Ioan. 5, [17]: *pater meus usque modo operatur, et ego operor*. Ita etiam duplex eius iudicium distinguitur, ordine tamen converso. Unum quod respondet operationi gubernationis, quae sine iudicio esse non potest. Per quod quidem iudicium unusquisque singulariter pro suis operibus iudicatur, non solum secundum quod sibi competi, sed secundum quod competit gubernationi universi: unde differtur unius praemiatio pro utilitate aliorum, ut patet Heb. 11, [39, 40], et poenae unius ad profectum alterius cedunt. Unde necesse est ut sit aliquod iudicium universale correspondens ex adverso primae rerum productioni in esse: ut videlicet, sicut tunc omnia processerunt immediate a Deo, ita tunc ultima completio mundo detur, unoquoque accipiente finaliter quod ei debetur secundum seipsum.
+
+Unde in illo iudicio apparebit manifeste divina iustitia quantum ad omnia, quae nunc ex hoc occultantur quod interdum de uno disponitur, ad utilitatem aliorum, aliter quam manifesta opera exigere videantur. Unde etiam et tunc erit universalis separatio bonorum a malis: quia ulterius non erit locus ut mali per bonos vel boni per malos proficiant, propter quem profectum interim commixti inveniuntur boni malis, quoadusque status huius vitae per divinam providentiam gubernatur.
+
+Ad primum ergo dicendum quod quilibet homo et est singularis quaedam persona, et est pars totius generis humani. Unde et duplex ei iudicium debetur. Unum singulare, quod de eo fiet post mortem, quando *recipiet iuxta ea quae in corpore gessit*: quamvis non totaliter, quia non quoad corpus, sed quoad animam tantum. Aliud iudicium debet esse de eo secundum quod est pars totius humani generis: sicut aliquis iudicari dicitur, secundum humanam iustitiam, quando etiam iudicium datur de communitate: cuius ipse est pars. Unde et tunc, quando fiet universale iudicium totius humani generis per universalem separationem bonorum a malis, etiam quilibet per consequens iudicabitur. Nec tamen Deus iudicat *bis in idipsum*: quia non duas poenas pro uno peccato infert; sed poena, quae ante iudicium complete inflicta non fuerat, in ultimo iudicio complebitur, post quod impii cruciabuntur quoad corpus et animam simul.
+
+Ad secundum dicendum quod propria sententia illius generalis; iudicii est universalis separatio bonorum a malis, quae illud iudicium non praecedet. Sed nec etiam quoad particularem sententiam uniuscuiusque plene praecessit iudicii effectus: quia etiam boni amplius post iudicium praemiabuntur, tum ex gloria corporis adiuncta, tum ex numero sanctorum completo; et mali etiam plus torquebuntur ex adiuncta poena corporis, et impleto in poenis numero damnatorum; quia quanto cum pluribus ardebunt, tanto plus ardebunt.
+
+Ad tertium dicendum quod universale iudicium magis directe respicit universalitatem hominum quam singulos iudicandorum. Quamvis ergo cuilibet homini ante iudicium sit certa notitia de sua damnatione vel praemio, non tamen omnibus omnium damnatio vel praemium innotescet. Unde iudicium necessarium erit.

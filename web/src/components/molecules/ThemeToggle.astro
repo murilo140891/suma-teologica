@@ -1,0 +1,31 @@
+---
+import Button from '@atoms/Button.astro';
+import Icon from '@atoms/Icon.astro';
+---
+
+<Button
+  variant="ghost"
+  size="sm"
+  id="theme-toggle-btn"
+  title="Alternar tema (Escuro / Claro)"
+  ariaLabel="Alternar tema"
+  data-theme-toggle
+>
+  <span class="theme-icon theme-icon--dark">
+    <Icon name="sun" size={15} />
+  </span>
+  <span class="theme-icon theme-icon--light">
+    <Icon name="moon" size={15} />
+  </span>
+</Button>
+
+<style>
+  :global([data-theme='dark']) .theme-icon--light,
+  :global(:root:not([data-theme])) .theme-icon--light {
+    display: none;
+  }
+
+  :global([data-theme='light']) .theme-icon--dark {
+    display: none;
+  }
+</style>

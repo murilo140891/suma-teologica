@@ -1,0 +1,46 @@
+---
+export interface Props {
+  variant?: 'default' | 'accent' | 'subtle';
+  class?: string;
+}
+
+const { variant = 'default', class: className = '' } = Astro.props;
+---
+
+<span class:list={['atom-badge', `atom-badge--${variant}`, className]}>
+  <slot />
+</span>
+
+<style>
+  .atom-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: var(--radius-xs);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .atom-badge--default {
+    background-color: var(--bg-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .atom-badge--accent {
+    background-color: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+
+  .atom-badge--subtle {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+  }
+</style>

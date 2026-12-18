@@ -1,0 +1,57 @@
+---
+import Badge from '@atoms/Badge.astro';
+import Kbd from '@atoms/Kbd.astro';
+import BookCard from '@molecules/BookCard.astro';
+import LibraryLayout from '@templates/LibraryLayout.astro';
+import { getAllBookMetas } from '@lib/books/registry';
+
+const books = getAllBookMetas();
+---
+
+<LibraryLayout
+  title="Biblioteca Digital — Textos Clássicos & Traduções"
+  description="Portal de consulta para obras clássicas em português com texto original e pesquisa instantânea."
+>
+  <section class="lib-hero">
+    <Badge variant="accent">Edição Digital · Pesquisa Instantânea</Badge>
+    <h1 class="lib-hero__title">Biblioteca de Obras Clássicas</h1>
+    <p class="lib-hero__desc">
+      Traduções integrais e fiéis para a língua portuguesa, com acesso sob demanda ao texto original,
+      estrutura navegável e busca rápida via <Kbd>⌘K</Kbd>.
+    </p>
+  </section>
+
+  <section class="lib-grid" aria-label="Obras disponíveis">
+    {books.map((book) => (
+      <BookCard book={book} />
+    ))}
+  </section>
+</LibraryLayout>
+
+<style>
+  .lib-hero {
+    margin-bottom: 2.5rem;
+  }
+
+  .lib-hero__title {
+    margin: 0.9rem 0 0.65rem;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .lib-hero__desc {
+    margin: 0;
+    max-width: 60ch;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .lib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.25rem;
+  }
+</style>

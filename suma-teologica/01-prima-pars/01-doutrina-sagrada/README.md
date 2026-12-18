@@ -1,0 +1,17 @@
+# Tratado da Doutrina Sagrada (*De Sacra Doctrina*)
+
+- **Parte:** Primeira Parte (*Prima Pars*, `ST I`)
+- **Abrangência:** Questão 1 (10 artigos — tradução integral concluída)
+- **Texto original em Latim:** [`latim/01-prima-pars/01-doutrina-sagrada/`](../../latim/01-prima-pars/01-doutrina-sagrada/)
+## Questão 1 — Da doutrina sagrada, qual seja e a que coisas se estenda
+- [Proêmio](./q001/prooemium.md)
+- [Artigo 1 — Se é necessário, além das disciplinas filosóficas, ter-se outra doutrina](./q001/artigo-01.md)
+- [Artigo 2 — Se a doutrina sagrada é ciência](./q001/artigo-02.md)
+- [Artigo 3 — Se a doutrina sagrada é uma só ciência](./q001/artigo-03.md)
+- [Artigo 4 — Se a doutrina sagrada é ciência prática](./q001/artigo-04.md)
+- [Artigo 5 — Se a doutrina sagrada é mais digna que as outras ciências](./q001/artigo-05.md)
+- [Artigo 6 — Se esta doutrina é sabedoria](./q001/artigo-06.md)
+- [Artigo 7 — Se Deus é o sujeito desta ciência](./q001/artigo-07.md)
+- [Artigo 8 — Se esta doutrina é argumentativa](./q001/artigo-08.md)
+- [Artigo 9 — Se a Sagrada Escritura deve usar de metáforas](./q001/artigo-09.md)
+- [Artigo 10 — Se a Sagrada Escritura sob uma só letra tem vários sentidos](./q001/artigo-10.md)

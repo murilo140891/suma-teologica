@@ -1,0 +1,206 @@
+---
+import Badge from '@atoms/Badge.astro';
+import Icon from '@atoms/Icon.astro';
+import Kbd from '@atoms/Kbd.astro';
+import ReaderLayout from '@templates/ReaderLayout.astro';
+import { sumaTeologicaAdapter, sumaTeologicaMeta } from '@lib/books/adapters/suma-teologica';
+import { withBase } from '@lib/url';
+
+const tree = await sumaTeologicaAdapter.getTree();
+---
+
+<ReaderLayout
+  title="Suma Teológica — Santo Tomás de Aquino"
+  description={sumaTeologicaMeta.description}
+  breadcrumbs={[
+    { label: 'Biblioteca', href: '/' },
+    { label: 'Suma Teológica' },
+  ]}
+  tree={tree}
+  currentPath="/suma-teologica"
+  edition={sumaTeologicaMeta.baseEdition}
+  bookTitle={sumaTeologicaMeta.title}
+>
+  <section class="suma-home" data-pagefind-ignore>
+    <header class="suma-home__header">
+      <div class="suma-home__badges">
+        <Badge variant="accent">Edição Leonina (1888)</Badge>
+        <Badge variant="default">3.125 artigos · 100% traduzido</Badge>
+      </div>
+      <h1 class="suma-home__title">Suma Teológica</h1>
+      <p class="suma-home__subtitle" lang="la">Summa Theologiae — Santo Tomás de Aquino</p>
+      <p class="suma-home__desc">{sumaTeologicaMeta.description}</p>
+
+      <div class="suma-home__actions">
+        <a href={withBase('/suma-teologica/01-prima-pars/prologo')} class="suma-btn suma-btn--primary">
+          Começar pelo Prólogo Geral <Icon name="arrow-right" size={14} />
+        </a>
+        <a href={withBase('/suma-teologica/glossario')} class="suma-btn suma-btn--secondary">
+          <Icon name="glossary" size={14} /> Glossário Técnico Tomista
+        </a>
+        <button type="button" class="suma-btn suma-btn--secondary" data-cmd-open>
+          <Icon name="search" size={14} /> Ir para referência <Kbd>⌘K</Kbd>
+        </button>
+      </div>
+    </header>
+
+    <h2 class="suma-home__section-title">Partes da Obra</h2>
+
+    <div class="suma-parts">
+      {tree.map((part) => (
+        <a href={withBase(part.path)} class="suma-part-card">
+          <div class="suma-part-card__top">
+            <span class="suma-part-card__code">{part.code}</span>
+            <span class="suma-part-card__count">
+              {part.children?.filter((c) => c.kind === 'treaty').length || 0} tratados
+            </span>
+          </div>
+          <h3 class="suma-part-card__title">{part.title}</h3>
+          {part.latinTitle && (
+            <p class="suma-part-card__latin" lang="la">{part.latinTitle}</p>
+          )}
+        </a>
+      ))}
+    </div>
+  </section>
+</ReaderLayout>
+
+<style>
+  .suma-home {
+    max-width: var(--reading-measure);
+    margin: 0 auto;
+    padding: 2.25rem 0 4rem;
+  }
+
+  .suma-home__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .suma-home__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  .suma-home__subtitle {
+    margin: 0.3rem 0 1rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+  }
+
+  .suma-home__desc {
+    margin: 0 0 1.5rem;
+    font-size: 0.96875rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .suma-home__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .suma-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 36px;
+    padding: 0 0.9rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .suma-btn--primary {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .suma-btn--primary:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .suma-btn--secondary {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+  }
+
+  .suma-btn--secondary:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-strong);
+  }
+
+  .suma-home__section-title {
+    margin: 0 0 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .suma-parts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .suma-part-card {
+    display: block;
+    padding: 1rem 1.15rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .suma-part-card:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-hover);
+  }
+
+  .suma-part-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.3rem;
+  }
+
+  .suma-part-card__code {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .suma-part-card__count {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .suma-part-card__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .suma-part-card__latin {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+</style>

@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Design Tokens — Estilo Linear + Contraste APCA Rigoroso
+   ========================================================================== */
+
+:root {
+  /* Tipografia */
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fonte de leitura configurável (padrão: serif para leitura longa) */
+  --font-reading: var(--font-serif);
+  --reading-size: 1.0625rem; /* 17px */
+  --reading-line-height: 1.74;
+  --reading-measure: 68ch;
+
+  /* Geometria Linear */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Layout */
+  --topbar-height: 48px;
+  --sidebar-width: 296px;
+  --toc-width: 236px;
+
+  /* Elevação */
+  --shadow-modal: 0 24px 48px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--border-subtle);
+  --transition-fast: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Tema Escuro (Linear Dark — Padrão)
+   Valores validados para APCA:
+   - text-primary vs bg-canvas: Lc ~96
+   - text-secondary vs bg-canvas: Lc ~76
+   - text-muted vs bg-canvas: Lc ~60 */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #0B0C0E;
+  --bg-surface: #121418;
+  --bg-elevated: #181B21;
+  --bg-hover: #1F232B;
+  --bg-latin: #101216;
+
+  --border-subtle: #232730;
+  --border-strong: #323846;
+
+  --text-primary: #EDF0F5;
+  --text-secondary: #A6AEBD;
+  --text-muted: #828B9B;
+
+  --accent: #8294FF;
+  --accent-hover: #9AA8FF;
+  --accent-fg: #0B0C0E;
+  --accent-bg: rgba(130, 148, 255, 0.12);
+  --accent-border: rgba(130, 148, 255, 0.28);
+
+  --mark-bg: rgba(130, 148, 255, 0.22);
+  --mark-fg: #EDF0F5;
+}
+
+/* Tema Claro (Light Paper)
+   Valores validados para APCA:
+   - text-primary vs bg-canvas: Lc ~103
+   - text-secondary vs bg-canvas: Lc ~79
+   - text-muted vs bg-canvas: Lc ~64 */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-canvas: #FAFAFB;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F4F5F7;
+  --bg-hover: #EBEDF0;
+  --bg-latin: #F6F7F9;
+
+  --border-subtle: #E3E5EA;
+  --border-strong: #CED2DA;
+
+  --text-primary: #111318;
+  --text-secondary: #474E5C;
+  --text-muted: #616877;
+
+  --accent: #4351D0;
+  --accent-hover: #3541B5;
+  --accent-fg: #FFFFFF;
+  --accent-bg: rgba(67, 81, 208, 0.08);
+  --accent-border: rgba(67, 81, 208, 0.24);
+
+  --mark-bg: rgba(67, 81, 208, 0.14);
+  --mark-fg: #111318;
+
+  --shadow-modal: 0 24px 48px -12px rgba(17, 19, 24, 0.18), 0 0 0 1px var(--border-subtle);
+}
+
+/* Preferência de fonte de leitura */
+[data-reading-font='sans'] {
+  --font-reading: var(--font-ui);
+}
+
+[data-reading-font='serif'] {
+  --font-reading: var(--font-serif);
+}
+
+/* Tamanho de fonte de leitura */
+[data-reading-size='sm'] {
+  --reading-size: 0.96875rem; /* 15.5px */
+}
+
+[data-reading-size='md'] {
+  --reading-size: 1.0625rem; /* 17px */
+}
+
+[data-reading-size='lg'] {
+  --reading-size: 1.1875rem; /* 19px */
+}

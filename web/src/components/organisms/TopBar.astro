@@ -1,0 +1,132 @@
+---
+import Button from '@atoms/Button.astro';
+import Icon from '@atoms/Icon.astro';
+import BreadcrumbTrail from '@molecules/BreadcrumbTrail.astro';
+import CommandTrigger from '@molecules/CommandTrigger.astro';
+import FontToggle from '@molecules/FontToggle.astro';
+import ThemeToggle from '@molecules/ThemeToggle.astro';
+import type { BreadcrumbItem } from '@lib/books/types';
+import { withBase } from '@lib/url';
+
+export interface Props {
+  breadcrumbs: BreadcrumbItem[];
+  hasLatin?: boolean;
+  showSidebarToggle?: boolean;
+}
+
+const { breadcrumbs, hasLatin = false, showSidebarToggle = true } = Astro.props;
+---
+
+<header class="org-topbar" data-pagefind-ignore>
+  <div class="org-topbar__left">
+    {showSidebarToggle && (
+      <Button
+        variant="ghost"
+        size="sm"
+        id="sidebar-toggle-btn"
+        title="Alternar barra lateral"
+        ariaLabel="Alternar barra lateral"
+        data-sidebar-toggle
+      >
+        <Icon name="sidebar" size={16} />
+      </Button>
+    )}
+    <BreadcrumbTrail items={breadcrumbs} />
+  </div>
+
+  <div class="org-topbar__right">
+    <CommandTrigger />
+
+    {hasLatin && (
+      <Button
+        variant="outline"
+        size="sm"
+        id="latin-global-toggle"
+        title="Expandir ou recolher todo o Latim (L)"
+        ariaLabel="Expandir ou recolher todo o Latim"
+        data-latin-global-toggle
+      >
+        <Icon name="languages" size={14} />
+        <span class="latin-btn-label">Latim</span>
+      </Button>
+    )}
+
+    <a
+      href={withBase('/suma-teologica/glossario')}
+      class="org-topbar__glossary"
+      title="Glossário Técnico Tomista"
+    >
+      <Icon name="glossary" size={15} />
+      <span class="glossary-label">Glossário</span>
+    </a>
+
+    <div class="org-topbar__divider" />
+    <FontToggle />
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  .org-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--topbar-height);
+    padding: 0 1rem;
+    background-color: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .org-topbar__left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .org-topbar__right {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .org-topbar__divider {
+    width: 1px;
+    height: 16px;
+    background-color: var(--border-subtle);
+    margin: 0 0.15rem;
+  }
+
+  .org-topbar__glossary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 28px;
+    padding: 0 0.55rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .org-topbar__glossary:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 960px) {
+    .glossary-label,
+    .latin-btn-label {
+      display: none;
+    }
+  }
+</style>

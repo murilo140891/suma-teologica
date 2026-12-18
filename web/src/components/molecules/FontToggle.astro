@@ -1,0 +1,54 @@
+---
+import Button from '@atoms/Button.astro';
+import Icon from '@atoms/Icon.astro';
+---
+
+<div class="mol-font-controls">
+  <Button
+    variant="ghost"
+    size="sm"
+    id="font-family-btn"
+    title="Alternar fonte de leitura (Serifada / Sans)"
+    ariaLabel="Alternar fonte de leitura"
+    data-font-toggle
+  >
+    <Icon name="type" size={15} />
+    <span class="font-label" data-font-label>Serif</span>
+  </Button>
+  <Button
+    variant="ghost"
+    size="sm"
+    id="font-size-btn"
+    title="Alternar tamanho do texto (P / M / G)"
+    ariaLabel="Alternar tamanho do texto"
+    data-size-toggle
+  >
+    <span class="size-label" data-size-label>A</span>
+  </Button>
+</div>
+
+<style>
+  .mol-font-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .font-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .size-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    min-width: 1.1rem;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .font-label {
+      display: none;
+    }
+  }
+</style>

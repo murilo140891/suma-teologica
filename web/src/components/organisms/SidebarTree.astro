@@ -1,0 +1,311 @@
+---
+import Icon from '@atoms/Icon.astro';
+import type { TreeNode } from '@lib/books/types';
+import { withBase } from '@lib/url';
+
+export interface Props {
+  tree: TreeNode[];
+  currentPath: string;
+  bookTitle?: string;
+}
+
+const { tree, currentPath, bookTitle = 'Suma Teológica' } = Astro.props;
+
+function isAncestorOrSelf(nodePath: string, activePath: string): boolean {
+  return activePath === nodePath || activePath.startsWith(`${nodePath}/`);
+}
+---
+
+<aside class="org-sidebar" id="reader-sidebar" data-pagefind-ignore>
+  <div class="org-sidebar__header">
+    <a href={withBase('/suma-teologica')} class="org-sidebar__brand">
+      <Icon name="book" size={16} class="org-sidebar__brand-icon" />
+      <span>{bookTitle}</span>
+    </a>
+  </div>
+
+  <nav class="org-sidebar__nav" aria-label="Índice da obra">
+    {tree.map((part) => {
+      const partOpen = isAncestorOrSelf(part.path, currentPath);
+      return (
+        <details class="tree-part" open={partOpen}>
+          <summary class="tree-part__summary">
+            <span class="tree-part__title-wrap">
+              <span class="tree-code">{part.code}</span>
+              <span class="tree-part__title">{part.title}</span>
+            </span>
+            <Icon name="chevron-down" size={13} class="tree-chevron" />
+          </summary>
+
+          <ul class="tree-list">
+            {part.children?.map((treaty) => {
+              const treatyActive = isAncestorOrSelf(treaty.path, currentPath);
+              const isLeaf = !treaty.children || treaty.children.length === 0;
+
+              if (isLeaf) {
+                return (
+                  <li>
+                    <a
+                      href={withBase(treaty.path)}
+                      class:list={['tree-link', { 'is-active': currentPath === treaty.path }]}
+                    >
+                      {treaty.title}
+                    </a>
+                  </li>
+                );
+              }
+
+              return (
+                <li>
+                  <a
+                    href={withBase(treaty.path)}
+                    class:list={['tree-treaty-link', { 'is-active': currentPath === treaty.path, 'is-open': treatyActive }]}
+                  >
+                    <span>{treaty.title}</span>
+                  </a>
+
+                  {treatyActive && treaty.children && (
+                    <ul class="tree-sublist">
+                      {treaty.children.map((question) => {
+                        const qActive = isAncestorOrSelf(question.path, currentPath);
+                        return (
+                          <li>
+                            <details class="tree-question" open={qActive}>
+                              <summary class="tree-question__summary">
+                                <a
+                                  href={withBase(question.path)}
+                                  class:list={['tree-question__link', { 'is-active': currentPath === question.path }]}
+                                >
+                                  <span class="tree-q-code">{question.code}</span>
+                                  <span class="tree-q-title">{question.title}</span>
+                                </a>
+                              </summary>
+
+                              <ul class="tree-articles">
+                                {question.children?.map((art) => (
+                                  <li>
+                                    <a
+                                      href={withBase(art.path)}
+                                      class:list={['tree-article-link', { 'is-active': currentPath === art.path }]}
+                                      aria-current={currentPath === art.path ? 'page' : undefined}
+                                    >
+                                      {art.title}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </details>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      );
+    })}
+  </nav>
+</aside>
+
+<style>
+  .org-sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    border-right: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    height: calc(100vh - var(--topbar-height));
+    position: sticky;
+    top: var(--topbar-height);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .org-sidebar__header {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .org-sidebar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .org-sidebar__brand-icon {
+    color: var(--accent);
+  }
+
+  .org-sidebar__nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.65rem 0.5rem 2rem;
+    font-size: 0.8125rem;
+  }
+
+  .tree-part {
+    margin-bottom: 0.25rem;
+  }
+
+  .tree-part__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.4rem 0.55rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    list-style: none;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+
+  .tree-part__summary::-webkit-details-marker,
+  .tree-question__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tree-part__summary:hover {
+    background-color: var(--bg-hover);
+  }
+
+  .tree-part__title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .tree-part__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tree-code {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    background-color: var(--accent-bg);
+    padding: 0.08rem 0.35rem;
+    border-radius: var(--radius-xs);
+    flex-shrink: 0;
+  }
+
+  .tree-chevron {
+    color: var(--text-muted);
+    transition: transform var(--transition-fast);
+  }
+
+  .tree-part[open] > .tree-part__summary .tree-chevron {
+    transform: rotate(180deg);
+  }
+
+  .tree-list,
+  .tree-sublist,
+  .tree-articles {
+    list-style: none;
+    margin: 0.15rem 0 0;
+    padding: 0 0 0 0.65rem;
+  }
+
+  .tree-sublist {
+    border-left: 1px solid var(--border-subtle);
+    margin-left: 0.45rem;
+    padding-left: 0.5rem;
+  }
+
+  .tree-articles {
+    border-left: 1px solid var(--border-subtle);
+    margin-left: 0.35rem;
+    padding-left: 0.5rem;
+  }
+
+  .tree-link,
+  .tree-treaty-link,
+  .tree-article-link {
+    display: block;
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    line-height: 1.35;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .tree-link:hover,
+  .tree-treaty-link:hover,
+  .tree-article-link:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .tree-treaty-link.is-open {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .tree-question__summary {
+    list-style: none;
+  }
+
+  .tree-question__link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.28rem 0.45rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    line-height: 1.35;
+  }
+
+  .tree-question__link:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .tree-q-code {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .tree-q-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .is-active {
+    background-color: var(--accent-bg) !important;
+    color: var(--accent) !important;
+    font-weight: 500;
+  }
+
+  @media (max-width: 1024px) {
+    .org-sidebar {
+      position: fixed;
+      left: 0;
+      top: var(--topbar-height);
+      z-index: 40;
+      transform: translateX(-100%);
+      transition: transform 180ms ease;
+      box-shadow: var(--shadow-modal);
+    }
+
+    :global(body.sidebar-open) .org-sidebar {
+      transform: translateX(0);
+    }
+  }
+
+  :global(body.sidebar-collapsed) .org-sidebar {
+    display: none;
+  }
+</style>

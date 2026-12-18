@@ -1,0 +1,135 @@
+---
+import Kbd from '@atoms/Kbd.astro';
+import type { ParsedSection } from '@lib/books/types';
+import { withBase } from '@lib/url';
+
+export interface Props {
+  sections: ParsedSection[];
+  hasLatin?: boolean;
+  edition?: string;
+}
+
+const { sections, hasLatin = false, edition } = Astro.props;
+---
+
+<aside class="org-toc" aria-label="Nesta página" data-pagefind-ignore>
+  {sections.length > 1 && (
+    <div class="org-toc__group">
+      <div class="org-toc__heading">Estrutura do Artigo</div>
+      <ul class="org-toc__list">
+        {sections.map((sec) => (
+          <li>
+            <a href={`#${sec.id}`} class="org-toc__link">
+              <span>{sec.title}</span>
+              {sec.latinLabel && <span class="org-toc__latin">{sec.latinLabel}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <div class="org-toc__group">
+    <div class="org-toc__heading">Atalhos</div>
+    <ul class="org-toc__shortcuts">
+      <li><span>Busca / Referência</span> <Kbd>⌘K</Kbd></li>
+      <li><span>Artigo anterior</span> <Kbd>J</Kbd></li>
+      <li><span>Próximo artigo</span> <Kbd>K</Kbd></li>
+      {hasLatin && <li><span>Alternar Latim</span> <Kbd>L</Kbd></li>}
+    </ul>
+  </div>
+
+  <div class="org-toc__group">
+    <div class="org-toc__heading">Referência</div>
+    {edition && <p class="org-toc__meta">{edition}</p>}
+    <a href={withBase('/suma-teologica/glossario')} class="org-toc__glossary-link">
+      Consultar Glossário Tomista →
+    </a>
+  </div>
+</aside>
+
+<style>
+  .org-toc {
+    width: var(--toc-width);
+    flex-shrink: 0;
+    position: sticky;
+    top: calc(var(--topbar-height) + 1.5rem);
+    align-self: flex-start;
+    padding: 0.75rem 0.5rem 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    font-size: 0.8rem;
+  }
+
+  .org-toc__heading {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 0.55rem;
+  }
+
+  .org-toc__list,
+  .org-toc__shortcuts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .org-toc__link {
+    display: flex;
+    flex-direction: column;
+    padding: 0.25rem 0.5rem;
+    border-left: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .org-toc__link:hover {
+    color: var(--text-primary);
+    border-left-color: var(--accent);
+  }
+
+  .org-toc__latin {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .org-toc__shortcuts li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+
+  .org-toc__meta {
+    margin: 0 0 0.45rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .org-toc__glossary-link {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .org-toc__glossary-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1240px) {
+    .org-toc {
+      display: none;
+    }
+  }
+</style>

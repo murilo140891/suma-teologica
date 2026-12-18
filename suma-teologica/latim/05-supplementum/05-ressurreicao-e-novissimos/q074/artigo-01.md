@@ -1,0 +1,24 @@
+<!-- ST Suppl., q. 74, a. 1 -->
+# Articulus 1
+
+***Utrum aliqua mundi purgatio sit futura***
+
+Ad primum sic proceditur. Videtur quod nulla mundi purgatio sit futura. Non enim purgatione indiget nisi quod est immundum. Sed creaturae Dei non sunt immundae: unde dicitur Act. 10, [15]: *quod Deus mundavit, tu ne commune dixeris*, idest immundum. Ergo creaturae mundi non purgabuntur.
+
+Praeterea, purgatio secundum divinam iustitiam ordinatur ad auferendum immunditiam culpae: sicut patet de purgatione post mortem. Sed in elementis huius mundi nulla potest esse culpae infectio. Ergo videtur quod purgatione non indigeant.
+
+Praeterea, unumquodque dicitur purgari quando separatur quod est extraneum ab ipso inducens in eo ignobilitatem: separatio enim eius quod nobilitatem inducit, non dicitur purgatio, sed magis diminutio. Sed hoc ad perfectionem et nobilitatem elementorum pertinet quod aliquid extraneae naturae est eis admixtum: quia forma corporis mixti est nobilior quam forma simplicis. Ergo videtur quod elementa huius mundi nullo modo convenienter purgari possint.
+
+Sed contra: Omnis innovatio fit per aliquam purgationem. Sed elementa innovabuntur: unde Apoc. 21, [1], *vidi caelum novum et terram novam: primum enim caelum et prima terra abiit*. Ergo elementa purgabuntur.
+
+Praeterea, I Cor. 7, super illud [v. 31], *praeterit figura huius mundi*, dicit Glossa: *pulchritudo huius mundi mundanorum ignium conflagratione peribit*. Et sic idem quod prius.
+
+Respondeo dicendum quod, quia mundus aliquo modo propter hominem factus est, oportet quod, quando homo per corpus glorificabitur, etiam alia mundi corpora ad meliorem statum mutentur, ut sit et locus convenientior et aspectus delectabilior. Ad hoc autem quod homo gloriam corporis consequatur, oportet prius removeri ea quae gloriae opponuntur. Quae sunt duo, scilicet corruptio, et infectio culpae: quia, ut dicitur I Cor. 15, [50], *corruptio incorruptelam non possidebit*; et a civitate gloriae omnes immundi *foris* erunt, Apoc. [22, 15]2). Et similiter etiam oportet elementa mundi purgari a contrariis dispositionibus antequam in novitate gloriae adducantur, proportionaliter ei quod de homine dictum est.
+
+Quamvis autem res corporalis subiectum infectionis culpae proprie esse non possit, tamen ex culpa quaedam incongruitas in rebus corporalibus corruptis relinquitur ad hoc quod spiritualibus ditentur: et inde videmus quod loca in quibus aliqua crimina sunt commissa, non reputantur idonea ad aliqua sacra exercenda in eis, nisi purgatione quadam praemissa. Et secundum hoc, ex peccatis hominum quandam inidoneitatem ad gloriae susceptionem pars mundi recipit quae in usum nostrum cedit. Unde quantum ad hoc mundatione indiget. Similiter etiam circa medium locum, propter elementorum contactum, multae sunt corruptiones et generationes, et alterationes elementorum, quae puritati eorum derogant. Et ideo ab his oportet elementa purgari, ad hoc quod decenter suscipiant novitatem gloriae.
+
+Ad primum ergo dicendum quod, cum dicitur omnis creatura Dei esse munda, hoc intelligendum est quia non habet in substantia sua alicuius malitiae commixtionem: sicut ponebant Manichaei, dicentes bonum et malum esse duas substantias alicubi divisas et alicubi commixtas. Non autem removetur quin aliqua creatura habeat permixtionem naturae extraneae: quae etiam natura in se bona est, sed perfectioni huiusmodi creaturae repugnat. Similiter non removetur ex hoc quin malum alicui creaturae accidat: quamvis non sit permixtum ei quasi pars substantiae ipsius.
+
+Ad secundum dicendum quod, quamvis elementa corporea subiectum culpae esse non possint, tamen ex culpa in eis commissa aliquam ineptitudinem possunt consequi ad perfectionem gloriae suscipiendam.
+
+Ad tertium dicendum quod forma mixti et forma elementi possunt dupliciter considerari. Aut quantum ad perfectionem speciei: et sic corpus mixtum nobilius est. Aut quantum ad perpetuitatem durationis. Et sic corpus simplex nobilius est: quia non habet in seipso unde corrumpatur, nisi eius corruptio fiat ab aliquo exteriori; corpus autem mixtum in seipso habet causam corruptionis suae, scilicet compositionem contrariorum. Et ideo corpus simplex, etsi sit corruptibile secundum partem, est tamen incorruptibile secundum totum: quod de mixto dici non potest. Et quia incorruptio est de perfectione gloriae, perfectio corporis simplicis magis convenit perfectioni gloriae quam perfectio corporis mixti: nisi etiam corpus mixtum in se habeat aliquod incorruptionis principium, sicut humanum, cuius forma est incorruptibilis. Nihilominus tamen, quamvis aliquo modo corpus mixtum sit nobilius quam simplex, nobilius tamen esse habet corpus simplex secundum se existens quam existens in mixto: quia in mixto sunt corpora simplicia quodammodo in potentia; in seipsis autem existentia sunt in ultima sui perfectione.

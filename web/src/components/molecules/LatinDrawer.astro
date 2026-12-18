@@ -1,0 +1,96 @@
+---
+import Icon from '@atoms/Icon.astro';
+import Prose from '@atoms/Prose.astro';
+
+export interface Props {
+  laHtml: string;
+  label?: string;
+}
+
+const { laHtml, label = 'Original em Latim' } = Astro.props;
+---
+
+<details class="mol-latin-drawer" data-latin-drawer>
+  <summary class="mol-latin-drawer__summary">
+    <span class="mol-latin-drawer__left">
+      <Icon name="languages" size={14} class="mol-latin-drawer__icon" />
+      <span>{label}</span>
+    </span>
+    <Icon name="chevron-down" size={14} class="mol-latin-drawer__chevron" />
+  </summary>
+  <div class="mol-latin-drawer__content" lang="la" data-pagefind-meta="idioma:Latim">
+    <Prose variant="latin">
+      <Fragment set:html={laHtml} />
+    </Prose>
+  </div>
+</details>
+
+<style>
+  .mol-latin-drawer {
+    margin-top: 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-latin);
+    transition: border-color var(--transition-fast);
+    max-width: var(--reading-measure);
+  }
+
+  .mol-latin-drawer[open] {
+    border-color: var(--border-strong);
+  }
+
+  .mol-latin-drawer__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.85rem;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+    border-radius: var(--radius-md);
+  }
+
+  .mol-latin-drawer__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mol-latin-drawer__summary:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-hover);
+  }
+
+  .mol-latin-drawer[open] .mol-latin-drawer__summary {
+    border-bottom: 1px solid var(--border-subtle);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    color: var(--text-secondary);
+  }
+
+  .mol-latin-drawer__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .mol-latin-drawer__icon {
+    color: var(--accent);
+  }
+
+  .mol-latin-drawer__chevron {
+    transition: transform var(--transition-fast);
+  }
+
+  .mol-latin-drawer[open] .mol-latin-drawer__chevron {
+    transform: rotate(180deg);
+  }
+
+  .mol-latin-drawer__content {
+    padding: 1rem 1.15rem;
+  }
+</style>

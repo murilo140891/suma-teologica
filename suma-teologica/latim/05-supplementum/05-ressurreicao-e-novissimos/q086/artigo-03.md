@@ -1,0 +1,34 @@
+<!-- ST Suppl., q. 86, a. 3 -->
+# Articulus 3
+
+***Utrum corpora damnati sint impassibilia***
+
+Ad tertium sic proceditur. Videtur quod futura sint impassibilia. Quia secundum Philosophum, in VI *Topic*., *omnis passio, magis facta, abiicit a substantia*. Sed *a finito si semper aliquid abiiciatur, necesse est illud tandem consumi*: ut dicitur in I *Physic*. Ergo, si corpora damnatorum erunt passibilia et semper patientur, quandoque deficient et corrumpentur: quod falsum esse ostensum est. Ergo erunt impassibilia.
+
+Praeterea, omne agens assimilat sibi patiens. Si ergo corpora damnatorum patientur ab igne, ignis ea sibi assimilabit. Sed non consumit aliter ignis corpora nisi inquantum ea sibi assimilans resolvit. Ergo, si corpora damnatorum erunt passibilia, ab igne quandoque consumentur. Et sic idem quod prius.
+
+Praeterea, animalia quae in igne sine corruptione dicuntur vivere, ut de salamandra dicitur, ab igne non affliguntur: animal enim dolore corporis non affligitur nisi corpus aliquo modo laedatur. Si ergo corpora damnatorum in igne sine consumptione remanere possunt, sicut et animalia praedicta, ut Augustinus, in libro *de Civ. Dei*, dicit, videtur quod nullam afflictionem ibi sustinebunt. Quod non esset nisi eorum corpora impassibilia essent. Ergo, etc.
+
+Praeterea, si corpora damnatorum sunt passibilia, dolor qui ex eorum passione proveniet, ut videtur, superare debet omnem praesentem corporum dolorem: sicut et sanctorum iucunditas superabit omnem praesentem iucunditatem. Sed propter immensitatem doloris quandoque contingit in praesenti statu quod anima a corpore separatur. Ergo multo fortius, si corpora illa futura sunt passibilia, ex immensitate doloris anima a corpore separabitur: et sic corpora corrumpentur. Quod falsum est. Ergo corpora illa erunt impassibilia.
+
+Sed contra: Est quod dicitur I Cor. 15, [52]: *et nos immutabimur*: Glossa, *nos boni tantummodo immutabimur in gloriam immutabilitatis et impassibilitatis*. Ergo non erunt corpora damnatorum impassibilia.
+
+Praeterea, sicut corpus cooperatur animae ad meritum, ita cooperatur ei ad peccatum. Sed propter cooperationem praedictam non solum anima, sed et corpus post resurrectionem praemiabitur. Ergo simili ratione damnatorum corpora punientur. Quod non esset si impassibilia forent. Ergo erunt passibilia.
+
+Respondeo dicendum quod principalis causa quare corpora damnatorum ab igne non consumentur, erit divina iustitia, qua eorum corpora ad poenam perpetuam sunt addicta. Sed divinae iustitiae servit etiam naturalis dispositio ex parte corporis patientis, et ex parte agentium. Quia, cum pati sit recipere quoddam, duplex est modus passionis, secundum quod aliquid in aliquo recipi potest dupliciter. Potest enim aliqua forma recipi in altero aliquo secundum esse naturale materialiter, sicut calor ab igne recipitur in aere. Et secundum hunc modum receptionis est unus modus passionis, qui dicitur passio naturae. Alio modo aliquid recipitur in altero spiritualiter per modum intentionis cuiusdam, sicut similitudo albedinis recipitur in aere et in pupilla: et haec receptio similatur illi receptioni qua anima recipit similitudines rerum. Unde secundum hunc modum receptionis est alius modus passionis, qui vocatur passio animae.
+
+Quia ergo post resurrectionem, motu caeli cessante, non poterit aliquod corpus alterari a sua naturali aequalitate, ut dictum est , nullum corpus pati poterit passione naturae. Unde quantum ad hunc modum passionis corpora damnatorum impassibilia erunt, sicut et incorruptibilia. Sed, cessante motu caeli, adhuc remanebit passio quae est per modum animae: quia et aer a sole illuminabitur, et colorum differentias ad visum deferet. Unde et secundum hunc modum passionis corpora damnatorum passibilia erunt. Et quia in tali passione sensus perficitur, ideo in corporibus damnatorum sensus poenae erunt, sine mutatione naturalis dispositionis.
+
+Corpora vero gloriosa, etsi recipiant, aliquid et quodammodo patiantur in sentiendo, non tamen passibilia erunt: quia nihil recipient per modum afflictivi vel laesivi, sicut corpora damnatorum, quae ob hoc passibilia dicuntur.
+
+Ad primum ergo dicendum quod Philosophus loquitur de illa passione per quam transmutatur patiens a sua naturali dispositione. Talis autem passio non erit in corporibus damnatorum, ut dictum est.
+
+Ad secundum dicendum quod similitudo agentis est dupliciter in patiente. Uno modo, per modum eundem quo est in agente, sicut est in omnibus agentibus univocis: ut calidum facit calidum, et ignis generat ignem. Alio modo, per modum diversum a modo quo est in agente: sicut est in omnibus agentibus aequivocis. In quibus quandoque contingit quod in agente est forma spiritualiter quae in patiente materialiter recipitur: sicut forma quae est in domo facta per artificem, est materialiter in ipsa, et in mente artificis est spiritualiter. Quandoque vero e converso est materialiter in agente, et recipitur spiritualiter in patiente: sicut albedo materialiter est in pariete, a quo recipitur spiritualiter in pupilla et in medio deferente. Et similiter est in proposito. Quia species quae materialiter est in igne, recipitur spiritualiter in corporibus damnatorum. Et sic ignis sibi assimilabit damnatorum corpora, nec tamen ea consumet.
+
+Ad tertium dicendum quod, secundum Philosophum, in libro *de Proprietatibus Elementorum*, nullum animal in igne vivere potest. Galienus etiam, in libro *de Simplicibus Medicinis*, dicit quod nullum corpus est quod tandem ab igne non consumatur, quamvis quaedam corpora sint quae ad horam in igne sine laesione permaneant, ut patet de ebeno. Unde quod inducitur de salamandra, non potest omnino esse simile: quia non posset perseverare finaliter in igne sine corruptione, sicut corpora damnatorum in inferno.
+
+Nec tamen oportet quod, quia corpora damnatorum ab igne inferni per corruptionem aliquam non laeduntur, quod propter hoc ab igne non affligantur. Quia sensibile non solum natum est delectare vel affligere sensum secundum quod agit actione naturae, confortando vel corrumpendo organum; sed etiam secundum quod agit actione spirituali. Quia quando sensibile est in debita proportione ad sentiendum, delectat: e converso autem quando se habet in superabundantia vel defectu. Unde et colores medii et voces consonantes sunt delectabiles: inconsonantes autem offendunt auditum.
+
+Ad quartum dicendum quod dolor non separat animam a corpore secundum quod manet tantum in potentia animae cuius est dolere: sed secundum quod ad passionem animae mutatur corpus a sua naturali dispositione; secundum modum quo videmus quod ex ira corpus calescit et ex timore frigescit. Sed post resurrectionem corpus non poterit transmutari a sua naturali dispositione, ut ex dictis patet. Unde, quantuscumque sit dolor, animam a corpore non separabit.
+
+De his quae sequuntur resurrectionem

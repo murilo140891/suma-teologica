@@ -1,0 +1,20 @@
+<!-- ST Suppl., q. 26, a. 1 -->
+# Articulus 1
+
+***Utrum quilibet sacerdos parochialis possit indulgentias facere***
+
+Ad primum sic proceditur. Videtur quod quilibet sacerdos parochialis possit indulgentias facere. Indulgentia enim habet efficaciam ex abundantia meritorum Ecclesiae. Sed non est aliqua congregatio in qua non sit aliqua meritorum abundantia. Ergo quilibet sacerdos potest facere indulgentiam si habet plebem subiectam: et similiter quilibet praelatus.
+
+Praeterea, praelatus quilibet gerit personam totius multitudinis sicut unus homo gerit personam suam. Sed quilibet potest alteri communicare bona sua pro altero satisfaciendo. Ergo et praelatus potest communicare bona multitudinis sibi commissae. Et sic videtur quod possit indulgentias facere.
+
+Sed contra, minus est excommunicare quam indulgentias facere. Sed hoc non potest sacerdos parochialis. Ergo nec illud.
+
+Respondeo dicendum quod indulgentiae effectum habent secundum quod opera satisfactoria unius alteri computantur, non solum ex vi caritatis, sed ex intentione operantis aliquo modo directa ad ipsum. Sed intentio alicuius potest ad alterum dirigi tripliciter: aut in speciali, aut in generali, aut in singulari. In singulari quidem, sicut cum quis pro alio satisfacit determinate. Et sic quilibet potest alteri sua opera communicare. In speciali autem, sicut cum quis orat pro congregatione sua et familiaribus et benefactoribus, et ad hoc etiam ordinat sua opera satisfactoria. Et sic ille qui congregationi praeest, potest opera illa alii communicare, applicando intentionem illorum qui sunt de congregatione sua ad hunc determinate. Sed in generali, sicut cum quis opera sua ordinat ad bonum commune in generali. Et sic ille qui praeest Ecclesiae generaliter, potest opera illa communicare, applicando incentionem suam ad hunc vel ad illum.
+
+Et quia homo est pars congregationis, et congregatio est pars Ecclesiae, ideo in intentione privati boni intentio boni congregationis includitur, et boni totius Ecclesiae. Et ideo ille qui praeest Ecclesiae potest communicare ea quae sunt congregationis, et huius hominis; et ille qui praeest congregationi, ea quae sunt huius hominis; sed non convertitur.
+
+Sed neque prima communicatio neque secunda indulgentia dicitur, sed solum tertia: propter duo. Primo, quia per illas communicationes, quamvis homo solvatur a reatu poenae quantum ad Deum, tamen non solvitur a debito faciendi satisfactionem iniunctam ad quam obligatus est ex praecepto Ecclesiae. Sed per tertiam communicationem homo etiam ab hoc debito solvitur. Secundo, quia in una persona, vel in una congregatione, non est indeficientia meritorum, ut sibi et omnibus aliis valere possint. Unde iste non absolvitur a poena debita pro toto, nisi tantum determinate pro eo fiat quantum debebatur. Sed in Ecclesia tota est indeficientia meritorum: praecipue propter meritum Christi. Et ideo solus ille qui praeficitur Ecclesiae, potest indulgentias facere.
+
+Sed, cum Ecclesia sit *congregatio fidelium*; congregatio autem hominum sit duplex, scilicet oeconomica, ut illi qui sunt de una familia, et politica, sicut illi qui sunt de uno populo: Ecclesia assimilatur congregationi politicae, quia ipse populus Ecclesia dicitur; sed conventus diversi vel parochia in una dioecesi, assimilantur congregationi in diversis familiis vel in diversis officiis. Et ideo solus episcopus proprie praelatus Ecclesiae dicitur: et ideo ipse solus, quasi sponsus, anulum Ecclesiae recipit. Et ideo ipse solus habet potestatem plenam in dispensatione sacramentorum, et iurisdictionem in foro causarum, quasi persona publica: alii autem secundum quod ab eis committitur. Sed sacerdotes qui plebibus praeficiuntur, non sunt simpliciter praelati, sed quasi coadiutores: unde in consecratione sacerdotum episcopus dicit, *quanto fragiliores sumus, tanto magis auxiliis his indigemus*. Et propter hoc etiam non omnia sacramenta dispensant. Unde sacerdotes parochiales, vel abbates, aut alii huiusmodi praelati, non possunt indulgentias facere.
+
+Et per hoc patet responsio ad obiecta.
