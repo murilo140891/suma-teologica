@@ -25,6 +25,11 @@ const { book } = Astro.props;
     <p class="mol-book-card__desc">{book.description}</p>
   </div>
 
+  <div class="mol-book-card__bookmark" data-book-card-bookmark={book.id} hidden>
+    <Icon name="bookmark-filled" size={13} />
+    <span data-book-card-bookmark-text></span>
+  </div>
+
   <div class="mol-book-card__footer">
     <div class="mol-book-card__stats">
       {book.stats.map((st) => (
@@ -64,6 +69,7 @@ const { book } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 0.75rem;
   }
 
@@ -102,11 +108,30 @@ const { book } = Astro.props;
     color: var(--text-secondary);
   }
 
+  .mol-book-card__bookmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.65rem;
+    background-color: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent);
+    align-self: flex-start;
+  }
+
+  .mol-book-card__bookmark[hidden] {
+    display: none;
+  }
+
   .mol-book-card__footer {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.85rem 1rem;
     padding-top: 1rem;
     border-top: 1px solid var(--border-subtle);
   }
@@ -114,7 +139,7 @@ const { book } = Astro.props;
   .mol-book-card__stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
+    gap: 0.85rem 1.25rem;
   }
 
   .mol-book-card__stat {
@@ -141,5 +166,16 @@ const { book } = Astro.props;
     font-weight: 500;
     color: var(--accent);
     white-space: nowrap;
+  }
+
+  @media (max-width: 480px) {
+    .mol-book-card {
+      padding: 1.2rem;
+    }
+
+    .mol-book-card__cta {
+      width: 100%;
+      justify-content: flex-end;
+    }
   }
 </style>

@@ -1,0 +1,146 @@
+---
+import Button from '@atoms/Button.astro';
+import Icon from '@atoms/Icon.astro';
+import { withBase } from '@lib/url';
+
+export interface Props {
+  hasLatin?: boolean;
+}
+
+const { hasLatin = false } = Astro.props;
+---
+
+<div class="mol-settings" data-settings-root>
+  <Button
+    variant="ghost"
+    size="sm"
+    id="mobile-settings-btn"
+    title="Opções de leitura e tema"
+    ariaLabel="Opções de leitura e tema"
+    ariaExpanded="false"
+    ariaControls="mobile-settings-menu"
+    data-settings-toggle
+  >
+    <Icon name="more" size={18} />
+  </Button>
+
+  <div class="mol-settings__panel" id="mobile-settings-menu" role="menu" hidden data-settings-panel>
+    <div class="mol-settings__section-label">Leitura</div>
+
+    {hasLatin && (
+      <button type="button" class="mol-settings__item" role="menuitem" data-latin-global-toggle>
+        <span class="mol-settings__item-left">
+          <Icon name="languages" size={15} />
+          <span data-latin-label>Expandir Latim</span>
+        </span>
+      </button>
+    )}
+
+    <button type="button" class="mol-settings__item" role="menuitem" data-font-toggle>
+      <span class="mol-settings__item-left">
+        <Icon name="type" size={15} />
+        <span>Fonte do texto</span>
+      </span>
+      <span class="mol-settings__val" data-font-label>Serif</span>
+    </button>
+
+    <button type="button" class="mol-settings__item" role="menuitem" data-size-toggle>
+      <span class="mol-settings__item-left">
+        <Icon name="type" size={15} />
+        <span>Tamanho da fonte</span>
+      </span>
+      <span class="mol-settings__val" data-size-label>A</span>
+    </button>
+
+    <button type="button" class="mol-settings__item" role="menuitem" data-theme-toggle>
+      <span class="mol-settings__item-left">
+        <Icon name="sun" size={15} />
+        <span>Alternar tema</span>
+      </span>
+      <span class="mol-settings__val" data-theme-label>Escuro</span>
+    </button>
+
+    <div class="mol-settings__sep" />
+
+    <a href={withBase('/suma-teologica/glossario')} class="mol-settings__item" role="menuitem">
+      <span class="mol-settings__item-left">
+        <Icon name="glossary" size={15} />
+        <span>Glossário Tomista</span>
+      </span>
+      <Icon name="chevron-right" size={14} />
+    </a>
+  </div>
+</div>
+
+<style>
+  .mol-settings {
+    position: relative;
+    display: none;
+  }
+
+  .mol-settings__panel {
+    position: fixed;
+    top: calc(var(--topbar-height) + 6px);
+    right: 0.75rem;
+    z-index: 50;
+    width: min(260px, calc(100vw - 1.5rem));
+    padding: 0.45rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-modal);
+  }
+
+  .mol-settings__section-label {
+    padding: 0.35rem 0.65rem 0.2rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .mol-settings__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.45rem 0.65rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    text-align: left;
+  }
+
+  .mol-settings__item:hover,
+  .mol-settings__item:active {
+    background-color: var(--bg-hover);
+  }
+
+  .mol-settings__item-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .mol-settings__val {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .mol-settings__sep {
+    height: 1px;
+    background-color: var(--border-subtle);
+    margin: 0.35rem 0.25rem;
+  }
+
+  @media (max-width: 768px) {
+    .mol-settings {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+</style>

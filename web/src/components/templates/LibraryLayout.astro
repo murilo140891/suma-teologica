@@ -11,7 +11,7 @@ const { title, description } = Astro.props;
 ---
 
 <BaseShell title={title} description={description}>
-  <TopBar breadcrumbs={[{ label: 'Biblioteca' }]} showSidebarToggle={false} />
+  <TopBar breadcrumbs={[{ label: 'Biblioteca' }]} mobileLabel="Biblioteca" showSidebarToggle={false} />
   <main class="tpl-library">
     <slot />
   </main>
@@ -22,5 +22,11 @@ const { title, description } = Astro.props;
     max-width: 980px;
     margin: 0 auto;
     padding: 3.5rem 1.5rem 5rem;
+  }
+
+  @media (max-width: 640px) {
+    .tpl-library {
+      padding: 2rem 1rem 3.5rem;
+    }
   }
 </style>

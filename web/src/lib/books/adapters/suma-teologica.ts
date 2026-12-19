@@ -598,7 +598,10 @@ export async function getGlossaryData(): Promise<{
   const glossaryPath = path.join(CORPUS_ROOT, 'GLOSSARIO.md');
   const raw = fs.readFileSync(glossaryPath, 'utf-8');
   const cleaned = raw.replace(/^#\s+[^\n]+\n+/, '').trim();
-  const html = marked.parse(cleaned) as string;
+  const rawHtml = marked.parse(cleaned) as string;
+  const html = rawHtml
+    .replace(/<table>/g, '<div class="table-scroll"><table>')
+    .replace(/<\/table>/g, '</table></div>');
   return {
     title: 'Glossário Técnico Filosófico-Teológico Tomista',
     html,

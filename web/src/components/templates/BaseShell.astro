@@ -48,21 +48,59 @@ const {
 
   <body>
     <slot />
+    <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
     <CommandPalette />
 
     <script>
-      const root = document.documentElement;
+      import {
+        clearBookmark,
+        consumeScrollRestore,
+        detectCurrentSection,
+        escapeHtml,
+        getAllBookmarks,
+        getBookmark,
+        getFavorites,
+        isFavorite,
+        onReadingStateChange,
+        removeFavorite,
+        scheduleScrollRestore,
+        setBookmark,
+        toggleFavorite,
+      } from '@lib/reading-state';
 
-      // Theme toggle
+      const root = document.documentElement;
+      const toastEl = document.getElementById('app-toast');
+      let toastTimer: number | undefined;
+
+      function showToast(msg: string) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+        }, 2600);
+      }
+
+      // --- Theme toggle ---
+      const updateThemeLabels = () => {
+        const isDark = (root.getAttribute('data-theme') || 'dark') === 'dark';
+        document.querySelectorAll('[data-theme-label]').forEach((el) => {
+          el.textContent = isDark ? 'Escuro' : 'Claro';
+        });
+      };
+      updateThemeLabels();
+
       document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           root.setAttribute('data-theme', next);
           try { localStorage.setItem('livros:theme', next); } catch {}
+          updateThemeLabels();
         });
       });
 
-      // Reading font toggle
+      // --- Reading font toggle ---
       const updateFontLabels = () => {
         const current = root.getAttribute('data-reading-font') || 'serif';
         document.querySelectorAll('[data-font-label]').forEach((el) => {
@@ -80,7 +118,7 @@ const {
         });
       });
 
-      // Font size toggle
+      // --- Font size toggle ---
       const sizes = ['sm', 'md', 'lg'] as const;
       const sizeLabels: Record<string, string> = { sm: 'A-', md: 'A', lg: 'A+' };
       const updateSizeLabels = () => {
@@ -101,40 +139,371 @@ const {
         });
       });
 
-      // Sidebar toggle (mobile drawer + desktop collapse)
-      document.querySelectorAll('[data-sidebar-toggle]').forEach((btn) => {
+      // --- Mobile settings popover ---
+      const settingsToggle = document.querySelector<HTMLButtonElement>('[data-settings-toggle]');
+      const settingsPanel = document.querySelector<HTMLElement>('[data-settings-panel]');
+      const closeSettings = () => {
+        if (!settingsPanel || settingsPanel.hidden) return;
+        settingsPanel.hidden = true;
+        settingsToggle?.setAttribute('aria-expanded', 'false');
+      };
+
+      if (settingsToggle && settingsPanel) {
+        settingsToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = settingsPanel.hidden;
+          settingsPanel.hidden = !willOpen;
+          settingsToggle.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (settingsPanel.hidden) return;
+          const target = e.target as Node;
+          if (!settingsPanel.contains(target) && !settingsToggle.contains(target)) {
+            closeSettings();
+          }
+        });
+      }
+
+      // --- Sidebar toggle (mobile drawer + desktop collapse) ---
+      const sidebarToggleBtns = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('[data-sidebar-toggle]')
+      );
+      let lockedScrollY: number | null = null;
+
+      const syncSidebarExpanded = () => {
+        const mobileOpen = document.body.classList.contains('sidebar-open');
+        root.classList.toggle('sidebar-open', mobileOpen);
+        const isOpen =
+          window.innerWidth <= 1024
+            ? mobileOpen
+            : !document.body.classList.contains('sidebar-collapsed');
+        sidebarToggleBtns.forEach((b) => b.setAttribute('aria-expanded', String(isOpen)));
+      };
+
+      const openMobileSidebar = () => {
+        if (document.body.classList.contains('sidebar-open')) return;
+        lockedScrollY = window.scrollY;
+        document.body.style.top = `-${lockedScrollY}px`;
+        document.body.classList.add('sidebar-open');
+        syncSidebarExpanded();
+      };
+
+      const closeMobileSidebar = (restoreScroll = true) => {
+        if (!document.body.classList.contains('sidebar-open')) return;
+        const y = lockedScrollY;
+        lockedScrollY = null;
+        document.body.classList.remove('sidebar-open');
+        document.body.style.top = '';
+        syncSidebarExpanded();
+        if (restoreScroll && y !== null) {
+          window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+        }
+      };
+
+      sidebarToggleBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
+          closeSettings();
           if (window.innerWidth <= 1024) {
-            document.body.classList.toggle('sidebar-open');
+            if (document.body.classList.contains('sidebar-open')) closeMobileSidebar();
+            else openMobileSidebar();
           } else {
             document.body.classList.toggle('sidebar-collapsed');
+            syncSidebarExpanded();
           }
         });
       });
 
-      // Global Latin drawers toggle
-      const toggleAllLatin = () => {
-        const drawers = Array.from(
-          document.querySelectorAll<HTMLDetailsElement>('[data-latin-drawer]')
-        );
-        if (drawers.length === 0) return;
-        const anyClosed = drawers.some((d) => !d.open);
-        drawers.forEach((d) => {
-          d.open = anyClosed;
+      document.querySelectorAll('[data-sidebar-close]').forEach((el) => {
+        el.addEventListener('click', () => closeMobileSidebar());
+      });
+
+      window.addEventListener('livros:close-sidebar', () => closeMobileSidebar());
+
+      document.querySelectorAll('.org-sidebar a').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 1024) closeMobileSidebar(false);
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024) closeMobileSidebar();
+        if (window.innerWidth > 768) closeSettings();
+      });
+      syncSidebarExpanded();
+
+      // --- Global Latin drawers toggle + state sync ---
+      const latinDrawers = Array.from(
+        document.querySelectorAll<HTMLDetailsElement>('[data-latin-drawer]')
+      );
+
+      const syncLatinButtonState = () => {
+        const allOpen = latinDrawers.length > 0 && latinDrawers.every((d) => d.open);
+        document.querySelectorAll<HTMLButtonElement>('[data-latin-global-toggle]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(allOpen));
+          const label = btn.querySelector('[data-latin-label]');
+          if (label) {
+            const isMobileMenu = Boolean(btn.closest('[data-settings-panel]'));
+            label.textContent = allOpen
+              ? isMobileMenu ? 'Recolher Latim' : 'Ocultar Latim'
+              : isMobileMenu ? 'Expandir Latim' : 'Latim';
+          }
         });
       };
 
+      const toggleAllLatin = () => {
+        if (latinDrawers.length === 0) return;
+        const anyClosed = latinDrawers.some((d) => !d.open);
+        latinDrawers.forEach((d) => {
+          d.open = anyClosed;
+        });
+        syncLatinButtonState();
+      };
+
+      latinDrawers.forEach((d) => d.addEventListener('toggle', syncLatinButtonState));
       document.querySelectorAll('[data-latin-global-toggle]').forEach((btn) => {
-        btn.addEventListener('click', toggleAllLatin);
+        btn.addEventListener('click', () => {
+          toggleAllLatin();
+          closeSettings();
+        });
+      });
+      syncLatinButtonState();
+
+      // --- Bookmarks ("Onde parei") & Favorites ---
+      const articleEl = document.querySelector<HTMLElement>('[data-reading-article="true"]');
+
+      const buildCurrentEntry = () => {
+        if (!articleEl) return null;
+        const sec = detectCurrentSection();
+        return {
+          bookId: articleEl.dataset.bookId || 'suma-teologica',
+          path: articleEl.dataset.pagePath || window.location.pathname,
+          href: articleEl.dataset.pageHref || window.location.pathname,
+          title: articleEl.dataset.pageTitle || document.title,
+          reference: articleEl.dataset.pageRef || '',
+          sectionId: sec.sectionId,
+          sectionLabel: sec.sectionLabel,
+          scrollPct: sec.scrollPct,
+          updatedAt: Date.now(),
+        };
+      };
+
+      const syncReadingUI = () => {
+        // 1. Update article bookmark & favorite buttons
+        if (articleEl) {
+          const bookId = articleEl.dataset.bookId || 'suma-teologica';
+          const curPath = articleEl.dataset.pagePath || '';
+          const bm = getBookmark(bookId);
+          const isBm = Boolean(bm && bm.path === curPath);
+          const isFav = isFavorite(bookId, curPath);
+
+          document.querySelectorAll<HTMLButtonElement>('[data-bookmark-toggle]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(isBm));
+            btn.title = isBm ? 'Remover marcador (B)' : 'Marcar onde parei (B)';
+            btn.setAttribute('aria-label', isBm ? 'Remover marcador' : 'Marcar onde parei');
+            const lbl = btn.querySelector('[data-bookmark-label]');
+            if (lbl) lbl.textContent = isBm ? 'Marcado (onde parei)' : 'Marcar onde parei';
+          });
+
+          document.querySelectorAll<HTMLButtonElement>('[data-favorite-toggle]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(isFav));
+            btn.title = isFav ? 'Remover dos favoritos' : 'Salvar nos favoritos';
+            btn.setAttribute('aria-label', isFav ? 'Remover dos favoritos' : 'Salvar nos favoritos');
+            const lbl = btn.querySelector('[data-favorite-label]');
+            if (lbl) lbl.textContent = isFav ? 'Favoritado' : 'Favoritar';
+          });
+        }
+
+        // 2. Update ContinueReadingBanner instances
+        document.querySelectorAll<HTMLElement>('[data-continue-banner]').forEach((banner) => {
+          const targetBookId = banner.dataset.bookId || '';
+          const bm = targetBookId ? getBookmark(targetBookId) : getAllBookmarks()[0] || null;
+          if (!bm) {
+            banner.hidden = true;
+            return;
+          }
+          banner.hidden = false;
+          const link = banner.querySelector<HTMLAnchorElement>('[data-continue-link]');
+          const titleEl = banner.querySelector<HTMLElement>('[data-continue-title]');
+          const metaEl = banner.querySelector<HTMLElement>('[data-continue-meta]');
+          if (link) {
+            link.href = bm.href;
+            link.onclick = () => {
+              scheduleScrollRestore({
+                path: bm.path,
+                sectionId: bm.sectionId,
+                scrollPct: bm.scrollPct,
+              });
+            };
+          }
+          if (titleEl) titleEl.textContent = `${bm.reference} — ${bm.title}`;
+          if (metaEl) {
+            const parts = [bm.sectionLabel, typeof bm.scrollPct === 'number' ? `${bm.scrollPct}%` : ''].filter(Boolean);
+            metaEl.textContent = parts.join(' · ') || 'Retomar leitura';
+          }
+        });
+
+        // 3. Update BookCard bookmark pills on Library home
+        document.querySelectorAll<HTMLElement>('[data-book-card-bookmark]').forEach((el) => {
+          const bookId = el.dataset.bookCardBookmark || '';
+          const bm = getBookmark(bookId);
+          if (!bm) {
+            el.hidden = true;
+            return;
+          }
+          el.hidden = false;
+          const text = el.querySelector<HTMLElement>('[data-book-card-bookmark-text]');
+          if (text) text.textContent = `Marcado: ${bm.reference}`;
+        });
+
+        // 4. Update Sidebar Marcadores & Favoritos list
+        document.querySelectorAll<HTMLElement>('[data-sidebar-bookmarks]').forEach((box) => {
+          const sidebar = box.closest<HTMLElement>('[data-book-id]');
+          const bookId = sidebar?.dataset.bookId || 'suma-teologica';
+          const bm = getBookmark(bookId);
+          const favs = getFavorites(bookId);
+          const listEl = box.querySelector<HTMLUListElement>('[data-sidebar-fav-list]');
+
+          box.hidden = !bm && favs.length === 0;
+          if (!listEl) return;
+
+          if (favs.length === 0) {
+            listEl.innerHTML = '';
+            return;
+          }
+
+          listEl.innerHTML = favs
+            .map(
+              (f) => `
+                <li class="fav-row">
+                  <a href="${escapeHtml(f.href)}" class="fav-row__link">
+                    <span class="fav-row__ref">${escapeHtml(f.reference)}</span>
+                    <span class="fav-row__title">${escapeHtml(f.title)}</span>
+                  </a>
+                  <button
+                    type="button"
+                    class="fav-row__rm"
+                    data-fav-remove="${escapeHtml(f.path)}"
+                    data-fav-book="${escapeHtml(f.bookId)}"
+                    aria-label="Remover ${escapeHtml(f.reference)} dos favoritos"
+                    title="Remover dos favoritos"
+                  >×</button>
+                </li>
+              `
+            )
+            .join('');
+
+          listEl.querySelectorAll<HTMLButtonElement>('[data-fav-remove]').forEach((rmBtn) => {
+            rmBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              removeFavorite(rmBtn.dataset.favBook || bookId, rmBtn.dataset.favRemove || '');
+              showToast('Removido dos favoritos');
+            });
+          });
+        });
+      };
+
+      const handleBookmarkToggle = () => {
+        const entry = buildCurrentEntry();
+        if (!entry) return;
+        const existing = getBookmark(entry.bookId);
+        if (existing && existing.path === entry.path) {
+          clearBookmark(entry.bookId);
+          showToast('Marcador removido');
+        } else {
+          setBookmark(entry);
+          const where = entry.sectionLabel ? ` — ${entry.sectionLabel}` : '';
+          showToast(`Marcador salvo em ${entry.reference}${where}`);
+        }
+      };
+
+      document.querySelectorAll('[data-bookmark-toggle]').forEach((btn) => {
+        btn.addEventListener('click', handleBookmarkToggle);
       });
 
-      // Keyboard navigation shortcuts (J = prev, K = next, L = toggle Latin)
+      document.querySelectorAll('[data-favorite-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const entry = buildCurrentEntry();
+          if (!entry) return;
+          const added = toggleFavorite(entry);
+          showToast(
+            added ? `Adicionado aos favoritos: ${entry.reference}` : 'Removido dos favoritos'
+          );
+        });
+      });
+
+      onReadingStateChange(syncReadingUI);
+      syncReadingUI();
+
+      // Restore scroll position when arriving via "Continuar leitura"
+      if (articleEl) {
+        const curPath = articleEl.dataset.pagePath || '';
+        const restore = consumeScrollRestore(curPath);
+        if (restore) {
+          window.requestAnimationFrame(() => {
+            if (restore.sectionId) {
+              const target = document.getElementById(restore.sectionId);
+              if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                return;
+              }
+            }
+            if (typeof restore.scrollPct === 'number' && restore.scrollPct > 0) {
+              const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+              window.scrollTo({ top: Math.round((restore.scrollPct / 100) * maxScroll), behavior: 'smooth' });
+            }
+          });
+        }
+      }
+
+      // --- Scrollspy for TOC (desktop) & SectionJumpBar (mobile/tablet) ---
+      const sectionHeadings = Array.from(
+        document.querySelectorAll<HTMLElement>('.org-article__section h2[id]')
+      );
+      if (sectionHeadings.length > 1 && 'IntersectionObserver' in window) {
+        const setActiveSection = (id: string) => {
+          document.querySelectorAll<HTMLAnchorElement>('[data-toc-target]').forEach((link) => {
+            link.classList.toggle('is-active', link.dataset.tocTarget === id);
+          });
+          document.querySelectorAll<HTMLAnchorElement>('[data-jump-target]').forEach((pill) => {
+            const active = pill.dataset.jumpTarget === id;
+            pill.classList.toggle('is-active', active);
+            if (active) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          });
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible[0]?.target.id) {
+              setActiveSection(visible[0].target.id);
+            }
+          },
+          { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+        );
+
+        sectionHeadings.forEach((h) => observer.observe(h));
+      }
+
+      // --- Keyboard shortcuts (guarded against open modal / inputs) ---
       document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSettings();
+          closeMobileSidebar();
+          return;
+        }
+
+        const cmdDialog = document.getElementById('cmd-palette') as HTMLDialogElement | null;
+        if (cmdDialog?.open) return;
+
         const target = e.target as HTMLElement | null;
         if (
           target &&
           (target.tagName === 'INPUT' ||
             target.tagName === 'TEXTAREA' ||
+            target.tagName === 'SELECT' ||
             target.isContentEditable)
         ) {
           return;
@@ -150,6 +519,8 @@ const {
           if (next) window.location.href = next.href;
         } else if (key === 'l') {
           toggleAllLatin();
+        } else if (key === 'b' && articleEl) {
+          handleBookmarkToggle();
         }
       });
 

@@ -22,17 +22,21 @@ interface Props {
 }
 
 const { page, tree } = Astro.props;
+const isDirectory = page.sections.length === 0 && page.childItems && page.childItems.length > 0;
 ---
 
 <ReaderLayout
   title={`${page.title} (${page.reference}) — Suma Teológica`}
   description={`${page.reference} — ${page.title}${page.latinTitle ? ` (${page.latinTitle})` : ''}`}
   breadcrumbs={page.breadcrumbs}
+  mobileLabel={page.reference}
   tree={tree}
   currentPath={page.path}
   sections={page.sections}
   hasLatin={page.hasLatin}
+  showBookmark={!isDirectory}
   edition={page.edition || sumaTeologicaMeta.baseEdition}
+  bookId={page.bookId}
   bookTitle={sumaTeologicaMeta.title}
 >
   <ArticleReader page={page} />

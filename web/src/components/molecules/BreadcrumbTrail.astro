@@ -5,9 +5,12 @@ import { withBase } from '@lib/url';
 
 export interface Props {
   items: BreadcrumbItem[];
+  mobileLabel?: string;
 }
 
-const { items } = Astro.props;
+const { items, mobileLabel } = Astro.props;
+const fallbackMobile = items[items.length - 1]?.label || '';
+const labelToShow = mobileLabel || fallbackMobile;
 ---
 
 <nav aria-label="Caminho de navegação" class="mol-breadcrumb">
@@ -27,11 +30,13 @@ const { items } = Astro.props;
       </li>
     ))}
   </ol>
+  <span class="mol-breadcrumb__mobile" aria-hidden="true">{labelToShow}</span>
 </nav>
 
 <style>
   .mol-breadcrumb {
     min-width: 0;
+    flex: 1;
     overflow: hidden;
   }
 
@@ -56,7 +61,7 @@ const { items } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    min-width: 0;
+    flex-shrink: 0;
   }
 
   .mol-breadcrumb__sep {
@@ -76,5 +81,25 @@ const { items } = Astro.props;
   .mol-breadcrumb__current {
     color: var(--text-primary);
     font-weight: 500;
+  }
+
+  .mol-breadcrumb__mobile {
+    display: none;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 768px) {
+    .mol-breadcrumb__list {
+      display: none;
+    }
+
+    .mol-breadcrumb__mobile {
+      display: block;
+    }
   }
 </style>

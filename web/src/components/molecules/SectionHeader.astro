@@ -23,20 +23,21 @@ const { id, title, latinLabel } = Astro.props;
 <style>
   .mol-sec-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.35rem 1rem;
     margin: 2.25rem 0 0.9rem;
     padding-bottom: 0.45rem;
     border-bottom: 1px solid var(--border-subtle);
     max-width: var(--reading-measure);
-    scroll-margin-top: calc(var(--topbar-height) + 1.5rem);
+    scroll-margin-top: calc(var(--topbar-height) + 3.5rem);
   }
 
   .mol-sec-header__title {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.4rem;
     margin: 0;
     font-family: var(--font-ui);
     font-size: 1rem;
@@ -49,7 +50,7 @@ const { id, title, latinLabel } = Astro.props;
     color: var(--text-muted);
     opacity: 0;
     transition: opacity var(--transition-fast), color var(--transition-fast);
-    margin-left: -1.25rem;
+    margin-left: -1.2rem;
   }
 
   .mol-sec-header:hover .mol-sec-header__anchor,
@@ -67,5 +68,18 @@ const { id, title, latinLabel } = Astro.props;
     font-size: 0.85rem;
     color: var(--text-muted);
     white-space: nowrap;
+  }
+
+  @media (max-width: 1240px) {
+    .mol-sec-header {
+      scroll-margin-top: calc(var(--topbar-height) + 4.5rem);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .mol-sec-header__anchor {
+      margin-left: 0;
+      opacity: 0.45;
+    }
   }
 </style>

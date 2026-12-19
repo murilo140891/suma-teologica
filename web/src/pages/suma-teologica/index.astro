@@ -2,6 +2,7 @@
 import Badge from '@atoms/Badge.astro';
 import Icon from '@atoms/Icon.astro';
 import Kbd from '@atoms/Kbd.astro';
+import ContinueReadingBanner from '@molecules/ContinueReadingBanner.astro';
 import ReaderLayout from '@templates/ReaderLayout.astro';
 import { sumaTeologicaAdapter, sumaTeologicaMeta } from '@lib/books/adapters/suma-teologica';
 import { withBase } from '@lib/url';
@@ -16,9 +17,11 @@ const tree = await sumaTeologicaAdapter.getTree();
     { label: 'Biblioteca', href: '/' },
     { label: 'Suma Teológica' },
   ]}
+  mobileLabel="Suma Teológica"
   tree={tree}
   currentPath="/suma-teologica"
   edition={sumaTeologicaMeta.baseEdition}
+  bookId={sumaTeologicaMeta.id}
   bookTitle={sumaTeologicaMeta.title}
 >
   <section class="suma-home" data-pagefind-ignore>
@@ -33,16 +36,18 @@ const tree = await sumaTeologicaAdapter.getTree();
 
       <div class="suma-home__actions">
         <a href={withBase('/suma-teologica/01-prima-pars/prologo')} class="suma-btn suma-btn--primary">
-          Começar pelo Prólogo Geral <Icon name="arrow-right" size={14} />
+          Prólogo Geral <Icon name="arrow-right" size={14} />
         </a>
         <a href={withBase('/suma-teologica/glossario')} class="suma-btn suma-btn--secondary">
-          <Icon name="glossary" size={14} /> Glossário Técnico Tomista
+          <Icon name="glossary" size={14} /> Glossário
         </a>
         <button type="button" class="suma-btn suma-btn--secondary" data-cmd-open>
-          <Icon name="search" size={14} /> Ir para referência <Kbd>⌘K</Kbd>
+          <Icon name="search" size={14} /> Referência <Kbd>⌘K</Kbd>
         </button>
       </div>
     </header>
+
+    <ContinueReadingBanner bookId={sumaTeologicaMeta.id} />
 
     <h2 class="suma-home__section-title">Partes da Obra</h2>
 
@@ -105,16 +110,17 @@ const tree = await sumaTeologicaAdapter.getTree();
   .suma-home__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 2.5rem;
+    gap: 0.55rem;
+    margin-bottom: 2rem;
   }
 
   .suma-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.45rem;
-    height: 36px;
-    padding: 0 0.9rem;
+    min-height: 38px;
+    padding: 0 0.95rem;
     border-radius: var(--radius-sm);
     font-size: 0.85rem;
     font-weight: 500;
@@ -202,5 +208,19 @@ const tree = await sumaTeologicaAdapter.getTree();
     font-style: italic;
     font-size: 0.85rem;
     color: var(--text-muted);
+  }
+
+  @media (max-width: 768px) {
+    .suma-home {
+      padding: 1.5rem 0 3.25rem;
+    }
+
+    .suma-btn {
+      min-height: 42px;
+    }
+
+    .suma-btn :global(.atom-kbd) {
+      display: none;
+    }
   }
 </style>

@@ -19,9 +19,11 @@ const [tree, glossary] = await Promise.all([
     { label: 'Suma Teológica', href: '/suma-teologica' },
     { label: 'Glossário' },
   ]}
+  mobileLabel="Glossário"
   tree={tree}
   currentPath="/suma-teologica/glossario"
   edition={sumaTeologicaMeta.baseEdition}
+  bookId={sumaTeologicaMeta.id}
   bookTitle={sumaTeologicaMeta.title}
 >
   <article class="glossario-page" data-pagefind-body data-pagefind-filter="parte:Glossário">
@@ -30,14 +32,15 @@ const [tree, glossary] = await Promise.all([
       <h1 class="glossario-title" data-pagefind-meta="title">{glossary.title}</h1>
 
       <div class="glossario-search" data-pagefind-ignore>
-        <Icon name="search" size={15} />
+        <Icon name="search" size={16} />
         <input
           id="glossary-filter-input"
           type="search"
-          placeholder="Filtrar termos no glossário (ex: habitus, ente, ser, paixão)..."
+          placeholder="Filtrar termos (ex: habitus, ente, ser, paixão)..."
           autocomplete="off"
         />
       </div>
+      <p id="glossary-count" class="glossario-count" role="status" aria-live="polite" hidden data-pagefind-ignore></p>
     </header>
 
     <Prose variant="glossary">
@@ -51,30 +54,89 @@ const [tree, glossary] = await Promise.all([
 <script>
   const filterInput = document.getElementById('glossary-filter-input') as HTMLInputElement | null;
   const content = document.getElementById('glossary-content');
+  const countEl = document.getElementById('glossary-count');
 
   if (filterInput && content) {
-    filterInput.addEventListener('input', () => {
-      const q = filterInput.value
-        .trim()
+    // Group flat markdown nodes into sections delimited by <h2>
+    const children = Array.from(content.children) as HTMLElement[];
+    const sections: { heading?: HTMLElement; nodes: HTMLElement[] }[] = [];
+    let current: { heading?: HTMLElement; nodes: HTMLElement[] } = { nodes: [] };
+
+    for (const el of children) {
+      if (el.tagName === 'H2') {
+        if (current.heading || current.nodes.length > 0) sections.push(current);
+        current = { heading: el, nodes: [] };
+      } else {
+        current.nodes.push(el);
+      }
+    }
+    if (current.heading || current.nodes.length > 0) sections.push(current);
+
+    const normalize = (s: string) =>
+      s
         .toLowerCase()
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '');
 
-      const tables = content.querySelectorAll('table');
-      tables.forEach((table) => {
-        const rows = table.querySelectorAll('tbody tr');
-        let visibleCount = 0;
-        rows.forEach((tr) => {
-          const text = (tr.textContent || '')
-            .toLowerCase()
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '');
-          const match = !q || text.includes(q);
-          (tr as HTMLElement).style.display = match ? '' : 'none';
-          if (match) visibleCount++;
+    filterInput.addEventListener('input', () => {
+      const q = normalize(filterInput.value.trim());
+      let totalMatches = 0;
+
+      for (const sec of sections) {
+        const tables = sec.nodes
+          .flatMap((n) => (n.tagName === 'TABLE' ? [n] : Array.from(n.querySelectorAll('table')))) as HTMLElement[];
+
+        if (!q) {
+          if (sec.heading) sec.heading.style.display = '';
+          sec.nodes.forEach((n) => {
+            n.style.display = '';
+            n.querySelectorAll('tbody tr').forEach((tr) => ((tr as HTMLElement).style.display = ''));
+          });
+          continue;
+        }
+
+        if (tables.length === 0) {
+          if (sec.heading) sec.heading.style.display = 'none';
+          sec.nodes.forEach((n) => (n.style.display = 'none'));
+          continue;
+        }
+
+        let secMatches = 0;
+        sec.nodes.forEach((n) => {
+          const innerTable = n.tagName === 'TABLE' ? n : n.querySelector('table');
+          if (!innerTable) {
+            n.style.display = 'none';
+            return;
+          }
+          const rows = innerTable.querySelectorAll('tbody tr');
+          let visibleRows = 0;
+          rows.forEach((tr) => {
+            const match = normalize(tr.textContent || '').includes(q);
+            (tr as HTMLElement).style.display = match ? '' : 'none';
+            if (match) visibleRows++;
+          });
+          n.style.display = visibleRows > 0 ? '' : 'none';
+          secMatches += visibleRows;
         });
-        (table as HTMLElement).style.display = !q || visibleCount > 0 ? '' : 'none';
-      });
+
+        if (sec.heading) sec.heading.style.display = secMatches > 0 ? '' : 'none';
+        totalMatches += secMatches;
+      }
+
+      if (countEl) {
+        if (!q) {
+          countEl.hidden = true;
+          countEl.textContent = '';
+        } else {
+          countEl.hidden = false;
+          countEl.textContent =
+            totalMatches === 0
+              ? 'Nenhum termo encontrado.'
+              : totalMatches === 1
+                ? '1 termo encontrado'
+                : `${totalMatches} termos encontrados`;
+        }
+      }
     });
   }
 </script>
@@ -102,7 +164,8 @@ const [tree, glossary] = await Promise.all([
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    padding: 0.55rem 0.8rem;
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
@@ -111,11 +174,24 @@ const [tree, glossary] = await Promise.all([
 
   .glossario-search input {
     flex: 1;
+    min-width: 0;
     border: none;
     background: transparent;
     color: var(--text-primary);
     font-family: var(--font-ui);
-    font-size: 0.875rem;
+    font-size: 1rem; /* 16px evita auto-zoom no iOS Safari */
     outline: none;
+  }
+
+  .glossario-count {
+    margin: 0.65rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 768px) {
+    .glossario-page {
+      padding: 1.5rem 0 3.25rem;
+    }
   }
 </style>

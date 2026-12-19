@@ -6,6 +6,9 @@ export interface Props {
   type?: 'button' | 'submit';
   title?: string;
   ariaLabel?: string;
+  ariaPressed?: boolean | 'true' | 'false';
+  ariaExpanded?: boolean | 'true' | 'false';
+  ariaControls?: string;
   class?: string;
   [key: `data-${string}`]: string | undefined;
 }
@@ -17,6 +20,9 @@ const {
   type = 'button',
   title,
   ariaLabel,
+  ariaPressed,
+  ariaExpanded,
+  ariaControls,
   class: className = '',
   ...rest
 } = Astro.props;
@@ -27,6 +33,9 @@ const {
   type={type}
   title={title}
   aria-label={ariaLabel || title}
+  aria-pressed={ariaPressed}
+  aria-expanded={ariaExpanded}
+  aria-controls={ariaControls}
   class:list={['atom-btn', `atom-btn--${variant}`, `atom-btn--${size}`, className]}
   {...rest}
 >
@@ -49,14 +58,14 @@ const {
   }
 
   .atom-btn--sm {
-    height: 28px;
+    height: 30px;
     padding: 0 0.55rem;
     font-size: 0.8125rem;
   }
 
   .atom-btn--md {
-    height: 34px;
-    padding: 0 0.75rem;
+    height: 36px;
+    padding: 0 0.8rem;
     font-size: 0.875rem;
   }
 
@@ -84,5 +93,19 @@ const {
   .atom-btn--subtle:hover {
     background-color: var(--bg-hover);
     color: var(--text-primary);
+  }
+
+  .atom-btn[aria-pressed='true'] {
+    background-color: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+
+  @media (max-width: 768px) {
+    .atom-btn--sm,
+    .atom-btn--md {
+      min-width: 40px;
+      min-height: 40px;
+    }
   }
 </style>

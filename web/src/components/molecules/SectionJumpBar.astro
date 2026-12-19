@@ -1,0 +1,87 @@
+---
+import type { ParsedSection } from '@lib/books/types';
+
+export interface Props {
+  sections: ParsedSection[];
+}
+
+const { sections } = Astro.props;
+---
+
+{sections.length > 1 && (
+  <nav class="mol-jumpbar" aria-label="Seções do artigo" data-pagefind-ignore>
+    <div class="mol-jumpbar__track">
+      {sections.map((sec, idx) => (
+        <a
+          href={`#${sec.id}`}
+          class:list={['mol-jumpbar__pill', { 'is-active': idx === 0 }]}
+          data-jump-target={sec.id}
+        >
+          {sec.title}
+        </a>
+      ))}
+    </div>
+  </nav>
+)}
+
+<style>
+  .mol-jumpbar {
+    display: none;
+    margin: 0 0 1.5rem;
+    position: sticky;
+    top: var(--topbar-height);
+    z-index: 15;
+    padding: 0.5rem 0;
+    background-color: color-mix(in srgb, var(--bg-canvas) 94%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .mol-jumpbar__track {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+
+  .mol-jumpbar__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mol-jumpbar__pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    white-space: nowrap;
+    transition: background-color var(--transition-fast), color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .mol-jumpbar__pill:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+
+  .mol-jumpbar__pill.is-active {
+    background-color: var(--accent-bg);
+    color: var(--accent);
+    border-color: var(--accent-border);
+  }
+
+  @media (max-width: 1240px) {
+    .mol-jumpbar {
+      display: block;
+    }
+  }
+</style>

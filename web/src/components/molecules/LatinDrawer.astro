@@ -93,4 +93,15 @@ const { laHtml, label = 'Original em Latim' } = Astro.props;
   .mol-latin-drawer__content {
     padding: 1rem 1.15rem;
   }
+
+  @media (max-width: 768px) {
+    .mol-latin-drawer__summary {
+      min-height: 44px;
+      padding: 0.65rem 0.9rem;
+    }
+
+    .mol-latin-drawer__content {
+      padding: 0.9rem;
+    }
+  }
 </style>

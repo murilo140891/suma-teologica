@@ -1,0 +1,183 @@
+export interface BookmarkEntry {
+  bookId: string;
+  path: string;
+  href: string;
+  title: string;
+  reference: string;
+  sectionId?: string;
+  sectionLabel?: string;
+  scrollPct?: number;
+  updatedAt: number;
+}
+
+export interface RestoreScrollPayload {
+  path: string;
+  sectionId?: string;
+  scrollPct?: number;
+}
+
+const EVENT_NAME = 'livros:reading-state-change';
+const RESTORE_KEY = 'livros:restore-scroll';
+
+function bookmarkKey(bookId: string): string {
+  return `livros:bookmark:${bookId}`;
+}
+
+function favoritesKey(bookId: string): string {
+  return `livros:favorites:${bookId}`;
+}
+
+function safeParse<T>(raw: string | null, fallback: T): T {
+  if (!raw) return fallback;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+export function getBookmark(bookId: string): BookmarkEntry | null {
+  try {
+    return safeParse<BookmarkEntry | null>(localStorage.getItem(bookmarkKey(bookId)), null);
+  } catch {
+    return null;
+  }
+}
+
+export function setBookmark(entry: BookmarkEntry): void {
+  try {
+    localStorage.setItem(bookmarkKey(entry.bookId), JSON.stringify(entry));
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: { bookId: entry.bookId } }));
+  } catch {}
+}
+
+export function clearBookmark(bookId: string): void {
+  try {
+    localStorage.removeItem(bookmarkKey(bookId));
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: { bookId } }));
+  } catch {}
+}
+
+export function getFavorites(bookId: string): BookmarkEntry[] {
+  try {
+    const list = safeParse<BookmarkEntry[]>(localStorage.getItem(favoritesKey(bookId)), []);
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+export function isFavorite(bookId: string, path: string): boolean {
+  return getFavorites(bookId).some((item) => item.path === path);
+}
+
+export function toggleFavorite(entry: BookmarkEntry): boolean {
+  const list = getFavorites(entry.bookId);
+  const idx = list.findIndex((item) => item.path === entry.path);
+  let added = false;
+
+  if (idx >= 0) {
+    list.splice(idx, 1);
+  } else {
+    list.unshift(entry);
+    added = true;
+  }
+
+  try {
+    localStorage.setItem(favoritesKey(entry.bookId), JSON.stringify(list));
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: { bookId: entry.bookId } }));
+  } catch {}
+
+  return added;
+}
+
+export function removeFavorite(bookId: string, path: string): void {
+  const list = getFavorites(bookId).filter((item) => item.path !== path);
+  try {
+    localStorage.setItem(favoritesKey(bookId), JSON.stringify(list));
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: { bookId } }));
+  } catch {}
+}
+
+export function getAllBookmarks(): BookmarkEntry[] {
+  const results: BookmarkEntry[] = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('livros:bookmark:')) {
+        const parsed = safeParse<BookmarkEntry | null>(localStorage.getItem(k), null);
+        if (parsed && parsed.href) results.push(parsed);
+      }
+    }
+  } catch {}
+  return results.sort((a, b) => b.updatedAt - a.updatedAt);
+}
+
+export function scheduleScrollRestore(payload: RestoreScrollPayload): void {
+  try {
+    sessionStorage.setItem(RESTORE_KEY, JSON.stringify(payload));
+  } catch {}
+}
+
+export function consumeScrollRestore(currentPath: string): RestoreScrollPayload | null {
+  try {
+    const raw = sessionStorage.getItem(RESTORE_KEY);
+    if (!raw) return null;
+    const payload = safeParse<RestoreScrollPayload | null>(raw, null);
+    if (payload && payload.path === currentPath) {
+      sessionStorage.removeItem(RESTORE_KEY);
+      return payload;
+    }
+  } catch {}
+  return null;
+}
+
+export function detectCurrentSection(): { sectionId?: string; sectionLabel?: string; scrollPct: number } {
+  const docEl = document.documentElement;
+  const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+  const scrollPct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
+
+  const headings = Array.from(document.querySelectorAll<HTMLElement>('.org-article__section h2[id]'));
+  if (headings.length === 0) {
+    return { scrollPct };
+  }
+
+  let active: HTMLElement | undefined = headings[0];
+  const threshold = window.scrollY + 140;
+  for (const h of headings) {
+    const top = h.getBoundingClientRect().top + window.scrollY;
+    if (top <= threshold) {
+      active = h;
+    } else {
+      break;
+    }
+  }
+
+  return {
+    sectionId: active?.id,
+    sectionLabel: active?.textContent?.trim() || undefined,
+    scrollPct,
+  };
+}
+
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function onReadingStateChange(handler: (bookId?: string) => void): () => void {
+  const listener = (e: Event) => {
+    const custom = e as CustomEvent<{ bookId?: string }>;
+    handler(custom.detail?.bookId);
+  };
+  window.addEventListener(EVENT_NAME, listener);
+  window.addEventListener('storage', listener);
+  return () => {
+    window.removeEventListener(EVENT_NAME, listener);
+    window.removeEventListener('storage', listener);
+  };
+}

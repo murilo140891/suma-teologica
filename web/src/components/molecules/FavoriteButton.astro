@@ -1,0 +1,39 @@
+---
+import Button from '@atoms/Button.astro';
+import Icon from '@atoms/Icon.astro';
+
+export interface Props {
+  showLabel?: boolean;
+  class?: string;
+}
+
+const { showLabel = true, class: className = '' } = Astro.props;
+---
+
+<Button
+  variant="outline"
+  size="sm"
+  title="Salvar nos favoritos"
+  ariaLabel="Salvar nos favoritos"
+  ariaPressed="false"
+  class:list={['mol-fav-btn', className]}
+  data-favorite-toggle
+>
+  <span class="fav-icon fav-icon--off"><Icon name="star" size={14} /></span>
+  <span class="fav-icon fav-icon--on"><Icon name="star-filled" size={14} /></span>
+  {showLabel && <span class="fav-label" data-favorite-label>Favoritar</span>}
+</Button>
+
+<style>
+  .mol-fav-btn .fav-icon--on {
+    display: none;
+  }
+
+  .mol-fav-btn[aria-pressed='true'] .fav-icon--off {
+    display: none;
+  }
+
+  .mol-fav-btn[aria-pressed='true'] .fav-icon--on {
+    display: inline-flex;
+  }
+</style>

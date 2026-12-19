@@ -9,11 +9,14 @@ export interface Props {
   title: string;
   description?: string;
   breadcrumbs: BreadcrumbItem[];
+  mobileLabel?: string;
   tree: TreeNode[];
   currentPath: string;
   sections?: ParsedSection[];
   hasLatin?: boolean;
+  showBookmark?: boolean;
   edition?: string;
+  bookId?: string;
   bookTitle?: string;
 }
 
@@ -21,26 +24,34 @@ const {
   title,
   description,
   breadcrumbs,
+  mobileLabel,
   tree,
   currentPath,
   sections = [],
   hasLatin = false,
+  showBookmark = false,
   edition,
+  bookId = 'suma-teologica',
   bookTitle,
 } = Astro.props;
 ---
 
 <BaseShell title={title} description={description}>
-  <TopBar breadcrumbs={breadcrumbs} hasLatin={hasLatin} />
+  <TopBar
+    breadcrumbs={breadcrumbs}
+    mobileLabel={mobileLabel}
+    hasLatin={hasLatin}
+    showBookmark={showBookmark}
+  />
 
   <div class="tpl-reader">
-    <SidebarTree tree={tree} currentPath={currentPath} bookTitle={bookTitle} />
+    <SidebarTree tree={tree} currentPath={currentPath} bookId={bookId} bookTitle={bookTitle} />
 
     <main class="tpl-reader__main">
       <slot />
     </main>
 
-    <TableOfContents sections={sections} hasLatin={hasLatin} edition={edition} />
+    <TableOfContents sections={sections} hasLatin={hasLatin} edition={edition} bookId={bookId} />
   </div>
 </BaseShell>
 
@@ -48,7 +59,7 @@ const {
   .tpl-reader {
     display: flex;
     align-items: flex-start;
-    min-height: calc(100vh - var(--topbar-height));
+    min-height: calc(100dvh - var(--topbar-height));
   }
 
   .tpl-reader__main {
@@ -59,7 +70,7 @@ const {
 
   @media (max-width: 768px) {
     .tpl-reader__main {
-      padding: 0 1.15rem;
+      padding: 0 1rem;
     }
   }
 </style>

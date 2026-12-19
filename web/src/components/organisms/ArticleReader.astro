@@ -3,8 +3,11 @@ import Badge from '@atoms/Badge.astro';
 import Icon from '@atoms/Icon.astro';
 import Prose from '@atoms/Prose.astro';
 import ArticleNavButtons from '@molecules/ArticleNavButtons.astro';
+import BookmarkButton from '@molecules/BookmarkButton.astro';
+import FavoriteButton from '@molecules/FavoriteButton.astro';
 import LatinDrawer from '@molecules/LatinDrawer.astro';
 import SectionHeader from '@molecules/SectionHeader.astro';
+import SectionJumpBar from '@molecules/SectionJumpBar.astro';
 import type { BookPageData } from '@lib/books/types';
 import { withBase } from '@lib/url';
 
@@ -14,12 +17,19 @@ export interface Props {
 
 const { page } = Astro.props;
 const isDirectory = page.sections.length === 0 && page.childItems && page.childItems.length > 0;
+const pageHref = withBase(page.path);
 ---
 
 <article
   class="org-article"
   data-pagefind-body
   data-pagefind-filter={page.partCode ? `parte:${page.partCode}` : undefined}
+  data-reading-article={!isDirectory ? 'true' : undefined}
+  data-book-id={page.bookId}
+  data-page-path={page.path}
+  data-page-href={pageHref}
+  data-page-ref={page.reference}
+  data-page-title={page.title}
 >
   <header class="org-article__header">
     <div class="org-article__badges">
@@ -28,10 +38,7 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
       </Badge>
       {page.partTitle && <span class="org-article__context">{page.partTitle}</span>}
       {page.treatyTitle && (
-        <>
-          <span class="org-article__dot">·</span>
-          <span class="org-article__context">{page.treatyTitle}</span>
-        </>
+        <span class="org-article__context org-article__context--treaty">{page.treatyTitle}</span>
       )}
     </div>
 
@@ -42,7 +49,16 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
         {page.latinTitle}
       </p>
     )}
+
+    {!isDirectory && (
+      <div class="org-article__actions" data-pagefind-ignore>
+        <BookmarkButton />
+        <FavoriteButton />
+      </div>
+    )}
   </header>
+
+  {!isDirectory && <SectionJumpBar sections={page.sections} />}
 
   {isDirectory ? (
     <div class="org-directory" data-pagefind-ignore>
@@ -109,14 +125,14 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
   }
 
   .org-article__header {
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
   }
 
   .org-article__badges {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.35rem 0.5rem;
     margin-bottom: 0.85rem;
   }
 
@@ -125,15 +141,16 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
     color: var(--text-muted);
   }
 
-  .org-article__dot {
-    color: var(--text-muted);
-    opacity: 0.5;
+  .org-article__context--treaty::before {
+    content: '·';
+    margin-right: 0.45rem;
+    opacity: 0.55;
   }
 
   .org-article__title {
     margin: 0;
     font-family: var(--font-ui);
-    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    font-size: clamp(1.45rem, 2.5vw, 1.9rem);
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.22;
@@ -146,6 +163,14 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
     font-style: italic;
     font-size: 1.05rem;
     color: var(--text-muted);
+  }
+
+  .org-article__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.15rem;
   }
 
   .org-article__section + .org-article__section {
@@ -165,7 +190,7 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.75rem;
     padding: 0.8rem 1rem;
     border-bottom: 1px solid var(--border-subtle);
     transition: background-color var(--transition-fast);
@@ -182,7 +207,7 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
   .org-directory__main {
     display: flex;
     align-items: baseline;
-    gap: 0.75rem;
+    gap: 0.65rem;
     min-width: 0;
   }
 
@@ -191,7 +216,7 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
     font-size: 0.75rem;
     color: var(--accent);
     flex-shrink: 0;
-    min-width: 3.4rem;
+    min-width: 3.1rem;
   }
 
   .org-directory__titles {
@@ -216,7 +241,7 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
   .org-directory__right {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     flex-shrink: 0;
   }
 
@@ -227,5 +252,20 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
 
   .org-directory__arrow {
     color: var(--text-muted);
+  }
+
+  @media (max-width: 768px) {
+    .org-article {
+      padding: 1.5rem 0 3.25rem;
+    }
+
+    .org-directory__row {
+      padding: 0.9rem;
+      min-height: 52px;
+    }
+
+    .org-directory__count {
+      display: none;
+    }
   }
 </style>

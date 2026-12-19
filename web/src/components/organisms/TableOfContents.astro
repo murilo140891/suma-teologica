@@ -1,5 +1,6 @@
 ---
 import Kbd from '@atoms/Kbd.astro';
+import ContinueReadingBanner from '@molecules/ContinueReadingBanner.astro';
 import type { ParsedSection } from '@lib/books/types';
 import { withBase } from '@lib/url';
 
@@ -7,9 +8,10 @@ export interface Props {
   sections: ParsedSection[];
   hasLatin?: boolean;
   edition?: string;
+  bookId?: string;
 }
 
-const { sections, hasLatin = false, edition } = Astro.props;
+const { sections, hasLatin = false, edition, bookId = 'suma-teologica' } = Astro.props;
 ---
 
 <aside class="org-toc" aria-label="Nesta página" data-pagefind-ignore>
@@ -17,9 +19,13 @@ const { sections, hasLatin = false, edition } = Astro.props;
     <div class="org-toc__group">
       <div class="org-toc__heading">Estrutura do Artigo</div>
       <ul class="org-toc__list">
-        {sections.map((sec) => (
+        {sections.map((sec, idx) => (
           <li>
-            <a href={`#${sec.id}`} class="org-toc__link">
+            <a
+              href={`#${sec.id}`}
+              class:list={['org-toc__link', { 'is-active': idx === 0 }]}
+              data-toc-target={sec.id}
+            >
               <span>{sec.title}</span>
               {sec.latinLabel && <span class="org-toc__latin">{sec.latinLabel}</span>}
             </a>
@@ -30,11 +36,17 @@ const { sections, hasLatin = false, edition } = Astro.props;
   )}
 
   <div class="org-toc__group">
+    <div class="org-toc__heading">Marcador</div>
+    <ContinueReadingBanner bookId={bookId} compact={true} />
+  </div>
+
+  <div class="org-toc__group">
     <div class="org-toc__heading">Atalhos</div>
     <ul class="org-toc__shortcuts">
       <li><span>Busca / Referência</span> <Kbd>⌘K</Kbd></li>
       <li><span>Artigo anterior</span> <Kbd>J</Kbd></li>
       <li><span>Próximo artigo</span> <Kbd>K</Kbd></li>
+      <li><span>Marcar onde parei</span> <Kbd>B</Kbd></li>
       {hasLatin && <li><span>Alternar Latim</span> <Kbd>L</Kbd></li>}
     </ul>
   </div>
@@ -84,15 +96,21 @@ const { sections, hasLatin = false, edition } = Astro.props;
   .org-toc__link {
     display: flex;
     flex-direction: column;
-    padding: 0.25rem 0.5rem;
-    border-left: 1px solid var(--border-subtle);
+    padding: 0.25rem 0.55rem;
+    border-left: 2px solid var(--border-subtle);
     color: var(--text-secondary);
     transition: color var(--transition-fast), border-color var(--transition-fast);
   }
 
-  .org-toc__link:hover {
+  .org-toc__link:hover,
+  .org-toc__link.is-active {
     color: var(--text-primary);
     border-left-color: var(--accent);
+  }
+
+  .org-toc__link.is-active span:first-child {
+    color: var(--accent);
+    font-weight: 500;
   }
 
   .org-toc__latin {

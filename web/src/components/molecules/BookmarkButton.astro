@@ -1,0 +1,46 @@
+---
+import Button from '@atoms/Button.astro';
+import Icon from '@atoms/Icon.astro';
+
+export interface Props {
+  compact?: boolean;
+  showLabel?: boolean;
+  class?: string;
+}
+
+const { compact = false, showLabel = true, class: className = '' } = Astro.props;
+---
+
+<Button
+  variant={compact ? 'ghost' : 'outline'}
+  size="sm"
+  title="Marcar onde parei (B)"
+  ariaLabel="Marcar onde parei"
+  ariaPressed="false"
+  class:list={['mol-bookmark-btn', { 'mol-bookmark-btn--compact': compact }, className]}
+  data-bookmark-toggle
+>
+  <span class="bm-icon bm-icon--off"><Icon name="bookmark" size={compact ? 16 : 14} /></span>
+  <span class="bm-icon bm-icon--on"><Icon name="bookmark-filled" size={compact ? 16 : 14} /></span>
+  {showLabel && <span class="bm-label" data-bookmark-label>Marcar onde parei</span>}
+</Button>
+
+<style>
+  .mol-bookmark-btn .bm-icon--on {
+    display: none;
+  }
+
+  .mol-bookmark-btn[aria-pressed='true'] .bm-icon--off {
+    display: none;
+  }
+
+  .mol-bookmark-btn[aria-pressed='true'] .bm-icon--on {
+    display: inline-flex;
+  }
+
+  @media (max-width: 640px) {
+    .mol-bookmark-btn--compact .bm-label {
+      display: none;
+    }
+  }
+</style>

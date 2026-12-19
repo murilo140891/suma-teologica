@@ -1,20 +1,30 @@
 ---
 import Button from '@atoms/Button.astro';
 import Icon from '@atoms/Icon.astro';
+import BookmarkButton from '@molecules/BookmarkButton.astro';
 import BreadcrumbTrail from '@molecules/BreadcrumbTrail.astro';
 import CommandTrigger from '@molecules/CommandTrigger.astro';
 import FontToggle from '@molecules/FontToggle.astro';
+import ReaderSettingsMenu from '@molecules/ReaderSettingsMenu.astro';
 import ThemeToggle from '@molecules/ThemeToggle.astro';
 import type { BreadcrumbItem } from '@lib/books/types';
 import { withBase } from '@lib/url';
 
 export interface Props {
   breadcrumbs: BreadcrumbItem[];
+  mobileLabel?: string;
   hasLatin?: boolean;
   showSidebarToggle?: boolean;
+  showBookmark?: boolean;
 }
 
-const { breadcrumbs, hasLatin = false, showSidebarToggle = true } = Astro.props;
+const {
+  breadcrumbs,
+  mobileLabel,
+  hasLatin = false,
+  showSidebarToggle = true,
+  showBookmark = false,
+} = Astro.props;
 ---
 
 <header class="org-topbar" data-pagefind-ignore>
@@ -26,43 +36,55 @@ const { breadcrumbs, hasLatin = false, showSidebarToggle = true } = Astro.props;
         id="sidebar-toggle-btn"
         title="Alternar barra lateral"
         ariaLabel="Alternar barra lateral"
+        ariaExpanded="false"
+        ariaControls="reader-sidebar"
         data-sidebar-toggle
       >
-        <Icon name="sidebar" size={16} />
+        <Icon name="menu" size={18} class="sidebar-icon--mobile" />
+        <Icon name="sidebar" size={16} class="sidebar-icon--desktop" />
       </Button>
     )}
-    <BreadcrumbTrail items={breadcrumbs} />
+    <BreadcrumbTrail items={breadcrumbs} mobileLabel={mobileLabel} />
   </div>
 
   <div class="org-topbar__right">
     <CommandTrigger />
 
-    {hasLatin && (
-      <Button
-        variant="outline"
-        size="sm"
-        id="latin-global-toggle"
-        title="Expandir ou recolher todo o Latim (L)"
-        ariaLabel="Expandir ou recolher todo o Latim"
-        data-latin-global-toggle
-      >
-        <Icon name="languages" size={14} />
-        <span class="latin-btn-label">Latim</span>
-      </Button>
+    {showBookmark && (
+      <BookmarkButton compact={true} showLabel={false} />
     )}
 
-    <a
-      href={withBase('/suma-teologica/glossario')}
-      class="org-topbar__glossary"
-      title="Glossário Técnico Tomista"
-    >
-      <Icon name="glossary" size={15} />
-      <span class="glossary-label">Glossário</span>
-    </a>
+    <div class="org-topbar__desktop-controls">
+      {hasLatin && (
+        <Button
+          variant="outline"
+          size="sm"
+          id="latin-global-toggle"
+          title="Expandir ou recolher todo o Latim (L)"
+          ariaLabel="Expandir ou recolher todo o Latim"
+          ariaPressed="false"
+          data-latin-global-toggle
+        >
+          <Icon name="languages" size={14} />
+          <span class="latin-btn-label" data-latin-label>Latim</span>
+        </Button>
+      )}
 
-    <div class="org-topbar__divider" />
-    <FontToggle />
-    <ThemeToggle />
+      <a
+        href={withBase('/suma-teologica/glossario')}
+        class="org-topbar__glossary"
+        title="Glossário Técnico Tomista"
+      >
+        <Icon name="glossary" size={15} />
+        <span class="glossary-label">Glossário</span>
+      </a>
+
+      <div class="org-topbar__divider" />
+      <FontToggle />
+      <ThemeToggle />
+    </div>
+
+    <ReaderSettingsMenu hasLatin={hasLatin} />
   </div>
 </header>
 
@@ -74,19 +96,26 @@ const { breadcrumbs, hasLatin = false, showSidebarToggle = true } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.75rem;
     height: var(--topbar-height);
     padding: 0 1rem;
-    background-color: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
+    background-color: color-mix(in srgb, var(--bg-canvas) 90%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-subtle);
   }
 
+  :global(body.sidebar-open) .org-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
   .org-topbar__left {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     min-width: 0;
     flex: 1;
   }
@@ -94,8 +123,14 @@ const { breadcrumbs, hasLatin = false, showSidebarToggle = true } = Astro.props;
   .org-topbar__right {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
     flex-shrink: 0;
+  }
+
+  .org-topbar__desktop-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
   }
 
   .org-topbar__divider {
@@ -109,7 +144,7 @@ const { breadcrumbs, hasLatin = false, showSidebarToggle = true } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    height: 28px;
+    height: 30px;
     padding: 0 0.55rem;
     border-radius: var(--radius-sm);
     font-size: 0.8125rem;
@@ -123,10 +158,39 @@ const { breadcrumbs, hasLatin = false, showSidebarToggle = true } = Astro.props;
     color: var(--text-primary);
   }
 
+  .sidebar-icon--mobile {
+    display: none;
+  }
+
+  @media (max-width: 1024px) {
+    .sidebar-icon--desktop {
+      display: none;
+    }
+
+    .sidebar-icon--mobile {
+      display: inline-block;
+    }
+  }
+
   @media (max-width: 960px) {
     .glossary-label,
     .latin-btn-label {
       display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .org-topbar {
+      padding: 0 0.5rem;
+      gap: 0.35rem;
+    }
+
+    .org-topbar__desktop-controls {
+      display: none;
+    }
+
+    .org-topbar__right {
+      gap: 0.1rem;
     }
   }
 </style>

@@ -22,30 +22,29 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
         id="cmd-input"
         type="text"
         class="org-cmd__input"
-        placeholder="Digite referência (ex: I q2 a3, II-II 23 1) ou pesquise em PT / Latim..."
+        placeholder="Referência (I q2 a3) ou texto em PT / Latim..."
         autocomplete="off"
         spellcheck="false"
+        enterkeyhint="go"
       />
-      <button type="button" class="org-cmd__close" data-cmd-close aria-label="Fechar">
-        <Kbd>Esc</Kbd>
+      <button type="button" class="org-cmd__close" data-cmd-close aria-label="Fechar busca">
+        <span class="cmd-close-kbd"><Kbd>Esc</Kbd></span>
+        <span class="cmd-close-icon"><Icon name="close" size={18} /></span>
       </button>
     </div>
 
-    <div class="org-cmd__filters" role="tablist" aria-label="Filtrar por parte">
-      <button type="button" class="cmd-filter is-active" data-part="">Todas</button>
-      <button type="button" class="cmd-filter" data-part="ST I">ST I</button>
-      <button type="button" class="cmd-filter" data-part="ST I-II">ST I-II</button>
-      <button type="button" class="cmd-filter" data-part="ST II-II">ST II-II</button>
-      <button type="button" class="cmd-filter" data-part="ST III">ST III</button>
-      <button type="button" class="cmd-filter" data-part="ST Suppl.">Suplemento</button>
-    </div>
-
-    <div id="cmd-results" class="org-cmd__results" role="listbox">
-      <div class="cmd-empty">
-        <p>Exemplos de salto rápido: <code>I q2 a3</code> · <code>I-II 90 1</code> · <code>II-II 23 1</code> · <code>suppl 1 1</code></p>
-        <p>Ou busque por qualquer termo em português ou latim (ex.: <em>cinco vias</em>, <em>habitus</em>, <em>caridade</em>).</p>
+    <div class="org-cmd__filters-wrap">
+      <div class="org-cmd__filters" role="tablist" aria-label="Filtrar por parte">
+        <button type="button" class="cmd-filter is-active" role="tab" aria-selected="true" data-part="">Todas</button>
+        <button type="button" class="cmd-filter" role="tab" aria-selected="false" data-part="ST I">ST I</button>
+        <button type="button" class="cmd-filter" role="tab" aria-selected="false" data-part="ST I-II">ST I-II</button>
+        <button type="button" class="cmd-filter" role="tab" aria-selected="false" data-part="ST II-II">ST II-II</button>
+        <button type="button" class="cmd-filter" role="tab" aria-selected="false" data-part="ST III">ST III</button>
+        <button type="button" class="cmd-filter" role="tab" aria-selected="false" data-part="ST Suppl.">Suplemento</button>
       </div>
     </div>
+
+    <div id="cmd-results" class="org-cmd__results" role="listbox"></div>
 
     <div class="org-cmd__footer">
       <span><Kbd>↑</Kbd> <Kbd>↓</Kbd> navegar</span>
@@ -56,6 +55,13 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
 </dialog>
 
 <script>
+  import {
+    escapeHtml,
+    getAllBookmarks,
+    getFavorites,
+    scheduleScrollRestore,
+  } from '@lib/reading-state';
+
   interface RefEntry {
     ref: string;
     norm: string;
@@ -85,6 +91,11 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
       if (p.startsWith('http')) return p;
       const clean = p.startsWith('/') ? p : `/${p}`;
       return `${baseUrl}${clean}`;
+    };
+
+    const sanitizeExcerpt = (raw: string) => {
+      const escaped = escapeHtml(raw || '');
+      return escaped.replace(/&lt;mark&gt;/gi, '<mark>').replace(/&lt;\/mark&gt;/gi, '</mark>');
     };
 
     const normalizeQuery = (q: string) =>
@@ -122,7 +133,6 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
       const norm = normalizeQuery(query);
       if (!norm) return [];
 
-      // Try compact pattern like "i 2 3" or "i q2 a3" or "1-2 90 1" or "ii-ii 23"
       const tokens = norm.split(' ').filter(Boolean);
       const compactQuery = norm
         .replace(/(?:\b(?:st|questao|artigo)\b|\bq(?=\d)|\ba(?=\d)|\bq\b|\ba\b)/g, ' ')
@@ -156,15 +166,79 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
       return scored.slice(0, 6).map((s) => s.entry);
     }
 
+    function renderEmptyState() {
+      let html = '';
+      const bookmarks = getAllBookmarks();
+      if (bookmarks.length > 0) {
+        html += `<div class="cmd-group-label">Onde você parou</div>`;
+        for (const bm of bookmarks) {
+          const detail = [bm.sectionLabel, typeof bm.scrollPct === 'number' ? `${bm.scrollPct}%` : '']
+            .filter(Boolean)
+            .join(' · ');
+          html += `
+            <a
+              href="${escapeHtml(bm.href)}"
+              class="cmd-item"
+              role="option"
+              data-cmd-restore="true"
+              data-restore-path="${escapeHtml(bm.path)}"
+              data-restore-section="${escapeHtml(bm.sectionId || '')}"
+              data-restore-pct="${bm.scrollPct ?? 0}"
+            >
+              <div class="cmd-item__top">
+                <span class="cmd-item__ref">${escapeHtml(bm.reference)}</span>
+                <span class="cmd-item__title">${escapeHtml(bm.title)}</span>
+              </div>
+              ${detail ? `<div class="cmd-item__excerpt">Retomar em: ${escapeHtml(detail)}</div>` : ''}
+            </a>
+          `;
+        }
+      }
+
+      const favs = getFavorites('suma-teologica').slice(0, 5);
+      if (favs.length > 0) {
+        html += `<div class="cmd-group-label">Favoritos salvos</div>`;
+        for (const fav of favs) {
+          html += `
+            <a href="${escapeHtml(fav.href)}" class="cmd-item" role="option">
+              <div class="cmd-item__top">
+                <span class="cmd-item__ref">${escapeHtml(fav.reference)}</span>
+                <span class="cmd-item__title">${escapeHtml(fav.title)}</span>
+              </div>
+            </a>
+          `;
+        }
+      }
+
+      html += `
+        <div class="cmd-empty">
+          <p>Exemplos de salto rápido: <code>I q2 a3</code> · <code>I-II 90 1</code> · <code>II-II 23 1</code> · <code>suppl 1 1</code></p>
+          <p>Ou busque por qualquer termo em português ou latim (ex.: <em>cinco vias</em>, <em>habitus</em>, <em>caridade</em>).</p>
+        </div>
+      `;
+
+      resultsEl!.innerHTML = html;
+      selectedIdx = 0;
+      updateSelection();
+      bindRestoreLinks();
+    }
+
+    function bindRestoreLinks() {
+      resultsEl!.querySelectorAll<HTMLAnchorElement>('[data-cmd-restore="true"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          scheduleScrollRestore({
+            path: link.dataset.restorePath || '',
+            sectionId: link.dataset.restoreSection || undefined,
+            scrollPct: Number(link.dataset.restorePct || '0'),
+          });
+        });
+      });
+    }
+
     function renderResults(refMatches: RefEntry[], pfResults: any[], query: string) {
       selectedIdx = 0;
       if (!query.trim()) {
-        resultsEl!.innerHTML = `
-          <div class="cmd-empty">
-            <p>Exemplos de salto rápido: <code>I q2 a3</code> · <code>I-II 90 1</code> · <code>II-II 23 1</code> · <code>suppl 1 1</code></p>
-            <p>Ou busque por qualquer termo em português ou latim (ex.: <em>cinco vias</em>, <em>habitus</em>, <em>caridade</em>).</p>
-          </div>
-        `;
+        renderEmptyState();
         return;
       }
 
@@ -174,12 +248,12 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
         html += `<div class="cmd-group-label">Salto direto por referência / título</div>`;
         for (const item of refMatches) {
           html += `
-            <a href="${withBasePath(item.href)}" class="cmd-item" role="option">
+            <a href="${escapeHtml(withBasePath(item.href))}" class="cmd-item" role="option">
               <div class="cmd-item__top">
-                <span class="cmd-item__ref">${item.ref}</span>
-                <span class="cmd-item__title">${item.title}</span>
+                <span class="cmd-item__ref">${escapeHtml(item.ref)}</span>
+                <span class="cmd-item__title">${escapeHtml(item.title)}</span>
               </div>
-              ${item.latinTitle ? `<div class="cmd-item__excerpt">${item.latinTitle}</div>` : ''}
+              ${item.latinTitle ? `<div class="cmd-item__excerpt">${escapeHtml(item.latinTitle)}</div>` : ''}
             </a>
           `;
         }
@@ -189,19 +263,19 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
         html += `<div class="cmd-group-label">Resultados no texto (PT &amp; Latim)</div>`;
         for (const r of pfResults) {
           html += `
-            <a href="${r.url}" class="cmd-item" role="option">
+            <a href="${escapeHtml(r.url || '#')}" class="cmd-item" role="option">
               <div class="cmd-item__top">
-                ${r.meta?.ref ? `<span class="cmd-item__ref">${r.meta.ref}</span>` : ''}
-                <span class="cmd-item__title">${r.meta?.title || 'Artigo'}</span>
+                ${r.meta?.ref ? `<span class="cmd-item__ref">${escapeHtml(r.meta.ref)}</span>` : ''}
+                <span class="cmd-item__title">${escapeHtml(r.meta?.title || 'Artigo')}</span>
               </div>
-              <div class="cmd-item__excerpt">${r.excerpt || ''}</div>
+              <div class="cmd-item__excerpt">${sanitizeExcerpt(r.excerpt || '')}</div>
             </a>
           `;
         }
       }
 
       if (!html) {
-        html = `<div class="cmd-empty"><p>Nenhum resultado encontrado para "<strong>${query}</strong>".</p></div>`;
+        html = `<div class="cmd-empty"><p>Nenhum resultado encontrado para "<strong>${escapeHtml(query)}</strong>".</p></div>`;
       }
 
       resultsEl!.innerHTML = html;
@@ -223,7 +297,7 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
       const refMatches = matchReferences(query, entries);
 
       if (!query) {
-        renderResults([], [], '');
+        renderEmptyState();
         return;
       }
 
@@ -244,8 +318,10 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
     }
 
     function openPalette() {
+      window.dispatchEvent(new CustomEvent('livros:close-sidebar'));
       if (!dialog!.open) {
         dialog!.showModal();
+        if (!input!.value.trim()) renderEmptyState();
         input!.focus();
         input!.select();
         ensureRefIndex();
@@ -269,8 +345,12 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
 
     dialog.querySelectorAll('.cmd-filter').forEach((btn) => {
       btn.addEventListener('click', () => {
-        dialog.querySelectorAll('.cmd-filter').forEach((b) => b.classList.remove('is-active'));
+        dialog.querySelectorAll('.cmd-filter').forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
         btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
         activePart = (btn as HTMLElement).dataset.part || '';
         runSearch();
         input.focus();
@@ -282,7 +362,7 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
       debounceTimer = window.setTimeout(runSearch, 110);
     });
 
-    input.addEventListener('keydown', (e) => {
+    input.addEventListener('keydown', async (e) => {
       const items = resultsEl.querySelectorAll('.cmd-item');
       if (e.key === 'ArrowDown') {
         e.preventDefault();
@@ -297,9 +377,22 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
           updateSelection();
         }
       } else if (e.key === 'Enter') {
-        const target = items[selectedIdx] as HTMLAnchorElement | undefined;
+        e.preventDefault();
+        if (debounceTimer) {
+          window.clearTimeout(debounceTimer);
+          debounceTimer = undefined;
+          await runSearch();
+        }
+        const refreshed = resultsEl.querySelectorAll('.cmd-item');
+        const target = refreshed[selectedIdx] as HTMLAnchorElement | undefined;
         if (target) {
-          e.preventDefault();
+          if (target.dataset.cmdRestore === 'true') {
+            scheduleScrollRestore({
+              path: target.dataset.restorePath || '',
+              sectionId: target.dataset.restoreSection || undefined,
+              scrollPct: Number(target.dataset.restorePct || '0'),
+            });
+          }
           window.location.href = target.href;
         }
       }
@@ -321,14 +414,15 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
     border: none;
     background: transparent;
     max-width: 640px;
-    width: calc(100% - 2rem);
-    margin: 10vh auto auto;
+    width: calc(100% - 1.5rem);
+    margin: 9vh auto auto;
     color: var(--text-primary);
   }
 
   .org-cmd::backdrop {
     background: rgba(5, 6, 8, 0.65);
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
   }
 
   .org-cmd__box {
@@ -345,7 +439,7 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.8rem 1rem;
+    padding: 0.75rem 0.9rem;
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -355,11 +449,12 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
 
   .org-cmd__input {
     flex: 1;
+    min-width: 0;
     border: none;
     background: transparent;
     color: var(--text-primary);
     font-family: var(--font-ui);
-    font-size: 0.9375rem;
+    font-size: 1rem; /* 16px evita auto-zoom no iOS Safari */
     outline: none;
   }
 
@@ -367,20 +462,62 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
     color: var(--text-muted);
   }
 
+  .org-cmd__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 34px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+  }
+
+  .org-cmd__close:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .cmd-close-icon {
+    display: none;
+  }
+
+  .org-cmd__filters-wrap {
+    position: relative;
+    border-bottom: 1px solid var(--border-subtle);
+    background-color: var(--bg-canvas);
+  }
+
+  .org-cmd__filters-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 28px;
+    pointer-events: none;
+    background: linear-gradient(to left, var(--bg-canvas), transparent);
+  }
+
   .org-cmd__filters {
     display: flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.5rem 0.85rem;
-    border-bottom: 1px solid var(--border-subtle);
-    background-color: var(--bg-canvas);
+    padding: 0.5rem 1.25rem 0.5rem 0.85rem;
     overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .org-cmd__filters::-webkit-scrollbar {
+    display: none;
   }
 
   .cmd-filter {
-    padding: 0.2rem 0.55rem;
+    flex-shrink: 0;
+    padding: 0.25rem 0.65rem;
+    min-height: 30px;
     border-radius: var(--radius-xs);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 500;
     color: var(--text-muted);
     white-space: nowrap;
@@ -398,13 +535,14 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
   }
 
   .org-cmd__results {
-    max-height: 52vh;
+    max-height: 54dvh;
     overflow-y: auto;
-    padding: 0.4rem;
+    padding: 0.45rem;
+    overscroll-behavior: contain;
   }
 
   :global(.cmd-group-label) {
-    padding: 0.45rem 0.65rem 0.25rem;
+    padding: 0.5rem 0.65rem 0.25rem;
     font-size: 0.7rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -416,7 +554,7 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
-    padding: 0.55rem 0.7rem;
+    padding: 0.6rem 0.7rem;
     border-radius: var(--radius-sm);
     text-decoration: none;
     color: var(--text-primary);
@@ -429,8 +567,9 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
 
   :global(.cmd-item__top) {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.5rem;
+    gap: 0.35rem 0.5rem;
   }
 
   :global(.cmd-item__ref) {
@@ -453,7 +592,7 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
   }
 
   :global(.cmd-empty) {
-    padding: 1.25rem 1rem;
+    padding: 1.15rem 0.85rem;
     font-size: 0.825rem;
     color: var(--text-muted);
     line-height: 1.6;
@@ -461,6 +600,10 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
 
   :global(.cmd-empty p) {
     margin: 0 0 0.45rem;
+  }
+
+  :global(.cmd-empty p:last-child) {
+    margin-bottom: 0;
   }
 
   :global(.cmd-empty code) {
@@ -481,5 +624,38 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
     background-color: var(--bg-canvas);
     font-size: 0.72rem;
     color: var(--text-muted);
+  }
+
+  @media (max-width: 768px) {
+    .org-cmd {
+      margin: 3dvh auto auto;
+      width: calc(100% - 1rem);
+    }
+
+    .cmd-close-kbd {
+      display: none;
+    }
+
+    .cmd-close-icon {
+      display: inline-flex;
+    }
+
+    .org-cmd__close {
+      min-width: 40px;
+      min-height: 40px;
+    }
+
+    .cmd-filter {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+    }
+
+    .org-cmd__results {
+      max-height: 62dvh;
+    }
+
+    .org-cmd__footer {
+      display: none;
+    }
   }
 </style>

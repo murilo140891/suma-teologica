@@ -2,6 +2,7 @@
 import Badge from '@atoms/Badge.astro';
 import Kbd from '@atoms/Kbd.astro';
 import BookCard from '@molecules/BookCard.astro';
+import ContinueReadingBanner from '@molecules/ContinueReadingBanner.astro';
 import LibraryLayout from '@templates/LibraryLayout.astro';
 import { getAllBookMetas } from '@lib/books/registry';
 
@@ -21,6 +22,8 @@ const books = getAllBookMetas();
     </p>
   </section>
 
+  <ContinueReadingBanner />
+
   <section class="lib-grid" aria-label="Obras disponíveis">
     {books.map((book) => (
       <BookCard book={book} />
@@ -30,7 +33,7 @@ const books = getAllBookMetas();
 
 <style>
   .lib-hero {
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
   }
 
   .lib-hero__title {
@@ -51,7 +54,13 @@ const books = getAllBookMetas();
 
   .lib-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
     gap: 1.25rem;
+  }
+
+  @media (max-width: 768px) {
+    .lib-hero__desc :global(.atom-kbd) {
+      display: none;
+    }
   }
 </style>
