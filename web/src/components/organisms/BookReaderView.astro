@@ -64,6 +64,9 @@ const rightRunning = questionTitle || reference;
   </button>
 
   <div class="book-spread" data-book-spread>
+    <div class="book-margin-hit book-margin-hit--prev" data-book-margin-prev aria-hidden="true"></div>
+    <div class="book-margin-hit book-margin-hit--next" data-book-margin-next aria-hidden="true"></div>
+
     <button
       type="button"
       class="book-ribbon"
@@ -76,8 +79,8 @@ const rightRunning = questionTitle || reference;
     <div class="book-spine-shadow" aria-hidden="true"></div>
 
     <div class="book-spread__running" aria-hidden="true">
-      <div class="book-running-left">{leftRunning}</div>
-      <div class="book-running-right">{rightRunning}</div>
+      <div class="book-running-left" data-running-left>{leftRunning}</div>
+      <div class="book-running-right" data-running-right>{rightRunning}</div>
     </div>
 
     <div class="book-spread__viewport" data-book-viewport>
@@ -128,20 +131,64 @@ const rightRunning = questionTitle || reference;
     latinHtml: string;
   }
 
+  interface ArticleContent {
+    ref: string;
+    title: string;
+    latinTitle: string;
+    sections: SectionData[];
+  }
+
+  interface SnapshotCtx {
+    trackEl: HTMLElement;
+    totalPages: number;
+    leftRunning: string;
+    rightRunning: string;
+    edition: string;
+    bookPageStart: number;
+    bookPageEnd: number;
+    bookTotalPages: number;
+  }
+
+  interface ParsedArticleDoc {
+    url: string;
+    pagePath: string;
+    title: string;
+    articleEl: HTMLElement;
+    tocEl: HTMLElement | null;
+    breadcrumbEl: HTMLElement | null;
+    content: ArticleContent;
+    hasLatin: boolean;
+    prevHref: string;
+    nextHref: string;
+    prevTitle: string;
+    nextTitle: string;
+    leftRunning: string;
+    rightRunning: string;
+    edition: string;
+    bookPageStart: number;
+    bookPageEnd: number;
+    bookTotalPages: number;
+  }
+
   const stage = document.querySelector<HTMLElement>('[data-book-stage]');
-  const articleEl = document.querySelector<HTMLElement>('[data-reading-article="true"]');
+  let articleEl = document.querySelector<HTMLElement>('[data-reading-article="true"]');
 
   if (stage && articleEl) {
     const spread = stage.querySelector<HTMLElement>('[data-book-spread]');
     const viewport = stage.querySelector<HTMLElement>('[data-book-viewport]');
     const track = stage.querySelector<HTMLElement>('[data-book-track]');
+    const runningLeftEl = stage.querySelector<HTMLElement>('[data-running-left]');
+    const runningRightEl = stage.querySelector<HTMLElement>('[data-running-right]');
     const folioLeftEl = stage.querySelector<HTMLElement>('[data-folio-left]');
     const folioRightEl = stage.querySelector<HTMLElement>('[data-folio-right]');
     const globalLeftEl = stage.querySelector<HTMLElement>('[data-global-left]');
     const globalRightEl = stage.querySelector<HTMLElement>('[data-global-right]');
     const prevBtn = stage.querySelector<HTMLButtonElement>('[data-book-prev]');
     const nextBtn = stage.querySelector<HTMLButtonElement>('[data-book-next]');
+    const marginPrevEl = stage.querySelector<HTMLElement>('[data-book-margin-prev]');
+    const marginNextEl = stage.querySelector<HTMLElement>('[data-book-margin-next]');
     const hudEl = stage.querySelector<HTMLElement>('[data-book-hud]');
+    const margOpenBtn = stage.querySelector<HTMLButtonElement>('[data-marginalia-open]');
 
     // Marginalia refs
     const margEl = stage.querySelector<HTMLElement>('[data-marginalia]');
@@ -149,16 +196,16 @@ const rightRunning = questionTitle || reference;
     const margTabsEl = stage.querySelector<HTMLElement>('[data-marginalia-tabs]');
     const margBodyEl = stage.querySelector<HTMLElement>('[data-marginalia-body]');
 
-    const prevHref = stage.dataset.prevHref || '';
-    const nextHref = stage.dataset.nextHref || '';
-    const prevTitle = stage.dataset.prevTitle || '';
-    const nextTitle = stage.dataset.nextTitle || '';
-    const leftRunning = stage.dataset.leftRunning || '';
-    const rightRunning = stage.dataset.rightRunning || '';
-    const edition = stage.dataset.edition || 'Edição Leonina (1888)';
-    const bookPageStart = Number(stage.dataset.bookPageStart || '0');
-    const bookPageEnd = Number(stage.dataset.bookPageEnd || '0');
-    const bookTotalPages = Number(stage.dataset.bookTotalPages || '0');
+    let prevHref = stage.dataset.prevHref || '';
+    let nextHref = stage.dataset.nextHref || '';
+    let prevTitle = stage.dataset.prevTitle || '';
+    let nextTitle = stage.dataset.nextTitle || '';
+    let leftRunning = stage.dataset.leftRunning || '';
+    let rightRunning = stage.dataset.rightRunning || '';
+    let edition = stage.dataset.edition || 'Edição Leonina (1888)';
+    let bookPageStart = Number(stage.dataset.bookPageStart || '0');
+    let bookPageEnd = Number(stage.dataset.bookPageEnd || '0');
+    let bookTotalPages = Number(stage.dataset.bookTotalPages || '0');
 
     const numFmt = new Intl.NumberFormat('pt-BR');
     const prefersReducedMotion = () =>
@@ -175,36 +222,80 @@ const rightRunning = questionTitle || reference;
     let pageStep = 0; // wPage + gutter
     let isDesktop = window.innerWidth >= 1024;
     let isFlipping = false;
+    let pendingRelayout = false;
     let hudIdleTimer: number | undefined;
 
-    function computeGlobalPage(localPageIdx: number): number | null {
-      if (!bookPageStart || !bookTotalPages) return null;
-      const end = Math.max(bookPageStart, bookPageEnd || bookPageStart);
-      if (totalPages <= 1 || end === bookPageStart) return bookPageStart;
-      const ratio = Math.max(0, Math.min(1, localPageIdx / (totalPages - 1)));
-      return Math.min(bookTotalPages, Math.round(bookPageStart + ratio * (end - bookPageStart)));
+    const MAX_CACHE = 12;
+    const articleCache = new Map<string, ParsedArticleDoc>();
+    const inflightFetches = new Map<string, Promise<ParsedArticleDoc | null>>();
+
+    function normalizePathname(p: string): string {
+      if (!p) return '/';
+      if (p.endsWith('/') || /\.[a-z0-9]+$/i.test(p)) return p;
+      return `${p}/`;
     }
 
-    function formatGlobalLeft(localPageIdx: number): string {
-      const p = computeGlobalPage(localPageIdx);
+    function normalizeArticleUrl(rawHref: string): string | null {
+      if (!rawHref) return null;
+      try {
+        const url = new URL(rawHref, window.location.href);
+        if (url.origin !== window.location.origin) return null;
+        url.pathname = normalizePathname(url.pathname);
+        url.hash = '';
+        return url.href;
+      } catch {
+        return null;
+      }
+    }
+
+    function currentCtx(): SnapshotCtx {
+      return {
+        trackEl: track!,
+        totalPages,
+        leftRunning,
+        rightRunning,
+        edition,
+        bookPageStart,
+        bookPageEnd,
+        bookTotalPages,
+      };
+    }
+
+    function computeGlobalPageFor(localPageIdx: number, ctx: SnapshotCtx): number | null {
+      if (!ctx.bookPageStart || !ctx.bookTotalPages) return null;
+      const end = Math.max(ctx.bookPageStart, ctx.bookPageEnd || ctx.bookPageStart);
+      if (ctx.totalPages <= 1 || end === ctx.bookPageStart) return ctx.bookPageStart;
+      const ratio = Math.max(0, Math.min(1, localPageIdx / (ctx.totalPages - 1)));
+      return Math.min(
+        ctx.bookTotalPages,
+        Math.round(ctx.bookPageStart + ratio * (end - ctx.bookPageStart))
+      );
+    }
+
+    function formatGlobalLeftFor(localPageIdx: number, ctx: SnapshotCtx): string {
+      const p = computeGlobalPageFor(localPageIdx, ctx);
       if (p === null) return '';
       return `· p. ${numFmt.format(p)}`;
     }
 
-    function formatGlobalRight(localPageIdx: number): string {
-      if (localPageIdx >= totalPages) return '';
-      const p = computeGlobalPage(localPageIdx);
+    function formatGlobalRightFor(localPageIdx: number, ctx: SnapshotCtx): string {
+      if (localPageIdx >= ctx.totalPages) return '';
+      const p = computeGlobalPageFor(localPageIdx, ctx);
       if (p === null) return '';
-      return `· p. ${numFmt.format(p)} de ${numFmt.format(bookTotalPages)}`;
+      return `· p. ${numFmt.format(p)} de ${numFmt.format(ctx.bookTotalPages)}`;
     }
 
-    function formatGlobalRange(): string {
-      if (!bookPageStart || !bookTotalPages) return '';
-      const end = Math.max(bookPageStart, bookPageEnd || bookPageStart);
-      if (end === bookPageStart) {
-        return `p. ${numFmt.format(bookPageStart)} de ${numFmt.format(bookTotalPages)}`;
+    function formatGlobalRangeFor(
+      pStart: number,
+      pEnd: number,
+      pTotal: number
+    ): string {
+      if (!pStart || !pTotal) return '';
+      const end = Math.max(pStart, pEnd || pStart);
+      if (end === pStart) {
+        return `p. ${numFmt.format(pStart)} de ${numFmt.format(pTotal)}`;
       }
-      return `pp. ${numFmt.format(bookPageStart)}–${numFmt.format(end)} de ${numFmt.format(bookTotalPages)}`;
+      return `pp. ${numFmt.format(pStart)}–${numFmt.format(end)} de ${numFmt.format(pTotal)}`;
     }
 
     function isNumberedParagraph(el: HTMLElement): boolean {
@@ -218,11 +309,11 @@ const rightRunning = questionTitle || reference;
       return /^\d+\.\s/.test(raw);
     }
 
-    function extractArticle(): { ref: string; title: string; latinTitle: string; sections: SectionData[] } {
-      const ref = articleEl!.dataset.pageRef || '';
-      const title = articleEl!.dataset.pageTitle || '';
-      const latinTitle = articleEl!.querySelector('.org-article__latin-title')?.textContent?.trim() || '';
-      const secEls = Array.from(articleEl!.querySelectorAll<HTMLElement>('.org-article__section'));
+    function extractArticleFromRoot(artEl: HTMLElement): ArticleContent {
+      const ref = artEl.dataset.pageRef || '';
+      const title = artEl.dataset.pageTitle || '';
+      const latinTitle = artEl.querySelector('.org-article__latin-title')?.textContent?.trim() || '';
+      const secEls = Array.from(artEl.querySelectorAll<HTMLElement>('.org-article__section'));
 
       const sections: SectionData[] = secEls.map((sec, idx) => {
         const headingEl = sec.querySelector<HTMLElement>('h2[id]');
@@ -239,15 +330,22 @@ const rightRunning = questionTitle || reference;
       return { ref, title, latinTitle, sections };
     }
 
-    function hydrateBook() {
-      if (hydrated || !track) return;
-      hydrated = true;
+    function populateTrack(
+      targetTrack: HTMLElement,
+      data: ArticleContent,
+      navMeta: {
+        prevHref: string;
+        nextHref: string;
+        prevTitle: string;
+        nextTitle: string;
+        edition: string;
+        bookPageStart: number;
+        bookPageEnd: number;
+        bookTotalPages: number;
+      }
+    ) {
+      targetTrack.innerHTML = '';
 
-      const data = extractArticle();
-      sectionsData = data.sections;
-      track.innerHTML = '';
-
-      // Article title block
       const head = document.createElement('header');
       head.className = 'bk-art-head';
       head.innerHTML = `
@@ -256,12 +354,12 @@ const rightRunning = questionTitle || reference;
         ${data.latinTitle ? `<p class="bk-art-latin" lang="la">${escapeHtml(data.latinTitle)}</p>` : ''}
         <div class="bk-ornament" aria-hidden="true">✦</div>
       `;
-      track.appendChild(head);
+      targetTrack.appendChild(head);
 
       const hasRespondeo = data.sections.some((s) => s.id === 'respondeo');
 
       data.sections.forEach((sec, idx) => {
-        if (data.sections.length > 1 || sec.latinHtml) {
+        if (data.sections.length > 1) {
           const secHead = document.createElement('div');
           secHead.className = 'bk-sec-head';
           secHead.dataset.bkSectionId = sec.id;
@@ -269,28 +367,12 @@ const rightRunning = questionTitle || reference;
 
           const left = document.createElement('div');
           left.className = 'bk-sec-head__titles';
-          if (data.sections.length > 1) {
-            left.innerHTML = `
-              <span class="bk-rubric">${escapeHtml(sec.title)}</span>
-              ${sec.latinLabel ? `<span class="bk-rubric-la">${escapeHtml(sec.latinLabel)}</span>` : ''}
-            `;
-          }
+          left.innerHTML = `
+            <span class="bk-rubric">${escapeHtml(sec.title)}</span>
+            ${sec.latinLabel ? `<span class="bk-rubric-la">${escapeHtml(sec.latinLabel)}</span>` : ''}
+          `;
           secHead.appendChild(left);
-
-          if (sec.latinHtml) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'bk-latin-pill';
-            btn.textContent = 'ver latim';
-            btn.setAttribute('aria-label', `Consultar original em Latim de ${sec.title || 'texto'}`);
-            btn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              openMarginalia(idx);
-            });
-            secHead.appendChild(btn);
-          }
-
-          track.appendChild(secHead);
+          targetTrack.appendChild(secHead);
         }
 
         const secWrap = document.createElement('div');
@@ -319,30 +401,54 @@ const rightRunning = questionTitle || reference;
           secWrap.appendChild(clone);
         }
 
-        track.appendChild(secWrap);
+        targetTrack.appendChild(secWrap);
       });
 
-      // Mobile discreet global pagination + prev/next footer inside paper sheet
-      const globalRange = formatGlobalRange();
+      const globalRange = formatGlobalRangeFor(
+        navMeta.bookPageStart,
+        navMeta.bookPageEnd,
+        navMeta.bookTotalPages
+      );
       if (globalRange) {
         const mobFolio = document.createElement('div');
         mobFolio.className = 'bk-mobile-folio';
-        mobFolio.textContent = `${edition} · ${globalRange}`;
-        track.appendChild(mobFolio);
+        mobFolio.textContent = `${navMeta.edition} · ${globalRange}`;
+        targetTrack.appendChild(mobFolio);
       }
 
-      if (prevHref || nextHref) {
+      if (navMeta.prevHref || navMeta.nextHref) {
         const mobNav = document.createElement('nav');
         mobNav.className = 'bk-mobile-nav';
         mobNav.setAttribute('aria-label', 'Navegação entre artigos');
         mobNav.innerHTML = `
-          ${prevHref ? `<a href="${escapeHtml(prevHref)}" class="bk-mobile-nav__link">← ${escapeHtml(prevTitle || 'Anterior')}</a>` : '<span></span>'}
-          ${nextHref ? `<a href="${escapeHtml(nextHref)}" class="bk-mobile-nav__link bk-mobile-nav__link--next">${escapeHtml(nextTitle || 'Próximo')} →</a>` : '<span></span>'}
+          ${navMeta.prevHref ? `<a href="${escapeHtml(navMeta.prevHref)}" class="bk-mobile-nav__link">← ${escapeHtml(navMeta.prevTitle || 'Anterior')}</a>` : '<span></span>'}
+          ${navMeta.nextHref ? `<a href="${escapeHtml(navMeta.nextHref)}" class="bk-mobile-nav__link bk-mobile-nav__link--next">${escapeHtml(navMeta.nextTitle || 'Próximo')} →</a>` : '<span></span>'}
         `;
-        track.appendChild(mobNav);
+        targetTrack.appendChild(mobNav);
       }
+    }
+
+    function hydrateBook() {
+      if (hydrated || !track || !articleEl) return;
+      hydrated = true;
+
+      const data = extractArticleFromRoot(articleEl);
+      sectionsData = data.sections;
+      populateTrack(track, data, {
+        prevHref,
+        nextHref,
+        prevTitle,
+        nextTitle,
+        edition,
+        bookPageStart,
+        bookPageEnd,
+        bookTotalPages,
+      });
 
       buildMarginaliaTabs();
+      if (margOpenBtn) {
+        margOpenBtn.hidden = !sectionsData.some((s) => Boolean(s.latinHtml));
+      }
     }
 
     function buildMarginaliaTabs() {
@@ -353,6 +459,8 @@ const rightRunning = questionTitle || reference;
 
       if (withLatin.length === 0) {
         margTabsEl.hidden = true;
+        margTabsEl.innerHTML = '';
+        margBodyEl.innerHTML = '';
         return;
       }
 
@@ -421,9 +529,9 @@ const rightRunning = questionTitle || reference;
     }
 
     function detectVisibleBookSectionIndex(): number {
-      if (!viewport) return 0;
+      if (!viewport || !track) return 0;
       const vpRect = viewport.getBoundingClientRect();
-      const heads = Array.from(track!.querySelectorAll<HTMLElement>('.bk-sec-head[data-bk-section-id]'));
+      const heads = Array.from(track.querySelectorAll<HTMLElement>('.bk-sec-head[data-bk-section-id]'));
       if (heads.length === 0) return 0;
 
       if (!isDesktop) {
@@ -445,6 +553,23 @@ const rightRunning = questionTitle || reference;
       return idx >= 0 ? idx : 0;
     }
 
+    function measureTrackPages(targetTrack: HTMLElement): number {
+      const trackLeft = targetTrack.getBoundingClientRect().left;
+      let maxRight = 0;
+      const measureEls = targetTrack.querySelectorAll<HTMLElement>(
+        'p, h1, h2, h3, h4, .bk-sec-head, .bk-art-head, li, blockquote, table, pre'
+      );
+      measureEls.forEach((el) => {
+        const rects = el.getClientRects();
+        for (let i = 0; i < rects.length; i++) {
+          if (rects[i].width <= 0 || rects[i].height <= 0) continue;
+          const right = rects[i].right - trackLeft;
+          if (right > maxRight) maxRight = right;
+        }
+      });
+      return Math.max(1, Math.ceil((maxRight - 2) / pageStep));
+    }
+
     function layoutSpread(preserveProgress = true) {
       if (!viewport || !track) return;
       isDesktop = window.innerWidth >= 1024;
@@ -457,6 +582,8 @@ const rightRunning = questionTitle || reference;
         track.style.transform = '';
         if (prevBtn) prevBtn.disabled = !prevHref;
         if (nextBtn) nextBtn.disabled = !nextHref;
+        marginPrevEl?.classList.toggle('is-disabled', !prevHref);
+        marginNextEl?.classList.toggle('is-disabled', !nextHref);
         return;
       }
 
@@ -483,20 +610,7 @@ const rightRunning = questionTitle || reference;
       track.style.columnWidth = `${wPage}px`;
       track.style.columnGap = `${gutter}px`;
 
-      const trackLeft = track.getBoundingClientRect().left;
-      let maxRight = 0;
-      const measureEls = track.querySelectorAll<HTMLElement>(
-        'p, h1, .bk-sec-head, .bk-art-head, li, blockquote'
-      );
-      measureEls.forEach((el) => {
-        const rects = el.getClientRects();
-        for (let i = 0; i < rects.length; i++) {
-          const right = rects[i].right - trackLeft;
-          if (right > maxRight) maxRight = right;
-        }
-      });
-
-      totalPages = Math.max(1, Math.ceil((maxRight - 2) / pageStep));
+      totalPages = measureTrackPages(track);
       totalSpreads = Math.max(1, Math.ceil(totalPages / 2));
 
       if (preserveProgress) {
@@ -526,13 +640,14 @@ const rightRunning = questionTitle || reference;
         totalSpreads > 1 ? Math.round((currentLeaf / (totalSpreads - 1)) * 100) : 100
       );
 
+      const ctx = currentCtx();
       const leftPageIdx = currentLeaf * 2;
       const rightPageIdx = leftPageIdx + 1;
       if (folioLeftEl) {
         folioLeftEl.textContent = `f. ${leftPageIdx + 1} / ${totalPages}`;
       }
       if (globalLeftEl) {
-        globalLeftEl.textContent = formatGlobalLeft(leftPageIdx);
+        globalLeftEl.textContent = formatGlobalLeftFor(leftPageIdx, ctx);
       }
       if (folioRightEl) {
         folioRightEl.textContent =
@@ -540,11 +655,14 @@ const rightRunning = questionTitle || reference;
       }
       if (globalRightEl) {
         globalRightEl.textContent =
-          rightPageIdx < totalPages ? formatGlobalRight(rightPageIdx) : '';
+          rightPageIdx < totalPages ? formatGlobalRightFor(rightPageIdx, ctx) : '';
       }
 
+      const prevDisabled = currentLeaf === 0 && !prevHref;
+      const nextDisabled = currentLeaf >= totalSpreads - 1 && !nextHref;
+
       if (prevBtn) {
-        prevBtn.disabled = currentLeaf === 0 && !prevHref;
+        prevBtn.disabled = prevDisabled;
         prevBtn.title =
           currentLeaf > 0
             ? 'Folha anterior (←)'
@@ -553,7 +671,7 @@ const rightRunning = questionTitle || reference;
               : 'Início da obra';
       }
       if (nextBtn) {
-        nextBtn.disabled = currentLeaf >= totalSpreads - 1 && !nextHref;
+        nextBtn.disabled = nextDisabled;
         nextBtn.title =
           currentLeaf < totalSpreads - 1
             ? 'Próxima folha (→)'
@@ -561,31 +679,39 @@ const rightRunning = questionTitle || reference;
               ? `Próximo artigo: ${nextTitle} (→)`
               : 'Fim da obra';
       }
+      marginPrevEl?.classList.toggle('is-disabled', prevDisabled);
+      marginNextEl?.classList.toggle('is-disabled', nextDisabled);
     }
 
-    function createSinglePageSnapshot(pageIdx: number, side: 'left' | 'right'): HTMLElement {
+    function createSinglePageSnapshot(
+      pageIdx: number,
+      side: 'left' | 'right',
+      ctx: SnapshotCtx
+    ): HTMLElement {
       const panel = document.createElement('div');
       panel.className = `book-snap book-snap--${side}`;
 
       const running = document.createElement('div');
       running.className = 'book-snap__running';
-      running.textContent = side === 'left' ? leftRunning : rightRunning;
+      running.textContent = side === 'left' ? ctx.leftRunning : ctx.rightRunning;
       panel.appendChild(running);
 
       const vp = document.createElement('div');
       vp.className = 'book-snap__viewport';
       vp.style.height = `${vpH}px`;
 
-      if (pageIdx >= 0 && pageIdx < totalPages && track) {
-        const clone = track.cloneNode(true) as HTMLElement;
+      if (pageIdx >= 0 && pageIdx < ctx.totalPages) {
+        const clone = ctx.trackEl.cloneNode(true) as HTMLElement;
         clone.classList.add('book-snap__track');
         clone.style.transition = 'none';
+        clone.style.position = '';
+        clone.style.visibility = '';
+        clone.style.pointerEvents = '';
         clone.style.width = `${2 * wPage + gutter}px`;
         clone.style.height = `${vpH}px`;
         clone.style.columnWidth = `${wPage}px`;
         clone.style.columnGap = `${gutter}px`;
         clone.style.transform = `translateX(-${pageIdx * pageStep}px)`;
-        // Avoid duplicate IDs inside temporary snapshot
         clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
         vp.appendChild(clone);
       }
@@ -594,23 +720,131 @@ const rightRunning = questionTitle || reference;
       const footer = document.createElement('div');
       footer.className = 'book-snap__footer';
       if (side === 'left') {
-        const g = pageIdx >= 0 && pageIdx < totalPages ? formatGlobalLeft(pageIdx) : '';
+        const g = pageIdx >= 0 && pageIdx < ctx.totalPages ? formatGlobalLeftFor(pageIdx, ctx) : '';
         footer.innerHTML =
-          pageIdx >= 0 && pageIdx < totalPages
-            ? `<span>f. ${pageIdx + 1} / ${totalPages}</span><span class="book-global-page">${escapeHtml(g)}</span>`
+          pageIdx >= 0 && pageIdx < ctx.totalPages
+            ? `<span>f. ${pageIdx + 1} / ${ctx.totalPages}</span><span class="book-global-page">${escapeHtml(g)}</span>`
             : '';
       } else {
-        const g = pageIdx >= 0 && pageIdx < totalPages ? formatGlobalRight(pageIdx) : '';
+        const g = pageIdx >= 0 && pageIdx < ctx.totalPages ? formatGlobalRightFor(pageIdx, ctx) : '';
         footer.innerHTML = `
-          <span class="book-folio-edition">${escapeHtml(edition)}</span>
+          <span class="book-folio-edition">${escapeHtml(ctx.edition)}</span>
           <span class="book-folio-right-nums">
-            <span>${pageIdx >= 0 && pageIdx < totalPages ? `f. ${pageIdx + 1} / ${totalPages}` : ''}</span>
+            <span>${pageIdx >= 0 && pageIdx < ctx.totalPages ? `f. ${pageIdx + 1} / ${ctx.totalPages}` : ''}</span>
             <span class="book-global-page">${escapeHtml(g)}</span>
           </span>
         `;
       }
       panel.appendChild(footer);
       return panel;
+    }
+
+    function runFlipAnimation(
+      direction: 'next' | 'prev',
+      panels: {
+        underLeft: HTMLElement;
+        underRight: HTMLElement;
+        front: HTMLElement;
+        back: HTMLElement;
+      },
+      onComplete: () => void
+    ) {
+      if (!spread || !viewport) {
+        onComplete();
+        return;
+      }
+
+      let layer: HTMLDivElement | null = null;
+      let finished = false;
+
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        try {
+          onComplete();
+        } finally {
+          layer?.remove();
+          isFlipping = false;
+          if (pendingRelayout) {
+            pendingRelayout = false;
+            requestAnimationFrame(() => layoutSpread(true));
+          }
+        }
+      };
+
+      try {
+        const spreadRect = spread.getBoundingClientRect();
+        const vpRect = viewport.getBoundingClientRect();
+        const padTop = vpRect.top - spreadRect.top;
+        const padBottom = spreadRect.bottom - vpRect.bottom;
+        const padLeft = vpRect.left - spreadRect.left;
+        const padRight = spreadRect.right - vpRect.right;
+
+        const runningEl = spread.querySelector<HTMLElement>('.book-spread__running');
+        const footerEl = spread.querySelector<HTMLElement>('.book-spread__footer');
+        const runH = runningEl
+          ? runningEl.offsetHeight + parseFloat(getComputedStyle(runningEl).marginBottom)
+          : 0;
+        const footH = footerEl
+          ? footerEl.offsetHeight + parseFloat(getComputedStyle(footerEl).marginTop)
+          : 0;
+
+        layer = document.createElement('div');
+        layer.className = `book-flip-layer book-flip-layer--${direction}`;
+        layer.style.setProperty('--flip-pad-top', `${Math.max(0, padTop - runH)}px`);
+        layer.style.setProperty('--flip-pad-bottom', `${Math.max(0, padBottom - footH)}px`);
+        layer.style.setProperty('--flip-pad-left', `${Math.max(0, padLeft)}px`);
+        layer.style.setProperty('--flip-pad-right', `${Math.max(0, padRight)}px`);
+        layer.style.setProperty('--flip-gutter-half', `${gutter / 2}px`);
+        layer.style.setProperty(
+          '--flip-run-mb',
+          runningEl ? getComputedStyle(runningEl).marginBottom : '1rem'
+        );
+        layer.style.setProperty(
+          '--flip-foot-mt',
+          footerEl ? getComputedStyle(footerEl).marginTop : '0.9rem'
+        );
+
+        const underLeftWrap = document.createElement('div');
+        underLeftWrap.className = 'book-flip-under book-flip-under--left';
+        underLeftWrap.appendChild(panels.underLeft);
+
+        const underRightWrap = document.createElement('div');
+        underRightWrap.className = 'book-flip-under book-flip-under--right';
+        underRightWrap.appendChild(panels.underRight);
+
+        const castShadow = document.createElement('div');
+        castShadow.className = `book-flip-shadow book-flip-shadow--${direction}`;
+
+        const leaf = document.createElement('div');
+        leaf.className = `book-flip-leaf book-flip-leaf--${direction}`;
+
+        const frontFace = document.createElement('div');
+        frontFace.className = 'book-flip-face book-flip-face--front';
+        frontFace.appendChild(panels.front);
+
+        const backFace = document.createElement('div');
+        backFace.className = 'book-flip-face book-flip-face--back';
+        backFace.appendChild(panels.back);
+
+        leaf.appendChild(frontFace);
+        leaf.appendChild(backFace);
+
+        layer.appendChild(underLeftWrap);
+        layer.appendChild(underRightWrap);
+        layer.appendChild(castShadow);
+        layer.appendChild(leaf);
+        spread.appendChild(layer);
+
+        const fallback = window.setTimeout(finish, 620);
+        leaf.addEventListener('animationend', (e) => {
+          if (e.target !== leaf) return;
+          window.clearTimeout(fallback);
+          finish();
+        });
+      } catch {
+        finish();
+      }
     }
 
     function flipToLeaf(targetLeaf: number, direction: 'next' | 'prev') {
@@ -624,91 +858,345 @@ const rightRunning = questionTitle || reference;
       isFlipping = true;
       const fromLeaf = currentLeaf;
       const toLeaf = targetLeaf;
+      const ctx = currentCtx();
 
-      const spreadRect = spread.getBoundingClientRect();
-      const vpRect = viewport.getBoundingClientRect();
-      const padTop = vpRect.top - spreadRect.top;
-      const padBottom = spreadRect.bottom - vpRect.bottom;
-      const padLeft = vpRect.left - spreadRect.left;
-      const padRight = spreadRect.right - vpRect.right;
-
-      const runningEl = spread.querySelector<HTMLElement>('.book-spread__running');
-      const footerEl = spread.querySelector<HTMLElement>('.book-spread__footer');
-      const runH = runningEl ? runningEl.offsetHeight + parseFloat(getComputedStyle(runningEl).marginBottom) : 0;
-      const footH = footerEl ? footerEl.offsetHeight + parseFloat(getComputedStyle(footerEl).marginTop) : 0;
-
-      const layer = document.createElement('div');
-      layer.className = `book-flip-layer book-flip-layer--${direction}`;
-      layer.style.setProperty('--flip-pad-top', `${Math.max(0, padTop - runH)}px`);
-      layer.style.setProperty('--flip-pad-bottom', `${Math.max(0, padBottom - footH)}px`);
-      layer.style.setProperty('--flip-pad-left', `${Math.max(0, padLeft)}px`);
-      layer.style.setProperty('--flip-pad-right', `${Math.max(0, padRight)}px`);
-      layer.style.setProperty('--flip-gutter-half', `${gutter / 2}px`);
-      layer.style.setProperty('--flip-run-mb', runningEl ? getComputedStyle(runningEl).marginBottom : '1rem');
-      layer.style.setProperty('--flip-foot-mt', footerEl ? getComputedStyle(footerEl).marginTop : '0.9rem');
-
-      // Base underneath pages
       const underLeftIdx = direction === 'next' ? fromLeaf * 2 : toLeaf * 2;
       const underRightIdx = direction === 'next' ? toLeaf * 2 + 1 : fromLeaf * 2 + 1;
 
-      const underLeft = document.createElement('div');
-      underLeft.className = 'book-flip-under book-flip-under--left';
-      underLeft.appendChild(createSinglePageSnapshot(underLeftIdx, 'left'));
+      runFlipAnimation(
+        direction,
+        {
+          underLeft: createSinglePageSnapshot(underLeftIdx, 'left', ctx),
+          underRight: createSinglePageSnapshot(underRightIdx, 'right', ctx),
+          front:
+            direction === 'next'
+              ? createSinglePageSnapshot(fromLeaf * 2 + 1, 'right', ctx)
+              : createSinglePageSnapshot(fromLeaf * 2, 'left', ctx),
+          back:
+            direction === 'next'
+              ? createSinglePageSnapshot(toLeaf * 2, 'left', ctx)
+              : createSinglePageSnapshot(toLeaf * 2 + 1, 'right', ctx),
+        },
+        () => {
+          currentLeaf = toLeaf;
+          applyLeaf();
+        }
+      );
+    }
 
-      const underRight = document.createElement('div');
-      underRight.className = 'book-flip-under book-flip-under--right';
-      underRight.appendChild(createSinglePageSnapshot(underRightIdx, 'right'));
+    function cacheArticleDoc(doc: ParsedArticleDoc) {
+      if (articleCache.has(doc.url)) {
+        articleCache.delete(doc.url);
+      } else if (articleCache.size >= MAX_CACHE) {
+        const oldestKey = articleCache.keys().next().value;
+        if (oldestKey) articleCache.delete(oldestKey);
+      }
+      articleCache.set(doc.url, doc);
+    }
 
-      // Cast shadow across stationary opposite page
-      const castShadow = document.createElement('div');
-      castShadow.className = `book-flip-shadow book-flip-shadow--${direction}`;
+    async function fetchArticleDoc(rawHref: string): Promise<ParsedArticleDoc | null> {
+      const url = normalizeArticleUrl(rawHref);
+      if (!url) return null;
 
-      // Turning leaf anchored at spine center
-      const leaf = document.createElement('div');
-      leaf.className = `book-flip-leaf book-flip-leaf--${direction}`;
-
-      const front = document.createElement('div');
-      front.className = 'book-flip-face book-flip-face--front';
-      const back = document.createElement('div');
-      back.className = 'book-flip-face book-flip-face--back';
-
-      if (direction === 'next') {
-        front.appendChild(createSinglePageSnapshot(fromLeaf * 2 + 1, 'right'));
-        back.appendChild(createSinglePageSnapshot(toLeaf * 2, 'left'));
-      } else {
-        front.appendChild(createSinglePageSnapshot(fromLeaf * 2, 'left'));
-        back.appendChild(createSinglePageSnapshot(toLeaf * 2 + 1, 'right'));
+      const cached = articleCache.get(url);
+      if (cached) {
+        cacheArticleDoc(cached);
+        return cached;
       }
 
-      leaf.appendChild(front);
-      leaf.appendChild(back);
+      const existing = inflightFetches.get(url);
+      if (existing) return existing;
 
-      layer.appendChild(underLeft);
-      layer.appendChild(underRight);
-      layer.appendChild(castShadow);
-      layer.appendChild(leaf);
-      spread.appendChild(layer);
+      const promise = (async (): Promise<ParsedArticleDoc | null> => {
+        try {
+          const res = await fetch(url, { credentials: 'same-origin' });
+          if (!res.ok) return null;
+          const html = await res.text();
+          const parsed = new DOMParser().parseFromString(html, 'text/html');
+          const fetchedArticle = parsed.querySelector<HTMLElement>('[data-reading-article="true"]');
+          const fetchedStage = parsed.querySelector<HTMLElement>('[data-book-stage]');
+          if (!fetchedArticle || !fetchedStage) return null;
 
-      let finished = false;
-      const finish = () => {
-        if (finished) return;
-        finished = true;
-        currentLeaf = toLeaf;
-        applyLeaf();
-        layer.remove();
-        isFlipping = false;
+          const content = extractArticleFromRoot(fetchedArticle);
+          const doc: ParsedArticleDoc = {
+            url,
+            pagePath: fetchedArticle.dataset.pagePath || new URL(url).pathname,
+            title: parsed.title || document.title,
+            articleEl: fetchedArticle,
+            tocEl: parsed.querySelector<HTMLElement>('.org-toc'),
+            breadcrumbEl: parsed.querySelector<HTMLElement>('.mol-breadcrumb'),
+            content,
+            hasLatin: content.sections.some((s) => Boolean(s.latinHtml)),
+            prevHref: fetchedStage.dataset.prevHref || '',
+            nextHref: fetchedStage.dataset.nextHref || '',
+            prevTitle: fetchedStage.dataset.prevTitle || '',
+            nextTitle: fetchedStage.dataset.nextTitle || '',
+            leftRunning: fetchedStage.dataset.leftRunning || '',
+            rightRunning: fetchedStage.dataset.rightRunning || '',
+            edition: fetchedStage.dataset.edition || 'Edição Leonina (1888)',
+            bookPageStart: Number(fetchedStage.dataset.bookPageStart || '0'),
+            bookPageEnd: Number(fetchedStage.dataset.bookPageEnd || '0'),
+            bookTotalPages: Number(fetchedStage.dataset.bookTotalPages || '0'),
+          };
+          cacheArticleDoc(doc);
+          return doc;
+        } catch {
+          return null;
+        } finally {
+          inflightFetches.delete(url);
+        }
+      })();
+
+      inflightFetches.set(url, promise);
+      return promise;
+    }
+
+    function prefetchAdjacent() {
+      const run = () => {
+        if (nextHref) void fetchArticleDoc(nextHref);
+        if (prevHref) void fetchArticleDoc(prevHref);
       };
+      const ric = (window as unknown as { requestIdleCallback?: (cb: () => void) => number })
+        .requestIdleCallback;
+      if (ric) {
+        ric(run);
+      } else {
+        window.setTimeout(run, 250);
+      }
+    }
 
-      // Safety fallback timeout matches animation (540ms)
-      const fallback = window.setTimeout(finish, 600);
-      leaf.addEventListener(
-        'animationend',
-        () => {
-          window.clearTimeout(fallback);
-          finish();
-        },
-        { once: true }
+    function measureDetachedTrack(nextTrack: HTMLElement): {
+      totalPages: number;
+      totalSpreads: number;
+    } {
+      if (!viewport) return { totalPages: 1, totalSpreads: 1 };
+      const vpW = Math.floor(viewport.clientWidth);
+      const localH = Math.floor(viewport.clientHeight);
+      if (vpW < 200 || localH < 120 || pageStep <= 0) {
+        return { totalPages: 1, totalSpreads: 1 };
+      }
+
+      nextTrack.style.position = 'absolute';
+      nextTrack.style.top = '0';
+      nextTrack.style.left = '0';
+      nextTrack.style.visibility = 'hidden';
+      nextTrack.style.pointerEvents = 'none';
+      nextTrack.style.transition = 'none';
+      nextTrack.style.transform = 'translateX(0px)';
+      nextTrack.style.width = `${vpW}px`;
+      nextTrack.style.height = `${localH}px`;
+      nextTrack.style.columnWidth = `${wPage}px`;
+      nextTrack.style.columnGap = `${gutter}px`;
+
+      viewport.appendChild(nextTrack);
+      const pagesCount = measureTrackPages(nextTrack);
+      nextTrack.remove();
+
+      return {
+        totalPages: pagesCount,
+        totalSpreads: Math.max(1, Math.ceil(pagesCount / 2)),
+      };
+    }
+
+    function createTrackShell(): HTMLDivElement {
+      const el = document.createElement('div');
+      el.className = 'book-spread__track';
+      if (track) {
+        for (const attr of Array.from(track.attributes)) {
+          if (attr.name.startsWith('data-astro-')) {
+            el.setAttribute(attr.name, attr.value);
+          }
+        }
+      }
+      return el;
+    }
+
+    function updateSidebarActive(targetUrl: string) {
+      const sidebar = document.querySelector<HTMLElement>('.org-sidebar');
+      if (!sidebar) return;
+      let targetPathname = '';
+      try {
+        targetPathname = normalizePathname(new URL(targetUrl, window.location.href).pathname);
+      } catch {
+        return;
+      }
+
+      sidebar.querySelectorAll('.is-active').forEach((el) => el.classList.remove('is-active'));
+      sidebar.querySelectorAll('[aria-current="page"]').forEach((el) => el.removeAttribute('aria-current'));
+      const links = Array.from(sidebar.querySelectorAll<HTMLAnchorElement>('a[href]'));
+      for (const link of links) {
+        try {
+          const linkPath = normalizePathname(new URL(link.href, window.location.href).pathname);
+          if (linkPath === targetPathname) {
+            link.classList.add('is-active');
+            link.setAttribute('aria-current', 'page');
+            let parent = link.parentElement;
+            while (parent && parent !== sidebar) {
+              if (parent.tagName === 'DETAILS') {
+                (parent as HTMLDetailsElement).open = true;
+              }
+              parent = parent.parentElement;
+            }
+            link.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+            break;
+          }
+        } catch {}
+      }
+    }
+
+    function commitArticleDoc(
+      doc: ParsedArticleDoc,
+      newTrackHtml: string,
+      targetLeaf: number,
+      pushHistory: boolean
+    ) {
+      closeMarginalia();
+
+      const main = document.querySelector<HTMLElement>('.tpl-reader__main');
+      const curArticle = main?.querySelector<HTMLElement>('[data-reading-article="true"]');
+      const nextArticleNode = document.importNode(doc.articleEl, true);
+      if (curArticle && nextArticleNode) {
+        curArticle.replaceWith(nextArticleNode);
+        articleEl = nextArticleNode;
+      } else if (main && nextArticleNode) {
+        main.appendChild(nextArticleNode);
+        articleEl = nextArticleNode;
+      }
+
+      const curToc = document.querySelector<HTMLElement>('.org-toc');
+      if (curToc && doc.tocEl) {
+        curToc.replaceWith(document.importNode(doc.tocEl, true));
+      }
+
+      const topbarLeft = document.querySelector<HTMLElement>('.org-topbar__left');
+      const curBc = topbarLeft?.querySelector<HTMLElement>('.mol-breadcrumb');
+      if (curBc && doc.breadcrumbEl) {
+        curBc.replaceWith(document.importNode(doc.breadcrumbEl, true));
+      }
+
+      updateSidebarActive(doc.url);
+
+      prevHref = doc.prevHref;
+      nextHref = doc.nextHref;
+      prevTitle = doc.prevTitle;
+      nextTitle = doc.nextTitle;
+      leftRunning = doc.leftRunning;
+      rightRunning = doc.rightRunning;
+      edition = doc.edition;
+      bookPageStart = doc.bookPageStart;
+      bookPageEnd = doc.bookPageEnd;
+      bookTotalPages = doc.bookTotalPages;
+
+      stage!.dataset.prevHref = prevHref;
+      stage!.dataset.nextHref = nextHref;
+      stage!.dataset.prevTitle = prevTitle;
+      stage!.dataset.nextTitle = nextTitle;
+      stage!.dataset.leftRunning = leftRunning;
+      stage!.dataset.rightRunning = rightRunning;
+      stage!.dataset.edition = edition;
+      stage!.dataset.bookPageStart = bookPageStart ? String(bookPageStart) : '';
+      stage!.dataset.bookPageEnd = bookPageEnd ? String(bookPageEnd) : '';
+      stage!.dataset.bookTotalPages = bookTotalPages ? String(bookTotalPages) : '';
+
+      if (runningLeftEl) runningLeftEl.textContent = leftRunning;
+      if (runningRightEl) runningRightEl.textContent = rightRunning;
+
+      sectionsData = doc.content.sections;
+      if (track) track.innerHTML = newTrackHtml;
+      buildMarginaliaTabs();
+      if (margOpenBtn) {
+        margOpenBtn.hidden = !doc.hasLatin;
+      }
+
+      document.title = doc.title;
+      if (pushHistory) {
+        try {
+          window.history.pushState({ bookSpa: true, url: doc.url }, '', doc.url);
+        } catch {}
+      }
+
+      layoutSpread(false);
+      currentLeaf = Math.max(0, Math.min(totalSpreads - 1, targetLeaf));
+      applyLeaf();
+
+      window.dispatchEvent(
+        new CustomEvent('livros:article-swapped', { detail: { path: doc.pagePath } })
       );
+      prefetchAdjacent();
+    }
+
+    async function flipToArticle(targetHref: string, direction: 'next' | 'prev') {
+      if (isFlipping || !track) return;
+      isFlipping = true;
+
+      try {
+        const doc = await fetchArticleDoc(targetHref);
+        if (!doc) {
+          isFlipping = false;
+          if (direction === 'prev') {
+            try {
+              sessionStorage.setItem('livros:book-land-last', '1');
+            } catch {}
+          }
+          window.location.href = targetHref;
+          return;
+        }
+
+        const nextTrack = createTrackShell();
+        populateTrack(nextTrack, doc.content, {
+          prevHref: doc.prevHref,
+          nextHref: doc.nextHref,
+          prevTitle: doc.prevTitle,
+          nextTitle: doc.nextTitle,
+          edition: doc.edition,
+          bookPageStart: doc.bookPageStart,
+          bookPageEnd: doc.bookPageEnd,
+          bookTotalPages: doc.bookTotalPages,
+        });
+
+        if (!isDesktop || prefersReducedMotion()) {
+          commitArticleDoc(doc, nextTrack.innerHTML, 0, true);
+          isFlipping = false;
+          return;
+        }
+
+        const measured = measureDetachedTrack(nextTrack);
+        const curCtx = currentCtx();
+        const destCtx: SnapshotCtx = {
+          trackEl: nextTrack,
+          totalPages: measured.totalPages,
+          leftRunning: doc.leftRunning,
+          rightRunning: doc.rightRunning,
+          edition: doc.edition,
+          bookPageStart: doc.bookPageStart,
+          bookPageEnd: doc.bookPageEnd,
+          bookTotalPages: doc.bookTotalPages,
+        };
+
+        const targetLeaf = direction === 'next' ? 0 : measured.totalSpreads - 1;
+        const panels =
+          direction === 'next'
+            ? {
+                underLeft: createSinglePageSnapshot(currentLeaf * 2, 'left', curCtx),
+                underRight: createSinglePageSnapshot(1, 'right', destCtx),
+                front: createSinglePageSnapshot(currentLeaf * 2 + 1, 'right', curCtx),
+                back: createSinglePageSnapshot(0, 'left', destCtx),
+              }
+            : {
+                underLeft: createSinglePageSnapshot(targetLeaf * 2, 'left', destCtx),
+                underRight: createSinglePageSnapshot(1, 'right', curCtx),
+                front: createSinglePageSnapshot(0, 'left', curCtx),
+                back: createSinglePageSnapshot(targetLeaf * 2 + 1, 'right', destCtx),
+              };
+
+        const newTrackHtml = nextTrack.innerHTML;
+        runFlipAnimation(direction, panels, () => {
+          commitArticleDoc(doc, newTrackHtml, targetLeaf, true);
+        });
+      } catch {
+        isFlipping = false;
+        window.location.href = targetHref;
+      }
     }
 
     function goPrevLeaf() {
@@ -720,10 +1208,7 @@ const rightRunning = questionTitle || reference;
       if (currentLeaf > 0) {
         flipToLeaf(currentLeaf - 1, 'prev');
       } else if (prevHref) {
-        try {
-          sessionStorage.setItem('livros:book-land-last', '1');
-        } catch {}
-        window.location.href = prevHref;
+        void flipToArticle(prevHref, 'prev');
       }
     }
 
@@ -736,7 +1221,7 @@ const rightRunning = questionTitle || reference;
       if (currentLeaf < totalSpreads - 1) {
         flipToLeaf(currentLeaf + 1, 'next');
       } else if (nextHref) {
-        window.location.href = nextHref;
+        void flipToArticle(nextHref, 'next');
       }
     }
 
@@ -770,15 +1255,42 @@ const rightRunning = questionTitle || reference;
             applyLeaf();
           }
         }
+
+        prefetchAdjacent();
       });
     }
 
-    // Subtle edge-click turning on desktop outer margins
+    // Dedicated margin hit zones (prevent accidental text selection on rapid clicks)
+    const bindMarginHit = (el: HTMLElement | null, handler: () => void) => {
+      if (!el) return;
+      el.addEventListener('mousedown', (e) => e.preventDefault());
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!isDesktop || isFlipping) return;
+        if (margEl && !margEl.hidden) return;
+        handler();
+      });
+    };
+    bindMarginHit(marginPrevEl, goPrevLeaf);
+    bindMarginHit(marginNextEl, goNextLeaf);
+
+    // Fallback outer-11% click turning with drag detection (ignores drag-selections only)
+    let pointerDownX = 0;
+    let pointerDownY = 0;
+    let pointerWasDrag = false;
+    spread?.addEventListener('pointerdown', (e) => {
+      pointerDownX = e.clientX;
+      pointerDownY = e.clientY;
+      pointerWasDrag = false;
+    });
+    spread?.addEventListener('pointerup', (e) => {
+      if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 6) {
+        pointerWasDrag = true;
+      }
+    });
     spread?.addEventListener('click', (e) => {
-      if (!isDesktop || isFlipping) return;
+      if (!isDesktop || isFlipping || pointerWasDrag) return;
       if (margEl && !margEl.hidden) return;
-      const sel = window.getSelection();
-      if (sel && sel.toString().length > 0) return;
       const target = e.target as HTMLElement;
       if (target.closest('button, a, .book-ribbon')) return;
 
@@ -827,9 +1339,12 @@ const rightRunning = questionTitle || reference;
     });
 
     const recalcSpread = () => {
-      if (document.documentElement.getAttribute('data-book-mode') === 'on') {
-        requestAnimationFrame(() => layoutSpread(true));
+      if (document.documentElement.getAttribute('data-book-mode') !== 'on') return;
+      if (isFlipping) {
+        pendingRelayout = true;
+        return;
       }
+      requestAnimationFrame(() => layoutSpread(true));
     };
 
     window.addEventListener('livros:reading-size-change', recalcSpread);
@@ -842,6 +1357,10 @@ const rightRunning = questionTitle || reference;
       let resizeRaf = 0;
       const ro = new ResizeObserver(() => {
         if (document.documentElement.getAttribute('data-book-mode') !== 'on') return;
+        if (isFlipping) {
+          pendingRelayout = true;
+          return;
+        }
         cancelAnimationFrame(resizeRaf);
         resizeRaf = requestAnimationFrame(() => layoutSpread(true));
       });
@@ -851,10 +1370,37 @@ const rightRunning = questionTitle || reference;
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
         if (document.documentElement.getAttribute('data-book-mode') === 'on' && hydrated) {
-          layoutSpread(true);
+          if (isFlipping) pendingRelayout = true;
+          else layoutSpread(true);
         }
       });
     }
+
+    window.addEventListener('popstate', () => {
+      if (document.documentElement.getAttribute('data-book-mode') !== 'on') {
+        window.location.reload();
+        return;
+      }
+      void (async () => {
+        const doc = await fetchArticleDoc(window.location.href);
+        if (!doc || !track) {
+          window.location.reload();
+          return;
+        }
+        const nextTrack = createTrackShell();
+        populateTrack(nextTrack, doc.content, {
+          prevHref: doc.prevHref,
+          nextHref: doc.nextHref,
+          prevTitle: doc.prevTitle,
+          nextTitle: doc.nextTitle,
+          edition: doc.edition,
+          bookPageStart: doc.bookPageStart,
+          bookPageEnd: doc.bookPageEnd,
+          bookTotalPages: doc.bookTotalPages,
+        });
+        commitArticleDoc(doc, nextTrack.innerHTML, 0, false);
+      })();
+    });
 
     // Keyboard page turns inside Book Mode
     document.addEventListener('keydown', (e) => {
@@ -939,8 +1485,32 @@ const rightRunning = questionTitle || reference;
     font-weight: var(--reading-weight);
     font-optical-sizing: auto;
     overflow: hidden;
-    transition: background-color 240ms ease, color 240ms ease, width 220ms ease, height 220ms ease,
-      border-radius 220ms ease, padding 220ms ease;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  /* Zonas dedicadas de clique nas margens externas (desktop >= 1024px) */
+  .book-margin-hit {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(48px, 7%, 104px);
+    z-index: 5;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .book-margin-hit--prev {
+    left: 0;
+  }
+
+  .book-margin-hit--next {
+    right: 0;
+  }
+
+  .book-margin-hit.is-disabled {
+    pointer-events: none;
+    cursor: default;
   }
 
   /* Modo Tela Cheia 100% (desktop >= 1024px) */
@@ -1042,14 +1612,15 @@ const rightRunning = questionTitle || reference;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 88px;
-    padding-bottom: 0.55rem;
-    margin-bottom: 1.15rem;
+    padding-bottom: 0.42rem;
+    margin-bottom: 1rem;
     border-bottom: 1px solid var(--book-rule);
-    font-size: 0.75rem; /* >= 12px APCA */
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    font-size: 0.625rem;
+    font-weight: 400;
+    letter-spacing: 0.055em;
     text-transform: uppercase;
     color: var(--book-ink-muted);
+    opacity: 0.72;
     font-variant-numeric: lining-nums tabular-nums;
   }
 
@@ -1162,26 +1733,6 @@ const rightRunning = questionTitle || reference;
     font-style: italic;
     font-size: 0.82rem;
     color: var(--book-ink-muted);
-  }
-
-  .book-spread :global(.bk-latin-pill) {
-    flex-shrink: 0;
-    font-family: var(--font-ui);
-    font-size: 0.75rem; /* >= 12px APCA */
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    padding: 0.16rem 0.55rem;
-    border-radius: 999px;
-    border: 1px solid var(--book-rule);
-    color: var(--book-rubric);
-    background-color: rgba(123, 36, 32, 0.06);
-    cursor: pointer;
-    transition: background-color 140ms ease, border-color 140ms ease;
-  }
-
-  .book-spread :global(.bk-latin-pill:hover) {
-    background-color: rgba(123, 36, 32, 0.13);
-    border-color: var(--book-rubric);
   }
 
   .book-spread :global(p) {
@@ -1469,14 +2020,15 @@ const rightRunning = questionTitle || reference;
   }
 
   :global(.book-snap__running) {
-    padding-bottom: 0.55rem;
+    padding-bottom: 0.42rem;
     margin-bottom: var(--flip-run-mb);
     border-bottom: 1px solid var(--book-rule);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    font-size: 0.625rem;
+    font-weight: 400;
+    letter-spacing: 0.055em;
     text-transform: uppercase;
     color: var(--book-ink-muted);
+    opacity: 0.72;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1559,6 +2111,7 @@ const rightRunning = questionTitle || reference;
     }
 
     .book-edge-arrow,
+    .book-margin-hit,
     .book-spine-shadow,
     .book-spread__footer {
       display: none;
@@ -1598,13 +2151,6 @@ const rightRunning = questionTitle || reference;
 
     .book-spread__viewport {
       overflow: visible;
-    }
-
-    .book-spread__track :global(.bk-latin-pill) {
-      min-height: 34px;
-      padding: 0.25rem 0.75rem;
-      display: inline-flex;
-      align-items: center;
     }
 
     .book-spread__track :global(.bk-mobile-folio) {

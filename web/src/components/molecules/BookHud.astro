@@ -58,18 +58,17 @@ const { hasLatin = false } = Astro.props;
     <span class="hud-size" data-size-label>A</span>
   </button>
 
-  {hasLatin && (
-    <button
-      type="button"
-      class="hud-btn"
-      data-marginalia-open
-      title="Consultar Latim em nota marginal (L)"
-      aria-label="Consultar Latim em nota marginal"
-    >
-      <Icon name="languages" size={15} />
-      <span class="hud-label">Latim</span>
-    </button>
-  )}
+  <button
+    type="button"
+    class="hud-btn"
+    data-marginalia-open
+    hidden={!hasLatin}
+    title="Consultar Latim em nota marginal (L)"
+    aria-label="Consultar Latim em nota marginal"
+  >
+    <Icon name="languages" size={15} />
+    <span class="hud-label">Latim</span>
+  </button>
 
   <button
     type="button"
@@ -153,6 +152,10 @@ const { hasLatin = false } = Astro.props;
     color: var(--book-hud-fg);
     white-space: nowrap;
     transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .hud-btn[hidden] {
+    display: none;
   }
 
   .hud-btn:hover {

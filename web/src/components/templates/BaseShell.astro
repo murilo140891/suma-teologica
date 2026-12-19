@@ -40,12 +40,14 @@ const {
           const serifFont = localStorage.getItem('livros:serif-font') === 'newsreader' ? 'newsreader' : 'literata';
           const size = localStorage.getItem('livros:size') || 'md';
           const bookMode = localStorage.getItem('livros:book-mode') === 'on' ? 'on' : 'off';
+          const bookFullscreen = localStorage.getItem('livros:book-fullscreen') === 'off' ? 'off' : 'on';
           const paperTone = localStorage.getItem('livros:paper-tone') === 'sepia' ? 'sepia' : 'polen';
           root.setAttribute('data-theme', theme);
           root.setAttribute('data-reading-font', font);
           root.setAttribute('data-serif-font', serifFont);
           root.setAttribute('data-reading-size', size);
           root.setAttribute('data-book-mode', bookMode);
+          root.setAttribute('data-book-fullscreen', bookMode === 'on' ? bookFullscreen : 'off');
           root.setAttribute('data-paper-tone', paperTone);
         } catch {}
       })();
@@ -64,6 +66,7 @@ const {
         detectCurrentSection,
         escapeHtml,
         getAllBookmarks,
+        getBookFullscreen,
         getBookMode,
         getBookmark,
         getFavorites,
@@ -73,6 +76,7 @@ const {
         onReadingStateChange,
         removeFavorite,
         scheduleScrollRestore,
+        setBookFullscreen,
         setBookMode,
         setBookmark,
         setPaperTone,
@@ -193,7 +197,7 @@ const {
       let nativeFullscreenActive = false;
       let nativeFullscreenEnteredAt = 0;
 
-      const updateFullscreenButtons = () => {
+      const updateFullscreenButtons = (emitEvent = true) => {
         const active =
           root.getAttribute('data-book-fullscreen') === 'on' ||
           Boolean(document.fullscreenElement);
@@ -203,7 +207,34 @@ const {
           btn.title = active ? 'Sair da tela cheia (F)' : 'Tela cheia (F)';
           btn.setAttribute('aria-label', active ? 'Sair da tela cheia' : 'Alternar tela cheia');
         });
-        window.dispatchEvent(new CustomEvent('livros:fullscreen-change', { detail: { active } }));
+        if (emitEvent) {
+          window.dispatchEvent(new CustomEvent('livros:fullscreen-change', { detail: { active } }));
+        }
+      };
+
+      const enterNativeFullscreenIfPossible = async () => {
+        if (window.innerWidth < 1024) return;
+        if (document.fullscreenElement || !document.documentElement.requestFullscreen) return;
+        try {
+          await document.documentElement.requestFullscreen();
+          if (document.fullscreenElement) {
+            nativeFullscreenActive = true;
+            if (!nativeFullscreenEnteredAt) nativeFullscreenEnteredAt = Date.now();
+          }
+        } catch {
+          nativeFullscreenActive = false;
+          nativeFullscreenEnteredAt = 0;
+        }
+      };
+
+      const exitFullscreenSessionOnly = async () => {
+        nativeFullscreenActive = false;
+        nativeFullscreenEnteredAt = 0;
+        root.setAttribute('data-book-fullscreen', 'off');
+        if (document.fullscreenElement) {
+          try { await document.exitFullscreen(); } catch {}
+        }
+        updateFullscreenButtons();
       };
 
       const toggleBookFullscreen = async () => {
@@ -213,33 +244,24 @@ const {
         if (currentlyOn) {
           nativeFullscreenActive = false;
           nativeFullscreenEnteredAt = 0;
-          root.setAttribute('data-book-fullscreen', 'off');
+          setBookFullscreen(false);
           if (document.fullscreenElement) {
             try { await document.exitFullscreen(); } catch {}
           }
-          updateFullscreenButtons();
+          updateFullscreenButtons(false);
         } else {
           // Activate full-viewport CSS mode immediately so iOS Safari, iframes and
           // embedded webviews still get a clean 100% reading surface even when native
           // Fullscreen API is unavailable or immediately exits.
           nativeFullscreenActive = false;
           nativeFullscreenEnteredAt = 0;
-          root.setAttribute('data-book-fullscreen', 'on');
-          updateFullscreenButtons();
-          try {
-            if (document.documentElement.requestFullscreen) {
-              await document.documentElement.requestFullscreen();
-              if (document.fullscreenElement) {
-                nativeFullscreenActive = true;
-                if (!nativeFullscreenEnteredAt) nativeFullscreenEnteredAt = Date.now();
-              }
-            }
-          } catch {
-            nativeFullscreenActive = false;
-            nativeFullscreenEnteredAt = 0;
-          }
+          setBookFullscreen(true);
+          updateFullscreenButtons(false);
+          await enterNativeFullscreenIfPossible();
         }
       };
+
+      updateFullscreenButtons(false);
 
       document.querySelectorAll('[data-book-fullscreen-toggle]').forEach((btn) => {
         btn.addEventListener('click', toggleBookFullscreen);
@@ -256,7 +278,9 @@ const {
           nativeFullscreenActive = false;
           nativeFullscreenEnteredAt = 0;
           // If the host/webview bounced out immediately after requestFullscreen(),
-          // keep the CSS full-viewport spread active (user can exit via F, HUD or Escape).
+          // keep the CSS full-viewport spread active. When the user exits native
+          // fullscreen normally (>600ms), exit for this session without overriding
+          // the saved default preference.
           if (lastedMs > 600) {
             root.setAttribute('data-book-fullscreen', 'off');
             updateFullscreenButtons();
@@ -272,12 +296,7 @@ const {
           }
         });
         if (!active && root.getAttribute('data-book-fullscreen') === 'on') {
-          nativeFullscreenActive = false;
-          root.setAttribute('data-book-fullscreen', 'off');
-          if (document.fullscreenElement) {
-            try { document.exitFullscreen(); } catch {}
-          }
-          updateFullscreenButtons();
+          void exitFullscreenSessionOnly();
         }
       };
       updateBookModeButtons();
@@ -286,6 +305,12 @@ const {
         if (!bookStageEl) return;
         const next = !getBookMode();
         setBookMode(next);
+        if (next) {
+          const wantFs = getBookFullscreen();
+          root.setAttribute('data-book-fullscreen', wantFs ? 'on' : 'off');
+          updateFullscreenButtons();
+          if (wantFs) void enterNativeFullscreenIfPossible();
+        }
         updateBookModeButtons();
         closeSettings();
         closeMobileSidebar(false);
@@ -389,13 +414,12 @@ const {
       syncSidebarExpanded();
 
       // --- Global Latin drawers toggle + state sync ---
-      const latinDrawers = Array.from(
-        document.querySelectorAll<HTMLDetailsElement>('[data-latin-drawer]')
-      );
+      let latinDrawers: HTMLDetailsElement[] = [];
 
       const syncLatinButtonState = () => {
         const allOpen = latinDrawers.length > 0 && latinDrawers.every((d) => d.open);
         document.querySelectorAll<HTMLButtonElement>('[data-latin-global-toggle]').forEach((btn) => {
+          btn.hidden = latinDrawers.length === 0;
           btn.setAttribute('aria-pressed', String(allOpen));
           const label = btn.querySelector('[data-latin-label]');
           if (label) {
@@ -416,17 +440,15 @@ const {
         syncLatinButtonState();
       };
 
-      latinDrawers.forEach((d) => d.addEventListener('toggle', syncLatinButtonState));
       document.querySelectorAll('[data-latin-global-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => {
           toggleAllLatin();
           closeSettings();
         });
       });
-      syncLatinButtonState();
 
       // --- Bookmarks ("Onde parei") & Favorites ---
-      const articleEl = document.querySelector<HTMLElement>('[data-reading-article="true"]');
+      let articleEl = document.querySelector<HTMLElement>('[data-reading-article="true"]');
 
       const buildCurrentEntry = () => {
         if (!articleEl) return null;
@@ -595,23 +617,81 @@ const {
         }
       };
 
-      document.querySelectorAll('[data-bookmark-toggle]').forEach((btn) => {
-        btn.addEventListener('click', handleBookmarkToggle);
+      const handleFavoriteToggle = () => {
+        const entry = buildCurrentEntry();
+        if (!entry) return;
+        const added = toggleFavorite(entry);
+        showToast(
+          added ? `Adicionado aos favoritos: ${entry.reference}` : 'Removido dos favoritos'
+        );
+      };
+
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        if (!target) return;
+        if (target.closest('[data-bookmark-toggle]')) {
+          handleBookmarkToggle();
+        } else if (target.closest('[data-favorite-toggle]')) {
+          handleFavoriteToggle();
+        }
       });
 
-      document.querySelectorAll('[data-favorite-toggle]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const entry = buildCurrentEntry();
-          if (!entry) return;
-          const added = toggleFavorite(entry);
-          showToast(
-            added ? `Adicionado aos favoritos: ${entry.reference}` : 'Removido dos favoritos'
+      // --- Scrollspy for TOC (desktop) & SectionJumpBar (mobile/tablet) ---
+      let tocObserver: IntersectionObserver | null = null;
+
+      const bindArticleElements = () => {
+        articleEl = document.querySelector<HTMLElement>('[data-reading-article="true"]');
+
+        latinDrawers = Array.from(
+          document.querySelectorAll<HTMLDetailsElement>('[data-latin-drawer]')
+        );
+        latinDrawers.forEach((d) => d.addEventListener('toggle', syncLatinButtonState));
+        syncLatinButtonState();
+
+        if (tocObserver) {
+          tocObserver.disconnect();
+          tocObserver = null;
+        }
+
+        const sectionHeadings = Array.from(
+          document.querySelectorAll<HTMLElement>('.org-article__section h2[id]')
+        );
+        if (sectionHeadings.length > 1 && 'IntersectionObserver' in window) {
+          const setActiveSection = (id: string) => {
+            document.querySelectorAll<HTMLAnchorElement>('[data-toc-target]').forEach((link) => {
+              link.classList.toggle('is-active', link.dataset.tocTarget === id);
+            });
+            document.querySelectorAll<HTMLAnchorElement>('[data-jump-target]').forEach((pill) => {
+              const active = pill.dataset.jumpTarget === id;
+              pill.classList.toggle('is-active', active);
+              if (active) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            });
+          };
+
+          tocObserver = new IntersectionObserver(
+            (entries) => {
+              const visible = entries
+                .filter((e) => e.isIntersecting)
+                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+              if (visible[0]?.target.id) {
+                setActiveSection(visible[0].target.id);
+              }
+            },
+            { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
           );
-        });
-      });
 
+          sectionHeadings.forEach((h) => tocObserver!.observe(h));
+        }
+      };
+
+      bindArticleElements();
       onReadingStateChange(syncReadingUI);
       syncReadingUI();
+
+      window.addEventListener('livros:article-swapped', () => {
+        bindArticleElements();
+        syncReadingUI();
+      });
 
       // Restore scroll position when arriving via "Continuar leitura"
       if (articleEl && !(root.getAttribute('data-book-mode') === 'on' && bookStageEl && window.innerWidth >= 1024)) {
@@ -634,37 +714,6 @@ const {
         }
       }
 
-      // --- Scrollspy for TOC (desktop) & SectionJumpBar (mobile/tablet) ---
-      const sectionHeadings = Array.from(
-        document.querySelectorAll<HTMLElement>('.org-article__section h2[id]')
-      );
-      if (sectionHeadings.length > 1 && 'IntersectionObserver' in window) {
-        const setActiveSection = (id: string) => {
-          document.querySelectorAll<HTMLAnchorElement>('[data-toc-target]').forEach((link) => {
-            link.classList.toggle('is-active', link.dataset.tocTarget === id);
-          });
-          document.querySelectorAll<HTMLAnchorElement>('[data-jump-target]').forEach((pill) => {
-            const active = pill.dataset.jumpTarget === id;
-            pill.classList.toggle('is-active', active);
-            if (active) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-          });
-        };
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            const visible = entries
-              .filter((e) => e.isIntersecting)
-              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-            if (visible[0]?.target.id) {
-              setActiveSection(visible[0].target.id);
-            }
-          },
-          { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
-        );
-
-        sectionHeadings.forEach((h) => observer.observe(h));
-      }
-
       // --- Keyboard shortcuts (guarded against open modal / inputs) ---
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -683,7 +732,7 @@ const {
           }
           if (bookStageEl && root.getAttribute('data-book-mode') === 'on') {
             if (root.getAttribute('data-book-fullscreen') === 'on') {
-              void toggleBookFullscreen();
+              void exitFullscreenSessionOnly();
               return;
             }
             setBookMode(false);

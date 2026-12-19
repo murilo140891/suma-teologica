@@ -24,6 +24,7 @@ export type SerifFont = 'literata' | 'newsreader';
 const EVENT_NAME = 'livros:reading-state-change';
 const RESTORE_KEY = 'livros:restore-scroll';
 const BOOK_MODE_KEY = 'livros:book-mode';
+const BOOK_FULLSCREEN_KEY = 'livros:book-fullscreen';
 const PAPER_TONE_KEY = 'livros:paper-tone';
 const SERIF_FONT_KEY = 'livros:serif-font';
 
@@ -238,4 +239,18 @@ export function setSerifFont(font: SerifFont): void {
   window.dispatchEvent(new CustomEvent('livros:serif-font-change', { detail: { font } }));
 }
 
+export function getBookFullscreen(): boolean {
+  try {
+    return localStorage.getItem(BOOK_FULLSCREEN_KEY) !== 'off';
+  } catch {
+    return true;
+  }
+}
 
+export function setBookFullscreen(enabled: boolean): void {
+  try {
+    localStorage.setItem(BOOK_FULLSCREEN_KEY, enabled ? 'on' : 'off');
+  } catch {}
+  document.documentElement.setAttribute('data-book-fullscreen', enabled ? 'on' : 'off');
+  window.dispatchEvent(new CustomEvent('livros:fullscreen-change', { detail: { active: enabled } }));
+}
