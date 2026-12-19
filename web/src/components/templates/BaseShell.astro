@@ -732,6 +732,11 @@ const {
           }
           if (bookStageEl && root.getAttribute('data-book-mode') === 'on') {
             if (root.getAttribute('data-book-fullscreen') === 'on') {
+              const hud = bookStageEl.querySelector('.mol-book-hud.is-expanded');
+              if (hud) {
+                window.dispatchEvent(new CustomEvent('livros:collapse-book-hud'));
+                return;
+              }
               void exitFullscreenSessionOnly();
               return;
             }

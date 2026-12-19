@@ -1303,7 +1303,43 @@ const rightRunning = questionTitle || reference;
       }
     });
 
-    // HUD auto-idle on desktop
+    // HUD on-demand toggle (desktop fullscreen) + auto-idle in desk frame
+    const hudLauncherBtn = stage.querySelector<HTMLButtonElement>('[data-hud-launcher]');
+    const setHudExpanded = (expanded: boolean) => {
+      if (!hudEl) return;
+      hudEl.classList.toggle('is-expanded', expanded);
+      if (hudLauncherBtn) {
+        hudLauncherBtn.setAttribute('aria-expanded', String(expanded));
+        hudLauncherBtn.title = expanded ? 'Recolher controles' : 'Controles de leitura';
+        hudLauncherBtn.setAttribute(
+          'aria-label',
+          expanded ? 'Recolher controles de leitura' : 'Abrir controles de leitura'
+        );
+      }
+    };
+
+    hudLauncherBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = !hudEl?.classList.contains('is-expanded');
+      setHudExpanded(Boolean(next));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!hudEl || !hudEl.classList.contains('is-expanded')) return;
+      const target = e.target as Node | null;
+      if (target && !hudEl.contains(target)) {
+        setHudExpanded(false);
+      }
+    });
+
+    window.addEventListener('livros:fullscreen-change', () => {
+      setHudExpanded(false);
+    });
+
+    window.addEventListener('livros:collapse-book-hud', () => {
+      setHudExpanded(false);
+    });
+
     const wakeHud = () => {
       if (!hudEl) return;
       hudEl.classList.remove('is-idle');
@@ -1525,7 +1561,7 @@ const rightRunning = questionTitle || reference;
       height: 100dvh;
       border-radius: 0;
       box-shadow: none;
-      padding: 2.25rem clamp(2.75rem, 5.5vw, 6rem) 3.6rem;
+      padding: 2.25rem clamp(2.75rem, 5.5vw, 6rem) 1.85rem;
     }
 
     :global(html[data-book-fullscreen='on']) .book-edge-arrow {

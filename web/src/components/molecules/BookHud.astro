@@ -16,93 +16,107 @@ const { hasLatin = false } = Astro.props;
 >
   <button
     type="button"
-    class="hud-btn"
-    data-book-mode-toggle
-    title="Sair do Modo Livro (R ou Esc)"
-    aria-label="Sair do Modo Livro"
+    class="hud-launcher"
+    data-hud-launcher
+    aria-expanded="false"
+    title="Controles de leitura"
+    aria-label="Abrir controles de leitura"
   >
-    <Icon name="arrow-left" size={15} />
-    <span class="hud-label">Sair</span>
+    <span class="hud-launcher__open"><Icon name="more" size={16} /></span>
+    <span class="hud-launcher__close"><Icon name="close" size={15} /></span>
   </button>
 
-  <span class="hud-sep" aria-hidden="true"></span>
+  <div class="hud-items" data-hud-items>
+    <button
+      type="button"
+      class="hud-btn"
+      data-book-mode-toggle
+      title="Sair do Modo Livro (R ou Esc)"
+      aria-label="Sair do Modo Livro"
+    >
+      <Icon name="arrow-left" size={15} />
+      <span class="hud-label">Sair</span>
+    </button>
 
-  <button
-    type="button"
-    class="hud-btn"
-    data-paper-tone-toggle
-    title="Alternar tonalidade do papel (Pólen / Sépia)"
-    aria-label="Alternar tonalidade do papel"
-  >
-    <span class="hud-swatch" aria-hidden="true"></span>
-    <span class="hud-label" data-paper-tone-label>Pólen</span>
-  </button>
+    <span class="hud-sep" aria-hidden="true"></span>
 
-  <button
-    type="button"
-    class="hud-btn"
-    data-serif-font-toggle
-    title="Alternar fonte serifada (Literata / Newsreader)"
-    aria-label="Alternar fonte serifada"
-  >
-    <span class="hud-serif-label" data-serif-label>Lit.</span>
-  </button>
+    <button
+      type="button"
+      class="hud-btn"
+      data-paper-tone-toggle
+      title="Alternar tonalidade do papel (Pólen / Sépia)"
+      aria-label="Alternar tonalidade do papel"
+    >
+      <span class="hud-swatch" aria-hidden="true"></span>
+      <span class="hud-label" data-paper-tone-label>Pólen</span>
+    </button>
 
-  <button
-    type="button"
-    class="hud-btn"
-    data-size-toggle
-    title="Alterar tamanho do texto (A- / A / A+)"
-    aria-label="Alterar tamanho do texto"
-  >
-    <span class="hud-size" data-size-label>A</span>
-  </button>
+    <button
+      type="button"
+      class="hud-btn"
+      data-serif-font-toggle
+      title="Alternar fonte serifada (Literata / Newsreader)"
+      aria-label="Alternar fonte serifada"
+    >
+      <span class="hud-serif-label" data-serif-label>Lit.</span>
+    </button>
 
-  <button
-    type="button"
-    class="hud-btn"
-    data-marginalia-open
-    hidden={!hasLatin}
-    title="Consultar Latim em nota marginal (L)"
-    aria-label="Consultar Latim em nota marginal"
-  >
-    <Icon name="languages" size={15} />
-    <span class="hud-label">Latim</span>
-  </button>
+    <button
+      type="button"
+      class="hud-btn"
+      data-size-toggle
+      title="Alterar tamanho do texto (A- / A / A+)"
+      aria-label="Alterar tamanho do texto"
+    >
+      <span class="hud-size" data-size-label>A</span>
+    </button>
 
-  <button
-    type="button"
-    class="hud-btn hud-btn--bm"
-    data-bookmark-toggle
-    aria-pressed="false"
-    title="Marcar onde parei (B)"
-    aria-label="Marcar onde parei"
-  >
-    <span class="hud-bm-off"><Icon name="bookmark" size={15} /></span>
-    <span class="hud-bm-on"><Icon name="bookmark-filled" size={15} /></span>
-  </button>
+    <button
+      type="button"
+      class="hud-btn"
+      data-marginalia-open
+      hidden={!hasLatin}
+      title="Consultar Latim em nota marginal (L)"
+      aria-label="Consultar Latim em nota marginal"
+    >
+      <Icon name="languages" size={15} />
+      <span class="hud-label">Latim</span>
+    </button>
 
-  <button
-    type="button"
-    class="hud-btn hud-btn--fs"
-    data-book-fullscreen-toggle
-    aria-pressed="false"
-    title="Tela cheia (F)"
-    aria-label="Alternar tela cheia"
-  >
-    <span class="hud-fs-enter"><Icon name="maximize" size={14} /></span>
-    <span class="hud-fs-exit"><Icon name="minimize" size={14} /></span>
-  </button>
+    <button
+      type="button"
+      class="hud-btn hud-btn--bm"
+      data-bookmark-toggle
+      aria-pressed="false"
+      title="Marcar onde parei (B)"
+      aria-label="Marcar onde parei"
+    >
+      <span class="hud-bm-off"><Icon name="bookmark" size={15} /></span>
+      <span class="hud-bm-on"><Icon name="bookmark-filled" size={15} /></span>
+    </button>
 
-  <button
-    type="button"
-    class="hud-btn"
-    data-cmd-open
-    title="Buscar ou ir para referência (⌘K)"
-    aria-label="Buscar ou ir para referência"
-  >
-    <Icon name="search" size={15} />
-  </button>
+    <button
+      type="button"
+      class="hud-btn hud-btn--fs"
+      data-book-fullscreen-toggle
+      aria-pressed="false"
+      title="Tela cheia (F)"
+      aria-label="Alternar tela cheia"
+    >
+      <span class="hud-fs-enter"><Icon name="maximize" size={14} /></span>
+      <span class="hud-fs-exit"><Icon name="minimize" size={14} /></span>
+    </button>
+
+    <button
+      type="button"
+      class="hud-btn"
+      data-cmd-open
+      title="Buscar ou ir para referência (⌘K)"
+      aria-label="Buscar ou ir para referência"
+    >
+      <Icon name="search" size={15} />
+    </button>
+  </div>
 </nav>
 
 <style>
@@ -125,7 +139,33 @@ const { hasLatin = false } = Astro.props;
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.55);
     opacity: 0.96;
-    transition: opacity 260ms ease, transform 220ms ease;
+    transition: opacity 220ms ease, transform 220ms ease, background-color 180ms ease;
+  }
+
+  .hud-launcher {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    color: var(--book-hud-fg);
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .hud-launcher:hover {
+    background-color: var(--book-hud-hover);
+  }
+
+  .hud-launcher__close {
+    display: none;
+  }
+
+  .hud-items {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
   }
 
   .mol-book-hud.is-idle {
@@ -135,6 +175,47 @@ const { hasLatin = false } = Astro.props;
   .mol-book-hud:hover,
   .mol-book-hud:focus-within {
     opacity: 1;
+  }
+
+  /* Modo Tela Cheia (desktop >= 1024px): botão mínimo discreto no canto inferior esquerdo */
+  @media (min-width: 1024px) {
+    :global(html[data-book-fullscreen='on']) .mol-book-hud {
+      left: 0.75rem;
+      bottom: 0.75rem;
+      transform: none;
+      padding: 0.15rem;
+      gap: 0;
+      opacity: 0.42;
+      box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    :global(html[data-book-fullscreen='on']) .mol-book-hud:hover,
+    :global(html[data-book-fullscreen='on']) .mol-book-hud:focus-within,
+    :global(html[data-book-fullscreen='on']) .mol-book-hud.is-expanded {
+      opacity: 1;
+    }
+
+    :global(html[data-book-fullscreen='on']) .hud-launcher {
+      display: inline-flex;
+    }
+
+    :global(html[data-book-fullscreen='on']) .mol-book-hud:not(.is-expanded) .hud-items {
+      display: none;
+    }
+
+    :global(html[data-book-fullscreen='on']) .mol-book-hud.is-expanded {
+      padding: 0.3rem 0.45rem 0.3rem 0.3rem;
+      gap: 4px;
+      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    :global(html[data-book-fullscreen='on']) .mol-book-hud.is-expanded .hud-launcher__open {
+      display: none;
+    }
+
+    :global(html[data-book-fullscreen='on']) .mol-book-hud.is-expanded .hud-launcher__close {
+      display: inline-flex;
+    }
   }
 
   .hud-btn {
@@ -217,6 +298,10 @@ const { hasLatin = false } = Astro.props;
     .mol-book-hud {
       opacity: 1 !important;
       padding: 0.25rem 0.25rem;
+      gap: 0;
+    }
+
+    .hud-items {
       gap: 0;
     }
 
