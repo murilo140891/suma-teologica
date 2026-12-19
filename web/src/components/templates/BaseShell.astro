@@ -279,11 +279,16 @@ const {
           nativeFullscreenEnteredAt = 0;
           // If the host/webview bounced out immediately after requestFullscreen(),
           // keep the CSS full-viewport spread active. When the user exits native
-          // fullscreen normally (>600ms), exit for this session without overriding
-          // the saved default preference.
+          // fullscreen via browser Esc (>600ms; F/HUD toggles clear nativeFullscreenActive
+          // beforehand), exit Book Mode directly instead of shrinking to desk frame.
           if (lastedMs > 600) {
             root.setAttribute('data-book-fullscreen', 'off');
-            updateFullscreenButtons();
+            if (bookStageEl && root.getAttribute('data-book-mode') === 'on') {
+              setBookMode(false);
+              updateBookModeButtons();
+            } else {
+              updateFullscreenButtons();
+            }
           }
         }
       });
@@ -731,13 +736,9 @@ const {
             return;
           }
           if (bookStageEl && root.getAttribute('data-book-mode') === 'on') {
-            if (root.getAttribute('data-book-fullscreen') === 'on') {
-              const hud = bookStageEl.querySelector('.mol-book-hud.is-expanded');
-              if (hud) {
-                window.dispatchEvent(new CustomEvent('livros:collapse-book-hud'));
-                return;
-              }
-              void exitFullscreenSessionOnly();
+            const hud = bookStageEl.querySelector('.mol-book-hud.is-expanded');
+            if (hud) {
+              window.dispatchEvent(new CustomEvent('livros:collapse-book-hud'));
               return;
             }
             setBookMode(false);
