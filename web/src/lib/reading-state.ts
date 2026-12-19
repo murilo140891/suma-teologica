@@ -20,11 +20,13 @@ export interface RestoreScrollPayload {
 
 export type PaperTone = 'polen' | 'sepia';
 export type SerifFont = 'literata' | 'newsreader';
+export type MobileBookLayout = 'paged' | 'scroll';
 
 const EVENT_NAME = 'livros:reading-state-change';
 const RESTORE_KEY = 'livros:restore-scroll';
 const BOOK_MODE_KEY = 'livros:book-mode';
 const BOOK_FULLSCREEN_KEY = 'livros:book-fullscreen';
+const MOBILE_LAYOUT_KEY = 'livros:mobile-book-layout';
 const PAPER_TONE_KEY = 'livros:paper-tone';
 const SERIF_FONT_KEY = 'livros:serif-font';
 
@@ -254,3 +256,20 @@ export function setBookFullscreen(enabled: boolean): void {
   document.documentElement.setAttribute('data-book-fullscreen', enabled ? 'on' : 'off');
   window.dispatchEvent(new CustomEvent('livros:fullscreen-change', { detail: { active: enabled } }));
 }
+
+export function getMobileBookLayout(): MobileBookLayout {
+  try {
+    return localStorage.getItem(MOBILE_LAYOUT_KEY) === 'scroll' ? 'scroll' : 'paged';
+  } catch {
+    return 'paged';
+  }
+}
+
+export function setMobileBookLayout(layout: MobileBookLayout): void {
+  try {
+    localStorage.setItem(MOBILE_LAYOUT_KEY, layout);
+  } catch {}
+  document.documentElement.setAttribute('data-mobile-book-layout', layout);
+  window.dispatchEvent(new CustomEvent('livros:mobile-layout-change', { detail: { layout } }));
+}
+

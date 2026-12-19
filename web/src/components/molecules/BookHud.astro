@@ -38,6 +38,16 @@ const { hasLatin = false } = Astro.props;
       <span class="hud-label">Sair</span>
     </button>
 
+    <button
+      type="button"
+      class="hud-btn hud-btn--mob-only"
+      data-mobile-book-prev
+      title="Página ou artigo anterior"
+      aria-label="Página ou artigo anterior"
+    >
+      <Icon name="chevron-left" size={16} />
+    </button>
+
     <span class="hud-sep" aria-hidden="true"></span>
 
     <button
@@ -69,6 +79,18 @@ const { hasLatin = false } = Astro.props;
       aria-label="Alterar tamanho do texto"
     >
       <span class="hud-size" data-size-label>A</span>
+    </button>
+
+    <button
+      type="button"
+      class="hud-btn hud-btn--mob-only hud-btn--mob-layout"
+      data-mobile-layout-toggle
+      aria-pressed="true"
+      title="Alternar entre leitura paginada e rolagem contínua"
+      aria-label="Alternar entre leitura paginada e rolagem contínua"
+    >
+      <span class="hud-ml-paged"><Icon name="book-open" size={15} /></span>
+      <span class="hud-ml-scroll"><Icon name="scroll" size={15} /></span>
     </button>
 
     <button
@@ -115,6 +137,16 @@ const { hasLatin = false } = Astro.props;
       aria-label="Buscar ou ir para referência"
     >
       <Icon name="search" size={15} />
+    </button>
+
+    <button
+      type="button"
+      class="hud-btn hud-btn--mob-only"
+      data-mobile-book-next
+      title="Próxima página ou artigo"
+      aria-label="Próxima página ou artigo"
+    >
+      <Icon name="chevron-right" size={16} />
     </button>
   </div>
 </nav>
@@ -177,8 +209,14 @@ const { hasLatin = false } = Astro.props;
     opacity: 1;
   }
 
-  /* Modo Tela Cheia (desktop >= 1024px): botão mínimo discreto no canto inferior esquerdo */
+  /* Barra recolhida por padrão no canto inferior esquerdo:
+     - Desktop: quando em Tela Cheia
+     - Mobile (< 1024px): sempre recolhida para maximizar a área de leitura */
   @media (min-width: 1024px) {
+    .hud-btn--mob-only {
+      display: none !important;
+    }
+
     :global(html[data-book-fullscreen='on']) .mol-book-hud {
       left: 0.75rem;
       bottom: 0.75rem;
@@ -232,11 +270,16 @@ const { hasLatin = false } = Astro.props;
     font-weight: 500;
     color: var(--book-hud-fg);
     white-space: nowrap;
-    transition: background-color 140ms ease, color 140ms ease;
+    transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
   }
 
   .hud-btn[hidden] {
     display: none;
+  }
+
+  .hud-btn:disabled {
+    opacity: 0.3;
+    pointer-events: none;
   }
 
   .hud-btn:hover {
@@ -280,7 +323,8 @@ const { hasLatin = false } = Astro.props;
   }
 
   .hud-bm-on,
-  .hud-fs-exit {
+  .hud-fs-exit,
+  .hud-ml-scroll {
     display: none;
   }
 
@@ -294,21 +338,73 @@ const { hasLatin = false } = Astro.props;
     display: inline-flex;
   }
 
-  @media (max-width: 640px) {
-    .mol-book-hud {
-      opacity: 1 !important;
-      padding: 0.25rem 0.25rem;
-      gap: 0;
+  :global(html[data-mobile-book-layout='scroll']) .hud-btn--mob-layout .hud-ml-paged {
+    display: none;
+  }
+
+  :global(html[data-mobile-book-layout='scroll']) .hud-btn--mob-layout .hud-ml-scroll {
+    display: inline-flex;
+  }
+
+  @media (max-width: 1023px) {
+    .hud-btn--fs {
+      display: none;
     }
 
+    .mol-book-hud {
+      left: 0.55rem;
+      bottom: max(0.55rem, env(safe-area-inset-bottom));
+      transform: none;
+      padding: 0.14rem;
+      gap: 0;
+      opacity: 0.52;
+      box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    .mol-book-hud.is-expanded {
+      opacity: 1 !important;
+      padding: 0.22rem 0.28rem 0.22rem 0.22rem;
+      gap: 2px;
+      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    .hud-launcher {
+      display: inline-flex;
+      width: 34px;
+      height: 36px;
+    }
+
+    .mol-book-hud:not(.is-expanded) .hud-items {
+      display: none;
+    }
+
+    .mol-book-hud.is-expanded .hud-launcher__open {
+      display: none;
+    }
+
+    .mol-book-hud.is-expanded .hud-launcher__close {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 640px) {
     .hud-items {
       gap: 0;
     }
 
+    .hud-sep {
+      display: none;
+    }
+
+    .hud-launcher {
+      width: 30px;
+      height: 36px;
+    }
+
     .hud-btn {
-      min-width: 38px;
-      height: 40px;
-      padding: 0 0.35rem;
+      min-width: 30px;
+      height: 36px;
+      padding: 0 0.18rem;
     }
 
     .hud-label {
@@ -316,7 +412,7 @@ const { hasLatin = false } = Astro.props;
     }
 
     .hud-serif-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       min-width: 0;
     }
   }

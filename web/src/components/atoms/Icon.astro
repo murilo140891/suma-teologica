@@ -27,7 +27,8 @@ export interface Props {
     | 'trash'
     | 'book-open'
     | 'maximize'
-    | 'minimize';
+    | 'minimize'
+    | 'scroll';
   size?: number;
   class?: string;
 }
@@ -185,6 +186,14 @@ const { name, size = 16, class: className = '' } = Astro.props;
       <path d="M20 10h-6V4" />
       <path d="m14 10 7-7" />
       <path d="m3 21 7-7" />
+    </>
+  )}
+  {name === 'scroll' && (
+    <>
+      <path d="M4 6h16" />
+      <path d="M4 12h16" />
+      <path d="M4 18h12" />
+      <path d="m17 15 3 3-3 3" />
     </>
   )}
 </svg>

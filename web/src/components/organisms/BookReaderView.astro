@@ -185,6 +185,8 @@ const rightRunning = questionTitle || reference;
     const globalRightEl = stage.querySelector<HTMLElement>('[data-global-right]');
     const prevBtn = stage.querySelector<HTMLButtonElement>('[data-book-prev]');
     const nextBtn = stage.querySelector<HTMLButtonElement>('[data-book-next]');
+    const mobPrevBtn = stage.querySelector<HTMLButtonElement>('[data-mobile-book-prev]');
+    const mobNextBtn = stage.querySelector<HTMLButtonElement>('[data-mobile-book-next]');
     const marginPrevEl = stage.querySelector<HTMLElement>('[data-book-margin-prev]');
     const marginNextEl = stage.querySelector<HTMLElement>('[data-book-margin-next]');
     const hudEl = stage.querySelector<HTMLElement>('[data-book-hud]');
@@ -221,6 +223,8 @@ const rightRunning = questionTitle || reference;
     let vpH = 0;
     let pageStep = 0; // wPage + gutter
     let isDesktop = window.innerWidth >= 1024;
+    const isMobilePaged = () =>
+      !isDesktop && document.documentElement.getAttribute('data-mobile-book-layout') !== 'scroll';
     let isFlipping = false;
     let pendingRelayout = false;
     let hudIdleTimer: number | undefined;
@@ -574,14 +578,17 @@ const rightRunning = questionTitle || reference;
       if (!viewport || !track) return;
       isDesktop = window.innerWidth >= 1024;
 
-      if (!isDesktop) {
+      if (!isDesktop && !isMobilePaged()) {
         track.style.width = '';
         track.style.height = '';
         track.style.columnWidth = '';
         track.style.columnGap = '';
         track.style.transform = '';
+        track.style.transition = '';
         if (prevBtn) prevBtn.disabled = !prevHref;
         if (nextBtn) nextBtn.disabled = !nextHref;
+        if (mobPrevBtn) mobPrevBtn.disabled = !prevHref;
+        if (mobNextBtn) mobNextBtn.disabled = !nextHref;
         marginPrevEl?.classList.toggle('is-disabled', !prevHref);
         marginNextEl?.classList.toggle('is-disabled', !nextHref);
         return;
@@ -600,9 +607,14 @@ const rightRunning = questionTitle || reference;
         return;
       }
 
-      const baseGutter = vpW >= 960 ? 88 : 64;
-      wPage = Math.floor((vpW - baseGutter) / 2);
-      gutter = vpW - 2 * wPage;
+      if (isDesktop) {
+        const baseGutter = vpW >= 960 ? 88 : 64;
+        wPage = Math.floor((vpW - baseGutter) / 2);
+        gutter = vpW - 2 * wPage;
+      } else {
+        wPage = vpW;
+        gutter = 24;
+      }
       pageStep = wPage + gutter;
 
       track.style.width = `${vpW}px`;
@@ -611,7 +623,7 @@ const rightRunning = questionTitle || reference;
       track.style.columnGap = `${gutter}px`;
 
       totalPages = measureTrackPages(track);
-      totalSpreads = Math.max(1, Math.ceil(totalPages / 2));
+      totalSpreads = isDesktop ? Math.max(1, Math.ceil(totalPages / 2)) : Math.max(1, totalPages);
 
       if (preserveProgress) {
         currentLeaf = Math.min(totalSpreads - 1, Math.max(0, Math.round(prevRatio * (totalSpreads - 1))));
@@ -619,15 +631,20 @@ const rightRunning = questionTitle || reference;
 
       applyLeaf();
       requestAnimationFrame(() => {
-        track.style.transition = savedTransition;
+        track.style.transition = isDesktop
+          ? savedTransition
+          : prefersReducedMotion()
+            ? 'none'
+            : 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)';
       });
     }
 
     function applyLeaf() {
-      if (!track || !isDesktop) return;
+      if (!track) return;
+      if (!isDesktop && !isMobilePaged()) return;
       currentLeaf = Math.max(0, Math.min(totalSpreads - 1, currentLeaf));
 
-      const offset = currentLeaf * 2 * pageStep;
+      const offset = isDesktop ? currentLeaf * 2 * pageStep : currentLeaf * pageStep;
       track.style.transform = `translateX(-${offset}px)`;
 
       // Sync bookmark metadata on stage
@@ -641,21 +658,37 @@ const rightRunning = questionTitle || reference;
       );
 
       const ctx = currentCtx();
-      const leftPageIdx = currentLeaf * 2;
-      const rightPageIdx = leftPageIdx + 1;
-      if (folioLeftEl) {
-        folioLeftEl.textContent = `f. ${leftPageIdx + 1} / ${totalPages}`;
-      }
-      if (globalLeftEl) {
-        globalLeftEl.textContent = formatGlobalLeftFor(leftPageIdx, ctx);
-      }
-      if (folioRightEl) {
-        folioRightEl.textContent =
-          rightPageIdx < totalPages ? `f. ${rightPageIdx + 1} / ${totalPages}` : '';
-      }
-      if (globalRightEl) {
-        globalRightEl.textContent =
-          rightPageIdx < totalPages ? formatGlobalRightFor(rightPageIdx, ctx) : '';
+      if (isDesktop) {
+        const leftPageIdx = currentLeaf * 2;
+        const rightPageIdx = leftPageIdx + 1;
+        if (folioLeftEl) {
+          folioLeftEl.textContent = `f. ${leftPageIdx + 1} / ${totalPages}`;
+        }
+        if (globalLeftEl) {
+          globalLeftEl.textContent = formatGlobalLeftFor(leftPageIdx, ctx);
+        }
+        if (folioRightEl) {
+          folioRightEl.textContent =
+            rightPageIdx < totalPages ? `f. ${rightPageIdx + 1} / ${totalPages}` : '';
+        }
+        if (globalRightEl) {
+          globalRightEl.textContent =
+            rightPageIdx < totalPages ? formatGlobalRightFor(rightPageIdx, ctx) : '';
+        }
+      } else {
+        if (folioLeftEl) {
+          folioLeftEl.textContent = `f. ${currentLeaf + 1} / ${totalPages}`;
+        }
+        if (globalLeftEl) {
+          globalLeftEl.textContent = '';
+        }
+        if (folioRightEl) {
+          folioRightEl.textContent = '';
+        }
+        if (globalRightEl) {
+          const g = formatGlobalRightFor(currentLeaf, ctx);
+          globalRightEl.textContent = g ? g.replace(/^·\s*/, '') : '';
+        }
       }
 
       const prevDisabled = currentLeaf === 0 && !prevHref;
@@ -679,6 +712,8 @@ const rightRunning = questionTitle || reference;
               ? `Próximo artigo: ${nextTitle} (→)`
               : 'Fim da obra';
       }
+      if (mobPrevBtn) mobPrevBtn.disabled = prevDisabled;
+      if (mobNextBtn) mobNextBtn.disabled = nextDisabled;
       marginPrevEl?.classList.toggle('is-disabled', prevDisabled);
       marginNextEl?.classList.toggle('is-disabled', nextDisabled);
     }
@@ -1155,7 +1190,11 @@ const rightRunning = questionTitle || reference;
         });
 
         if (!isDesktop || prefersReducedMotion()) {
-          commitArticleDoc(doc, nextTrack.innerHTML, 0, true);
+          const fallbackLeaf = direction === 'prev' ? Number.MAX_SAFE_INTEGER : 0;
+          commitArticleDoc(doc, nextTrack.innerHTML, fallbackLeaf, true);
+          if (!isDesktop && !isMobilePaged()) {
+            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+          }
           isFlipping = false;
           return;
         }
@@ -1202,7 +1241,16 @@ const rightRunning = questionTitle || reference;
     function goPrevLeaf() {
       if (isFlipping) return;
       if (!isDesktop) {
-        if (prevHref) window.location.href = prevHref;
+        if (isMobilePaged()) {
+          if (currentLeaf > 0) {
+            currentLeaf -= 1;
+            applyLeaf();
+          } else if (prevHref) {
+            void flipToArticle(prevHref, 'prev');
+          }
+        } else if (prevHref) {
+          void flipToArticle(prevHref, 'prev');
+        }
         return;
       }
       if (currentLeaf > 0) {
@@ -1215,7 +1263,16 @@ const rightRunning = questionTitle || reference;
     function goNextLeaf() {
       if (isFlipping) return;
       if (!isDesktop) {
-        if (nextHref) window.location.href = nextHref;
+        if (isMobilePaged()) {
+          if (currentLeaf < totalSpreads - 1) {
+            currentLeaf += 1;
+            applyLeaf();
+          } else if (nextHref) {
+            void flipToArticle(nextHref, 'next');
+          }
+        } else if (nextHref) {
+          void flipToArticle(nextHref, 'next');
+        }
         return;
       }
       if (currentLeaf < totalSpreads - 1) {
@@ -1288,17 +1345,48 @@ const rightRunning = questionTitle || reference;
         pointerWasDrag = true;
       }
     });
+    // Horizontal swipe in mobile paged mode
+    let touchStartX = 0;
+    let touchStartY = 0;
+    spread?.addEventListener(
+      'touchstart',
+      (e) => {
+        if (isDesktop || !isMobilePaged() || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    spread?.addEventListener(
+      'touchend',
+      (e) => {
+        if (isDesktop || !isMobilePaged() || isFlipping) return;
+        if (margEl && !margEl.hidden) return;
+        const touch = e.changedTouches[0];
+        if (!touch) return;
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          if (dx < 0) goNextLeaf();
+          else goPrevLeaf();
+        }
+      },
+      { passive: true }
+    );
+
     spread?.addEventListener('click', (e) => {
-      if (!isDesktop || isFlipping || pointerWasDrag) return;
+      if (isFlipping || pointerWasDrag) return;
+      if (!isDesktop && !isMobilePaged()) return;
       if (margEl && !margEl.hidden) return;
       const target = e.target as HTMLElement;
       if (target.closest('button, a, .book-ribbon')) return;
 
       const rect = spread.getBoundingClientRect();
       const relX = (e.clientX - rect.left) / rect.width;
-      if (relX < 0.11) {
+      const threshold = isDesktop ? 0.11 : 0.16;
+      if (relX < threshold) {
         goPrevLeaf();
-      } else if (relX > 0.89) {
+      } else if (relX > 1 - threshold) {
         goNextLeaf();
       }
     });
@@ -1356,6 +1444,8 @@ const rightRunning = questionTitle || reference;
 
     prevBtn?.addEventListener('click', goPrevLeaf);
     nextBtn?.addEventListener('click', goNextLeaf);
+    mobPrevBtn?.addEventListener('click', goPrevLeaf);
+    mobNextBtn?.addEventListener('click', goNextLeaf);
 
     stage.querySelectorAll('[data-marginalia-open]').forEach((btn) => {
       btn.addEventListener('click', () => openMarginalia());
@@ -1386,6 +1476,13 @@ const rightRunning = questionTitle || reference;
     window.addEventListener('livros:reading-size-change', recalcSpread);
     window.addEventListener('livros:serif-font-change', recalcSpread);
     window.addEventListener('livros:fullscreen-change', recalcSpread);
+    window.addEventListener('livros:mobile-layout-change', () => {
+      if (document.documentElement.getAttribute('data-book-mode') !== 'on') return;
+      if (!isDesktop && !isMobilePaged()) {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
+      recalcSpread();
+    });
     window.addEventListener('livros:open-marginalia', () => openMarginalia());
     window.addEventListener('livros:close-marginalia', () => closeMarginalia());
 
@@ -2139,10 +2236,10 @@ const rightRunning = questionTitle || reference;
     cursor: default;
   }
 
-  /* Mobile e Tablet (< 1024px): Folha única contínua de papel */
+  /* Mobile e Tablet (< 1024px): Paginado sem rolagem (padrão) ou Rolagem contínua */
   @media (max-width: 1023px) {
     .org-book-stage {
-      padding: 0.75rem 0.65rem 5.25rem;
+      padding: 0.65rem 0.55rem 3.5rem;
       align-items: flex-start;
     }
 
@@ -2156,7 +2253,7 @@ const rightRunning = questionTitle || reference;
     .book-spread {
       width: 100%;
       height: auto;
-      min-height: calc(100dvh - 6rem);
+      min-height: calc(100dvh - 4.25rem);
       padding: 1.5rem 1.3rem 2.25rem;
       box-shadow:
         0 14px 36px -14px rgba(0, 0, 0, 0.55),
@@ -2177,7 +2274,7 @@ const rightRunning = questionTitle || reference;
     .book-spread__running {
       grid-template-columns: 1fr;
       gap: 0.15rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
       padding-right: 1.75rem;
     }
 
@@ -2187,6 +2284,57 @@ const rightRunning = questionTitle || reference;
 
     .book-spread__viewport {
       overflow: visible;
+    }
+
+    /* Modo Paginado no Mobile (padrão: sem scroll vertical) */
+    :global(html[data-mobile-book-layout='paged']) .org-book-stage {
+      height: 100dvh;
+      min-height: 100dvh;
+      padding: 0.45rem 0.45rem max(0.45rem, env(safe-area-inset-bottom));
+      overflow: hidden;
+      align-items: stretch;
+    }
+
+    :global(html[data-mobile-book-layout='paged']) .book-spread {
+      height: 100%;
+      min-height: 0;
+      padding: 1.15rem 1.1rem 0.8rem;
+    }
+
+    :global(html[data-mobile-book-layout='paged']) .book-spread__viewport {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    :global(html[data-mobile-book-layout='paged']) .book-spread__track {
+      column-fill: auto;
+    }
+
+    :global(html[data-mobile-book-layout='paged']) .book-spread__footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.5rem;
+      padding-left: 2.35rem;
+      margin-top: 0.65rem;
+      border-top: 1px solid var(--book-rule);
+      font-size: 0.75rem;
+    }
+
+    :global(html[data-mobile-book-layout='paged']) .book-folio-edition {
+      display: none;
+    }
+
+    :global(html[data-mobile-book-layout='paged']) .book-folio-right {
+      justify-content: flex-end;
+      gap: 0;
+    }
+
+    :global(html[data-mobile-book-layout='paged']) .book-spread__track :global(.bk-mobile-folio),
+    :global(html[data-mobile-book-layout='paged']) .book-spread__track :global(.bk-mobile-nav) {
+      display: none;
     }
 
     .book-spread__track :global(.bk-mobile-folio) {

@@ -41,6 +41,7 @@ const {
           const size = localStorage.getItem('livros:size') || 'md';
           const bookMode = localStorage.getItem('livros:book-mode') === 'on' ? 'on' : 'off';
           const bookFullscreen = localStorage.getItem('livros:book-fullscreen') === 'off' ? 'off' : 'on';
+          const mobileLayout = localStorage.getItem('livros:mobile-book-layout') === 'scroll' ? 'scroll' : 'paged';
           const paperTone = localStorage.getItem('livros:paper-tone') === 'sepia' ? 'sepia' : 'polen';
           root.setAttribute('data-theme', theme);
           root.setAttribute('data-reading-font', font);
@@ -48,6 +49,7 @@ const {
           root.setAttribute('data-reading-size', size);
           root.setAttribute('data-book-mode', bookMode);
           root.setAttribute('data-book-fullscreen', bookMode === 'on' ? bookFullscreen : 'off');
+          root.setAttribute('data-mobile-book-layout', mobileLayout);
           root.setAttribute('data-paper-tone', paperTone);
         } catch {}
       })();
@@ -70,6 +72,7 @@ const {
         getBookMode,
         getBookmark,
         getFavorites,
+        getMobileBookLayout,
         getPaperTone,
         getSerifFont,
         isFavorite,
@@ -79,6 +82,7 @@ const {
         setBookFullscreen,
         setBookMode,
         setBookmark,
+        setMobileBookLayout,
         setPaperTone,
         setSerifFont,
         toggleFavorite,
@@ -191,6 +195,28 @@ const {
           const next = getSerifFont() === 'newsreader' ? 'literata' : 'newsreader';
           setSerifFont(next);
           updateSerifLabels();
+        });
+      });
+
+      const updateMobileLayoutButtons = () => {
+        const isPaged = root.getAttribute('data-mobile-book-layout') !== 'scroll';
+        document.querySelectorAll<HTMLButtonElement>('[data-mobile-layout-toggle]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(isPaged));
+          btn.title = isPaged ? 'Mudar para rolagem contínua' : 'Mudar para leitura paginada';
+          btn.setAttribute(
+            'aria-label',
+            isPaged ? 'Mudar para rolagem contínua' : 'Mudar para leitura paginada'
+          );
+        });
+      };
+      updateMobileLayoutButtons();
+
+      document.querySelectorAll('[data-mobile-layout-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = getMobileBookLayout() === 'scroll' ? 'paged' : 'scroll';
+          setMobileBookLayout(next);
+          updateMobileLayoutButtons();
+          showToast(next === 'paged' ? 'Modo paginado (sem rolagem)' : 'Modo rolagem contínua');
         });
       });
 
