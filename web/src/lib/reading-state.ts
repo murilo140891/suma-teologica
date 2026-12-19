@@ -19,11 +19,13 @@ export interface RestoreScrollPayload {
 }
 
 export type PaperTone = 'polen' | 'sepia';
+export type SerifFont = 'literata' | 'newsreader';
 
 const EVENT_NAME = 'livros:reading-state-change';
 const RESTORE_KEY = 'livros:restore-scroll';
 const BOOK_MODE_KEY = 'livros:book-mode';
 const PAPER_TONE_KEY = 'livros:paper-tone';
+const SERIF_FONT_KEY = 'livros:serif-font';
 
 function bookmarkKey(bookId: string): string {
   return `livros:bookmark:${bookId}`;
@@ -219,4 +221,21 @@ export function setPaperTone(tone: PaperTone): void {
   document.documentElement.setAttribute('data-paper-tone', tone);
   window.dispatchEvent(new CustomEvent('livros:paper-tone-change', { detail: { tone } }));
 }
+
+export function getSerifFont(): SerifFont {
+  try {
+    return localStorage.getItem(SERIF_FONT_KEY) === 'newsreader' ? 'newsreader' : 'literata';
+  } catch {
+    return 'literata';
+  }
+}
+
+export function setSerifFont(font: SerifFont): void {
+  try {
+    localStorage.setItem(SERIF_FONT_KEY, font);
+  } catch {}
+  document.documentElement.setAttribute('data-serif-font', font);
+  window.dispatchEvent(new CustomEvent('livros:serif-font-change', { detail: { font } }));
+}
+
 

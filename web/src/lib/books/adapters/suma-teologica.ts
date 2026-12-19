@@ -567,7 +567,8 @@ async function buildCorpus(): Promise<ParsedCorpus> {
     });
   }
 
-  // Link prev/next across all reading pages
+  // Link prev/next and compute deterministic global book pagination across all reading pages
+  let runningPage = 1;
   for (let i = 0; i < readingOrderPages.length; i++) {
     const cur = readingOrderPages[i];
     if (i > 0) {
@@ -578,6 +579,21 @@ async function buildCorpus(): Promise<ParsedCorpus> {
       const n = readingOrderPages[i + 1];
       cur.next = { title: n.title, reference: n.reference, href: n.path };
     }
+
+    const plainPt = cur.sections
+      .map((s) => s.ptHtml.replace(/<[^>]+>/g, ' '))
+      .join(' ')
+      .trim();
+    const wordCount = plainPt ? plainPt.split(/\s+/).length : 0;
+    const estPages = Math.max(1, Math.ceil((wordCount + 65) / 180));
+    cur.bookPageStart = runningPage;
+    cur.bookPageEnd = runningPage + estPages - 1;
+    runningPage += estPages;
+  }
+
+  const totalBookPages = Math.max(1, runningPage - 1);
+  for (const cur of readingOrderPages) {
+    cur.bookTotalPages = totalBookPages;
   }
 
   return { tree, pages, refIndex };

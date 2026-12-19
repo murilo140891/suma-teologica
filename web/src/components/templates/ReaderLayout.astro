@@ -22,6 +22,9 @@ export interface Props {
   questionTitle?: string;
   prev?: NavLink;
   next?: NavLink;
+  bookPageStart?: number;
+  bookPageEnd?: number;
+  bookTotalPages?: number;
   edition?: string;
   bookId?: string;
   bookTitle?: string;
@@ -43,6 +46,9 @@ const {
   questionTitle = '',
   prev,
   next,
+  bookPageStart = 0,
+  bookPageEnd = 0,
+  bookTotalPages = 0,
   edition,
   bookId = 'suma-teologica',
   bookTitle,
@@ -76,6 +82,9 @@ const {
         hasLatin={hasLatin}
         prev={prev}
         next={next}
+        bookPageStart={bookPageStart}
+        bookPageEnd={bookPageEnd}
+        bookTotalPages={bookTotalPages}
       />
     )}
   </div>

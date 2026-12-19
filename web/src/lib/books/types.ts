@@ -85,6 +85,9 @@ export interface BookPageData {
   hasLatin: boolean;
   prev?: NavLink;
   next?: NavLink;
+  bookPageStart?: number;
+  bookPageEnd?: number;
+  bookTotalPages?: number;
   childItems?: {
     title: string;
     latinTitle?: string;

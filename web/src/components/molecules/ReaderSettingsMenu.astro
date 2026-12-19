@@ -49,9 +49,17 @@ const { hasLatin = false, showBookMode = false } = Astro.props;
     <button type="button" class="mol-settings__item" role="menuitem" data-font-toggle>
       <span class="mol-settings__item-left">
         <Icon name="type" size={15} />
-        <span>Fonte do texto</span>
+        <span>Estilo do texto</span>
       </span>
       <span class="mol-settings__val" data-font-label>Serif</span>
+    </button>
+
+    <button type="button" class="mol-settings__item" role="menuitem" data-serif-font-toggle>
+      <span class="mol-settings__item-left">
+        <Icon name="type" size={15} />
+        <span>Fonte serifada</span>
+      </span>
+      <span class="mol-settings__val" data-serif-label-full>Literata</span>
     </button>
 
     <button type="button" class="mol-settings__item" role="menuitem" data-size-toggle>

@@ -27,7 +27,7 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap"
       rel="stylesheet"
     />
 
@@ -37,11 +37,13 @@ const {
           const root = document.documentElement;
           const theme = localStorage.getItem('livros:theme') || 'dark';
           const font = localStorage.getItem('livros:font') || 'serif';
+          const serifFont = localStorage.getItem('livros:serif-font') === 'newsreader' ? 'newsreader' : 'literata';
           const size = localStorage.getItem('livros:size') || 'md';
           const bookMode = localStorage.getItem('livros:book-mode') === 'on' ? 'on' : 'off';
           const paperTone = localStorage.getItem('livros:paper-tone') === 'sepia' ? 'sepia' : 'polen';
           root.setAttribute('data-theme', theme);
           root.setAttribute('data-reading-font', font);
+          root.setAttribute('data-serif-font', serifFont);
           root.setAttribute('data-reading-size', size);
           root.setAttribute('data-book-mode', bookMode);
           root.setAttribute('data-paper-tone', paperTone);
@@ -66,6 +68,7 @@ const {
         getBookmark,
         getFavorites,
         getPaperTone,
+        getSerifFont,
         isFavorite,
         onReadingStateChange,
         removeFavorite,
@@ -73,6 +76,7 @@ const {
         setBookMode,
         setBookmark,
         setPaperTone,
+        setSerifFont,
         toggleFavorite,
       } from '@lib/reading-state';
 
@@ -167,6 +171,99 @@ const {
         });
       });
 
+      const updateSerifLabels = () => {
+        const font = root.getAttribute('data-serif-font') === 'newsreader' ? 'newsreader' : 'literata';
+        document.querySelectorAll('[data-serif-label]').forEach((el) => {
+          el.textContent = font === 'newsreader' ? 'News.' : 'Lit.';
+        });
+        document.querySelectorAll('[data-serif-label-full]').forEach((el) => {
+          el.textContent = font === 'newsreader' ? 'Newsreader' : 'Literata';
+        });
+      };
+      updateSerifLabels();
+
+      document.querySelectorAll('[data-serif-font-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = getSerifFont() === 'newsreader' ? 'literata' : 'newsreader';
+          setSerifFont(next);
+          updateSerifLabels();
+        });
+      });
+
+      let nativeFullscreenActive = false;
+      let nativeFullscreenEnteredAt = 0;
+
+      const updateFullscreenButtons = () => {
+        const active =
+          root.getAttribute('data-book-fullscreen') === 'on' ||
+          Boolean(document.fullscreenElement);
+        root.setAttribute('data-book-fullscreen', active ? 'on' : 'off');
+        document.querySelectorAll<HTMLButtonElement>('[data-book-fullscreen-toggle]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(active));
+          btn.title = active ? 'Sair da tela cheia (F)' : 'Tela cheia (F)';
+          btn.setAttribute('aria-label', active ? 'Sair da tela cheia' : 'Alternar tela cheia');
+        });
+        window.dispatchEvent(new CustomEvent('livros:fullscreen-change', { detail: { active } }));
+      };
+
+      const toggleBookFullscreen = async () => {
+        const currentlyOn =
+          root.getAttribute('data-book-fullscreen') === 'on' ||
+          Boolean(document.fullscreenElement);
+        if (currentlyOn) {
+          nativeFullscreenActive = false;
+          nativeFullscreenEnteredAt = 0;
+          root.setAttribute('data-book-fullscreen', 'off');
+          if (document.fullscreenElement) {
+            try { await document.exitFullscreen(); } catch {}
+          }
+          updateFullscreenButtons();
+        } else {
+          // Activate full-viewport CSS mode immediately so iOS Safari, iframes and
+          // embedded webviews still get a clean 100% reading surface even when native
+          // Fullscreen API is unavailable or immediately exits.
+          nativeFullscreenActive = false;
+          nativeFullscreenEnteredAt = 0;
+          root.setAttribute('data-book-fullscreen', 'on');
+          updateFullscreenButtons();
+          try {
+            if (document.documentElement.requestFullscreen) {
+              await document.documentElement.requestFullscreen();
+              if (document.fullscreenElement) {
+                nativeFullscreenActive = true;
+                if (!nativeFullscreenEnteredAt) nativeFullscreenEnteredAt = Date.now();
+              }
+            }
+          } catch {
+            nativeFullscreenActive = false;
+            nativeFullscreenEnteredAt = 0;
+          }
+        }
+      };
+
+      document.querySelectorAll('[data-book-fullscreen-toggle]').forEach((btn) => {
+        btn.addEventListener('click', toggleBookFullscreen);
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        if (document.fullscreenElement) {
+          nativeFullscreenActive = true;
+          nativeFullscreenEnteredAt = Date.now();
+          root.setAttribute('data-book-fullscreen', 'on');
+          updateFullscreenButtons();
+        } else if (nativeFullscreenActive) {
+          const lastedMs = Date.now() - nativeFullscreenEnteredAt;
+          nativeFullscreenActive = false;
+          nativeFullscreenEnteredAt = 0;
+          // If the host/webview bounced out immediately after requestFullscreen(),
+          // keep the CSS full-viewport spread active (user can exit via F, HUD or Escape).
+          if (lastedMs > 600) {
+            root.setAttribute('data-book-fullscreen', 'off');
+            updateFullscreenButtons();
+          }
+        }
+      });
+
       const updateBookModeButtons = () => {
         const active = root.getAttribute('data-book-mode') === 'on';
         document.querySelectorAll<HTMLButtonElement>('[data-book-mode-toggle]').forEach((btn) => {
@@ -174,6 +271,14 @@ const {
             btn.setAttribute('aria-pressed', String(active));
           }
         });
+        if (!active && root.getAttribute('data-book-fullscreen') === 'on') {
+          nativeFullscreenActive = false;
+          root.setAttribute('data-book-fullscreen', 'off');
+          if (document.fullscreenElement) {
+            try { document.exitFullscreen(); } catch {}
+          }
+          updateFullscreenButtons();
+        }
       };
       updateBookModeButtons();
 
@@ -577,6 +682,10 @@ const {
             return;
           }
           if (bookStageEl && root.getAttribute('data-book-mode') === 'on') {
+            if (root.getAttribute('data-book-fullscreen') === 'on') {
+              void toggleBookFullscreen();
+              return;
+            }
             setBookMode(false);
             updateBookModeButtons();
             return;
@@ -621,6 +730,8 @@ const {
           handleBookmarkToggle();
         } else if (key === 'r' && bookStageEl) {
           toggleBookMode();
+        } else if (key === 'f' && bookStageEl && root.getAttribute('data-book-mode') === 'on') {
+          toggleBookFullscreen();
         }
       });
 

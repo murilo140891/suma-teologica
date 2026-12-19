@@ -41,6 +41,16 @@ const { hasLatin = false } = Astro.props;
   <button
     type="button"
     class="hud-btn"
+    data-serif-font-toggle
+    title="Alternar fonte serifada (Literata / Newsreader)"
+    aria-label="Alternar fonte serifada"
+  >
+    <span class="hud-serif-label" data-serif-label>Lit.</span>
+  </button>
+
+  <button
+    type="button"
+    class="hud-btn"
     data-size-toggle
     title="Alterar tamanho do texto (A- / A / A+)"
     aria-label="Alterar tamanho do texto"
@@ -75,6 +85,18 @@ const { hasLatin = false } = Astro.props;
 
   <button
     type="button"
+    class="hud-btn hud-btn--fs"
+    data-book-fullscreen-toggle
+    aria-pressed="false"
+    title="Tela cheia (F)"
+    aria-label="Alternar tela cheia"
+  >
+    <span class="hud-fs-enter"><Icon name="maximize" size={14} /></span>
+    <span class="hud-fs-exit"><Icon name="minimize" size={14} /></span>
+  </button>
+
+  <button
+    type="button"
     class="hud-btn"
     data-cmd-open
     title="Buscar ou ir para referência (⌘K)"
@@ -87,15 +109,15 @@ const { hasLatin = false } = Astro.props;
 <style>
   .mol-book-hud {
     position: fixed;
-    bottom: max(0.95rem, env(safe-area-inset-bottom));
+    bottom: max(0.9rem, env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
     z-index: 45;
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    padding: 0.3rem 0.4rem;
-    max-width: calc(100vw - 1.25rem);
+    padding: 0.3rem 0.42rem;
+    max-width: calc(100vw - 1rem);
     background-color: var(--book-hud-bg);
     color: var(--book-hud-fg);
     border: 1px solid var(--book-hud-border);
@@ -103,12 +125,12 @@ const { hasLatin = false } = Astro.props;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.55);
-    opacity: 0.94;
+    opacity: 0.96;
     transition: opacity 260ms ease, transform 220ms ease;
   }
 
   .mol-book-hud.is-idle {
-    opacity: 0.34;
+    opacity: 0.45;
   }
 
   .mol-book-hud:hover,
@@ -123,7 +145,7 @@ const { hasLatin = false } = Astro.props;
     gap: 0.35rem;
     min-width: 34px;
     height: 32px;
-    padding: 0 0.6rem;
+    padding: 0 0.58rem;
     border-radius: 999px;
     font-family: var(--font-ui);
     font-size: 0.78rem;
@@ -158,6 +180,14 @@ const { hasLatin = false } = Astro.props;
     flex-shrink: 0;
   }
 
+  .hud-serif-label {
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    font-weight: 600;
+    min-width: 1.7rem;
+    text-align: center;
+  }
+
   .hud-size {
     font-weight: 600;
     font-size: 0.8rem;
@@ -165,33 +195,41 @@ const { hasLatin = false } = Astro.props;
     text-align: center;
   }
 
-  .hud-bm-on {
+  .hud-bm-on,
+  .hud-fs-exit {
     display: none;
   }
 
-  .hud-btn--bm[aria-pressed='true'] .hud-bm-off {
+  .hud-btn--bm[aria-pressed='true'] .hud-bm-off,
+  .hud-btn--fs[aria-pressed='true'] .hud-fs-enter {
     display: none;
   }
 
-  .hud-btn--bm[aria-pressed='true'] .hud-bm-on {
+  .hud-btn--bm[aria-pressed='true'] .hud-bm-on,
+  .hud-btn--fs[aria-pressed='true'] .hud-fs-exit {
     display: inline-flex;
   }
 
   @media (max-width: 640px) {
     .mol-book-hud {
       opacity: 1 !important;
-      padding: 0.25rem 0.3rem;
-      gap: 1px;
+      padding: 0.25rem 0.25rem;
+      gap: 0;
     }
 
     .hud-btn {
-      min-width: 40px;
+      min-width: 38px;
       height: 40px;
-      padding: 0 0.45rem;
+      padding: 0 0.35rem;
     }
 
     .hud-label {
       display: none;
+    }
+
+    .hud-serif-label {
+      font-size: 0.75rem;
+      min-width: 0;
     }
   }
 </style>
