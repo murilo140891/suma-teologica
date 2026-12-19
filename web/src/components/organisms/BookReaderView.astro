@@ -1,0 +1,1073 @@
+---
+import Icon from '@atoms/Icon.astro';
+import BookHud from '@molecules/BookHud.astro';
+import LatinMarginalia from '@molecules/LatinMarginalia.astro';
+import type { NavLink } from '@lib/books/types';
+import { withBase } from '@lib/url';
+
+export interface Props {
+  reference: string;
+  partTitle?: string;
+  treatyTitle?: string;
+  questionTitle?: string;
+  edition?: string;
+  hasLatin?: boolean;
+  prev?: NavLink;
+  next?: NavLink;
+}
+
+const {
+  reference,
+  partTitle = '',
+  treatyTitle = '',
+  questionTitle = '',
+  edition = 'Edição Leonina (1888)',
+  hasLatin = false,
+  prev,
+  next,
+} = Astro.props;
+
+const leftRunning = [partTitle, treatyTitle].filter(Boolean).join(' · ') || 'Suma Teológica';
+const rightRunning = questionTitle || reference;
+---
+
+<section
+  class="org-book-stage"
+  data-book-stage
+  data-prev-href={prev ? withBase(prev.href) : ''}
+  data-next-href={next ? withBase(next.href) : ''}
+  data-prev-title={prev?.title || ''}
+  data-next-title={next?.title || ''}
+  data-pagefind-ignore
+  aria-label="Modo Livro"
+>
+  <button
+    type="button"
+    class="book-edge-arrow book-edge-arrow--prev"
+    data-book-prev
+    aria-label="Página anterior"
+    title="Página anterior (←)"
+  >
+    <Icon name="chevron-left" size={22} />
+  </button>
+
+  <div class="book-spread" data-book-spread>
+    <button
+      type="button"
+      class="book-ribbon"
+      data-bookmark-toggle
+      aria-pressed="false"
+      title="Fita marca-página — Marcar onde parei (B)"
+      aria-label="Fita marca-página"
+    ></button>
+
+    <div class="book-spine-shadow" aria-hidden="true"></div>
+
+    <div class="book-spread__running" aria-hidden="true">
+      <div class="book-running-left">{leftRunning}</div>
+      <div class="book-running-right">{rightRunning}</div>
+    </div>
+
+    <div class="book-spread__viewport" data-book-viewport>
+      <div class="book-spread__track" data-book-track></div>
+    </div>
+
+    <footer class="book-spread__footer">
+      <div class="book-folio-left">
+        <span data-folio-left>f. 1</span>
+      </div>
+      <div class="book-folio-right">
+        <span class="book-folio-edition">{edition}</span>
+        <span data-folio-right>f. 2</span>
+      </div>
+    </footer>
+  </div>
+
+  <button
+    type="button"
+    class="book-edge-arrow book-edge-arrow--next"
+    data-book-next
+    aria-label="Próxima página"
+    title="Próxima página (→)"
+  >
+    <Icon name="chevron-right" size={22} />
+  </button>
+
+  <LatinMarginalia />
+  <BookHud hasLatin={hasLatin} />
+</section>
+
+<script>
+  import {
+    consumeScrollRestore,
+    escapeHtml,
+    scheduleScrollRestore,
+  } from '@lib/reading-state';
+
+  interface SectionData {
+    id: string;
+    title: string;
+    latinLabel: string;
+    ptNodes: Node[];
+    latinHtml: string;
+  }
+
+  const stage = document.querySelector<HTMLElement>('[data-book-stage]');
+  const articleEl = document.querySelector<HTMLElement>('[data-reading-article="true"]');
+
+  if (stage && articleEl) {
+    const viewport = stage.querySelector<HTMLElement>('[data-book-viewport]');
+    const track = stage.querySelector<HTMLElement>('[data-book-track]');
+    const folioLeftEl = stage.querySelector<HTMLElement>('[data-folio-left]');
+    const folioRightEl = stage.querySelector<HTMLElement>('[data-folio-right]');
+    const prevBtn = stage.querySelector<HTMLButtonElement>('[data-book-prev]');
+    const nextBtn = stage.querySelector<HTMLButtonElement>('[data-book-next]');
+    const hudEl = stage.querySelector<HTMLElement>('[data-book-hud]');
+
+    // Marginalia refs
+    const margEl = stage.querySelector<HTMLElement>('[data-marginalia]');
+    const margBackdrop = stage.querySelector<HTMLElement>('.marg-backdrop');
+    const margTabsEl = stage.querySelector<HTMLElement>('[data-marginalia-tabs]');
+    const margBodyEl = stage.querySelector<HTMLElement>('[data-marginalia-body]');
+
+    const prevHref = stage.dataset.prevHref || '';
+    const nextHref = stage.dataset.nextHref || '';
+    const prevTitle = stage.dataset.prevTitle || '';
+    const nextTitle = stage.dataset.nextTitle || '';
+
+    let hydrated = false;
+    let sectionsData: SectionData[] = [];
+    let currentLeaf = 0;
+    let totalPages = 1;
+    let totalSpreads = 1;
+    let pageStep = 0; // W_page + G
+    let isDesktop = window.innerWidth >= 1024;
+    let hudIdleTimer: number | undefined;
+
+    function extractArticle(): { ref: string; title: string; latinTitle: string; sections: SectionData[] } {
+      const ref = articleEl!.dataset.pageRef || '';
+      const title = articleEl!.dataset.pageTitle || '';
+      const latinTitle = articleEl!.querySelector('.org-article__latin-title')?.textContent?.trim() || '';
+      const secEls = Array.from(articleEl!.querySelectorAll<HTMLElement>('.org-article__section'));
+
+      const sections: SectionData[] = secEls.map((sec, idx) => {
+        const headingEl = sec.querySelector<HTMLElement>('h2[id]');
+        const id = headingEl?.id || `sec-${idx}`;
+        const secTitle = headingEl?.querySelector('span')?.textContent?.trim() || '';
+        const latinLabel = sec.querySelector('.mol-sec-header__latin')?.textContent?.trim() || '';
+        const prose = sec.querySelector<HTMLElement>('.atom-prose');
+        const ptNodes = prose ? Array.from(prose.childNodes).map((n) => n.cloneNode(true)) : [];
+        const latinContent = sec.querySelector<HTMLElement>('.mol-latin-drawer__content .atom-prose');
+        const latinHtml = latinContent ? latinContent.innerHTML : '';
+        return { id, title: secTitle, latinLabel, ptNodes, latinHtml };
+      });
+
+      return { ref, title, latinTitle, sections };
+    }
+
+    function hydrateBook() {
+      if (hydrated || !track) return;
+      hydrated = true;
+
+      const data = extractArticle();
+      sectionsData = data.sections;
+      track.innerHTML = '';
+
+      // Article title block
+      const head = document.createElement('header');
+      head.className = 'bk-art-head';
+      head.innerHTML = `
+        <div class="bk-art-ref">${escapeHtml(data.ref)}</div>
+        <h1 class="bk-art-title">${escapeHtml(data.title)}</h1>
+        ${data.latinTitle ? `<p class="bk-art-latin" lang="la">${escapeHtml(data.latinTitle)}</p>` : ''}
+        <div class="bk-ornament" aria-hidden="true">✦</div>
+      `;
+      track.appendChild(head);
+
+      const hasRespondeo = data.sections.some((s) => s.id === 'respondeo');
+
+      data.sections.forEach((sec, idx) => {
+        if (data.sections.length > 1 || sec.latinHtml) {
+          const secHead = document.createElement('div');
+          secHead.className = 'bk-sec-head';
+          secHead.dataset.bkSectionId = sec.id;
+          secHead.dataset.bkSectionLabel = sec.title || 'Texto';
+
+          const left = document.createElement('div');
+          left.className = 'bk-sec-head__titles';
+          if (data.sections.length > 1) {
+            left.innerHTML = `
+              <span class="bk-rubric">${escapeHtml(sec.title)}</span>
+              ${sec.latinLabel ? `<span class="bk-rubric-la">${escapeHtml(sec.latinLabel)}</span>` : ''}
+            `;
+          }
+          secHead.appendChild(left);
+
+          if (sec.latinHtml) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'bk-latin-pill';
+            btn.textContent = 'ver latim';
+            btn.setAttribute('aria-label', `Consultar original em Latim de ${sec.title || 'texto'}`);
+            btn.addEventListener('click', () => openMarginalia(idx));
+            secHead.appendChild(btn);
+          }
+
+          track.appendChild(secHead);
+        }
+
+        const secWrap = document.createElement('div');
+        secWrap.className = 'bk-sec-body';
+        secWrap.dataset.bkSectionId = sec.id;
+        secWrap.dataset.bkSectionLabel = sec.title || 'Texto';
+
+        let addedDropCap = false;
+        const wantDropCap = hasRespondeo ? sec.id === 'respondeo' : idx === 0;
+
+        for (const node of sec.ptNodes) {
+          const clone = node.cloneNode(true);
+          if (wantDropCap && !addedDropCap && clone instanceof HTMLElement && clone.tagName === 'P') {
+            clone.classList.add('bk-drop-cap');
+            addedDropCap = true;
+          }
+          secWrap.appendChild(clone);
+        }
+
+        track.appendChild(secWrap);
+      });
+
+      // Mobile article prev/next footer inside paper sheet
+      if (prevHref || nextHref) {
+        const mobNav = document.createElement('nav');
+        mobNav.className = 'bk-mobile-nav';
+        mobNav.setAttribute('aria-label', 'Navegação entre artigos');
+        mobNav.innerHTML = `
+          ${prevHref ? `<a href="${escapeHtml(prevHref)}" class="bk-mobile-nav__link">← ${escapeHtml(prevTitle || 'Anterior')}</a>` : '<span></span>'}
+          ${nextHref ? `<a href="${escapeHtml(nextHref)}" class="bk-mobile-nav__link bk-mobile-nav__link--next">${escapeHtml(nextTitle || 'Próximo')} →</a>` : '<span></span>'}
+        `;
+        track.appendChild(mobNav);
+      }
+
+      // Build marginalia tabs
+      buildMarginaliaTabs();
+    }
+
+    function buildMarginaliaTabs() {
+      if (!margTabsEl || !margBodyEl) return;
+      const withLatin = sectionsData
+        .map((s, idx) => ({ ...s, origIdx: idx }))
+        .filter((s) => Boolean(s.latinHtml));
+
+      if (withLatin.length === 0) {
+        margTabsEl.hidden = true;
+        return;
+      }
+
+      margTabsEl.hidden = withLatin.length <= 1;
+      margTabsEl.innerHTML = withLatin
+        .map(
+          (s) => `
+            <button
+              type="button"
+              role="tab"
+              class="marg-tab"
+              data-marg-idx="${s.origIdx}"
+              aria-selected="false"
+            >${escapeHtml(s.latinLabel || s.title || 'Texto')}</button>
+          `
+        )
+        .join('');
+
+      margTabsEl.querySelectorAll<HTMLButtonElement>('[data-marg-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectMarginaliaSection(Number(btn.dataset.margIdx || '0'));
+        });
+      });
+    }
+
+    function selectMarginaliaSection(origIdx: number) {
+      if (!margTabsEl || !margBodyEl) return;
+      let target = sectionsData[origIdx];
+      if (!target || !target.latinHtml) {
+        const firstIdx = sectionsData.findIndex((s) => Boolean(s.latinHtml));
+        if (firstIdx < 0) return;
+        origIdx = firstIdx;
+        target = sectionsData[firstIdx];
+      }
+
+      margTabsEl.querySelectorAll<HTMLButtonElement>('[data-marg-idx]').forEach((btn) => {
+        const active = Number(btn.dataset.margIdx) === origIdx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      margBodyEl.innerHTML = target.latinHtml;
+      margBodyEl.scrollTop = 0;
+    }
+
+    function openMarginalia(origIdx?: number) {
+      if (!margEl || !margBackdrop) return;
+      if (!hydrated) hydrateBook();
+      const hasAnyLatin = sectionsData.some((s) => Boolean(s.latinHtml));
+      if (!hasAnyLatin) return;
+
+      const idxToOpen =
+        typeof origIdx === 'number' ? origIdx : detectVisibleBookSectionIndex();
+      selectMarginaliaSection(idxToOpen);
+
+      margEl.hidden = false;
+      margBackdrop.hidden = false;
+      const closeBtn = margEl.querySelector<HTMLButtonElement>('[data-marginalia-close]');
+      closeBtn?.focus();
+    }
+
+    function closeMarginalia() {
+      if (!margEl || !margBackdrop) return;
+      margEl.hidden = true;
+      margBackdrop.hidden = true;
+    }
+
+    function detectVisibleBookSectionIndex(): number {
+      if (!viewport) return 0;
+      const vpRect = viewport.getBoundingClientRect();
+      const heads = Array.from(track!.querySelectorAll<HTMLElement>('.bk-sec-head[data-bk-section-id]'));
+      if (heads.length === 0) return 0;
+
+      if (!isDesktop) {
+        let best = 0;
+        for (let i = 0; i < heads.length; i++) {
+          if (heads[i].getBoundingClientRect().top <= 160) best = i;
+        }
+        const id = heads[best].dataset.bkSectionId;
+        const idx = sectionsData.findIndex((s) => s.id === id);
+        return idx >= 0 ? idx : 0;
+      }
+
+      // Desktop paginated spread: find last heading starting on or before right edge of current spread
+      let bestId = heads[0].dataset.bkSectionId;
+      for (const h of heads) {
+        const r = h.getBoundingClientRect();
+        if (r.left <= vpRect.right - 20) bestId = h.dataset.bkSectionId;
+      }
+      const idx = sectionsData.findIndex((s) => s.id === bestId);
+      return idx >= 0 ? idx : 0;
+    }
+
+    function layoutSpread(preserveProgress = true) {
+      if (!viewport || !track) return;
+      isDesktop = window.innerWidth >= 1024;
+
+      if (!isDesktop) {
+        track.style.width = '';
+        track.style.height = '';
+        track.style.columnWidth = '';
+        track.style.columnGap = '';
+        track.style.transform = '';
+        if (prevBtn) prevBtn.disabled = !prevHref;
+        if (nextBtn) nextBtn.disabled = !nextHref;
+        return;
+      }
+
+      const prevRatio = preserveProgress && totalSpreads > 1 ? currentLeaf / (totalSpreads - 1) : 0;
+
+      // Temporarily reset transform to measure true content extents
+      const savedTransition = track.style.transition;
+      track.style.transition = 'none';
+      track.style.transform = 'translateX(0px)';
+
+      const vpW = Math.floor(viewport.clientWidth);
+      const vpH = Math.floor(viewport.clientHeight);
+      if (vpW < 200 || vpH < 120) {
+        track.style.transition = savedTransition;
+        return;
+      }
+
+      // Exact integer column & gutter widths to eliminate 1px drift across spine
+      const baseGutter = vpW >= 960 ? 88 : 64;
+      const wPage = Math.floor((vpW - baseGutter) / 2);
+      const gutter = vpW - 2 * wPage;
+      pageStep = wPage + gutter;
+
+      track.style.width = `${vpW}px`;
+      track.style.height = `${vpH}px`;
+      track.style.columnWidth = `${wPage}px`;
+      track.style.columnGap = `${gutter}px`;
+
+      // Force layout reflow then measure actual rightmost content element
+      const trackLeft = track.getBoundingClientRect().left;
+      let maxRight = 0;
+      const measureEls = track.querySelectorAll<HTMLElement>(
+        'p, h1, .bk-sec-head, .bk-art-head, li, blockquote'
+      );
+      measureEls.forEach((el) => {
+        const rects = el.getClientRects();
+        for (let i = 0; i < rects.length; i++) {
+          const right = rects[i].right - trackLeft;
+          if (right > maxRight) maxRight = right;
+        }
+      });
+
+      totalPages = Math.max(1, Math.ceil((maxRight - 2) / pageStep));
+      totalSpreads = Math.max(1, Math.ceil(totalPages / 2));
+
+      if (preserveProgress) {
+        currentLeaf = Math.min(totalSpreads - 1, Math.max(0, Math.round(prevRatio * (totalSpreads - 1))));
+      }
+
+      applyLeaf(false);
+      // Restore transition after next frame
+      requestAnimationFrame(() => {
+        track.style.transition = savedTransition;
+      });
+    }
+
+    function applyLeaf(animate = true) {
+      if (!track || !isDesktop) return;
+      currentLeaf = Math.max(0, Math.min(totalSpreads - 1, currentLeaf));
+
+      const offset = currentLeaf * 2 * pageStep;
+      if (animate) {
+        track.style.opacity = '0.78';
+        window.setTimeout(() => {
+          track.style.opacity = '1';
+        }, 120);
+      }
+      track.style.transform = `translateX(-${offset}px)`;
+
+      // Sync bookmark metadata on stage
+      stage!.dataset.bookLeaf = String(currentLeaf);
+      const secIdx = detectVisibleBookSectionIndex();
+      const sec = sectionsData[secIdx];
+      stage!.dataset.bookSectionId = sec?.id || '';
+      stage!.dataset.bookSectionLabel = sec?.title || '';
+      stage!.dataset.bookScrollPct = String(
+        totalSpreads > 1 ? Math.round((currentLeaf / (totalSpreads - 1)) * 100) : 100
+      );
+
+      const leftPageNum = currentLeaf * 2 + 1;
+      const rightPageNum = leftPageNum + 1;
+      if (folioLeftEl) {
+        folioLeftEl.textContent = `f. ${leftPageNum} / ${totalPages}`;
+      }
+      if (folioRightEl) {
+        folioRightEl.textContent =
+          rightPageNum <= totalPages ? `f. ${rightPageNum} / ${totalPages}` : '';
+      }
+
+      if (prevBtn) {
+        prevBtn.disabled = currentLeaf === 0 && !prevHref;
+        prevBtn.title =
+          currentLeaf > 0
+            ? 'Folha anterior (←)'
+            : prevTitle
+              ? `Artigo anterior: ${prevTitle} (←)`
+              : 'Início da obra';
+      }
+      if (nextBtn) {
+        nextBtn.disabled = currentLeaf >= totalSpreads - 1 && !nextHref;
+        nextBtn.title =
+          currentLeaf < totalSpreads - 1
+            ? 'Próxima folha (→)'
+            : nextTitle
+              ? `Próximo artigo: ${nextTitle} (→)`
+              : 'Fim da obra';
+      }
+    }
+
+    function goPrevLeaf() {
+      if (!isDesktop) {
+        if (prevHref) window.location.href = prevHref;
+        return;
+      }
+      if (currentLeaf > 0) {
+        currentLeaf -= 1;
+        applyLeaf(true);
+      } else if (prevHref) {
+        try {
+          sessionStorage.setItem('livros:book-land-last', '1');
+        } catch {}
+        window.location.href = prevHref;
+      }
+    }
+
+    function goNextLeaf() {
+      if (!isDesktop) {
+        if (nextHref) window.location.href = nextHref;
+        return;
+      }
+      if (currentLeaf < totalSpreads - 1) {
+        currentLeaf += 1;
+        applyLeaf(true);
+      } else if (nextHref) {
+        window.location.href = nextHref;
+      }
+    }
+
+    function activateBookIfNeeded() {
+      if (document.documentElement.getAttribute('data-book-mode') !== 'on') return;
+      hydrateBook();
+      requestAnimationFrame(() => {
+        layoutSpread(false);
+
+        // Check if landing on last leaf from previous article backward flip
+        try {
+          if (sessionStorage.getItem('livros:book-land-last') === '1') {
+            sessionStorage.removeItem('livros:book-land-last');
+            currentLeaf = Math.max(0, totalSpreads - 1);
+            applyLeaf(false);
+          }
+        } catch {}
+
+        // Restore bookmarked leaf if present
+        const curPath = articleEl!.dataset.pagePath || '';
+        const pendingLeaf = stage!.dataset.restoreBookLeaf;
+        if (pendingLeaf !== undefined && pendingLeaf !== '') {
+          const idx = Number(pendingLeaf);
+          delete stage!.dataset.restoreBookLeaf;
+          if (!Number.isNaN(idx)) {
+            currentLeaf = Math.max(0, Math.min(totalSpreads - 1, idx));
+            applyLeaf(false);
+          }
+        } else {
+          // Also check sessionStorage directly if activated on page load
+          const restore = consumeScrollRestore(curPath);
+          if (restore && typeof restore.bookLeaf === 'number') {
+            currentLeaf = Math.max(0, Math.min(totalSpreads - 1, restore.bookLeaf));
+            applyLeaf(false);
+          }
+        }
+      });
+    }
+
+    // HUD auto-idle on desktop
+    const wakeHud = () => {
+      if (!hudEl) return;
+      hudEl.classList.remove('is-idle');
+      window.clearTimeout(hudIdleTimer);
+      if (window.innerWidth >= 1024) {
+        hudIdleTimer = window.setTimeout(() => {
+          hudEl.classList.add('is-idle');
+        }, 3200);
+      }
+    };
+
+    stage.addEventListener('pointermove', wakeHud, { passive: true });
+    stage.addEventListener('touchstart', wakeHud, { passive: true });
+
+    prevBtn?.addEventListener('click', goPrevLeaf);
+    nextBtn?.addEventListener('click', goNextLeaf);
+
+    stage.querySelectorAll('[data-marginalia-open]').forEach((btn) => {
+      btn.addEventListener('click', () => openMarginalia());
+    });
+    stage.querySelectorAll('[data-marginalia-close]').forEach((btn) => {
+      btn.addEventListener('click', closeMarginalia);
+    });
+
+    window.addEventListener('livros:book-mode-change', (e) => {
+      const enabled = (e as CustomEvent<{ enabled: boolean }>).detail?.enabled;
+      if (enabled) {
+        activateBookIfNeeded();
+        wakeHud();
+      } else {
+        closeMarginalia();
+      }
+    });
+
+    window.addEventListener('livros:reading-size-change', () => {
+      if (document.documentElement.getAttribute('data-book-mode') === 'on') {
+        requestAnimationFrame(() => layoutSpread(true));
+      }
+    });
+
+    window.addEventListener('livros:open-marginalia', () => openMarginalia());
+    window.addEventListener('livros:close-marginalia', () => closeMarginalia());
+
+    // Resize observer
+    if ('ResizeObserver' in window && viewport) {
+      let resizeRaf = 0;
+      const ro = new ResizeObserver(() => {
+        if (document.documentElement.getAttribute('data-book-mode') !== 'on') return;
+        cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(() => layoutSpread(true));
+      });
+      ro.observe(viewport);
+    }
+
+    // Re-paginate once web fonts finish loading
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (document.documentElement.getAttribute('data-book-mode') === 'on' && hydrated) {
+          layoutSpread(true);
+        }
+      });
+    }
+
+    // Keyboard page turns inside Book Mode
+    document.addEventListener('keydown', (e) => {
+      if (document.documentElement.getAttribute('data-book-mode') !== 'on') return;
+      const cmdDialog = document.getElementById('cmd-palette') as HTMLDialogElement | null;
+      if (cmdDialog?.open) return;
+
+      if (e.key === 'Escape' && margEl && !margEl.hidden) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeMarginalia();
+        return;
+      }
+
+      if (margEl && !margEl.hidden) return;
+
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        goNextLeaf();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goPrevLeaf();
+      }
+    });
+
+    // Save scheduleScrollRestore fallback for mobile nav links
+    stage.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest('a.bk-mobile-nav__link');
+      if (a) scheduleScrollRestore({ path: '' });
+    });
+
+    // Initial activation if user navigated while already in Book Mode
+    activateBookIfNeeded();
+    wakeHud();
+  }
+</script>
+
+<style>
+  .org-book-stage {
+    display: none;
+    position: relative;
+    width: 100%;
+    min-height: 100dvh;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem 4.25rem;
+    background:
+      radial-gradient(ellipse at 50% 0%, var(--book-desk-glow), transparent 65%),
+      var(--book-desk);
+    color: var(--book-ink);
+    transition: background 240ms ease;
+  }
+
+  /* Livro aberto (desktop >= 1024px) */
+  .book-spread {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(1180px, calc(100vw - 116px));
+    height: min(82dvh, 760px);
+    padding: 2rem 3.5rem 1.45rem;
+    background-color: var(--book-paper);
+    color: var(--book-ink);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+    border-radius: 6px;
+    box-shadow:
+      -5px 0 0 -1px var(--book-edge),
+      -6px 0 0 -1px rgba(0, 0, 0, 0.25),
+      5px 0 0 -1px var(--book-edge),
+      6px 0 0 -1px rgba(0, 0, 0, 0.25),
+      0 26px 60px -16px rgba(0, 0, 0, 0.65),
+      0 2px 6px rgba(0, 0, 0, 0.35);
+    font-family: var(--font-serif);
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    overflow: hidden;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  /* Sombra suave da lombada central */
+  .book-spine-shadow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    pointer-events: none;
+    z-index: 3;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(18, 13, 8, 0.06) 36%,
+      var(--book-spine-shadow) 49.5%,
+      rgba(0, 0, 0, 0.16) 50%,
+      var(--book-spine-shadow) 50.5%,
+      rgba(18, 13, 8, 0.06) 64%,
+      transparent 100%
+    );
+  }
+
+  /* Fita marca-página carmim clicável */
+  .book-ribbon {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    width: 15px;
+    height: 44px;
+    padding: 0;
+    background: linear-gradient(
+      90deg,
+      var(--book-ribbon-a),
+      var(--book-ribbon-b) 45%,
+      var(--book-ribbon-c)
+    );
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    opacity: 0.72;
+    cursor: pointer;
+    transition: height 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  }
+
+  .book-ribbon:hover {
+    opacity: 1;
+    height: 54px;
+  }
+
+  .book-ribbon[aria-pressed='true'] {
+    opacity: 1;
+    height: 66px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+  }
+
+  .book-spread__running {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 88px;
+    padding-bottom: 0.55rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--book-rule);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--book-ink-muted);
+  }
+
+  .book-running-left,
+  .book-running-right {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .book-running-right {
+    text-align: right;
+  }
+
+  .book-spread__viewport {
+    position: relative;
+    z-index: 4;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .book-spread__track {
+    column-fill: auto;
+    font-size: var(--book-font-size);
+    line-height: 1.66;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: none;
+    -webkit-hyphens: none;
+    overflow-wrap: break-word;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  }
+
+  /* Tipografia interna clonada */
+  .book-spread__track :global(.bk-art-head) {
+    margin-bottom: 1.1rem;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .book-spread__track :global(.bk-art-ref) {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--book-rubric);
+    margin-bottom: 0.25rem;
+    text-align: left;
+  }
+
+  .book-spread__track :global(.bk-art-title) {
+    margin: 0;
+    font-size: 1.45em;
+    font-weight: 600;
+    line-height: 1.22;
+    color: var(--book-ink);
+    text-align: left;
+  }
+
+  .book-spread__track :global(.bk-art-latin) {
+    margin: 0.25rem 0 0;
+    font-style: italic;
+    font-size: 0.94em;
+    color: var(--book-ink-muted);
+    text-align: left;
+  }
+
+  .book-spread__track :global(.bk-ornament) {
+    margin-top: 0.55rem;
+    color: var(--book-rubric);
+    font-size: 0.85rem;
+    opacity: 0.72;
+    text-align: left;
+  }
+
+  .book-spread__track :global(.bk-sec-head) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--book-rule);
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .book-spread__track :global(.bk-sec-head__titles) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+    text-align: left;
+  }
+
+  .book-spread__track :global(.bk-rubric) {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--book-rubric);
+  }
+
+  .book-spread__track :global(.bk-rubric-la) {
+    font-style: italic;
+    font-size: 0.82rem;
+    color: var(--book-ink-muted);
+  }
+
+  .book-spread__track :global(.bk-latin-pill) {
+    flex-shrink: 0;
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--book-rule);
+    color: var(--book-rubric);
+    background-color: rgba(123, 36, 32, 0.06);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .book-spread__track :global(.bk-latin-pill:hover) {
+    background-color: rgba(123, 36, 32, 0.13);
+    border-color: var(--book-rubric);
+  }
+
+  .book-spread__track :global(p) {
+    margin: 0;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .book-spread__track :global(p + p) {
+    text-indent: 1.45em;
+  }
+
+  .book-spread__track :global(em) {
+    font-style: italic;
+  }
+
+  .book-spread__track :global(strong) {
+    font-weight: 600;
+    color: var(--book-ink);
+  }
+
+  .book-spread__track :global(ul),
+  .book-spread__track :global(ol) {
+    margin: 0.5em 0 0.8em;
+    padding-left: 1.35em;
+  }
+
+  .book-spread__track :global(.bk-drop-cap::first-letter) {
+    float: left;
+    font-size: 3.55em;
+    line-height: 0.82;
+    padding-right: 0.12em;
+    padding-top: 0.06em;
+    color: var(--book-rubric);
+    font-weight: 600;
+  }
+
+  .book-spread__track :global(.bk-mobile-nav) {
+    display: none;
+  }
+
+  .book-spread__footer {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 88px;
+    padding-top: 0.65rem;
+    margin-top: 0.9rem;
+    border-top: 1px solid var(--book-rule);
+    font-size: 0.78rem;
+    color: var(--book-ink-muted);
+  }
+
+  .book-folio-right {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .book-folio-edition {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* Setas laterais na mesa */
+  .book-edge-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background-color: var(--book-hud-bg);
+    color: var(--book-hud-fg);
+    border: 1px solid var(--book-hud-border);
+    opacity: 0.78;
+    transition: opacity 150ms ease, background-color 150ms ease, transform 150ms ease;
+  }
+
+  .book-edge-arrow:hover:not(:disabled) {
+    opacity: 1;
+    background-color: rgba(244, 239, 228, 0.16);
+    transform: scale(1.04);
+  }
+
+  .book-edge-arrow:disabled {
+    opacity: 0.2;
+    cursor: default;
+  }
+
+  /* Mobile e Tablet (< 1024px): Folha única contínua de papel */
+  @media (max-width: 1023px) {
+    .org-book-stage {
+      padding: 0.75rem 0.65rem 5.25rem;
+      align-items: flex-start;
+    }
+
+    .book-edge-arrow,
+    .book-spine-shadow,
+    .book-spread__footer {
+      display: none;
+    }
+
+    .book-spread {
+      width: 100%;
+      height: auto;
+      min-height: calc(100dvh - 6rem);
+      padding: 1.5rem 1.35rem 2.25rem;
+      box-shadow:
+        0 14px 36px -14px rgba(0, 0, 0, 0.55),
+        0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .book-ribbon {
+      left: auto;
+      right: 1.35rem;
+      transform: none;
+      height: 36px;
+    }
+
+    .book-ribbon[aria-pressed='true'] {
+      height: 50px;
+    }
+
+    .book-spread__running {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+      margin-bottom: 1.25rem;
+      padding-right: 1.75rem;
+    }
+
+    .book-running-right {
+      display: none;
+    }
+
+    .book-spread__viewport {
+      overflow: visible;
+    }
+
+    .book-spread__track :global(.bk-latin-pill) {
+      min-height: 32px;
+      padding: 0.25rem 0.7rem;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .book-spread__track :global(.bk-mobile-nav) {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--book-rule);
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      color: var(--book-rubric);
+    }
+
+    .book-spread__track :global(.bk-mobile-nav__link) {
+      max-width: 48%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .book-spread__track :global(.bk-mobile-nav__link--next) {
+      text-align: right;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book-spread__track,
+    .book-ribbon,
+    .book-edge-arrow,
+    .book-spread {
+      transition: none !important;
+    }
+  }
+</style>

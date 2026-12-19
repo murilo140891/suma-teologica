@@ -1,0 +1,33 @@
+---
+import Button from '@atoms/Button.astro';
+import Icon from '@atoms/Icon.astro';
+
+export interface Props {
+  compact?: boolean;
+  class?: string;
+}
+
+const { compact = false, class: className = '' } = Astro.props;
+---
+
+<Button
+  variant="outline"
+  size="sm"
+  id="book-mode-btn"
+  title="Modo Livro imersivo (R)"
+  ariaLabel="Ativar Modo Livro imersivo"
+  ariaPressed="false"
+  class:list={['mol-book-toggle', className]}
+  data-book-mode-toggle
+>
+  <Icon name="book-open" size={14} />
+  {!compact && <span class="book-btn-label" data-book-mode-label>Livro</span>}
+</Button>
+
+<style>
+  @media (max-width: 960px) {
+    .book-btn-label {
+      display: none;
+    }
+  }
+</style>

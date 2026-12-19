@@ -126,3 +126,75 @@
 [data-reading-size='lg'] {
   --reading-size: 1.1875rem; /* 19px */
 }
+
+/* ==========================================================================
+   Modo Livro — Paletas de Papel Validadas Matematicamente via APCA
+   Papel Pólen (dia):
+   - ink (#1F1A13) em paper (#F6F1E3): Lc = 95.9 | gutter: 88.0 | sheet: 98.3
+   - ink-sec (#453B2D): Lc = 87.1 | muted (#5C5141): Lc = 78.7 | rubric (#7B2420): Lc = 83.8
+   - HUD (#F4EFE4 em #241F1B): Lc = -95.5
+   ========================================================================== */
+:root,
+[data-paper-tone='polen'] {
+  --book-desk: #241F1B;
+  --book-desk-glow: rgba(255, 240, 210, 0.08);
+  --book-paper: #F6F1E3;
+  --book-gutter: #ECE3CE;
+  --book-edge: #DFD4BB;
+  --book-sheet: #F9F5EB;
+  --book-ink: #1F1A13;
+  --book-ink-sec: #453B2D;
+  --book-ink-muted: #5C5141;
+  --book-rubric: #7B2420;
+  --book-rule: rgba(69, 59, 45, 0.22);
+  --book-spine-shadow: rgba(18, 13, 8, 0.28);
+  --book-hud-bg: rgba(36, 31, 27, 0.92);
+  --book-hud-fg: #F4EFE4;
+  --book-hud-border: rgba(244, 239, 228, 0.16);
+  --book-hud-hover: rgba(244, 239, 228, 0.12);
+  --book-hud-accent: #E2B0A7;
+  --book-ribbon-a: #641A17;
+  --book-ribbon-b: #8E2B25;
+  --book-ribbon-c: #561512;
+  --book-font-size: 16.5px;
+}
+
+/* Sépia Quente (baixa luz):
+   - ink (#16100A) em paper (#F2E7CF): Lc = 91.6 | gutter: 82.2 | sheet: 94.4
+   - ink-sec (#3A2B1D): Lc = 86.4 | muted (#4F3D2C): Lc = 80.2 | rubric (#6B1C17): Lc = 82.1
+   - HUD (#F0E6D2 em #17120E): Lc = -91.5 */
+[data-paper-tone='sepia'] {
+  --book-desk: #17120E;
+  --book-desk-glow: rgba(255, 226, 175, 0.06);
+  --book-paper: #F2E7CF;
+  --book-gutter: #E5D6B7;
+  --book-edge: #D8C6A1;
+  --book-sheet: #F5ECD8;
+  --book-ink: #16100A;
+  --book-ink-sec: #3A2B1D;
+  --book-ink-muted: #4F3D2C;
+  --book-rubric: #6B1C17;
+  --book-rule: rgba(58, 43, 29, 0.24);
+  --book-spine-shadow: rgba(10, 6, 3, 0.36);
+  --book-hud-bg: rgba(23, 18, 14, 0.94);
+  --book-hud-fg: #F0E6D2;
+  --book-hud-border: rgba(240, 230, 210, 0.16);
+  --book-hud-hover: rgba(240, 230, 210, 0.12);
+  --book-hud-accent: #E2A99E;
+  --book-ribbon-a: #5A1613;
+  --book-ribbon-b: #7F231E;
+  --book-ribbon-c: #4B110F;
+}
+
+[data-reading-size='sm'] {
+  --book-font-size: 15px;
+}
+
+[data-reading-size='md'] {
+  --book-font-size: 16.5px;
+}
+
+[data-reading-size='lg'] {
+  --book-font-size: 18.5px;
+}
+

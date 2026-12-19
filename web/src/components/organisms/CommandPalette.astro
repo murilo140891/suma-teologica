@@ -184,6 +184,7 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
               data-restore-path="${escapeHtml(bm.path)}"
               data-restore-section="${escapeHtml(bm.sectionId || '')}"
               data-restore-pct="${bm.scrollPct ?? 0}"
+              data-restore-leaf="${typeof bm.bookLeaf === 'number' ? bm.bookLeaf : ''}"
             >
               <div class="cmd-item__top">
                 <span class="cmd-item__ref">${escapeHtml(bm.reference)}</span>
@@ -230,6 +231,9 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
             path: link.dataset.restorePath || '',
             sectionId: link.dataset.restoreSection || undefined,
             scrollPct: Number(link.dataset.restorePct || '0'),
+            bookLeaf: link.dataset.restoreLeaf !== '' && link.dataset.restoreLeaf !== undefined
+              ? Number(link.dataset.restoreLeaf)
+              : undefined,
           });
         });
       });
@@ -391,6 +395,9 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
               path: target.dataset.restorePath || '',
               sectionId: target.dataset.restoreSection || undefined,
               scrollPct: Number(target.dataset.restorePct || '0'),
+              bookLeaf: target.dataset.restoreLeaf !== '' && target.dataset.restoreLeaf !== undefined
+                ? Number(target.dataset.restoreLeaf)
+                : undefined,
             });
           }
           window.location.href = target.href;

@@ -5,9 +5,10 @@ import { withBase } from '@lib/url';
 
 export interface Props {
   hasLatin?: boolean;
+  showBookMode?: boolean;
 }
 
-const { hasLatin = false } = Astro.props;
+const { hasLatin = false, showBookMode = false } = Astro.props;
 ---
 
 <div class="mol-settings" data-settings-root>
@@ -26,6 +27,15 @@ const { hasLatin = false } = Astro.props;
 
   <div class="mol-settings__panel" id="mobile-settings-menu" role="menu" hidden data-settings-panel>
     <div class="mol-settings__section-label">Leitura</div>
+
+    {showBookMode && (
+      <button type="button" class="mol-settings__item" role="menuitem" data-book-mode-toggle>
+        <span class="mol-settings__item-left">
+          <Icon name="book-open" size={15} />
+          <span>Modo Livro (Papel)</span>
+        </span>
+      </button>
+    )}
 
     {hasLatin && (
       <button type="button" class="mol-settings__item" role="menuitem" data-latin-global-toggle>

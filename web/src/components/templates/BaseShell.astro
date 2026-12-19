@@ -38,9 +38,13 @@ const {
           const theme = localStorage.getItem('livros:theme') || 'dark';
           const font = localStorage.getItem('livros:font') || 'serif';
           const size = localStorage.getItem('livros:size') || 'md';
+          const bookMode = localStorage.getItem('livros:book-mode') === 'on' ? 'on' : 'off';
+          const paperTone = localStorage.getItem('livros:paper-tone') === 'sepia' ? 'sepia' : 'polen';
           root.setAttribute('data-theme', theme);
           root.setAttribute('data-reading-font', font);
           root.setAttribute('data-reading-size', size);
+          root.setAttribute('data-book-mode', bookMode);
+          root.setAttribute('data-paper-tone', paperTone);
         } catch {}
       })();
     </script>
@@ -58,13 +62,17 @@ const {
         detectCurrentSection,
         escapeHtml,
         getAllBookmarks,
+        getBookMode,
         getBookmark,
         getFavorites,
+        getPaperTone,
         isFavorite,
         onReadingStateChange,
         removeFavorite,
         scheduleScrollRestore,
+        setBookMode,
         setBookmark,
+        setPaperTone,
         toggleFavorite,
       } from '@lib/reading-state';
 
@@ -136,7 +144,50 @@ const {
           root.setAttribute('data-reading-size', next);
           try { localStorage.setItem('livros:size', next); } catch {}
           updateSizeLabels();
+          window.dispatchEvent(new CustomEvent('livros:reading-size-change', { detail: { size: next } }));
         });
+      });
+
+      // --- Book Mode & Paper Tone toggles ---
+      const bookStageEl = document.querySelector<HTMLElement>('[data-book-stage]');
+
+      const updatePaperLabels = () => {
+        const tone = root.getAttribute('data-paper-tone') === 'sepia' ? 'sepia' : 'polen';
+        document.querySelectorAll('[data-paper-tone-label]').forEach((el) => {
+          el.textContent = tone === 'sepia' ? 'Sépia' : 'Pólen';
+        });
+      };
+      updatePaperLabels();
+
+      document.querySelectorAll('[data-paper-tone-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = getPaperTone() === 'sepia' ? 'polen' : 'sepia';
+          setPaperTone(next);
+          updatePaperLabels();
+        });
+      });
+
+      const updateBookModeButtons = () => {
+        const active = root.getAttribute('data-book-mode') === 'on';
+        document.querySelectorAll<HTMLButtonElement>('[data-book-mode-toggle]').forEach((btn) => {
+          if (btn.id === 'book-mode-btn') {
+            btn.setAttribute('aria-pressed', String(active));
+          }
+        });
+      };
+      updateBookModeButtons();
+
+      const toggleBookMode = () => {
+        if (!bookStageEl) return;
+        const next = !getBookMode();
+        setBookMode(next);
+        updateBookModeButtons();
+        closeSettings();
+        closeMobileSidebar(false);
+      };
+
+      document.querySelectorAll('[data-book-mode-toggle]').forEach((btn) => {
+        btn.addEventListener('click', toggleBookMode);
       });
 
       // --- Mobile settings popover ---
@@ -274,6 +325,27 @@ const {
 
       const buildCurrentEntry = () => {
         if (!articleEl) return null;
+        const inBookSpread =
+          root.getAttribute('data-book-mode') === 'on' &&
+          Boolean(bookStageEl) &&
+          window.innerWidth >= 1024;
+
+        if (inBookSpread && bookStageEl) {
+          const leafNum = Number(bookStageEl.dataset.bookLeaf || '0');
+          return {
+            bookId: articleEl.dataset.bookId || 'suma-teologica',
+            path: articleEl.dataset.pagePath || window.location.pathname,
+            href: articleEl.dataset.pageHref || window.location.pathname,
+            title: articleEl.dataset.pageTitle || document.title,
+            reference: articleEl.dataset.pageRef || '',
+            sectionId: bookStageEl.dataset.bookSectionId || undefined,
+            sectionLabel: bookStageEl.dataset.bookSectionLabel || undefined,
+            scrollPct: Number(bookStageEl.dataset.bookScrollPct || '0'),
+            bookLeaf: Number.isNaN(leafNum) ? 0 : leafNum,
+            updatedAt: Date.now(),
+          };
+        }
+
         const sec = detectCurrentSection();
         return {
           bookId: articleEl.dataset.bookId || 'suma-teologica',
@@ -333,6 +405,7 @@ const {
                 path: bm.path,
                 sectionId: bm.sectionId,
                 scrollPct: bm.scrollPct,
+                bookLeaf: bm.bookLeaf,
               });
             };
           }
@@ -436,7 +509,7 @@ const {
       syncReadingUI();
 
       // Restore scroll position when arriving via "Continuar leitura"
-      if (articleEl) {
+      if (articleEl && !(root.getAttribute('data-book-mode') === 'on' && bookStageEl && window.innerWidth >= 1024)) {
         const curPath = articleEl.dataset.pagePath || '';
         const restore = consumeScrollRestore(curPath);
         if (restore) {
@@ -490,8 +563,24 @@ const {
       // --- Keyboard shortcuts (guarded against open modal / inputs) ---
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          closeSettings();
-          closeMobileSidebar();
+          const marg = document.getElementById('latin-marginalia');
+          if (marg && !marg.hidden) {
+            window.dispatchEvent(new CustomEvent('livros:close-marginalia'));
+            return;
+          }
+          if (settingsPanel && !settingsPanel.hidden) {
+            closeSettings();
+            return;
+          }
+          if (document.body.classList.contains('sidebar-open')) {
+            closeMobileSidebar();
+            return;
+          }
+          if (bookStageEl && root.getAttribute('data-book-mode') === 'on') {
+            setBookMode(false);
+            updateBookModeButtons();
+            return;
+          }
           return;
         }
 
@@ -518,9 +607,20 @@ const {
           const next = document.querySelector<HTMLAnchorElement>('[data-nav-next]');
           if (next) window.location.href = next.href;
         } else if (key === 'l') {
-          toggleAllLatin();
+          if (bookStageEl && root.getAttribute('data-book-mode') === 'on') {
+            const marg = document.getElementById('latin-marginalia');
+            if (marg && !marg.hidden) {
+              window.dispatchEvent(new CustomEvent('livros:close-marginalia'));
+            } else {
+              window.dispatchEvent(new CustomEvent('livros:open-marginalia'));
+            }
+          } else {
+            toggleAllLatin();
+          }
         } else if (key === 'b' && articleEl) {
           handleBookmarkToggle();
+        } else if (key === 'r' && bookStageEl) {
+          toggleBookMode();
         }
       });
 

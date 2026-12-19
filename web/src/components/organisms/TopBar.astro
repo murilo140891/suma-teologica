@@ -1,6 +1,7 @@
 ---
 import Button from '@atoms/Button.astro';
 import Icon from '@atoms/Icon.astro';
+import BookModeToggle from '@molecules/BookModeToggle.astro';
 import BookmarkButton from '@molecules/BookmarkButton.astro';
 import BreadcrumbTrail from '@molecules/BreadcrumbTrail.astro';
 import CommandTrigger from '@molecules/CommandTrigger.astro';
@@ -55,6 +56,10 @@ const {
     )}
 
     <div class="org-topbar__desktop-controls">
+      {showBookmark && (
+        <BookModeToggle />
+      )}
+
       {hasLatin && (
         <Button
           variant="outline"
@@ -84,7 +89,7 @@ const {
       <ThemeToggle />
     </div>
 
-    <ReaderSettingsMenu hasLatin={hasLatin} />
+    <ReaderSettingsMenu hasLatin={hasLatin} showBookMode={showBookmark} />
   </div>
 </header>
 

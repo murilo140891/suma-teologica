@@ -43,6 +43,36 @@ body.sidebar-open {
   padding-top: var(--topbar-height);
 }
 
+/* Modo Livro Imersivo — ativo apenas em páginas que contêm [data-book-stage] */
+html[data-book-mode='on']:has([data-book-stage]) .org-topbar,
+html[data-book-mode='on']:has([data-book-stage]) .org-sidebar,
+html[data-book-mode='on']:has([data-book-stage]) .sidebar-backdrop,
+html[data-book-mode='on']:has([data-book-stage]) .org-toc,
+html[data-book-mode='on']:has([data-book-stage]) .tpl-reader__main {
+  display: none !important;
+}
+
+html[data-book-mode='on']:has([data-book-stage]) body {
+  background-color: var(--book-desk);
+}
+
+html[data-book-mode='on']:has([data-book-stage]) .tpl-reader {
+  display: block;
+  min-height: 100dvh;
+}
+
+html[data-book-mode='on']:has([data-book-stage]) [data-book-stage] {
+  display: flex !important;
+}
+
+@media (min-width: 1024px) {
+  html[data-book-mode='on']:has([data-book-stage]),
+  html[data-book-mode='on']:has([data-book-stage]) body {
+    overflow: hidden;
+    height: 100dvh;
+  }
+}
+
 a {
   color: inherit;
   text-decoration: none;

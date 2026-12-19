@@ -1,8 +1,9 @@
 ---
+import BookReaderView from '@organisms/BookReaderView.astro';
 import SidebarTree from '@organisms/SidebarTree.astro';
 import TableOfContents from '@organisms/TableOfContents.astro';
 import TopBar from '@organisms/TopBar.astro';
-import type { BreadcrumbItem, ParsedSection, TreeNode } from '@lib/books/types';
+import type { BreadcrumbItem, NavLink, ParsedSection, TreeNode } from '@lib/books/types';
 import BaseShell from './BaseShell.astro';
 
 export interface Props {
@@ -15,6 +16,12 @@ export interface Props {
   sections?: ParsedSection[];
   hasLatin?: boolean;
   showBookmark?: boolean;
+  reference?: string;
+  partTitle?: string;
+  treatyTitle?: string;
+  questionTitle?: string;
+  prev?: NavLink;
+  next?: NavLink;
   edition?: string;
   bookId?: string;
   bookTitle?: string;
@@ -30,6 +37,12 @@ const {
   sections = [],
   hasLatin = false,
   showBookmark = false,
+  reference = '',
+  partTitle = '',
+  treatyTitle = '',
+  questionTitle = '',
+  prev,
+  next,
   edition,
   bookId = 'suma-teologica',
   bookTitle,
@@ -52,6 +65,19 @@ const {
     </main>
 
     <TableOfContents sections={sections} hasLatin={hasLatin} edition={edition} bookId={bookId} />
+
+    {showBookmark && (
+      <BookReaderView
+        reference={reference}
+        partTitle={partTitle}
+        treatyTitle={treatyTitle}
+        questionTitle={questionTitle}
+        edition={edition}
+        hasLatin={hasLatin}
+        prev={prev}
+        next={next}
+      />
+    )}
   </div>
 </BaseShell>
 

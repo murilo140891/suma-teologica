@@ -7,6 +7,7 @@ export interface BookmarkEntry {
   sectionId?: string;
   sectionLabel?: string;
   scrollPct?: number;
+  bookLeaf?: number;
   updatedAt: number;
 }
 
@@ -14,10 +15,15 @@ export interface RestoreScrollPayload {
   path: string;
   sectionId?: string;
   scrollPct?: number;
+  bookLeaf?: number;
 }
+
+export type PaperTone = 'polen' | 'sepia';
 
 const EVENT_NAME = 'livros:reading-state-change';
 const RESTORE_KEY = 'livros:restore-scroll';
+const BOOK_MODE_KEY = 'livros:book-mode';
+const PAPER_TONE_KEY = 'livros:paper-tone';
 
 function bookmarkKey(bookId: string): string {
   return `livros:bookmark:${bookId}`;
@@ -181,3 +187,36 @@ export function onReadingStateChange(handler: (bookId?: string) => void): () => 
     window.removeEventListener('storage', listener);
   };
 }
+
+export function getBookMode(): boolean {
+  try {
+    return localStorage.getItem(BOOK_MODE_KEY) === 'on';
+  } catch {
+    return false;
+  }
+}
+
+export function setBookMode(enabled: boolean): void {
+  try {
+    localStorage.setItem(BOOK_MODE_KEY, enabled ? 'on' : 'off');
+  } catch {}
+  document.documentElement.setAttribute('data-book-mode', enabled ? 'on' : 'off');
+  window.dispatchEvent(new CustomEvent('livros:book-mode-change', { detail: { enabled } }));
+}
+
+export function getPaperTone(): PaperTone {
+  try {
+    return localStorage.getItem(PAPER_TONE_KEY) === 'sepia' ? 'sepia' : 'polen';
+  } catch {
+    return 'polen';
+  }
+}
+
+export function setPaperTone(tone: PaperTone): void {
+  try {
+    localStorage.setItem(PAPER_TONE_KEY, tone);
+  } catch {}
+  document.documentElement.setAttribute('data-paper-tone', tone);
+  window.dispatchEvent(new CustomEvent('livros:paper-tone-change', { detail: { tone } }));
+}
+

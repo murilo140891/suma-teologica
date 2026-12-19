@@ -1,0 +1,197 @@
+---
+import Icon from '@atoms/Icon.astro';
+
+export interface Props {
+  hasLatin?: boolean;
+}
+
+const { hasLatin = false } = Astro.props;
+---
+
+<nav
+  class="mol-book-hud"
+  aria-label="Controles do Modo Livro"
+  data-book-hud
+  data-pagefind-ignore
+>
+  <button
+    type="button"
+    class="hud-btn"
+    data-book-mode-toggle
+    title="Sair do Modo Livro (R ou Esc)"
+    aria-label="Sair do Modo Livro"
+  >
+    <Icon name="arrow-left" size={15} />
+    <span class="hud-label">Sair</span>
+  </button>
+
+  <span class="hud-sep" aria-hidden="true"></span>
+
+  <button
+    type="button"
+    class="hud-btn"
+    data-paper-tone-toggle
+    title="Alternar tonalidade do papel (Pólen / Sépia)"
+    aria-label="Alternar tonalidade do papel"
+  >
+    <span class="hud-swatch" aria-hidden="true"></span>
+    <span class="hud-label" data-paper-tone-label>Pólen</span>
+  </button>
+
+  <button
+    type="button"
+    class="hud-btn"
+    data-size-toggle
+    title="Alterar tamanho do texto (A- / A / A+)"
+    aria-label="Alterar tamanho do texto"
+  >
+    <span class="hud-size" data-size-label>A</span>
+  </button>
+
+  {hasLatin && (
+    <button
+      type="button"
+      class="hud-btn"
+      data-marginalia-open
+      title="Consultar Latim em nota marginal (L)"
+      aria-label="Consultar Latim em nota marginal"
+    >
+      <Icon name="languages" size={15} />
+      <span class="hud-label">Latim</span>
+    </button>
+  )}
+
+  <button
+    type="button"
+    class="hud-btn hud-btn--bm"
+    data-bookmark-toggle
+    aria-pressed="false"
+    title="Marcar onde parei (B)"
+    aria-label="Marcar onde parei"
+  >
+    <span class="hud-bm-off"><Icon name="bookmark" size={15} /></span>
+    <span class="hud-bm-on"><Icon name="bookmark-filled" size={15} /></span>
+  </button>
+
+  <button
+    type="button"
+    class="hud-btn"
+    data-cmd-open
+    title="Buscar ou ir para referência (⌘K)"
+    aria-label="Buscar ou ir para referência"
+  >
+    <Icon name="search" size={15} />
+  </button>
+</nav>
+
+<style>
+  .mol-book-hud {
+    position: fixed;
+    bottom: max(0.95rem, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0.3rem 0.4rem;
+    max-width: calc(100vw - 1.25rem);
+    background-color: var(--book-hud-bg);
+    color: var(--book-hud-fg);
+    border: 1px solid var(--book-hud-border);
+    border-radius: 999px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.55);
+    opacity: 0.94;
+    transition: opacity 260ms ease, transform 220ms ease;
+  }
+
+  .mol-book-hud.is-idle {
+    opacity: 0.34;
+  }
+
+  .mol-book-hud:hover,
+  .mol-book-hud:focus-within {
+    opacity: 1;
+  }
+
+  .hud-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-width: 34px;
+    height: 32px;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--book-hud-fg);
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .hud-btn:hover {
+    background-color: var(--book-hud-hover);
+  }
+
+  .hud-btn[aria-pressed='true'] {
+    color: var(--book-hud-accent);
+    background-color: rgba(226, 176, 167, 0.14);
+  }
+
+  .hud-sep {
+    width: 1px;
+    height: 16px;
+    background-color: var(--book-hud-border);
+    margin: 0 0.15rem;
+  }
+
+  .hud-swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background-color: var(--book-paper);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    flex-shrink: 0;
+  }
+
+  .hud-size {
+    font-weight: 600;
+    font-size: 0.8rem;
+    min-width: 1.15rem;
+    text-align: center;
+  }
+
+  .hud-bm-on {
+    display: none;
+  }
+
+  .hud-btn--bm[aria-pressed='true'] .hud-bm-off {
+    display: none;
+  }
+
+  .hud-btn--bm[aria-pressed='true'] .hud-bm-on {
+    display: inline-flex;
+  }
+
+  @media (max-width: 640px) {
+    .mol-book-hud {
+      opacity: 1 !important;
+      padding: 0.25rem 0.3rem;
+      gap: 1px;
+    }
+
+    .hud-btn {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 0.45rem;
+    }
+
+    .hud-label {
+      display: none;
+    }
+  }
+</style>

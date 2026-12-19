@@ -35,6 +35,12 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
   sections={page.sections}
   hasLatin={page.hasLatin}
   showBookmark={!isDirectory}
+  reference={page.reference}
+  partTitle={page.partTitle}
+  treatyTitle={page.treatyTitle}
+  questionTitle={page.questionTitle}
+  prev={page.prev}
+  next={page.next}
   edition={page.edition || sumaTeologicaMeta.baseEdition}
   bookId={page.bookId}
   bookTitle={sumaTeologicaMeta.title}
