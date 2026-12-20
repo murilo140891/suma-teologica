@@ -2,19 +2,23 @@
 okf_version: "0.3"
 type: "Theological Course Definitions Catalog"
 title: "Catálogo de Definições e Princípios — Cursus Theologicus in Summam Theologicam D. Thomae (João de Santo Tomás)"
-description: "Catálogo estruturado em ordem alfabética e cronológica de todas as 406 definições, divisões escolásticas, conclusões, princípios, objeções resolvidas e corolários expostos por João de Santo Tomás, O.P. no Cursus Theologicus in Summam Theologicam D. Thomae (ed. Vivès, Paris, 1883–1886, 10 tomos), com citação latina literal, tradução etimológica estrita e remissões para os textos em latim e português."
+description: "Catálogo estruturado em ordem alfabética e cronológica de todas as 773 definições, divisões escolásticas, conclusões, princípios, objeções resolvidas e corolários expostos por João de Santo Tomás, O.P. no Cursus Theologicus in Summam Theologicam D. Thomae (ed. Vivès, Paris, 1883–1886, 10 tomos), com citação latina literal, tradução etimológica estrita e remissões para os textos em latim e português."
 tags: ["cursus-theologicus", "joao-de-santo-tomas", "tomismo", "vives", "escolastica", "okf", "definicoes", "principios"]
-generated: { by: "antigravity/gemini", at: "2026-12-20T17:15:13Z" }
+generated: { by: "antigravity/gemini", at: "2026-12-20T18:26:02Z" }
 sources:
   - id: vives-ct-vol1
     resource: https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/
     title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus I (ed. Ludovicus Vivès, Parisiis, 1883)"
     author: "person:joao-de-santo-tomas"
+  - id: vives-ct-vol2
+    resource: https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/Cursus%20theologicus%20in%20Summam%20theologicam%20d.%20Thomae%20(t.%202)%20(8953)/
+    title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus II (ed. Ludovicus Vivès, Parisiis, 1883)"
+    author: "person:joao-de-santo-tomas"
 ---
 
 # Catálogo de Definições e Princípios — *Cursus Theologicus in Summam Theologicam D. Thomae* (ed. Vivès, Paris, 1883–1886, 10 tomos)
 
-Catálogo integral consolidado de **406 definições, divisões formais, distinções escolásticas, conclusões, princípios e corolários** do *Cursus Theologicus in Summam Theologicam D. Thomae* de João de Santo Tomás, O.P. (ed. Vivès, Paris, 1883–1886, 10 tomos). Consulte também o [Glossário Escolástico](glossario.md), o [Índice Geral](index.md) e o [Histórico de Atualizações](log.md).
+Catálogo integral consolidado de **773 definições, divisões formais, distinções escolásticas, conclusões, princípios e corolários** do *Cursus Theologicus in Summam Theologicam D. Thomae* de João de Santo Tomás, O.P. (ed. Vivès, Paris, 1883–1886, 10 tomos). Consulte também o [Glossário Escolástico](glossario.md), o [Índice Geral](index.md) e o [Histórico de Atualizações](log.md).
 
 ---
 
@@ -22,192 +26,370 @@ Catálogo integral consolidado de **406 definições, divisões formais, distin�
 
 Este catálogo organiza todas as definições e formulações doutrinais em duas visões complementares:
 
-1. **Índice Alfabético (§2):** tabela remissiva ordenando todos os 406 conceitos em português (com termo latino correspondente, localização na edição Vivès e links para as fontes em `la/` e `pt/`), apontando diretamente para as âncoras da seção cronológica.
+1. **Índice Alfabético (§2):** tabela remissiva ordenando todos os 773 conceitos em português (com termo latino correspondente, localização na edição Vivès e links para as fontes em `la/` e `pt/`), apontando diretamente para as âncoras da seção cronológica.
 2. **Catálogo Cronológico (§3):** exposição integral organizada por **Tomo → Parte / Questão → Disputação → Artigo**, contendo citação latina literal (*editio Vivès*), tradução etimológica estrita em português, subdivisões analíticas (quando presentes) e links clicáveis para os respectivos arquivos.
 
 ---
 
-## 2. Índice Alfabético de Definições (406 entradas)
+## 2. Índice Alfabético de Definições (773 entradas)
 
 | Conceito (Português) | Termo latino | Localização | Fontes (`la` / `pt`) |
 | :--- | :--- | :--- | :--- |
+| [A ciência de Deus como eminentemente intuitiva e abstrativa](#def-m21-s5-005) | *Ratio eminens ad abstractivum et intuitivum* | t. II, I p., q. 14, disp. 18, a. 1, § IX (p. 483) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) |
+| [A ciência de visão como ciência aplicada e causativa das coisas](#def-m21-s6-003) | *Scientia visionis ut applicata et determinata dicens* | t. II, I p., q. 14, disp. 18, a. 3, § VIII (p. 498) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) |
+| [A ciência dos condicionados é de fato abstrativa (não de visão)](#def-m23-s2-006) | *Scientia conditionatorum abstractiva de facto* | t. II, I p., q. XIV, d. XX, a. V, n. XLV (p. 667) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) |
+| [A criatura corporal como parte essencial e finalizada em Deus (contra Orígenes)](#def-m24-s5-003) | *Creatura corporalis per se intenta propter Deum* | t. II, Op. Sex D., q. 65, § III (p. 687) | [la](la/prima-pars/de-opere-sex-dierum/q-65-de-opere-creationis.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-65-de-opere-creationis.md) |
+| [A divisão de outro pertence ao *aliquid*, não ao conceito formal de uno](#def-m15-s1-005) | *Divisio ab alio (aliquid vs. unum)* | t. II, I p., q. 11, d. 11, a. 1, § XX (p. 136) | [la](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) / [pt](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) |
 | [A Escritura como regra e a Igreja/Romano Pontífice como juiz infalível](#def-m08-s4-002) | *Judex infallibilis fidei (Romanus Pontifex) et Scriptura ut regula* | t. I, I p., q. 1, disp. 1, a. 3, § III (p. 431) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-03.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-03.md) |
+| [A essência divina como continente eminente (não todo homogêneo) das criaturas](#def-m21-s5-006) | *Cognitio creaturarum in alio eminenter* | t. II, I p., q. 14, disp. 18, a. 2, § VI (p. 487) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-02.md) |
+| [A essência divina como espécie incriada necessária para conhecer as criaturas](#def-m20-s4-003) | *Species increata (essentia divina) ut medium prius cognitum* | t. II, I p., q. 14, disp. 17, a. 2, § XI (p. 467) | [la](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) |
+| [A essência divina enquanto inteligível como razão formal de conhecer os possíveis](#def-m21-s5-007) | *Essentia divina ut intelligibilis (non ut radicaliter productiva)* | t. II, I p., q. 14, disp. 18, a. 2, § XIX (p. 493) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-02.md) |
+| [A exigência passiva radical também exclui a sobrenaturalidade](#def-m17-s7-010) | *Principium radicale passivum et connaturalitas* | t. II, I p., q. 12, disp. 14, a. 4, § XXVIII (p. 295) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) |
 | [A existência como realidade (e não mero modo)](#def-m11-s1-003) | *Existentia addit realitatem ejusdem generis* | t. I, I p., q. 3, d. 4, a. 3, § XVII (p. 585) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-03.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-03.md) |
+| [A graça não abole mas fomenta o livre-arbítrio (São Próspero)](#def-m23-s4-005) | *Gratia non abolet, sed adolet liberum arbitrium* | t. II, I p., q. 14, disp. 20, a. 7, § XIV (p. 684) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) |
+| [A luz da glória como disposição material à união com a essência divina](#def-m17-s7-001) | *Lumen gloriae ut causa materialis et dispositiva* | t. II, I p., q. 12, disp. 14, a. 3, § VII (p. 276) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-03.md) |
+| [A matéria prima como entidade potencial capaz de existência apenas mediatamente](#def-m24-s5-006) | *Materia prima ut entitas potentialis* | t. II, Op. Sex D., q. 66, § XII (p. 696) | [la](la/prima-pars/de-opere-sex-dierum/q-66-de-informitate-materiae.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-66-de-informitate-materiae.md) |
+| [A medida como fundamento de relação, não relação formal](#def-m14-s5-010) | *Mensura ut fundamentum relationis* | t. II, I p., q. 10, disp. 9, a. 1, § XXII (p. 65) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) |
 | [A ordem ao ser na finalização versus a informação](#def-m12-s4-003) | *Finalizatio vs. informatio (ordo ad esse)* | t. I, I p., q. 6, disp. 6, a. 3, § XIII (pp. 689–690) | [la](la/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-03.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-03.md) |
 | [A perfeição das relações divinas não multiplica a bondade](#def-m12-s3-005) | *Relationes divinae et unitas bonitatis* | t. I, I p., q. 6, disp. 6, a. 2 (p. 685) | [la](la/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-02.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-02.md) |
+| [A privação importada na unidade é diretamente da divisão (não da multidão)](#def-m15-s1-003) | *Privatio divisionis (vs. multitudinis)* | t. II, I p., q. 11, d. 11, a. 1, § XIII (p. 134) | [la](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) / [pt](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) |
 | [A veneração do Concílio Tridentino à autoridade de São Tomás (Sessão XXI)](#def-m06-s2-006) | *Auctoritas D. Thomae in Concilio Tridentino* | t. I, Proleg., De Approb., d. I, a. II (p. 305) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-02.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-02.md) |
+| [A visão das criaturas em Deus como visão criativa](#def-m21-s6-006) | *Visio creaturarum ut visio creativa* | t. II, I p., q. 14, disp. 18, a. 3, § XIX (p. 503) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) |
 | [Abstração formal versus abstração total](#def-m12-s1-002) | *Abstractio formalis vs. abstractio totalis* | t. I, I p., q. 4, d. 5, a. 1, § XIII (p. 641) | [la](la/prima-pars/q-04-de-perfectione-dei/disp-05-de-modo-perfectionis-divinae/a-01.md) / [pt](pt/prima-pars/q-04-de-perfectione-dei/disp-05-de-modo-perfectionis-divinae/a-01.md) |
 | [Ação dos Anjos sobre a matéria corporal](#def-m02-s1-008) | *Virtutes seminales vs. creatio* | t. I, Proleg., Sent. II, dist. 7 (pp. 62–63) | [la](la/prolegomena/summa-sententiarum/lib-02-d01-d11.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d01-d11.md) |
+| [Acidentes com sujeito próprio de origem distinto do de recepção](#def-m17-s7-009) | *Subjectum proprium originis vs. receptionis* | t. II, I p., q. 12, disp. 14, a. 4, § XXIV (p. 293) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) |
 | [Acidentes eucarísticos sem sujeito](#def-m05-s4-015) | *Accidentia sine subjecto* | t. I, Proleg., Isag., III p., q. LXXVII (p. 284) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
 | [Adoração de latria devida à humanidade de Cristo](#def-m03-s1-007) | *Adoratio latriae humanitati Christi debita* | t. I, Proleg., Sent. III, dist. 9 (p. 109) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
+| [Algo de absoluto suposto em todo futuro condicionado contingente](#def-m22-s11-007) | *Aliquid absoluti suppositum in omni conditionato contingenti* | t. II, I p., q. 14, disp. 20, a. 2, § XX (p. 583) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) |
+| [Antecedência objetiva vs. prioridade nocional](#def-m18-s9-009) | *Antecedentia objectiva vs. prioritas notionalis* | t. II, I p., q. 12, d. 15, a. 1, § XXXVII (p. 328) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) |
+| [Apetite ineficaz (simples) versus eficaz](#def-m15-s4-004) | *Appetitus inefficax (simplex) vs. efficax* | t. II, I p., q. 12, disp. 12, a. 3, § XII (p. 178) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) |
+| [Apetite natural versus elicito (eficaz e ineficaz)](#def-m15-s4-001) | *Appetitus naturalis vs. elicitus* | t. II, I p., q. 12, disp. 12, a. 3, § IV (pp. 174–175) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) |
 | [Apropriações trinitárias de Hilário e Agostinho](#def-m01-s3-010) | *Appropriationes Personarum* | t. I, Proleg., Sent. I, d. 31 (p. 38) | [la](la/prolegomena/summa-sententiarum/lib-01-d20-d34.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d20-d34.md) |
 | [Aprovação especial versus louvor geral](#def-m06-s4-002) | *Approbatio specialis (S. Augustinus et D. Thomas) vs. commendatio generalis* | t. I, Proleg., De Approb., disp. 1, a. 4 (p. 325) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-04.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-04.md) |
 | [Aprovação extrínseca versus prova intrínseca nas ciências](#def-m09-s2-006) | *Probatio vs. approbatio fidei* | t. I, I p., q. I, d. II, a. VI, n. XXIII (p. 477) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-06.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-06.md) |
 | [Aprovação permissiva das universidades](#def-m06-s4-003) | *Approbatio universitatum (permissiva, non auctoritativa)* | t. I, Proleg., De Approb., disp. 1, a. 4 (p. 326) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-04.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-04.md) |
+| [Argumento da suma perfeição e unicidade de Deus (Tertuliano)](#def-m15-s2-004) | *Deus si non unus est, non est* | t. II, I p., q. XI, d. XI, a. III, n. IV (p. 149) | [la](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-03.md) / [pt](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-03.md) |
+| [Argumento silogístico a partir de Santo Agostinho](#def-m22-s12-003) | *Syllogismus ex mente S. Augustini contra scientiam mediam* | t. II, I p., q. 14, disp. 20, a. 3, § VII (p. 598) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) |
 | [Árvore da vida e lenho da ciência do bem e do mal](#def-m02-s2-006) | *Arbor vitae et lignum scientiae boni et mali* | t. I, Proleg., Lib. II Sent., d. XVII (p. 72) | [la](la/prolegomena/summa-sententiarum/lib-02-d12-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d12-d23.md) |
 | [As cinco condições da divindade provadas diretamente pelas cinco vias](#def-m10-s2-001) | *Quinque viae et attributa divina* | t. I, I p., q. II, d. III, a. II, n. I (pp. 537–538) | [la](la/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-02.md) / [pt](pt/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-02.md) |
 | [As duas partes integrais da justiça](#def-m05-s2-004) | *Facere bonum et declinare a malo* | t. I, Proleg., Isag. (p. 246) | [la](la/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) / [pt](pt/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) |
+| [As quatro coisas coevas na criação](#def-m24-s5-008) | *Quatuor coaeva* | t. II, Op. Sex D., q. 66, § XXIII (p. 700) | [la](la/prima-pars/de-opere-sex-dierum/q-66-de-informitate-materiae.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-66-de-informitate-materiae.md) |
 | [As quatro virtudes cardeais](#def-m03-s2-009) | *Quatuor virtutes cardinales* | t. I, Proleg., Lib. III Sent., d. XXXIII (p. 129) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
 | [As três virtudes teológicas](#def-m04-s4-006) | *Tres virtutes theologicae* | t. I, Proleg., Isag., 1-2, q. LXII (p. 223) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
 | [Assistir e ministrar na missão angélica](#def-m02-s1-011) | *Assistere et ministrare (Dan. VII; Heb. I)* | t. I, Proleg., Sent. II, dist. 10 (p. 66) | [la](la/prolegomena/summa-sententiarum/lib-02-d01-d11.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d01-d11.md) |
+| [Astros como sinais naturais, não convencionais](#def-m25-s9-003) | *Astra ut signa naturalia* | t. II, De op. sex dierum, q. 70, § XVII (p. 751) | [la](la/prima-pars/de-opere-sex-dierum/q-70-de-quarta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-70-de-quarta-die.md) |
+| [Ato livre em Deus como realidade eminente explicada por respeito de razão](#def-m18-s10-005) | *Eminentia actus divini loco respectus rationis* | t. II, I p., q. 12, disp. 15, a. 2, § XI (p. 333) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) |
+| [Atuação inteligível e representativa além da simples inerência](#def-m16-s7-004) | *Actuatio intelligibilis speciei praeter inhaerentiam* | t. II, I p., q. 12, disp. 13, a. 4, § XII (pp. 219–220) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) |
+| [Aumento da virtude do intelecto por nova forma (não por intensão)](#def-m17-s5-004) | *Augmentum virtutis per novae formae appositionem* | t. II, I p., q. 12, disp. 14, a. 1, § XII (p. 246) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) |
+| [Ausência de sucessão formal e quantidade virtual no evo](#def-m14-s8-006) | *Aevum et quantitas virtualis permanentiae* | t. II, I p., q. 10, d. 10, a. 2, § III (p. 111) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) |
 | [Autoridade textual perante erros de cópia e impressão](#def-m06-s4-007) | *Auctoritas textus non obstantibus mendis typographicis* | t. I, Proleg., De Approb., disp. 1, a. 5 (p. 336) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-05.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-05.md) |
+| [Auxílio suficiente (obrigação) vs. auxílio eficaz (cumprimento)](#def-m23-s2-002) | *Auxilium sufficiens vs. efficax* | t. II, I p., q. XIV, d. XX, a. V, n. VIII (p. 646) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) |
 | [Bem-aventuranças e frutos do Espírito Santo](#def-m04-s4-009) | *Beatitudines et fructus* | t. I, Proleg., Isag., 1-2, qq. LXIX–LXX (p. 225) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
 | [Blasfêmia e pecados contra o Espírito Santo](#def-m05-s1-003) | *Blasphemia et peccata in Spiritum Sanctum* | t. I, Proleg., Isagoge, 2-2, qq. 13–14 (p. 235) | [la](la/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) / [pt](pt/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) |
 | [Bondade da matéria-prima: bondade de ordem vs. de posse](#def-m12-s3-003) | *Bonitas ordinis vs possessionis* | t. I, I p., q. 6, disp. 6, a. 2 (p. 676) | [la](la/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-02.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-02.md) |
 | [Bondade e malícia ex integra causa](#def-m02-s4-007) | *Bonum ex integra causa* | t. I, Proleg., Lib. II Sent., d. XXXIX (p. 96) | [la](la/prolegomena/summa-sententiarum/lib-02-d34-d43.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d34-d43.md) |
 | [Bondade substancial (secundum quid) versus absoluta e completa (simpliciter)](#def-m12-s4-002) | *Bonitas simpliciter vs. secundum quid (radicalis)* | t. I, I p., q. 6, disp. 6, a. 3, §§ V, X (pp. 687–688) | [la](la/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-03.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-03.md) |
+| [Capacidade obediencial infinita sincategorematicamente e igual em anjos e homens](#def-m19-s3-005) | *Capacitas obedientialis infinita syncategorematice* | t. II, I p., q. 12, disp. 15, a. 7 (pp. 401–402) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) |
+| [Capacidade passiva do intelecto fundada na imaterialidade genérica](#def-m15-s3-004) | *Capacitas passiva vs virtus activa intellectus* | t. II, I p., q. 12, disp. 12, a. 2 (p. 165) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-02.md) |
 | [Caráter sacramental](#def-m05-s4-012) | *Character sacramentalis* | t. I, Proleg., Isag., III p., q. LXIII (pp. 281–282) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
 | [Caridade como amizade sobrenatural com Deus](#def-m05-s1-005) | *Charitas (virtus supernaturalis amicitiae)* | t. I, Proleg., Isagoge, 2-2, q. 23 (p. 237) | [la](la/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) / [pt](pt/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) |
 | [Caridade como o próprio Espírito Santo (sentença do Mestre)](#def-m01-s2-012) | *Charitas ut ipse Spiritus Sanctus* | t. I, Proleg., Lib. I Sent., d. XVII (p. 25) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
 | [Caridade ordenada e seus três graus](#def-m03-s2-007) | *Ordinata charitas et gradus ejus* | t. I, Proleg., Lib. III Sent., d. XXIX (p. 126) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
+| [Causa extrínseca da diversidade de criaturas vistas pelos bem-aventurados](#def-m19-s1-001) | *Causa extrinseca videndi diversas creaturas* | t. II, I p., q. 12, d. 15, a. 5, § I (p. 369) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md) |
+| [Causa intrínseca da diversidade de criaturas vistas (luz da glória e espécie)](#def-m19-s1-002) | *Causa intrinseca (determinatio luminis gloriae)* | t. II, I p., q. 12, d. 15, a. 5, § V (p. 370) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md) |
 | [Causa intrínseca do pecado (elação) e diferença entre Eva e Adão](#def-m02-s2-011) | *Elatio seu praesumptio in muliere et in Adam* | t. I, Proleg., Lib. II Sent., d. XXII (p. 77) | [la](la/prolegomena/summa-sententiarum/lib-02-d12-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d12-d23.md) |
+| [Causa material compatível com a criação](#def-m14-s5-004) | *Causa materialis ex parte termini ad quem* | t. II, I p., q. 9, not., § VII (p. 55) | [la](la/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) / [pt](pt/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) |
 | [Certeza científica (não imediatamente de fé) da conclusão teológica](#def-m09-s1-006) | *Certitudo conclusionis theologicae* | t. I, I p., q. 1, d. 2, a. 4, § IV (p. 456) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-04.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-04.md) |
+| [Certeza vs. intuição na cognição dos futuros](#def-m22-s9-001) | *Certitudo vs. intuitio in cognitione futurorum* | t. II, I p., q. 14, d. 19, a. 4, § I (p. 548) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) |
 | [Cessação do cetro de Judá no juramento popular a Herodes](#def-m08-s3-006) | *Defectus sceptri de Juda* | t. I, I p., q. 1, disp. 1, a. 2 (p. 425) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) |
 | [Chaves da Igreja (ciência e poder)](#def-m03-s3-013) | *Claves Ecclesiae* | t. I, Proleg., Sent. IV, d. 18 (p. 157) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
+| [Ciência dos condicionados contingentes como ciência livre, abstrativa e de aprovação condicional](#def-m22-s11-009) | *Scientia conditionatorum ut libera, abstractiva et approbationis* | t. II, I p., q. 14, disp. 20, a. 2, § XL (p. 595) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) |
+| [Ciência dos possíveis como causa em virtude versus ciência em ato](#def-m21-s6-002) | *Scientia simplicis intelligentiae ut causa in virtute* | t. II, I p., q. 14, disp. 18, a. 3, § III (p. 496) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) |
+| [Ciência em Deus estritamente dita: único ato pelas causas](#def-m20-s3-002) | *Scientia proprie dicta in Deo* | t. II, I p., q. 14, disp. 16, a. 3 (p. 450) | [la](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-03.md) |
 | [Cinco artigos do erro de Pelágio](#def-m02-s3-008) | *Error Pelagii circa gratiam* | t. I, Proleg., Sent. II, d. 28 (p. 84) | [la](la/prolegomena/summa-sententiarum/lib-02-d24-d33.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d24-d33.md) |
 | [Cinco condições da qualidade da doutrina sagrada](#def-m08-s1-002) | *Quinque conditiones sacrae doctrinae* | t. I, I p., q. 1, explicatio (p. 388) | [la](la/prima-pars/q-01-de-sacra-doctrina/explicatio-litterae.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/explicatio-litterae.md) |
 | [Cinco gêneros de virtudes intelectuais](#def-m04-s4-003) | *Quinque genera virtutum intellectualium* | t. I, Proleg., Isag., 1-2, q. LVII (p. 221) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
+| [Cinco razões do verbo da parte do objeto](#def-m16-s8-001) | *Quinque necessitates verbi ex parte objecti* | t. II, I p., q. 12, d. 13, a. 5, § II (p. 225) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) |
 | [Cinco sinais da vontade de Deus](#def-m01-s4-008) | *Quinque signa voluntatis Dei* | t. I, Proleg., Lib. I Sent., d. XLV (p. 52) | [la](la/prolegomena/summa-sententiarum/lib-01-d35-d48.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d35-d48.md) |
 | [Cinco sinais do verdadeiro e sincero discipulado tomista](#def-m07-s4-006) | *Quinque signa veri et sinceri discipulatus D. Thomae* | t. I, Proleg., De Approb., disp. 2, a. 5 (pp. 383–386) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-05.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-05.md) |
 | [Cisma, guerra, rixa e sedição](#def-m05-s1-008) | *Schisma, bellum, rixa et seditio* | t. I, Proleg., Isagoge, 2-2, qq. 39–42 (p. 239) | [la](la/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) / [pt](pt/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) |
 | [Classificação geral das partes potenciais da justiça](#def-m05-s2-005) | *Partes potentiales justitiae* | t. I, Proleg., Isag. (p. 246) | [la](la/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) / [pt](pt/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) |
 | [Coeternidade do Filho na geração eterna](#def-m01-s2-004) | *Generatio aeterna et coaeternitas Filii* | t. I, Proleg., Lib. I Sent., d. IX (p. 19) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
+| [Coexistência adequada (totalmente) versus inadequada com a eternidade](#def-m14-s7-002) | *Coexistentia adaequata vs. inadaequata cum aeternitate* | t. II, I p., q. 10, disp. 9, a. 3, § XII (p. 87) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) |
+| [Coexistência concomitante versus coexistência formal como medido](#def-m14-s7-004) | *Coexistentia concomitanter vs. ut mensuratum* | t. II, I p., q. 10, disp. 9, a. 3, § XXI (p. 92) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) |
+| [Coexistência real do tempo e das coisas criadas na eternidade](#def-m14-s7-001) | *Coexistentia realis rerum in aeternitate* | t. II, I p., q. 10, disp. 9, a. 3, § II (pp. 80–81) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) |
+| [Cognição das criaturas pela força da visão divina: formal e causal](#def-m18-s11-001) | *Cognitio ex vi visionis divinae formaliter et causaliter* | t. II, I p., q. 12, disp. 15, a. 3, § I (p. 338) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) |
+| [Cognição intuitiva como discernimento do ser próprio fora das causas](#def-m22-s9-003) | *Cognitio intuitiva et discrimen proprii esse* | t. II, I p., q. 14, d. 19, a. 4, § VI (p. 551) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) |
+| [Coincidência formal de princípio e operação no ato puro](#def-m20-s2-003) | *Principium et operatio in actu puro* | t. II, I p., q. XIV, d. XVI, a. II, n. XIX (p. 438) | [la](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) |
+| [Como o ser é o mais íntimo na coisa (em ato segundo, não constituindo a essência)](#def-m13-s1-003) | *Esse magis intimum in actu secundo* | t. II, I p., q. 8, d. 8, a. 1, § XI (p. 6) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-01.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-01.md) |
 | [Comparação entre fé, teologia e doutrina sagrada](#def-m09-s1-001) | *Fides, theologia, sacra doctrina* | t. I, I p., q. 1, d. 2, a. 1, § IV (p. 443) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-01.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-01.md) |
+| [Composição em razão do número versus composição de partes](#def-m16-s7-006) | *Compositum ratione numeri* | t. II, I p., q. 12, disp. 13, a. 4, § XIV (p. 222) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) |
+| [Compreensão da virtude enquanto causa e compreensão da essência divina](#def-m18-s12-007) | *Comprehensio virtutis ut causae et essentiae divinae* | t. II, I p., q. 12, disp. 15, a. 4, § XVIII (p. 363) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) |
+| [Compreensão tomada pela totalidade da coisa conhecida, não do cognoscente](#def-m19-s4-003) | *Comprehensio ex totalitate rei cognitae (exclusa potentia obedientialis)* | t. II, I p., q. 12, disp. 15, a. 8, § VII (p. 409) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) |
+| [Comunicação da essência divina como espécie representativa das criaturas ao intelecto bem-aventurado](#def-m18-s11-005) | *Essentia divina ut species intelligibilis creaturarum pro beato* | t. II, I p., q. 12, disp. 15, a. 3, § XVI (p. 345) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) |
 | [Comunicação dos idiomas](#def-m05-s4-007) | *Communicatio idiomatum* | t. I, Proleg., Isag., III p., q. XVI (p. 276) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
+| [Conceito tomista de predefinição](#def-m21-s8-010) | *Praedefinitio apud Thomistas* | t. II, I p., q. 14, d. 19, a. 3, § XV (p. 548) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-03.md) |
 | [Conciliação de Santo Tomás com Alexandre III e Bonifácio VIII nos esponsais írritos](#def-m07-s3-007) | *Impedimentum publicae honestatis ex sponsalibus irritis* | t. I, Proleg., De Approb., disp. 2, a. 3 (p. 375) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) |
+| [Concórdia pela universalidade da causalidade divina](#def-m23-s4-004) | *Concordia ex universalitate causalitatis divinae* | t. II, I p., q. 14, disp. 20, a. 7, § XII (p. 682) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) |
+| [Concurso dos atributos divinos e estatuto das ideias divinas como causa exemplar](#def-m18-s11-009) | *Concursus omnium attributorum et ideae ut causa exemplaris* | t. II, I p., q. 12, disp. 15, a. 3, § XXXV (p. 355) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) |
+| [Concurso simultâneo versus auxílio e predeterminação](#def-m17-s5-003) | *Concursus simultaneus vs. auxilium et praedeterminatio* | t. II, I p., q. 12, disp. 14, a. 1, § X (pp. 244–245) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) |
+| [Condição formal para a constituição do ente de razão](#def-m21-s7-003) | *Ratio formationis entis rationis* | t. II, I p., q. 14, disp. 18, a. 4, § XI (pp. 510–511) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) |
+| [Condicional de causalidade ou conducência](#def-m22-s11-003) | *Conditionalis significans causalitatem seu conducentiam* | t. II, I p., q. 14, disp. 20, a. 2, § III (pp. 572–573) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) |
+| [Condicional em força de ilação](#def-m22-s11-001) | *Conditionalis in vi illationis* | t. II, I p., q. 14, disp. 20, a. 2, § I (p. 572) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) |
+| [Condicional segundo pura concomitância (condicionados díspares)](#def-m22-s11-002) | *Conditionalis secundum puram concomitantiam* | t. II, I p., q. 14, disp. 20, a. 2, § II (p. 572) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) |
+| [Conexão eminencial (sem dependência) como fundamento da ciência divina dos efeitos](#def-m20-s4-005) | *Connexio eminentialis sine dependentia* | t. II, I p., q. 14, disp. 17, a. 2, § XXVIII (p. 475) | [la](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) |
+| [Conexão infalível de consequência do decreto permissivo com o pecado](#def-m20-s4-006) | *Infallibilitas consequentiae decreti permissivi* | t. II, I p., q. 14, disp. 17, a. 2, § XXX (pp. 476–477) | [la](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) |
 | [Confirmação no bem e obstinação no mal](#def-m02-s1-007) | *Confirmatio et obstinatio Angelorum* | t. I, Proleg., Sent. II, dist. 7 (p. 62) | [la](la/prolegomena/summa-sententiarum/lib-02-d01-d11.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d01-d11.md) |
 | [Conformidade da vontade humana com a divina](#def-m01-s4-010) | *Conformitas nostrae voluntatis ad Deum* | t. I, Proleg., Lib. I Sent., d. XLVIII (p. 54) | [la](la/prolegomena/summa-sententiarum/lib-01-d35-d48.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d35-d48.md) |
 | [Conformidade de São Tomás ao juízo evolutivo da Igreja Romana nas questões de fato](#def-m07-s2-004) | *In quaestionibus de facto variatur judicium* | t. I, Proleg., De Approb., d. II, a. II (p. 350) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-02.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-02.md) |
+| [Conhecimento certo e formal dos futuros contingentes condicionados pelo decreto livre](#def-m22-s11-005) | *Cognitio formalis et certa futurorum conditionatorum ratione decreti* | t. II, I p., q. 14, disp. 20, a. 2, § IX (p. 575) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) |
 | [Conhecimento de Deus em comum e confuso na bem-aventurança](#def-m10-s1-004) | *Cognitio Dei in communi et confuso* | t. I, I p., q. 2, d. 3, a. 1, § XI (p. 534) | [la](la/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-01.md) / [pt](pt/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-01.md) |
 | [Conhecimento de Deus nesta vida (caligem)](#def-m01-s1-001) | *Cognitio Dei in hac vita per effectus (caligo)* | t. I, Proleg., Lectori (p. 1) | [la](la/prolegomena/01-admonitio-lectori.md) / [pt](pt/prolegomena/01-admonitio-lectori.md) |
+| [Conhecimento divino das privações mediante algo positivo criado](#def-m21-s7-001) | *Cognitio privationum per positivum creatum* | t. II, I p., q. 14, disp. 18, a. 4, § V (p. 507) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) |
+| [Conhecimento dos condicionais ilativos pela ciência de simples inteligência](#def-m22-s11-004) | *Cognitio conditionalium in vi illationis per simplicem intelligentiam* | t. II, I p., q. 14, disp. 20, a. 2, § VI (p. 574) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) |
+| [Conhecimento dos efeitos conforme o modo de penetração da causa](#def-m18-s12-010) | *Cognitio effectuum juxta modum penetrationis causae* | t. II, I p., q. 12, disp. 15, a. 4, § XXXIV [XXXVIII] (p. 369) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) |
+| [Conhecimento dos futuros no decreto da vontade divina](#def-m21-s8-005) | *Cognitio futurorum in decreto divino* | t. II, I p., q. 14, d. 19, a. 2, § VI (p. 532) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md) |
+| [Conjeturalidade ex parte objecti materialis versus certeza da parte de Deus cognoscente](#def-m22-s10-004) | *Conjecturalitas ex parte objecti materialis* | t. II, I p., q. 14, disp. 20, a. 1, § VIII (p. 560) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) |
 | [Consanguinidade e afinidade](#def-m03-s4-010) | *Consanguinitas et affinitas* | t. I, Proleg., Lib. IV Sent., d. XLI (p. 178) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
+| [Consenso perpétuo dos tomistas contra a ciência média antecedente ao decreto](#def-m22-s10-005) | *Consensus Thomistarum sine decreto* | t. II, I p., q. 14, disp. 20, a. 1, § XII (p. 562) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) |
+| [Consideração subjetiva e objetiva da virtude divina](#def-m18-s12-006) | *Consideratio virtutis divinae subjective et objective* | t. II, I p., q. 12, disp. 15, a. 4, § XVI (p. 362) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) |
 | [Consideração teológica do homem como mundo menor](#def-m04-s2-010) | *Homo ut minor mundus* | t. I, Proleg., Isag. (p. 206) | [la](la/prolegomena/isagoge/02-ordinatio-primae-partis.md) / [pt](pt/prolegomena/isagoge/02-ordinatio-primae-partis.md) |
+| [Constituição da potência obediencial na doutrina tomista](#def-m17-s6-002) | *Potentia obedientialis ut non repugnantia* | t. II, I p., q. 12, disp. 14, a. 2, § IX (pp. 256–257) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) |
+| [Constituição quiditativa da causa e exercício de causar](#def-m18-s12-004) | *Constitutio quidditativa causae vs. exercitium causandi* | t. II, I p., q. 12, disp. 15, a. 4, § X (p. 360) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) |
+| [Constitutivo formal da unidade (entidade positiva + conotação privativa)](#def-m15-s1-002) | *Ratio formalis unitatis* | t. II, I p., q. 11, d. 11, a. 1, § VIII (p. 130) | [la](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) / [pt](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) |
+| [Contato divino não aplicável à criatura, mas aplicativo dela a si](#def-m13-s2-002) | *Contactus applicativus creaturae ad Deum* | t. II, I p., q. VIII, d. VIII, a. III, n. XI (p. 22) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) |
 | [Continência eminente formal versus eminente virtual](#def-m12-s1-004) | *Eminenter formaliter vs. eminenter virtualiter* | t. I, I p., q. 4, d. 5, a. 2, § III (p. 646) | [la](la/prima-pars/q-04-de-perfectione-dei/disp-05-de-modo-perfectionis-divinae/a-02.md) / [pt](pt/prima-pars/q-04-de-perfectione-dei/disp-05-de-modo-perfectionis-divinae/a-02.md) |
+| [Contraste entre a graça em geral e a visão da glória](#def-m19-s3-004) | *Gratia se accommodat naturae vs gloria naturam ad se rapit* | t. II, I p., q. 12, disp. 15, a. 7 (p. 400) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) |
+| [Conveniência de o corpo humano ser formado do limo dos quatro elementos](#def-m25-s10-004) | *Conveniencia corporis humani ex quatuor elementis* | t. II, I p., OSD, q. 72, § XI (p. 763) | [la](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) |
 | [Conversão a Deus no primeiro instante do uso da razão](#def-m10-s1-005) | *Conversio ad Deum in primo instanti rationis* | t. I, I p., q. 2, d. 3, a. 1, § XIX (p. 537) | [la](la/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-01.md) / [pt](pt/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-01.md) |
 | [Conversão, aversão e livre-arbítrio dos Anjos](#def-m02-s1-006) | *Conversio, aversio et liberum arbitrium* | t. I, Proleg., Sent. II, dist. 5 (p. 60) | [la](la/prolegomena/summa-sententiarum/lib-02-d01-d11.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d01-d11.md) |
 | [Conversão miraculosa da quantidade eucarística em matéria prima](#def-m07-s4-001) | *Conversio quantitatis in materiam primam* | t. I, Proleg., De Approb., disp. 2, a. 4 (p. 377) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-04.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-04.md) |
 | [Coordenação dos sete Sacramentos com a vida natural](#def-m05-s4-013) | *Coordinatio septem Sacramentorum* | t. I, Proleg., Isag., III p., q. LXV (p. 282) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
+| [Costela supranumerária de Adão enquanto princípio da espécie](#def-m25-s10-005) | *Costa Adae ut principium speciei* | t. II, I p., OSD, q. 72, § XVIII (p. 766) | [la](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) |
+| [Crescimento intrínseco (intensivo) versus extrínseco (extensivo) da visão beatífica](#def-m18-s10-007) | *Augmentum visionis intrinsece et intensive vs. extrinsece vel extensive* | t. II, I p., q. 12, disp. 15, a. 2, § XVI (p. 336) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) |
 | [Criação do nada e início temporal das criaturas](#def-m04-s2-008) | *Creare ex nihilo in initio temporis* | t. I, Proleg., Isag. (p. 202) | [la](la/prolegomena/isagoge/02-ordinatio-primae-partis.md) / [pt](pt/prolegomena/isagoge/02-ordinatio-primae-partis.md) |
 | [Criação e diferença de fazer](#def-m02-s1-002) | *Creatio vs. facere* | t. I, Proleg., Sent. II, dist. 1 (p. 56) | [la](la/prolegomena/summa-sententiarum/lib-02-d01-d11.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d01-d11.md) |
+| [Criação instantânea como princípio extrínseco do tempo e ordem dos seis dias](#def-m25-s11-004) | *Creatio in instanti extra numerum dierum* | t. II, I p., De opere sex dierum, q. 74, § II (p. 782) | [la](la/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) |
 | [Criação simultânea da natureza espiritual e corporal](#def-m02-s1-003) | *Creatio simul utriusque naturae* | t. I, Proleg., Sent. II, dist. 2 (p. 58) | [la](la/prolegomena/summa-sententiarum/lib-02-d01-d11.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d01-d11.md) |
 | [Criaturas incorruptíveis (necessidade física) vs. aniquiláveis (não necessárias logicamente)](#def-m07-s3-003) | *Necessitas physica vs logica in creaturis* | t. I, Proleg., De Approb., disp. 2, a. 3 (p. 357) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) |
 | [Cristo mediador enquanto homem](#def-m03-s1-013) | *Christus mediator in quantum homo* | t. I, Proleg., Sent. III, dist. 19 (p. 117) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
 | [Cristo não é criatura absolutamente, mas enquanto homem](#def-m03-s1-009) | *Christus creatura in quantum homo* | t. I, Proleg., Sent. III, dist. 11 (pp. 110–111) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
+| [Critério de discernimento entre causa principal e instrumental](#def-m17-s6-008) | *Discrimen causae principalis ab instrumentali* | t. II, I p., q. 12, disp. 14, a. 2, § XXXVII (p. 273) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) |
+| [Critério distintivo entre cognição intuitiva e abstrativa](#def-m21-s5-004) | *Cognitio intuitiva vs. abstractiva* | t. II, I p., q. 14, disp. 18, a. 1, § VIII (p. 481) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) |
+| [Crítica à explicação do P. Arrubal sobre a presença divina](#def-m16-s6-008) | *Rejectio explicationis P. Arrubal de implicatione speciei* | t. II, I p., q. 12, disp. 13, a. 3, § XXX (p. 213) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) |
 | [Débito de obrigação e débito de conveniência](#def-m01-s4-007) | *Debitum obligationis et debitum convenientiae* | t. I, Proleg., Lib. I Sent., d. XLIII (p. 50) | [la](la/prolegomena/summa-sententiarum/lib-01-d35-d48.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d35-d48.md) |
+| [Decreto absoluto da parte do ato versus decreto condicionado da parte do ato](#def-m22-s11-006) | *Decretum absolutum ex parte actus vs. conditionatum ex parte actus* | t. II, I p., q. 14, disp. 20, a. 2, § X (p. 576) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) |
+| [Decreto de fato quanto à verdade condicionada](#def-m22-s12-008) | *Decretum de facto de veritate conditionata* | t. II, I p., q. 14, disp. 20, a. 3, § XXV (pp. 611–612) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) |
 | [Defesa de S. Tomás como defesa do juízo da Igreja](#def-m06-s1-001) | *Majus aliquid in S. Thoma quam S. Thomas* | t. I, De Approb., Prooem. (p. 289) | [la](la/prolegomena/de-approbatione/00-prooemium.md) / [pt](pt/prolegomena/de-approbatione/00-prooemium.md) |
+| [Definição agostiniana de compreensão e totalidade do objeto](#def-m19-s4-002) | *Definitio comprehensionis (exhaurire objectum)* | t. II, I p., q. 12, disp. 15, a. 8, § V (p. 408) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) |
 | [Definição agostiniana de mentira e divisão em três gêneros](#def-m03-s2-012) | *Definitio mendacii* | t. I, Proleg., Lib. III Sent., d. XXXVIII (p. 134) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
 | [Definição agostiniana de virtude](#def-m02-s3-006) | *Diffinitio virtutis (Augustinus)* | t. I, Proleg., Sent. II, d. 27 (p. 83) | [la](la/prolegomena/summa-sententiarum/lib-02-d24-d33.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d24-d33.md) |
 | [Definição aristotélica de ciência pela causa](#def-m09-s1-005) | *Definitio scientiae (Aristoteles)* | t. I, I p., q. 1, d. 2, a. 3, § VI (p. 451) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-03.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-03.md) |
+| [Definição caetaniana do evo](#def-m14-s8-009) | *Aevum (definitio Cajetani)* | t. II, I p., q. 10, d. 10, a. 2, § XXXI (p. 122) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) |
+| [Definição clássica do uno](#def-m15-s1-001) | *Unum (indivisum a se, divisum ab alio)* | t. II, I p., q. 11, d. 11, a. 1, § III (p. 128) | [la](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) / [pt](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) |
 | [Definição da caridade pelo ato](#def-m03-s2-006) | *Definitio charitatis* | t. I, Proleg., Lib. III Sent., d. XXVII (p. 124) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
+| [Definição da ciência média controvertida e sua afinidade com os massilienses](#def-m22-s10-006) | *Scientia media ante determinationem voluntatis divinae* | t. II, I p., q. 14, disp. 20, a. 1, § XIV (p. 563) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) |
 | [Definição da fé e distinção tríplice do ato de crer](#def-m03-s2-003) | *Definitio fidei; credere Deo, Deum, in Deum* | t. I, Proleg., Lib. III Sent., d. XXIII (pp. 120–121) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
+| [Definição de ciência de simples inteligência](#def-m21-s5-001) | *Scientia simplicis intelligentiae* | t. II, I p., q. 14, disp. 18, a. 1, § II (pp. 477–478) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) |
 | [Definição de doutrina e disciplina segundo Aristóteles](#def-m08-s1-001) | *Doctrina seu disciplina (cognitio probativa)* | t. I, I p., q. 1, explicatio (p. 388) | [la](la/prima-pars/q-01-de-sacra-doctrina/explicatio-litterae.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/explicatio-litterae.md) |
 | [Definição de estado e tríplice diversidade na Igreja](#def-m05-s3-011) | *Status* | t. I, Proleg., Isagoge, 2-2, Status (p. 268) | [la](la/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) / [pt](pt/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) |
 | [Definição de existência (extra causas et extra nihil)](#def-m11-s1-001) | *Existentia (in facto esse)* | t. I, I p., q. 3, d. 4, a. 3, § I (p. 575) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-03.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-03.md) |
 | [Definição de herege](#def-m03-s3-010) | *Haereticus* | t. I, Proleg., Sent. IV, d. 13 (pp. 150–151) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
 | [Definição de livre-arbítrio](#def-m02-s3-001) | *Liberum arbitrium* | t. I, Proleg., Sent. II, d. 24 (p. 79) | [la](la/prolegomena/summa-sententiarum/lib-02-d24-d33.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d24-d33.md) |
 | [Definição de moral e quatro fontes da moralidade](#def-m04-s3-005) | *Morale et quatuor viae moralitatis* | t. I, Proleg., Isagoge, 1-2, Tract. I (pp. 216–217) | [la](la/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) / [pt](pt/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) |
+| [Definição de notícia intuitiva](#def-m18-s9-007) | *Definitio notitiae intuitivae* | t. II, I p., q. 12, d. 15, a. 1, § XXX (p. 324) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) |
+| [Definição de ornato em oposição à distinção](#def-m25-s9-001) | *Definitio ornatus* | t. II, De op. sex dierum, q. 70, § I (p. 743) | [la](la/prima-pars/de-opere-sex-dierum/q-70-de-quarta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-70-de-quarta-die.md) |
 | [Definição de penitência](#def-m03-s3-011) | *Poenitentia* | t. I, Proleg., Sent. IV, d. 14 (p. 151) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
 | [Definição de perfeição simplesmente simples](#def-m12-s1-003) | *Perfectio simpliciter simplex* | t. I, I p., q. 4, d. 5, a. 2, § I (p. 645) | [la](la/prima-pars/q-04-de-perfectione-dei/disp-05-de-modo-perfectionis-divinae/a-02.md) / [pt](pt/prima-pars/q-04-de-perfectione-dei/disp-05-de-modo-perfectionis-divinae/a-02.md) |
 | [Definição de Sacramento e de sinal](#def-m03-s3-001) | *Sacramentum et signum* | t. I, Proleg., Sent. IV, d. 1 (p. 137) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
+| [Definição de tempo discreto](#def-m14-s8-011) | *Tempus discretum* | t. II, I p., q. 10, d. 10, a. 3, § I (p. 123) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-03.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-03.md) |
 | [Definição do batismo](#def-m03-s3-003) | *Baptismus* | t. I, Proleg., Sent. IV, d. 3 (p. 139) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
+| [Definição do Concílio de Viena sobre a necessidade da luz da glória](#def-m17-s5-001) | *Concilium Viennense (Clementina Ad nostrum)* | t. II, I p., q. 12, disp. 14, a. 1, § I (p. 238) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) |
 | [Definição do voluntário](#def-m04-s3-003) | *Voluntarium* | t. I, Proleg., Isagoge, 1-2, Tract. I (p. 213) | [la](la/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) / [pt](pt/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) |
+| [Definição dogmática da visão beatífica (Florença e Bento XII)](#def-m15-s3-002) | *Definitio fidei de visione clara Dei* | t. II, I p., q. 12, disp. 12, a. 1 (pp. 154–155) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-01.md) |
 | [Definição e causa eficiente do matrimônio](#def-m03-s4-005) | *Definitio matrimonii et consensus de praesenti* | t. I, Proleg., Lib. IV Sent., d. XXVII (p. 167) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
 | [Definição e divisão do voto](#def-m03-s4-009) | *Votum ejusque divisiones* | t. I, Proleg., Lib. IV Sent., d. XXXVIII (p. 175) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
 | [Definição e sujeito da virtude](#def-m04-s4-002) | *Virtutis definitio et subjectum* | t. I, Proleg., Isag., 1-2, qq. LV–LVI (p. 221) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
 | [Definição e três efeitos comuns da lei](#def-m04-s4-013) | *Lex ejusque effectus communiores* | t. I, Proleg., Isag., 1-2, qq. XC e XCII (p. 230) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
 | [Definição e tríplice divisão da certeza](#def-m09-s3-006) | *Certitudo triplex (objectiva, formalis, participativa)* | t. I, I p., q. 1, disp. 2, a. 9 (p. 499) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-09.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-09.md) |
+| [Definição rigorosa da futurição](#def-m21-s8-001) | *Futuritio simpliciter* | t. II, I p., q. 14, d. 19, a. 1, § III (p. 523) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-01.md) |
 | [Definição, sujeito e dignidade da justiça](#def-m05-s2-001) | *Definitio et dignitas justitiae* | t. I, Proleg., Isag. (p. 243) | [la](la/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) / [pt](pt/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) |
 | [Definição teologal da esperança](#def-m03-s2-005) | *Definitio spei* | t. I, Proleg., Lib. III Sent., d. XXVI (p. 123) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
 | [Definição teológica de fado (fatum) segundo a providência](#def-m04-s2-012) | *Fatum ut ordinatio recepta in causis creatis* | t. I, Proleg., Isag. (p. 210) | [la](la/prolegomena/isagoge/02-ordinatio-primae-partis.md) / [pt](pt/prolegomena/isagoge/02-ordinatio-primae-partis.md) |
+| [Descanso de Deus oposto ao movimento e não ao labor](#def-m25-s11-002) | *Quies Dei a motu et ab operibus conditis* | t. II, I p., De opere sex dierum, q. 73, § II (pp. 779–780) | [la](la/prima-pars/de-opere-sex-dierum/q-73-de-septimo-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-73-de-septimo-die.md) |
+| [Desigualdade da visão exclusivamente pelo lume da glória](#def-m19-s2-003) | *Inaequalitas visionis ex solo lumine gloriae* | t. II, I p., q. XII, d. XV, a. VI, n. XIII (p. 386) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) |
+| [Desigualdade dos bem-aventurados na glória (dogma de fé)](#def-m19-s2-001) | *Inaequalitas beatitudinis juxta merita* | t. II, I p., q. XII, d. XV, a. VI, n. I (p. 380) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) |
+| [Determinação efetiva e formal da verdade dos futuros contingentes](#def-m22-s9-005) | *Determinatio effectiva et formalis veritatis futurorum* | t. II, I p., q. 14, d. 19, a. 4, § X (p. 553) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) |
+| [Deus como objeto conhecido e amado possessiva e fruivelmente](#def-m13-s4-003) | *Deus ut cognitus et amatus possessive et fruibiliter* | t. II, I p., q. 8, disp. 8, a. 6, § IV (p. 47) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-06.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-06.md) |
 | [Deus como sumo bem e causa equívoca de todas as coisas](#def-m12-s2-002) | *Deus summum bonum per essentiam* | t. I, I p., q. VI, Summa (p. 657) | [la](la/prima-pars/q-06-de-bonitate-dei/explicatio-litterae.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/explicatio-litterae.md) |
+| [Deus conhece-se nas criaturas terminativamente, nunca motivamente](#def-m20-s4-002) | *Cognitio Dei in creaturis ex parte rei cognitae, non motivi* | t. II, I p., q. 14, disp. 17, a. 2, § IV (p. 464) | [la](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) |
 | [Deus existe: conhecido por si segundo si, não para nós](#def-m10-s1-003) | *Deum esse per se notum secundum se, non nobis* | t. I, I p., q. 2, d. 3, a. 1, § IV (p. 530) | [la](la/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-01.md) / [pt](pt/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-01.md) |
 | [Deus trino, mas não tríplice](#def-m01-s2-015) | *Deus trinus, non triplex* | t. I, Proleg., Lib. I Sent., d. XIX (p. 28) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
 | [Dez virtudes morais acerca das paixões](#def-m04-s4-004) | *Decem virtutes morales circa passiones* | t. I, Proleg., Isag., 1-2, q. LX (p. 222) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
+| [Dia artificial versus dia natural](#def-m25-s11-007) | *Dies artificialis vs. dies naturalis* | t. II, I p., De opere sex dierum, q. 74, § XXV (p. 794) | [la](la/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) |
+| [Dias angélicos ou inteligíveis segundo Santo Agostinho](#def-m25-s11-005) | *Dies intelligibiles seu angelici* | t. II, I p., De opere sex dierum, q. 74, § V (p. 783) | [la](la/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) |
+| [Diferença entre a imensidade e a eternidade divinas](#def-m14-s6-005) | *Dispar ratio inter immensitatem et aeternitatem* | t. II, I p., q. 10, disp. 9, a. 2, § XVI (p. 78) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) |
+| [Diferença entre a virtude adequada e a proporcionada](#def-m17-s6-004) | *Virtus adaequata vs. proportionata* | t. II, I p., q. 12, disp. 14, a. 2, § XXV (p. 265) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) |
+| [Diferença entre auxílio prévio e concurso simultâneo](#def-m17-s8-006) | *Auxilium praevium vs. concursus concomitans* | t. II, I p., q. 12, d. 14, a. 5, § XXIII (p. 308) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) |
+| [Diferença entre causa instrumental e espécie representativa](#def-m16-s5-007) | *Causa instrumentalis vs. species vicaria objecti* | t. II, I p., q. 12, disp. 13, a. 2, § XII (p. 200) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md) |
+| [Diferença entre conhecer pela causa (per causam) e na causa (in causa)](#def-m20-s4-004) | *Cognoscere per causam vs. in causa* | t. II, I p., q. 14, disp. 17, a. 2, § XVII (p. 470) | [la](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) |
 | [Diferença entre doutrina canônica e doutrina humana aprovada](#def-m06-s3-005) | *Doctrina canonica vs humana approbata* | t. I, Proleg., De Approb., disp. 1, a. 3 (p. 317) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-03.md) |
+| [Diferença entre espírito criante (Deus) e espírito criado (anjo) face ao espaço imaginário](#def-m13-s3-003) | *Substantia creans vs creata respectu spatii* | t. II, I p., q. 8, disp. 8, a. 4 (p. 32) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) |
 | [Diferença entre paciência e perseverança](#def-m05-s2-010) | *Patientia vs. perseverantia* | t. I, Proleg., Isag. (p. 255) | [la](la/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) / [pt](pt/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) |
 | [Diferença entre proposições contraditórias e termos contraditórios aplicados em sentido idêntico](#def-m11-s4-007) | *Propositiones contradictoriae vs. termini contradictorii in sensu identico* | t. I, I p., q. 3, disp. 4, a. 6, §§ XXIII, XXXV (pp. 628, 633–634) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) |
 | [Diferença entre subsistência e existência](#def-m11-s1-005) | *Subsistentia (terminatio incommunicabilis) vs. existentia (actualitas)* | t. I, I p., q. 3, d. 4, a. 3, § XXI (p. 586) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-03.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-03.md) |
 | [Diferença metafísica entre realidade e modo (contra o processo ao infinito)](#def-m10-s3-005) | *Differentia inter realitatem et modum* | t. I, I p., q. 3, disp. 4, a. 1 (p. 561) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-01.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-01.md) |
+| [Dilema agostiniano sobre a promessa da fé](#def-m22-s12-006) | *Dilemma augustinianum de promissione fidei* | t. II, I p., q. 14, disp. 20, a. 3, § XVIII (p. 604) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) |
+| [Dilema contra a ciência média quanto à onipotência e infalibilidade](#def-m23-s1-004) | *Dilemma contra scientiam mediam (antequam decretum)* | t. II, I p., q. 14, d. 20, a. 4, § XXX (pp. 635–636) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) |
 | [Discernimento dos verdadeiros milagres pela substância e pelo modo de operar](#def-m08-s2-007) | *Discretio verorum miraculorum a falsis* | t. I, I p., q. I, d. I, a. I, n. XXXII (p. 405) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-01.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-01.md) |
+| [Disparidade entre absoluto e relativo real versus livre e necessário na visão beatífica](#def-m18-s10-006) | *Dispar ratio de absoluto et relativo reali atque de libero et necessario* | t. II, I p., q. 12, disp. 15, a. 2, § XIII (p. 334) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) |
+| [Disparidade entre ciência de visão e ciência de simples inteligência](#def-m18-s12-009) | *Disparitas inter scientiam visionis et simplicis intelligentiae* | t. II, I p., q. 12, disp. 15, a. 4, §§ XXX–XXXI (pp. 367–368) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) |
+| [Disparidade entre comunicação real e visão beatífica](#def-m18-s9-006) | *Disparitas inter communicationem realem et visionem beatificam* | t. II, I p., q. 12, d. 15, a. 1, § XXIV (p. 320) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) |
+| [Distinção de diversidade vs. distinção de particularidade](#def-m18-s9-005) | *Distinctio diversitatis vs. distinctio particularitatis* | t. II, I p., q. 12, d. 15, a. 1, § XIX (p. 318) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) |
 | [Distinção de razão raciocinada com fundamento na coisa entre atributos e essência](#def-m11-s4-002) | *Distinctio rationis ratiocinatae cum fundamento in re* | t. I, I p., q. 3, disp. 4, a. 6, § XI (p. 621) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) |
 | [Distinção de razão ratiocinante versus raciocinada](#def-m11-s4-003) | *Distinctio rationis ratiocinantis vs. ratiocinatae* | t. I, I p., q. 3, disp. 4, a. 6, § XII (p. 622) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) |
+| [Distinção dos três modos gerais: essência, potência e presença](#def-m13-s4-001) | *Modi existendi per essentiam, potentiam et praesentiam* | t. II, I p., q. 8, disp. 8, a. 5, §§ VII–IX (pp. 43–44) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-05.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-05.md) |
 | [Distinção entre a coleção dos Padres e doutores singulares](#def-m06-s1-005) | *Tota patrum collectio vs. singulares personae* | t. I, De Approb., d. 1, a. 1 (p. 294) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-01.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-01.md) |
+| [Distinção entre a obra do primeiro dia e a do quarto dia nos luminares](#def-m24-s6-005) | *Formatio luminarium quarta die quoad virtutem et officium* | t. II, I p., De op. sex dierum, q. 67, § XX (p. 708) | [la](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) |
+| [Distinção entre a presença ativa da imensidade e o abraço imutável da eternidade](#def-m13-s3-005) | *Immensitas vs aeternitas quoad praesentiam rerum* | t. II, I p., q. 8, disp. 8, a. 4 (p. 41) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) |
 | [Distinção entre aprovação universal e aprovação singular examinada](#def-m06-s3-002) | *Approbatio universalis vs approbatio singularum* | t. I, Proleg., De Approb., disp. 1, a. 3 (p. 313) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-03.md) |
+| [Distinção entre assentimento positivo e representação apreensiva positiva](#def-m21-s7-008) | *Assensus positivus vs. repraesentatio apprehensiva positiva* | t. II, I p., q. 14, disp. 18, a. 4, § XXVI (p. 519) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) |
 | [Distinção entre ato e efeito da virtude](#def-m05-s1-006) | *Actus vs. effectus virtutis* | t. I, Proleg., Isagoge, 2-2, q. 27 (p. 237) | [la](la/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) / [pt](pt/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) |
+| [Distinção entre ciência dos condicionados e ciência média](#def-m22-s10-001) | *Scientia conditionatorum vs. scientia media* | t. II, I p., q. 14, disp. 20, a. 1, § I (pp. 556–557) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) |
+| [Distinção entre cognição virtual quanto ao modo e cognição formal quanto à certeza](#def-m22-s11-008) | *Cognitio virtualis ex parte modi vs. formalis ex parte certitudinis* | t. II, I p., q. 14, disp. 20, a. 2, § XXVII (p. 588) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) |
+| [Distinção entre distância infinita entitativa e improporção de ordem](#def-m17-s5-006) | *Distantia infinita vs. improportio diversi ordinis* | t. II, I p., q. 12, disp. 14, a. 1, § XVI (p. 249) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) |
 | [Distinção entre dom de intelecto, ciência, sabedoria e fé](#def-m05-s1-002) | *Donum intellectus vs. scientiae vs. sapientiae* | t. I, Proleg., Isagoge, 2-2, qq. 8–9 (pp. 234–235) | [la](la/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) / [pt](pt/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) |
 | [Distinção entre dom e dado](#def-m01-s2-013) | *Donum ut donabile vs. donatum seu datum* | t. I, Proleg., Lib. I Sent., d. XVIII (pp. 26–27) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
+| [Distinção entre eternidade, evo e tempo](#def-m14-s5-006) | *Aeternitas, aevum et tempus* | t. II, I p., q. 10, explic. (p. 57) | [la](la/prima-pars/q-10-de-aeternitate-dei/explicatio-litterae.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/explicatio-litterae.md) |
 | [Distinção entre evangelizar e explicar o evangelho](#def-m08-s4-005) | *Evangelizare vs. evangelium explicare* | t. I, I p., q. 1, disp. 1, a. 3, § XXI (p. 441) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-03.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-03.md) |
+| [Distinção entre *forma altera* e *forma rei alterius*](#def-m20-s1-003) | *Forma altera vs. forma alterius* | t. II, I p., q. 14, d. 16, a. 1, § XII (p. 424) | [la](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) |
 | [Distinção entre geração e processão e sentido de ingênito](#def-m01-s2-008) | *Differentia inter generationem et processionem; ingenitus* | t. I, Proleg., Lib. I Sent., d. XIII (p. 22) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
 | [Distinção entre ignorância e nesciência na prole do estado de inocência](#def-m02-s2-009) | *Ignorantia vs. nescientia* | t. I, Proleg., Lib. II Sent., d. XX (p. 75) | [la](la/prolegomena/summa-sententiarum/lib-02-d12-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d12-d23.md) |
+| [Distinção entre intelecção e verbo](#def-m16-s8-008) | *Distinctio intellectionis a verbo* | t. II, I p., q. 12, d. 13, a. 5, § XXV (p. 237) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) |
 | [Distinção entre magnanimidade e vícios opostos (presunção, ambição, vanglória)](#def-m05-s2-009) | *Magnanimitas et vitia opposita* | t. I, Proleg., Isag. (p. 254) | [la](la/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) / [pt](pt/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) |
+| [Distinção entre meio de receber ut quo e sujeito sustentante](#def-m17-s7-003) | *Medium recipiendi ut quo vs. subjectum sustentans* | t. II, I p., q. 12, disp. 14, a. 3, § X (p. 279) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-03.md) |
 | [Distinção entre o título da festa da Conceição e a razão formal de celebrá-la](#def-m07-s2-005) | *Titulus vs. ratio celebrationis festi* | t. I, Proleg., De Approb., d. II, a. II (p. 352) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-02.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-02.md) |
+| [Distinção entre onipotência e imensidade na operação ad extra](#def-m13-s2-004) | *Immensitas vs. omnipotentia* | t. II, I p., q. VIII, d. VIII, a. III, n. XVI (p. 24) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) |
 | [Distinção entre os atributos segundo implícito e explícito](#def-m11-s4-004) | *Attributa distincta penes implicitum et explicitum* | t. I, I p., q. 3, disp. 4, a. 6, § XIV (p. 623) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) |
 | [Distinção entre os dons de ciência, intelecto e sabedoria](#def-m03-s2-011) | *Dona scientiae, intellectus et sapientiae* | t. I, Proleg., Lib. III Sent., d. XXXV (p. 131) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
 | [Distinção entre paternidade e inascibilidade](#def-m01-s3-008) | *Pater et ingenitus* | t. I, Proleg., Sent. I, d. 28 (p. 35) | [la](la/prolegomena/summa-sententiarum/lib-01-d20-d34.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d20-d34.md) |
+| [Distinção entre potência lógica e potência física](#def-m21-s5-002) | *Potentia logica vs. potentia physica* | t. II, I p., q. 14, disp. 18, a. 1, § III (p. 478) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) |
 | [Distinção entre proposição formal e proposição objetiva](#def-m10-s1-002) | *Propositio formalis vs. propositio objectiva* | t. I, I p., q. 2, d. 3, a. 1, § II (p. 530) | [la](la/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-01.md) / [pt](pt/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-01.md) |
 | [Distinção entre teologia adquirida (natural) e teologia infusa (dom)](#def-m09-s3-004) | *Theologia acquisita vs infusa* | t. I, I p., q. 1, disp. 2, a. 8 (p. 493) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-08.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-08.md) |
 | [Distinção formal entre incomunicabilidade da singularidade e da subsistência](#def-m10-s3-002) | *Incommunicabilitas singularitatis vs subsistentiae* | t. I, I p., q. 3, disp. 4, a. 1 (p. 552) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-01.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-01.md) |
+| [Distinção formal sobre a conexão exigida para manifestar outro](#def-m18-s11-007) | *Connexio per eminentiam in uno et dependentiam in alio* | t. II, I p., q. 12, disp. 15, a. 3, § XXVI (p. 351) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) |
+| [Distinção patrística entre inacessível e incompreensível](#def-m15-s3-003) | *Inaccessibile vs incomprehensibile* | t. II, I p., q. 12, disp. 12, a. 1 (p. 160) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-01.md) |
 | [Distinção pessoal sem divisão de essência (alius, non aliud)](#def-m01-s1-008) | *Alius a Patre, non tamen aliud* | t. I, Proleg., Sent. I, dist. 4 (p. 14) | [la](la/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) |
+| [Distinção reduplicativa da medida própria criada face à eternidade](#def-m14-s6-006) | *Reduplicatio propriae mensurae* | t. II, I p., q. 10, disp. 9, a. 2, § XIX (p. 79) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) |
+| [Distinção tomista: o decreto é *meio formal*, não *condição* do objeto](#def-m23-s1-005) | *Decretum ut medium cognoscendi, non ut conditio* | t. II, I p., q. 14, d. 20, a. 4, § XXXIX (p. 641) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) |
+| [Distinção virtual entre medido e medida na duração divina](#def-m14-s5-011) | *Quantitas virtualis (interminabilis) vs. uniformitas (perfecta possessio)* | t. II, I p., q. 10, disp. 9, a. 1, § XXIII (p. 66) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) |
+| [Diversificação das medidas das durações](#def-m14-s8-002) | *Diversificatio mensurarum durationis* | t. II, I p., q. 10, d. 10, a. 1, § VI (p. 103) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) |
 | [Divisão da moralidade (formal e material)](#def-m04-s1-005) | *Moralitas (formale et materiale)* | t. I, Proleg., Isagoge (p. 192) | [la](la/prolegomena/isagoge/01-explicatio-connexionis.md) / [pt](pt/prolegomena/isagoge/01-explicatio-connexionis.md) |
 | [Divisão da Terceira Parte (Deus Salvador)](#def-m05-s4-001) | *Divisio tractatus de Deo Salvatore* | t. I, Proleg., Isag., III p. (p. 271) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
 | [Divisão das coisas quanto à fruição e ao uso](#def-m01-s1-005) | *Res quibus fruendum, quibus utendum, quae utuntur et fruuntur* | t. I, Proleg., Sent. I, dist. 1 (p. 10) | [la](la/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) |
 | [Divisão das onze paixões da alma](#def-m04-s3-006) | *Undecim passiones animae* | t. I, Proleg., Isagoge, 1-2, Tract. I (p. 218) | [la](la/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) / [pt](pt/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) |
 | [Divisão do bem em honesto, útil e deleitável](#def-m12-s2-001) | *Divisio boni in honestum, utile et delectabile* | t. I, I p., q. V, Summa (p. 656) | [la](la/prima-pars/q-05-de-bono-in-communi/explicatio-litterae.md) / [pt](pt/prima-pars/q-05-de-bono-in-communi/explicatio-litterae.md) |
 | [Divisão dos atos bons](#def-m02-s4-004) | *Divisio bonorum actuum* | t. I, Proleg., Lib. II Sent., d. XXXVI (p. 93) | [la](la/prolegomena/summa-sententiarum/lib-02-d34-d43.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d34-d43.md) |
+| [Divisão dos quatro elementos da visão beatífica na Questão XII](#def-m15-s3-001) | *Quatuor in visione beatifica* | t. II, I p., q. 12, explic. (p. 153) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/explicatio-litterae.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/explicatio-litterae.md) |
 | [Divisão geral das composições excluídas pela simplicidade divina](#def-m10-s3-001) | *Divisio compositionum* | t. I, I p., q. 3, explic. (p. 550) | [la](la/prima-pars/q-03-de-simplicitate-dei/explicatio-litterae.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/explicatio-litterae.md) |
 | [Divisão geral do Livro III das Sentenças](#def-m03-s1-001) | *Deus Salvator (effective et formaliter)* | t. I, Proleg., Sent. III (p. 101) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
 | [Divisão geral dos quatro livros das Sentenças](#def-m01-s1-003) | *Divisio totius operis Sententiarum* | t. I, Proleg., Sent. I (p. 9) | [la](la/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) |
 | [Divisão quadripartida do episcopado](#def-m03-s4-002) | *Ordo episcoporum quadripartitus* | t. I, Proleg., Lib. IV Sent., d. XXIV (p. 164) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
+| [Dois pressupostos da obra do terceiro dia](#def-m24-s8-002) | *Duo praesupposita tertiae diei* | t. II, I p., OSD, q. 69, § II (p. 728) | [la](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) |
 | [Dons do Espírito Santo](#def-m04-s4-008) | *Dona Spiritus Sancti* | t. I, Proleg., Isag., 1-2, q. LXVIII (pp. 224–225) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
 | [Doutrina como cognição probativa (e não cognição de fé)](#def-m06-s3-004) | *Doctrina ut cognitio probativa* | t. I, Proleg., De Approb., disp. 1, a. 3 (p. 315) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-03.md) |
 | [Doutrina das coisas e dos sinais](#def-m01-s1-004) | *Omnis doctrina rerum vel signorum* | t. I, Proleg., Sent. I, dist. 1 (p. 10) | [la](la/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) |
 | [Duas condições do verdadeiro discípulo (Urbano V)](#def-m07-s4-005) | *Duae conditiones veri discipulatus D. Thomae* | t. I, Proleg., De Approb., disp. 2, a. 5 (p. 382) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-05.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-05.md) |
+| [Duas condições essenciais da causa instrumental](#def-m17-s6-006) | *Duae conditiones essentiales instrumenti* | t. II, I p., q. 12, disp. 14, a. 2, § XXXIII (p. 270) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) |
 | [Duas pré-anotações para compreender a mente de São Tomás sobre a conceição da Virgem](#def-m07-s2-001) | *Duo praenotanda de mente D. Thomae* | t. I, Proleg., De Approb., d. II, a. II (pp. 343–344) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-02.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-02.md) |
+| [Duas qualidades adquiridas pela água marinha](#def-m24-s8-005) | *Condensatio et salsedo aquae maris* | t. II, I p., OSD, q. 69, § XIX (p. 737) | [la](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) |
 | [Dupla acepção de cível (denominativa vs. objetiva/radical)](#def-m09-s3-003) | *Scibile denominative vs objective* | t. I, I p., q. 1, disp. 2, a. 7 (p. 484) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-07.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-07.md) |
+| [Dupla acepção de cognoscibilidade alheia nas negações](#def-m21-s7-007) | *Cognoscibilitas aliena attributa vs. connotata* | t. II, I p., q. 14, disp. 18, a. 4, § XXII (p. 517) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) |
+| [Dupla acepção de edução da forma da matéria](#def-m24-s5-005) | *Eductio formalis vs. terminativa* | t. II, Op. Sex D., q. 65, § XVI (p. 692) | [la](la/prima-pars/de-opere-sex-dierum/q-65-de-opere-creationis.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-65-de-opere-creationis.md) |
+| [Dupla acepção de existir em ato nos espaços imaginários](#def-m13-s3-001) | *Esse actu in spatiis (comparative vs absolute)* | t. II, I p., q. 8, disp. 8, a. 4 (p. 28) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) |
 | [Dupla acepção de substância na Trindade](#def-m01-s3-005) | *Substantia dupliciter* | t. I, Proleg., Sent. I, d. 25 (pp. 32–33) | [la](la/prolegomena/summa-sententiarum/lib-01-d20-d34.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d20-d34.md) |
 | [Dupla composição de razão (por maior explicação vs. por contração)](#def-m11-s3-002) | *Duplex compositio per rationem* | t. I, I p., q. 3, disp. 4, a. 5 (p. 610) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-05.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-05.md) |
+| [Dupla consideração da ação divina quanto ao termo criado](#def-m14-s6-004) | *Immutatio passiva termini vs. actio Dei ut aeterna* | t. II, I p., q. 10, disp. 9, a. 2, § IX (pp. 75–76) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) |
 | [Dupla consideração da autoridade da Igreja e do Papa](#def-m08-s4-006) | *Auctoritas Ecclesiae ex propriis vs. ex assistentia Spiritus Sancti* | t. I, I p., q. 1, disp. 1, a. 3, § XXIII (p. 442) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-03.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-03.md) |
+| [Dupla consideração da dependência em relação à ação divina](#def-m14-s7-006) | *Dependentia juxta modum actionis vs. immutationis passivae* | t. II, I p., q. 10, disp. 9, a. 3, § XXX (p. 95) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) |
 | [Dupla consideração da Sagrada Escritura: material e no seio da Igreja](#def-m08-s2-006) | *Duplex consideratio Scripturae* | t. I, I p., q. I, d. I, a. I, n. XXIX (p. 404) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-01.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-01.md) |
+| [Dupla determinação da potência cognoscitiva](#def-m16-s5-002) | *Determinatio ex parte virtutis vs. determinatio objectiva* | t. II, I p., q. 12, disp. 13, a. 1, § IV (pp. 183–184) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md) |
 | [Dupla explicação do axioma «tudo o que se move é movido por outro»](#def-m10-s2-002) | *Duplex explicatio axiomatis de motu* | t. I, I p., q. II, d. III, a. II, n. VII (p. 540) | [la](la/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-02.md) / [pt](pt/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-02.md) |
 | [Dupla instituição do matrimônio](#def-m03-s4-004) | *Duplex institutio matrimonii* | t. I, Proleg., Lib. IV Sent., d. XXVI (p. 166) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
 | [Dupla missão do Filho](#def-m01-s2-010) | *Duplex missio Filii* | t. I, Proleg., Lib. I Sent., d. XV (p. 24) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
 | [Dupla nobreza e perfeição: gradual/específica versus de estado/entitativa](#def-m11-s2-005) | *Duplex nobilitas perfectionis* | t. I, I p., q. III, d. IV, a. IV, n. XXV (p. 606) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-04.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-04.md) |
 | [Dupla ordem causal entre Igreja e Escritura](#def-m08-s4-004) | *Genus ministeriale (Ecclesia) vs. genus formale (Scriptura)* | t. I, I p., q. 1, disp. 1, a. 3, § XVI (p. 439) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-03.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-03.md) |
 | [Dupla ordem das razões positivas: preâmbulos e sinais de credibilidade](#def-m08-s2-003) | *Praeambula fidei vs. signa credibilitatis* | t. I, I p., q. I, d. I, a. I, n. VIII (p. 393) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-01.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-01.md) |
+| [Dupla ordem de eficácia da vontade divina](#def-m21-s6-007) | *Duplex ordo efficaciae voluntatis divinae* | t. II, I p., q. 14, disp. 18, a. 3, § XX (pp. 503–504) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) |
+| [Dupla presença: física e objetiva](#def-m22-s9-002) | *Duplex praesentia: physica et objectiva* | t. II, I p., q. 14, d. 19, a. 4, § II (p. 548) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) |
+| [Dupla razão da bênção divina](#def-m25-s11-003) | *Duplex ratio benedictionis in Deo* | t. II, I p., De opere sex dierum, q. 73, § III (p. 780) | [la](la/prima-pars/de-opere-sex-dierum/q-73-de-septimo-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-73-de-septimo-die.md) |
 | [Dupla razão tomista para distinguir subsistência e natureza](#def-m10-s3-003) | *Duplex ratio distinctionis suppositi a natura* | t. I, I p., q. 3, disp. 4, a. 1 (p. 554) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-01.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-01.md) |
+| [Dupla relação do atributo da imensidade: à infinidade e à virtude operativa](#def-m13-s2-003) | *Duplex respectus immensitatis* | t. II, I p., q. VIII, d. VIII, a. III, n. XIV (p. 23) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) |
 | [Dupla sabedoria em Cristo](#def-m03-s1-010) | *Duplex sapientia in Christo* | t. I, Proleg., Sent. III, dist. 13 (p. 112) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
 | [Dupla solenidade do voto (substancial e acidental)](#def-m07-s3-006) | *Duplex solemnitas voti* | t. I, Proleg., De Approb., disp. 2, a. 3 (p. 369) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) |
 | [Dupla subalternação: por parte dos princípios e por parte do sujeito](#def-m09-s2-001) | *Duplex subalternatio scientiarum* | t. I, I p., q. I, d. II, a. V, n. IV (p. 463) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-05.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-05.md) |
 | [Dupla vontade e apetite da sensualidade em Cristo](#def-m03-s1-012) | *Duplex voluntas in Christo* | t. I, Proleg., Sent. III, dist. 17 (p. 115) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
 | [Duplo conceito de ato puro (transcendental e de natureza)](#def-m04-s2-002) | *Duplex conceptus actus puri* | t. I, Proleg., Isag. (p. 196) | [la](la/prolegomena/isagoge/02-ordinatio-primae-partis.md) / [pt](pt/prolegomena/isagoge/02-ordinatio-primae-partis.md) |
+| [Duplo efeito da segunda obra da distinção (segundo dia)](#def-m24-s7-001) | *Secundum opus distinctionis* | t. II, I p., De op. sex dierum, q. 68, § I (p. 714) | [la](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) |
 | [Duplo fundamento da infinitude essencial divina](#def-m12-s4-005) | *Duplex fundamentum infinitatis essentialis Dei* | t. I, I p., q. 7, disp. 7, a. 1, § I (p. 694) | [la](la/prima-pars/q-07-de-infinitate-dei/disp-07-de-infinitate-divinae-essentiae/a-01.md) / [pt](pt/prima-pars/q-07-de-infinitate-dei/disp-07-de-infinitate-divinae-essentiae/a-01.md) |
+| [Duplo gênero de criaturas quanto ao tempo e ao movimento](#def-m24-s5-002) | *Duplex genus creaturae (extra tempus vs. conjunctum tempori)* | t. II, Op. Sex D., Prooem., § III (p. 686) | [la](la/prima-pars/de-opere-sex-dierum/00-prooemium.md) / [pt](pt/prima-pars/de-opere-sex-dierum/00-prooemium.md) |
 | [Duplo gênero de proposições objetadas contra S. Tomás](#def-m07-s1-001) | *Duplex propositionum genus* | t. I, De Approb., d. 2, a. 1 (p. 337) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-01.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-01.md) |
+| [Duplo meio de conhecer algo](#def-m20-s4-001) | *Duplex medium cognoscendi* | t. II, I p., q. 14, disp. 17, a. 2, § I (p. 463) | [la](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) |
+| [Duplo modo de completar-se algo e perfeição extrínseca do sétimo dia](#def-m25-s11-001) | *Duplex modus complendi aliquid* | t. II, I p., De opere sex dierum, q. 73 (p. 779) | [la](la/prima-pars/de-opere-sex-dierum/q-73-de-septimo-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-73-de-septimo-die.md) |
 | [Duplo modo de concorrência da premissa natural na demonstração teológica](#def-m09-s2-005) | *Concursus ministerialis vs. elevatus praemissae naturalis* | t. I, I p., q. I, d. II, a. VI, n. X (p. 473) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-06.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-06.md) |
 | [Duplo modo de continência virtual nas verdades da fé](#def-m09-s1-008) | *Virtualiter illative vs. virtualiter implicite* | t. I, I p., q. 1, d. 2, a. 4, § XVI (p. 461) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-04.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-04.md) |
+| [Duplo modo de formar proposições condicionais sobre o decreto](#def-m23-s2-005) | *Decretum ut conditio vs. ut medium cognoscendi* | t. II, I p., q. XIV, d. XX, a. V, n. XXXIV (p. 660) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) |
 | [Duplo modo de remissão do pecado original no batismo](#def-m02-s3-010) | *Remissio peccati originalis in baptismo* | t. I, Proleg., Sent. II, d. 32 (p. 88) | [la](la/prolegomena/summa-sententiarum/lib-02-d24-d33.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d24-d33.md) |
 | [Duplo modo de tratar a existência de Deus na teologia](#def-m10-s1-001) | *Deus ut auctor supernaturalis vs. auctor naturae* | t. I, I p., q. 2, summa (p. 529) | [la](la/prima-pars/q-02-an-deus-sit/explicatio-litterae.md) / [pt](pt/prima-pars/q-02-an-deus-sit/explicatio-litterae.md) |
+| [Duplo modo de um acidente ser conatural ao sujeito](#def-m17-s7-007) | *Duplex connaturalitas accidentis (inhaerentiae vs. activitatis)* | t. II, I p., q. 12, disp. 14, a. 4, § X (pp. 284–285) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) |
+| [Duplo modo de um ato vital inerir em um sujeito](#def-m17-s7-002) | *Subjectatio actus vitalis: simpliciter vs. vitaliter* | t. II, I p., q. 12, disp. 14, a. 3, § VII (p. 276) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-03.md) |
 | [Duplo modo de união: unum fieri e in uno fieri](#def-m10-s4-002) | *Uniri dupliciter: unum fieri vs. in uno fieri* | t. I, I p., q. 3, disp. 4, a. 2, § IV (p. 569) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-02.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-02.md) |
+| [Duplo modo de ver as criaturas excelentíssimas em Deus](#def-m18-s11-008) | *Duplex modus videndi creaturas excellentissimas in Deo* | t. II, I p., q. 12, disp. 15, a. 3, § XXXII (p. 354) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) |
+| [Duplo múnus da luz da glória quanto ao intelecto possível](#def-m17-s6-001) | *Duplex munus luminis gloriae (efficiens et dispositivum)* | t. II, I p., q. 12, disp. 14, a. 2, § III (p. 254) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) |
+| [Duplo ofício da luz da glória: visão quiditativa e revelação dos decretos livres](#def-m18-s10-003) | *Duplex munus luminis gloriae* | t. II, I p., q. 12, disp. 15, a. 2, § VI (p. 330) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) |
+| [Duplo sentido da denominação «média» aplicada à ciência média](#def-m22-s10-008) | *Duplex sensus scientiae mediae* | t. II, I p., q. 14, disp. 20, a. 1, § XXVI (p. 571) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) |
 | [Duplo sentido de ser bom por essência](#def-m12-s4-001) | *Esse tale per essentiam (non participative vs. essentialiter)* | t. I, I p., q. 6, disp. 6, a. 3, § II (p. 685) | [la](la/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-03.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-03.md) |
+| [Duplo silogismo de São Tomás sobre a necessidade da luz da glória](#def-m17-s5-005) | *Duplex syllogismus D. Thomae (I, q. 12, a. 5)* | t. II, I p., q. 12, disp. 14, a. 1, § XIII (p. 247) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) |
 | [Duração da caridade na pátria quanto à substância e ao modo](#def-m03-s2-008) | *Permanentia charitatis quoad substantiam* | t. I, Proleg., Lib. III Sent., d. XXXI (p. 128) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
+| [Edificação de Eva sobre a costela como fundamento material preexistente](#def-m25-s10-006) | *Aedificatio costae in mulierem* | t. II, I p., OSD, q. 72, § XX (p. 767) | [la](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) |
+| [Efeito formal da imensidade divina (tornar Deus contactivo)](#def-m13-s3-004) | *Effectus formalis immensitatis* | t. II, I p., q. 8, disp. 8, a. 4 (p. 36) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) |
+| [Efeito formal de causar versus efeito absoluto](#def-m17-s8-005) | *Distinctio effectus absoluti et causae formalis causandi* | t. II, I p., q. 12, d. 14, a. 5, § XX (p. 307) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) |
 | [Efeitos do amor segundo as causas formal, eficiente e final](#def-m04-s3-007) | *Effectus amoris* | t. I, Proleg., Isagoge, 1-2, Tract. I (p. 219) | [la](la/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) / [pt](pt/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) |
 | [Eficácia invicta da vontade de Deus](#def-m01-s4-009) | *Voluntas Dei efficax* | t. I, Proleg., Lib. I Sent., d. XLVII (p. 54) | [la](la/prolegomena/summa-sententiarum/lib-01-d35-d48.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d35-d48.md) |
+| [Elementos formais da definição de eternidade](#def-m14-s5-007) | *Interminabilis vitae tota simul et perfecta possessio* | t. II, I p., q. 10, disp. 9, a. 1, § I (p. 58) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) |
 | [Em Deus não há ato primeiro; todo o divino é ato segundo e liberdade independente](#def-m11-s3-003) | *Deus ut actus secundus (non primus)* | t. I, I p., q. 3, disp. 4, a. 5 (p. 611) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-05.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-05.md) |
+| [Eminência divina em lugar de dependência e respeito de razão](#def-m18-s12-003) | *Eminentia divina erga creaturas loco dependentiae et respectus rationis* | t. II, I p., q. 12, disp. 15, a. 4, § VIII (p. 359) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) |
 | [Encarnação efetiva e terminativa](#def-m03-s1-002) | *Incarnatio effective et terminative* | t. I, Proleg., Sent. III, dist. 1 (p. 102) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
 | [Epiqueia (equidade) como corretiva da universalidade da lei](#def-m05-s2-006) | *Epiikia seu aequitas* | t. I, Proleg., Isag. (p. 251) | [la](la/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) / [pt](pt/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) |
 | [Episcopado como extensão do poder sacerdotal sobre o corpo místico](#def-m07-s3-004) | *Potestas episcopalis* | t. I, Proleg., De Approb., disp. 2, a. 3 (p. 363) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) |
+| [Equivocidade de «conhecer-se em si mesmo» (quididade vs. estado)](#def-m22-s9-004) | *Aequivocatio ly «cognosci in se ipsis»* | t. II, I p., q. 14, d. 19, a. 4, § IX (p. 553) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) |
+| [Erro de Calvino em oposição dupla a Pelágio (Congregação XXXVIII)](#def-m23-s4-003) | *Sententia Calvini de gratia et libertate (fr. Thomas de Lemos)* | t. II, I p., q. 14, disp. 20, a. 7, § VII (p. 680) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) |
 | [Erro substancial e acidental no matrimônio](#def-m03-s4-007) | *Error circa personam et circa accidentia* | t. I, Proleg., Lib. IV Sent., d. XXX (p. 169) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
 | [Escopo da defesa: S. Tomás, não todos os tomistas](#def-m07-s1-003) | *Solum vindicamus D. Thomam, non omnes Thomistas* | t. I, De Approb., d. 2, a. 1 (p. 340) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-01.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-01.md) |
 | [Espécies da luxúria](#def-m05-s3-004) | *Species luxuriae* | t. I, Proleg., Isagoge, 2-2, Temperantia (p. 260) | [la](la/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) / [pt](pt/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) |
 | [Espécies de luxúria](#def-m03-s4-011) | *Species luxuriae* | t. I, Proleg., Lib. IV Sent., d. XLI (p. 178) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
+| [Espécies originárias pertencentes à primeira instituição da natureza](#def-m25-s9-006) | *Species originariae in prima institutione* | t. II, De op. sex dierum, q. 71, § XI (p. 758) | [la](la/prima-pars/de-opere-sex-dierum/q-71-de-quinta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-71-de-quinta-die.md) |
 | [Espírito Santo como Amor e Comunhão](#def-m01-s2-005) | *Spiritus Sanctus ut amor et communio duorum* | t. I, Proleg., Lib. I Sent., d. X (p. 20) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
 | [Espírito Santo como Dom relativo e substancial](#def-m01-s3-006) | *Spiritus Sanctus et donum* | t. I, Proleg., Sent. I, d. 26 (p. 34) | [la](la/prolegomena/summa-sententiarum/lib-01-d20-d34.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d20-d34.md) |
+| [Essência divina formalmente simples e virtualmente múltipla](#def-m19-s4-006) | *Essentia divina virtualiter multiplex* | t. II, I p., q. 12, disp. 15, a. 8, § XVIII (p. 414) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) |
 | [Estado de perfeição dos religiosos (três votos)](#def-m05-s3-012) | *Status religionis* | t. I, Proleg., Isagoge, 2-2, Status (p. 270) | [la](la/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) / [pt](pt/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) |
+| [Estado de pura possibilidade](#def-m21-s5-003) | *Status purae possibilitatis* | t. II, I p., q. 14, disp. 18, a. 1, § V (p. 479) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) |
 | [Estado inicial dos Anjos e tríplice acepção de perfeição](#def-m02-s1-005) | *Status merendi et triplex perfectio* | t. I, Proleg., Sent. II, dist. 4 (p. 60) | [la](la/prolegomena/summa-sententiarum/lib-02-d01-d11.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d01-d11.md) |
+| [Estado transeunte do lume da glória no viador](#def-m17-s8-007) | *Lumen gloriae transeuns ex defectu causae permanentis* | t. II, I p., q. 12, d. 14, a. 5, § XXV (p. 309) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) |
+| [Eternidade como medida inadequada e excedente das durações criadas](#def-m14-s6-002) | *Aeternitas ut mensura vera, inadaequata et excedens* | t. II, I p., q. 10, disp. 9, a. 2, § III (pp. 72–73) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) |
 | [Eternidade e negação de passado e futuro em Deus](#def-m01-s2-001) | *Ipsum esse Dei sine fuisse vel futurum esse* | t. I, Proleg., Lib. I Sent., d. VIII (pp. 17–18) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
+| [Eternidade participada como medida da visão beatífica](#def-m14-s8-001) | *Aeternitas participata* | t. II, I p., q. 10, d. 10, a. 1, § III (p. 102) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) |
+| [Etimologia de *Theos* segundo João Damasceno](#def-m20-s1-001) | *Theos (a theaste)* | t. II, I p., q. 14, d. 16, a. 1, § I (p. 420) | [la](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) |
+| [Evo sobrenatural das formas habituais fora da via](#def-m14-s8-004) | *Aevum supernaturale (modus aevi)* | t. II, I p., q. 10, d. 10, a. 1, § XV (p. 107) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) |
+| [Exclusão de conceito quiditativo criado de Deus](#def-m16-s8-003) | *Conceptio quidditativa creata Dei impossibilis* | t. II, I p., q. 12, d. 13, a. 5, § VII (p. 227) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) |
 | [Exclusão de toda distinção real ou modal entre os atributos divinos](#def-m11-s4-001) | *Nulla distinctio realis vel modalis inter attributa divina* | t. I, I p., q. 3, disp. 4, a. 6, § VII (p. 619) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) |
+| [Exclusão do ato primeiro mesmo virtual na linha inteligível divina](#def-m20-s2-004) | *Exclusio actus primi etiam virtualis* | t. II, I p., q. XIV, d. XVI, a. II, n. XXII (p. 439–440) | [la](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) |
 | [Existência como ato imediato do suposto (princípio quod)](#def-m11-s2-002) | *Existentia ut actus immediatus suppositi* | t. I, I p., q. III, d. IV, a. IV, n. XII (p. 599) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-04.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-04.md) |
 | [Existência de Deus como preâmbulo ou artigo de fé](#def-m07-s4-003) | *Deum esse (praeambulum ad fidem vs. articulus fidei)* | t. I, Proleg., De Approb., disp. 2, a. 4 (pp. 378–379) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-04.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-04.md) |
 | [Existência simplesmente versus coexistência participativa das partes](#def-m11-s2-003) | *Existentia simpliciter vs. coexistentia* | t. I, I p., q. III, d. IV, a. IV, n. XVI (p. 601) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-04.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-04.md) |
+| [Explicação conciliar da elevação e cavidade do oceano](#def-m24-s8-004) | *Sententia D. Thomae de congregatione aquarum* | t. II, I p., OSD, q. 69, § XV (p. 735) | [la](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) |
+| [Explicação da partícula «sicuti est» na visão beatífica](#def-m18-s9-001) | *Particula «sicuti est» in visione beatifica* | t. II, I p., q. 12, d. 15, a. 1, § I (p. 310) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) |
+| [Exposição patrística da unidade do denário na parábola da vinha](#def-m19-s2-002) | *Expositio patrum de denario vineae* | t. II, I p., q. XII, d. XV, a. VI, n. VIII (p. 385) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) |
 | [Extensão universal do preceito pontifício sobre a doutrina de São Tomás](#def-m06-s2-001) | *Ordinatio Urbani V ad omnes universitates* | t. I, Proleg., De Approb., d. I, a. II (p. 295) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-02.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-02.md) |
 | [Extremo assumente e princípio quo da assunção](#def-m05-s4-003) | *Principium quo assumendi* | t. I, Proleg., Isag., III p., q. III (p. 272) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
 | [Filho natural e não adotivo](#def-m03-s1-008) | *Christus Filius naturalis, non adoptivus* | t. I, Proleg., Sent. III, dist. 10 (p. 110) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
@@ -215,70 +397,153 @@ Este catálogo organiza todas as definições e formulações doutrinais em duas
 | [Fim que e fim pelo qual (bem-aventurança objetiva e formal)](#def-m04-s3-002) | *Finis qui et finis quo* | t. I, Proleg., Isagoge, 1-2, Prooem. (p. 212) | [la](la/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) / [pt](pt/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) |
 | [Firmamento e motivo simbólico do número binário](#def-m02-s2-003) | *Firmamentum et binarium* | t. I, Proleg., Lib. II Sent., d. XIV (p. 69) | [la](la/prolegomena/summa-sententiarum/lib-02-d12-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d12-d23.md) |
 | [Fomite ligado e fomite extinto](#def-m05-s4-009) | *Fomes ligatus et extinctus* | t. I, Proleg., Isag., III p., q. XXVII (p. 278) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
+| [Força demonstrativa da terceira razão de São Tomás pelos efeitos sobrenaturais](#def-m15-s4-005) | *Vis rationis D. Thomae ex effectibus supernaturalibus* | t. II, I p., q. 12, disp. 12, a. 3, §§ XIII, XIX (pp. 178, 180) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) |
+| [Formação imediata do corpo humano por Deus (contra Fílon e os gnósticos)](#def-m25-s10-002) | *Formatio immediata corporis humani a solo Deo* | t. II, I p., OSD, q. 72, § VI (p. 761) | [la](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) |
 | [Formal e material do pecado original](#def-m04-s4-012) | *Formale et materiale peccati originalis* | t. I, Proleg., Isag., 1-2, q. LXXXII (p. 228) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
+| [Formulação pontifícia da controvérsia sobre a ciência média (Clemente VIII, 1604)](#def-m22-s10-002) | *Scriptum XI Clementis Papae VIII* | t. II, I p., q. 14, disp. 20, a. 1, § III (p. 557) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) |
 | [Fração eucarística nas espécies sem sujeito](#def-m03-s3-009) | *Fractio in specie panis* | t. I, Proleg., Sent. IV, d. 12 (p. 149) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
 | [Fruir e usar](#def-m01-s1-006) | *Frui et uti* | t. I, Proleg., Sent. I, dist. 1 (p. 10) | [la](la/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) |
+| [Fundamento causal do conhecimento do efeito na independência e eminência da causa](#def-m18-s11-004) | *Ratio cognoscendi effectum per causam independentem* | t. II, I p., q. 12, disp. 15, a. 3, § X (p. 342) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) |
+| [Fundamento da imensidade no concurso simultâneo (e não no prévio)](#def-m13-s2-005) | *Immensitas in concursu simultaneo fundata* | t. II, I p., q. VIII, d. VIII, a. III, n. XXV (p. 27) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) |
 | [Fundamento das relações subsistentes na oposição relativa e nas processões](#def-m04-s2-007) | *Oppositio relativa et processio* | t. I, Proleg., Isag. (p. 201) | [la](la/prolegomena/isagoge/02-ordinatio-primae-partis.md) / [pt](pt/prolegomena/isagoge/02-ordinatio-primae-partis.md) |
+| [Futurição como denominação livre oriunda da vontade divina](#def-m21-s8-002) | *Futuritio ut denominatio libera* | t. II, I p., q. 14, d. 19, a. 1, § IV (p. 523) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-01.md) |
 | [Futuros condicionados e decreto divino](#def-m07-s4-002) | *Futura conditionata (antecedenter vs. per decretum)* | t. I, Proleg., De Approb., disp. 2, a. 4 (p. 378) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-04.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-04.md) |
 | [Graça operante e graça cooperante](#def-m02-s3-005) | *Gratia operans et cooperans* | t. I, Proleg., Sent. II, d. 26 (p. 81) | [la](la/prolegomena/summa-sententiarum/lib-02-d24-d33.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d24-d33.md) |
 | [Graça sacramental e causalidade instrumental](#def-m05-s4-011) | *Gratia sacramentalis et efficacia operis operati* | t. I, Proleg., Isag., III p., q. LXII (p. 281) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
 | [Graça suficiente e eficaz](#def-m04-s4-015) | *Auxilium sufficiens et efficax* | t. I, Proleg., Isag., 1-2, qq. CIX et CXI (p. 232) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
+| [Hábito sobrenatural quanto à substância do ato (não só quanto ao modo)](#def-m17-s5-008) | *Habitus supernaturalis ad substantiam actus* | t. II, I p., q. 12, disp. 14, a. 1, § XXIII (p. 253) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) |
 | [Homem à imagem e semelhança de Deus](#def-m02-s2-005) | *Homo ad imaginem et similitudinem Dei* | t. I, Proleg., Lib. II Sent., d. XVI (p. 71) | [la](la/prolegomena/summa-sententiarum/lib-02-d12-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d12-d23.md) |
 | [Homousion (consubstancialidade)](#def-m01-s3-012) | *Homousion* | t. I, Proleg., Sent. I, d. 34 (pp. 41–42) | [la](la/prolegomena/summa-sententiarum/lib-01-d20-d34.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d20-d34.md) |
 | [Humildade e soberba](#def-m05-s3-006) | *Humilitas et superbia* | t. I, Proleg., Isagoge, 2-2, Temperantia (pp. 262–263) | [la](la/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) / [pt](pt/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) |
+| [Identidade da ciência de aprovação e de visão quanto às criaturas](#def-m21-s6-005) | *Identitas scientiae approbationis et visionis* | t. II, I p., q. 14, disp. 18, a. 3, § XIII (p. 501) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) |
 | [Identidade das propriedades com a essência e oposição relativa](#def-m01-s3-011) | *Identitas proprietatum cum essentia et Personis* | t. I, Proleg., Sent. I, d. 33 (p. 40) | [la](la/prolegomena/summa-sententiarum/lib-01-d20-d34.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d20-d34.md) |
 | [Identidade formal em ato puro: supersabedoria e superjustiça](#def-m11-s4-006) | *Unica ratio supersapientiae et superjustitiae* | t. I, I p., q. 3, disp. 4, a. 6, § XVIII (p. 626) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) |
+| [Identificação das águas sobre e sob o firmamento aéreo](#def-m24-s7-003) | *Aquae vaporabiles vs. aquae ordinariae* | t. II, I p., De op. sex dierum, q. 68, § XVII (p. 723) | [la](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) |
 | [Igualdade das Pessoas divinas em grandeza e remoção dos modos de desigualdade](#def-m01-s2-014) | *Aequalitas Personarum in magnitudine* | t. I, Proleg., Lib. I Sent., d. XIX (p. 28) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
 | [Igualdade das Pessoas e origem](#def-m01-s3-001) | *Aequalitas Personarum* | t. I, Proleg., Sent. I, d. 20 (p. 29) | [la](la/prolegomena/summa-sententiarum/lib-01-d20-d34.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d20-d34.md) |
 | [Igualdade geométrica (distributiva) e aritmética (comutativa)](#def-m05-s2-003) | *Aequalitas geometrica et arithmetica* | t. I, Proleg., Isag. (p. 244) | [la](la/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) / [pt](pt/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) |
+| [Ilapso íntimo de Deus no intelecto como condição da união inteligível](#def-m16-s7-007) | *Illapsus Dei in intellectu ratione immensitatis* | t. II, I p., q. 12, disp. 13, a. 4, § XV (p. 222) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) |
 | [Iluminação e locução angélicas](#def-m04-s2-011) | *Illuminatio et locutio angelica* | t. I, Proleg., Isag. (p. 209) | [la](la/prolegomena/isagoge/02-ordinatio-primae-partis.md) / [pt](pt/prolegomena/isagoge/02-ordinatio-primae-partis.md) |
 | [Imagem da Trindade na alma humana](#def-m01-s1-007) | *Imago Trinitatis in anima humana* | t. I, Proleg., Sent. I, dist. 3 (p. 13) | [la](la/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) |
+| [Imaterialidade real versus objetiva](#def-m16-s5-006) | *Immaterialitas realis vs. objectiva* | t. II, I p., q. 12, disp. 13, a. 2, § IX (p. 198) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md) |
+| [Imediação de virtude e coincidência com imediação de supósito em Deus](#def-m13-s1-004) | *Immediatio virtutis vs. immediatio suppositi* | t. II, I p., q. 8, d. 8, a. 1, § XXV (pp. 10–11) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-01.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-01.md) |
+| [Implicação absoluta de espécie impressa representativa de Deus](#def-m16-s6-001) | *Implicatio speciei impressae Dei clare visi* | t. II, I p., q. 12, disp. 13, a. 3, § III (p. 201) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) |
+| [Implicação da ação vital sem virtude proporcionada](#def-m17-s8-003) | *Repugnantia causae principalis sine virtute proportionata* | t. II, I p., q. 12, d. 14, a. 5, § VII (p. 300) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) |
+| [Implicação de uma substância criada sobrenatural](#def-m17-s7-005) | *Implicatio substantiae creatae supernaturalis* | t. II, I p., q. 12, disp. 14, a. 4, § V (p. 282) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) |
+| [Implicação de ver Deus sem todos os atributos e Pessoas](#def-m18-s9-003) | *Implicatio videndi Deum sine omnibus formaliter in eo* | t. II, I p., q. 12, d. 15, a. 1, § VII (p. 312) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) |
+| [Impossibilidade de apetite elicito eficaz natural para a visão beatífica](#def-m15-s4-003) | *Negatio appetitus eliciti efficacis ordinis naturalis* | t. II, I p., q. 12, disp. 12, a. 3, § X (p. 177) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) |
+| [Impossibilidade de Deus conhecer o próprio decreto como futuro](#def-m21-s8-007) | *Negatio futuritionis decreti divini* | t. II, I p., q. 14, d. 19, a. 2, § XV (p. 538) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md) |
+| [Impossibilidade de espécie criada representativa de todo ente criado](#def-m18-s12-008) | *Impossibilitas speciei creatae totius generis entis creati* | t. II, I p., q. 12, disp. 15, a. 4, § XXVII (p. 366) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) |
+| [Impossibilidade de meio-termo na espécie representativa de Deus](#def-m16-s7-001) | *Nullum medium in specie repraesentativa Dei* | t. II, I p., q. 12, disp. 13, a. 4, § II (p. 215) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) |
+| [Impossibilidade de os Anjos produzirem formas corporais naturais](#def-m24-s5-004) | *Modus medius angelicae operationis in corporibus* | t. II, Op. Sex D., q. 65, § VIII (p. 689) | [la](la/prima-pars/de-opere-sex-dierum/q-65-de-opere-creationis.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-65-de-opere-creationis.md) |
+| [Impossibilidade de ver todas as criaturas em Deus sem compreensão](#def-m18-s12-005) | *Impossibilitas videndi omnes creaturas in Deo sine comprehensione* | t. II, I p., q. 12, disp. 15, a. 4, § XII (p. 360) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) |
 | [Imutabilidade divina](#def-m01-s2-002) | *Immutabilitas Dei* | t. I, Proleg., Lib. I Sent., d. VIII (pp. 17–18) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
+| [Inadequação da inteligibilidade criada ao ser inteligível divino](#def-m16-s6-004) | *Adaequatio speciei et objecti in eodem intelligibili* | t. II, I p., q. 12, disp. 13, a. 3, § XII (p. 205) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) |
+| [Inclusão dos minerais na obra de distinção](#def-m24-s8-008) | *Creatio mineralium in tertia die* | t. II, I p., OSD, q. 69, § XXVII (p. 741) | [la](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) |
 | [Incompatibilidade entre subsistência total e parcialidade](#def-m10-s4-004) | *Modus totalitatis et incommunicabilitatis vs. modus partialitatis* | t. I, I p., q. 3, disp. 4, a. 2, § XI (p. 572) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-02.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-02.md) |
+| [Incompreensibilidade divina como artigo de fé distinto da invisibilidade](#def-m19-s4-001) | *Incomprehensibilitas Dei de fide distincta ab invisibilitate* | t. II, I p., q. 12, disp. 15, a. 8, § III (p. 406) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) |
+| [Incompreensibilidade pela infinidade da eminência divina comparada às criaturas](#def-m19-s4-004) | *Visio Dei constitutive vs. comparative* | t. II, I p., q. 12, disp. 15, a. 8, § XIII (p. 412) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) |
 | [Incorporeidade e corpos assumidos pelos Anjos](#def-m02-s1-009) | *Angeli incorporei et corpora assumpta* | t. I, Proleg., Sent. II, dist. 8 (p. 63) | [la](la/prolegomena/summa-sententiarum/lib-02-d01-d11.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d01-d11.md) |
+| [Incorruptibilidade e aniquilabilidade das substâncias incorpóreas](#def-m14-s5-003) | *Substantiae incorruptibiles sed annihilabiles* | t. II, I p., q. 9, not., § VI (p. 55) | [la](la/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) / [pt](pt/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) |
+| [Indeterminação objetiva dos futuros contingentes](#def-m21-s8-004) | *Indeterminatio veritatis futurorum contingentium* | t. II, I p., q. 14, d. 19, a. 2, § II (p. 528) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md) |
+| [Indiferença da liberdade versus indiferença da suspensão](#def-m21-s8-009) | *Indifferentia libertatis vs. suspensionis* | t. II, I p., q. 14, d. 19, a. 3, § X (pp. 545–546) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-03.md) |
+| [Inexistência de apetite inato para a visão clara de Deus](#def-m15-s4-002) | *Negatio appetitus innati ad visionem Dei* | t. II, I p., q. 12, disp. 12, a. 3, § VII (p. 176) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) |
+| [Inexistência de verbo criado na visão beatífica](#def-m16-s8-002) | *Negatio verbi creati in visione beatifica* | t. II, I p., q. 12, d. 13, a. 5, § VI (p. 226) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) |
 | [Infinito processo nas causas como indeterminação causal](#def-m10-s2-003) | *Infinitus processus ut indeterminata causalitas* | t. I, I p., q. II, d. III, a. II, n. XIX (p. 545) | [la](la/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-02.md) / [pt](pt/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-02.md) |
 | [Infinitude do ser não recebido nem subjetiva nem objetivamente](#def-m12-s4-006) | *Esse irreceptum subjective et objective* | t. I, I p., q. 7, disp. 7, a. 1, § VII (pp. 696–697) | [la](la/prima-pars/q-07-de-infinitate-dei/disp-07-de-infinitate-divinae-essentiae/a-01.md) / [pt](pt/prima-pars/q-07-de-infinitate-dei/disp-07-de-infinitate-divinae-essentiae/a-01.md) |
 | [Infinitude negativa/sincategoremática versus positiva/categoremática](#def-m12-s4-007) | *Infinitas negativa (syncategorematica) vs. positiva (categorematica)* | t. I, I p., q. 7, disp. 7, a. 1, § XIX (p. 701) | [la](la/prima-pars/q-07-de-infinitate-dei/disp-07-de-infinitate-divinae-essentiae/a-01.md) / [pt](pt/prima-pars/q-07-de-infinitate-dei/disp-07-de-infinitate-divinae-essentiae/a-01.md) |
+| [Informação por inerência versus informação cognoscível na espécie](#def-m16-s6-005) | *Informatio inhaesionis vs. informatio cognoscibilis* | t. II, I p., q. 12, disp. 13, a. 3, § XVII (pp. 207–208) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) |
+| [Informação por modo de forma terminante](#def-m16-s7-005) | *Informare terminando (forma terminans et objectiva)* | t. II, I p., q. 12, disp. 13, a. 4, § XIII (p. 220) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) |
 | [Inseparabilidade do Verbo da carne e da alma na morte de Cristo](#def-m03-s2-001) | *Unio hypostatica in morte Christi* | t. I, Proleg., Lib. III Sent., d. XXI (p. 119) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
+| [Instante da eternidade e proposição de termo infinito](#def-m14-s7-009) | *Instans aeternitatis et propositio de termino infinito* | t. II, I p., q. 10, disp. 9, a. 3, § XLIII (p. 101) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) |
+| [Insuficiência da luz da glória sem o concurso objetivo da espécie](#def-m16-s7-003) | *Lumen gloriae sine ultima determinatione objectiva* | t. II, I p., q. 12, disp. 13, a. 4, § VII (p. 217) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) |
+| [Insuficiência do decreto de concurso concomitante](#def-m21-s8-006) | *Insufficientia decreti concursus concomitantis* | t. II, I p., q. 14, d. 19, a. 2, § X (p. 535) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md) |
+| [Inteligir absoluto como natureza vs. conotativo como atributo](#def-m20-s2-005) | *Intelligere absolute vs. connotative* | t. II, I p., q. XIV, d. XVI, a. II, n. XLI (pp. 447–448) | [la](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) |
 | [Intenção](#def-m02-s4-006) | *Intentio* | t. I, Proleg., Lib. II Sent., d. XXXVIII (p. 95) | [la](la/prolegomena/summa-sententiarum/lib-02-d34-d43.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d34-d43.md) |
+| [Intervalo de movimento entre a criação do sol informe e a infusão da luz](#def-m24-s6-007) | *Intervallum motus ante lucem solis* | t. II, I p., De op. sex dierum, q. 67, § XXIX (p. 713) | [la](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) |
+| [Inverossimilhança da queda no mesmo sexto dia («quasi ad clepsydram»)](#def-m25-s10-008) | *Probabilitas non peccasse primos parentes sexto die* | t. II, I p., OSD, q. 72, § XXXVIII (pp. 776–777) | [la](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) |
 | [Juízo do autor do Elucidarium sobre as depravações textuais](#def-m07-s1-002) | *Nullam propositionem damnatam a mente D. Thomae* | t. I, De Approb., d. 2, a. 1 (p. 338) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-01.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-01.md) |
 | [Latitude da divina infusão e retratação](#def-m06-s4-004) | *Divina infusio (revelatio expressa vs. instinctus occultus)* | t. I, Proleg., De Approb., disp. 1, a. 4 (pp. 326–327) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-04.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-04.md) |
 | [Latria absoluta vs. latria respetiva ou honorária às imagens](#def-m07-s3-005) | *Latria absoluta vs respectiva* | t. I, Proleg., De Approb., disp. 2, a. 3 (p. 367) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) |
 | [Latria, hiperdulia e dulia](#def-m05-s4-008) | *Latria, hyperdulia et dulia* | t. I, Proleg., Isag., III p., q. XXV (p. 277) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
 | [Letra que mata (decálogo sem a graça)](#def-m03-s2-013) | *Littera occidens* | t. I, Proleg., Lib. III Sent., d. XL (p. 136) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
 | [Libertação pela justiça e não tão somente pela potência](#def-m03-s1-014) | *Liberatio justitia potius quam potentia* | t. I, Proleg., Sent. III, dist. 20 (p. 118) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
+| [Limite do ministério angélico na formação do corpo humano](#def-m25-s10-003) | *Ministerium Angelorum circa motum localem vs. alterationem* | t. II, I p., OSD, q. 72, § IX (p. 762) | [la](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) |
 | [Lume profético (luz transeunte) vs fé (hábito)](#def-m05-s3-008) | *Lumen propheticum* | t. I, Proleg., Isagoge, 2-2, Status (p. 265) | [la](la/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) / [pt](pt/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) |
 | [Manducação sacramental e espiritual](#def-m03-s3-007) | *Manducatio sacramentalis et spiritualis* | t. I, Proleg., Sent. IV, d. 9 (p. 146) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
+| [Manifestação do ato livre divino sem infusão de luz distinta](#def-m18-s10-004) | *Cognitio actus liberi Dei sine distincti luminis infusione* | t. II, I p., q. 12, disp. 15, a. 2, § VII (p. 331) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) |
+| [Matéria próxima dos peixes e das aves (água e água vaporável)](#def-m25-s9-005) | *Materia proxima piscium et avium* | t. II, De op. sex dierum, q. 71, § VII (p. 756) | [la](la/prima-pars/de-opere-sex-dierum/q-71-de-quinta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-71-de-quinta-die.md) |
+| [Medição mediata das coisas na eternidade](#def-m14-s6-007) | *Mensuratio mediata rerum in aeternitate* | t. II, I p., q. 10, disp. 9, a. 2, § XXII (p. 80) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) |
+| [Medida da união hipostática](#def-m14-s8-005) | *Mensura unionis hypostaticae* | t. II, I p., q. 10, d. 10, a. 1, § XVIII (pp. 108–109) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) |
+| [Medida extrínseca versus medida intrínseca](#def-m14-s5-008) | *Mensura extrinseca vs. intrinseca* | t. II, I p., q. 10, disp. 9, a. 1, § XIV (p. 62) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) |
 | [Meio da coisa (medium rei) versus meio da razão](#def-m05-s2-002) | *Medium rei in justitia* | t. I, Proleg., Isag. (p. 244) | [la](la/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) / [pt](pt/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) |
 | [Meio entre puro nada e existente por identificação](#def-m11-s1-006) | *Esse existens per receptionem* | t. I, I p., q. 3, d. 4, a. 3, § XXXVI (p. 592) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-03.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-03.md) |
+| [Mensuração da eternidade por posse simultânea versus numeração e replicação](#def-m14-s7-003) | *Mensuratio per modum possessionis perfectae vs. numerationis* | t. II, I p., q. 10, disp. 9, a. 3, § XVIII (p. 90) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) |
 | [Missão visível e missão invisível](#def-m01-s2-011) | *Missio visibilis et invisibilis* | t. I, Proleg., Lib. I Sent., d. XVI (pp. 24–25) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
 | [Modo da geração do Verbo (por natureza, não por vontade nem coação)](#def-m01-s1-010) | *Generatio Verbi natura, non voluntate nec coactione* | t. I, Proleg., Sent. I, dist. 6 (p. 16) | [la](la/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) |
+| [Modo indivisível da ubiquidade divina: todo em qualquer lugar, não totalmente](#def-m13-s4-005) | *Deus totus in quolibet loco, sed non totaliter* | t. II, I p., q. 8, disp. 8, a. 7, § II (p. 51) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-07.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-07.md) |
 | [Modo negativo de subsistência nos acidentes separados](#def-m10-s4-003) | *Modus negativus subsistendi in accidenti separato* | t. I, I p., q. 3, disp. 4, a. 2, § VII (p. 570) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-02.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-02.md) |
+| [Modo próprio de criação na produção dos peixes e aves](#def-m25-s9-004) | *Sensus verbi «creavit» in quinta die* | t. II, De op. sex dierum, q. 71, § IV (p. 754) | [la](la/prima-pars/de-opere-sex-dierum/q-71-de-quinta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-71-de-quinta-die.md) |
 | [Modos de existência de Deus nas criaturas](#def-m01-s4-002) | *Modi quibus Deus existit in creatura* | t. I, Proleg., Lib. I Sent., d. XXXVII (p. 44) | [la](la/prolegomena/summa-sententiarum/lib-01-d35-d48.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d35-d48.md) |
+| [Multiplicação material das unidades superiores na divisão individual](#def-m15-s2-002) | *Multiplicatio unitatis formalis et transcendentalis* | t. II, I p., q. XI, d. XI, a. II, n. VI (p. 144) | [la](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-02.md) / [pt](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-02.md) |
 | [Múnus do sábio e alegoria do edifício da teologia](#def-m04-s1-001) | *Sapientis munus est ordinare* | t. I, Proleg., Isagoge (p. 188) | [la](la/prolegomena/isagoge/01-explicatio-connexionis.md) / [pt](pt/prolegomena/isagoge/01-explicatio-connexionis.md) |
 | [Não subalternação da teologia às ciências naturais](#def-m09-s2-004) | *Theologia non subalternatur scientiis naturalibus* | t. I, I p., q. I, d. II, a. VI, n. V (p. 471) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-06.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-06.md) |
+| [Natureza da luz como qualidade corporal e sensível](#def-m24-s6-001) | *Definitio naturae lucis* | t. II, I p., De op. sex dierum, q. 67, § IV (p. 701) | [la](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) |
+| [Natureza do firmamento feito no segundo dia](#def-m24-s7-005) | *Quid sit firmamentum secundae diei* | t. II, I p., De op. sex dierum, q. 68, § XXIII (p. 725) | [la](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) |
+| [Natureza formal da operação imanente](#def-m16-s8-007) | *Operatio immanens non est actio praedicamentalis* | t. II, I p., q. 12, d. 13, a. 5, § XXIV (p. 235) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) |
 | [Natureza humana assumida mediante a alma e simultaneamente](#def-m03-s1-003) | *Assumptio carnis mediante anima et simul* | t. I, Proleg., Sent. III, dist. 2 (p. 102) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
 | [Natureza não opinativa mas autoritativa da aprovação eclesiástica](#def-m06-s4-001) | *Approbatio certitudinis intra probabilitatis gradum* | t. I, Proleg., De Approb., disp. 1, a. 4 (pp. 322–323) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-04.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-04.md) |
+| [Natureza representativa da espécie enquanto vigária do objeto](#def-m16-s5-003) | *Natura speciei intentionalis* | t. II, I p., q. 12, disp. 13, a. 1, § IX (p. 186) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md) |
 | [Natureza substancial da transubstanciação](#def-m03-s3-008) | *Transubstantiatio* | t. I, Proleg., Sent. IV, d. 11 (p. 148) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
+| [Necessidade absoluta do lume da glória intrínseco](#def-m17-s8-002) | *Necessitas absoluta luminis gloriae* | t. II, I p., q. 12, d. 14, a. 5, § IV (p. 298) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) |
 | [Necessidade da fé infusa para a verdadeira teologia](#def-m09-s1-002) | *Theologia requirit fidem infusam* | t. I, I p., q. 1, d. 2, a. 2, § IV (p. 446) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-02.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-02.md) |
+| [Necessidade de ver o termo da potência criativa ao menos em comum](#def-m18-s12-002) | *Necessitas videndi terminum potentiae creativae saltem in communi* | t. II, I p., q. 12, disp. 15, a. 4, § VII (p. 358) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) |
+| [Necessidade do objeto livremente querido para ver o ato livre como livre](#def-m18-s10-002) | *Cognitio actus liberi sub formalitate liberi* | t. II, I p., q. 12, disp. 15, a. 2, § IV (p. 330) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) |
 | [Necessidade universal da fé implícita ou explícita no Mediador](#def-m03-s2-004) | *Necessitas fidei mediatoris* | t. I, Proleg., Lib. III Sent., d. XXV (p. 122) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
 | [Negação da distinção formal escotista ex natura rei](#def-m11-s4-005) | *Negatio distinctionis formalis ex natura rei* | t. I, I p., q. 3, disp. 4, a. 6, § XVI (p. 623) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-06.md) |
+| [Negação da espécie intencional criada na visão beatífica segundo São Tomás](#def-m16-s5-004) | *Negatio speciei impressae in visione Dei* | t. II, I p., q. 12, disp. 13, a. 1, § XII (p. 188) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md) |
 | [No meio da semana: morte de Cristo no quarto ano do ciclo sabático](#def-m08-s3-007) | *In dimidio hebdomadis (aera Seleucidarum)* | t. I, I p., q. 1, disp. 1, a. 2 (p. 428) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) |
 | [Nomes da ciência divina](#def-m01-s4-001) | *Praescientia, providentia, praedestinatio et sapientia* | t. I, Proleg., Lib. I Sent., d. XXXV (p. 42) | [la](la/prolegomena/summa-sententiarum/lib-01-d35-d48.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d35-d48.md) |
+| [O bem oposto como elemento definicional especificativo do mal](#def-m21-s7-002) | *Bonum oppositum in definitione mali* | t. II, I p., q. 14, disp. 18, a. 4, § IX (p. 509) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) |
+| [O dilema de Santo Agostinho face aos dois modos contraditórios](#def-m23-s3-002) | *Duo modi contradictorii conciliandi libertatem et gratiam* | t. II, I p., q. 14, disp. 20, a. 6 (p. 670) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) |
+| [O firmamento como termo e limite (não parede interposta)](#def-m24-s7-007) | *Divisio aquarum ut terminus et limes* | t. II, I p., De op. sex dierum, q. 68, § XXVII (p. 727) | [la](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) |
+| [O firmamento do segundo dia como aéreo segundo os princípios de São Tomás](#def-m24-s7-002) | *Firmamentum aereum ex principiis D. Thomae* | t. II, I p., De op. sex dierum, q. 68, § II (p. 715) | [la](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) |
+| [O império prático executivo como ciência de visão](#def-m21-s6-004) | *Imperium intellectus ut causa efficax executionis* | t. II, I p., q. 14, disp. 18, a. 3, § X (p. 499) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) |
+| [O instrumento não se confunde com a causa universal](#def-m19-s2-004) | *Instrumentum vs. causa universalis* | t. II, I p., q. XII, d. XV, a. VI, n. XXIV (pp. 390–391) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) |
+| [O intelecto como causa principal elevada na visão bem-aventurada](#def-m17-s6-007) | *Intellectus ut causa principalis elevata (non instrumentum)* | t. II, I p., q. 12, disp. 14, a. 2, § XXXIV (p. 270) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) |
+| [O inteligir em ato segundo como constitutivo formal da natureza divina](#def-m20-s2-002) | *Intelligere in actu secundo constitutivum naturae* | t. II, I p., q. XIV, d. XVI, a. II, n. X (p. 434) | [la](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) |
+| [O lume da glória como único princípio proporcionante da visão](#def-m19-s2-005) | *Lumen gloriae ut unicum principium proportionans* | t. II, I p., q. XII, d. XV, a. VI, n. XXVI (p. 392) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) |
+| [O modo de receber intencionalmente (receber a forma de outro como de outro)](#def-m20-s1-004) | *Modus recipiendi intentionaliter* | t. II, I p., q. 14, d. 16, a. 1, § XVIII (p. 427) | [la](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) |
+| [O ponto exato da controvérsia sobre a ciência média](#def-m23-s2-001) | *Status quaestionis de scientia media* | t. II, I p., q. XIV, d. XX, a. V, n. I (p. 643) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) |
 | [O privilégio não destrói a universalidade da lei, mas a supõe](#def-m07-s2-002) | *Privilegium supponit legem universalem* | t. I, Proleg., De Approb., d. II, a. II (p. 346) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-02.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-02.md) |
+| [O que todo bem-aventurado vê de fato na ordem natural e sobrenatural](#def-m19-s1-003) | *Quid de facto quilibet beatus videat* | t. II, I p., q. 12, d. 15, a. 5, § VIII (p. 372) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md) |
+| [O sentido metafórico de Deus como *espelho voluntário*](#def-m19-s1-004) | *Deus speculum voluntarium (metaphorice)* | t. II, I p., q. 12, d. 15, a. 5, § XX (pp. 378–379) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md) |
+| [O ser a se não discerne a natureza divina dos atributos e Pessoas](#def-m20-s2-001) | *Esse a se ut conceptus quasi transcendentalis* | t. II, I p., q. XIV, d. XVI, a. II, n. VIII (pp. 432–433) | [la](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) |
 | [O ser como atualidade de todos os atos (S. Tomás, De Pot.)](#def-m11-s1-004) | *Esse actualitas omnium actuum* | t. I, I p., q. 3, d. 4, a. 3, § XIX (p. 586) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-03.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-03.md) |
+| [O ser como efeito próprio de Deus (atualidade universal vs. especificação criada)](#def-m13-s1-005) | *Esse proprius effectus Dei (ratio actualitatis vs. specificatio)* | t. II, I p., q. 8, d. 8, a. 2, § XV (p. 16) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-02.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-02.md) |
+| [O tempo contido na eternidade como medido, não como mensurante](#def-m14-s7-007) | *Tempus in aeternitate ut mensuratum, non ut mensurans* | t. II, I p., q. 10, disp. 9, a. 3, § XXXIII (p. 97) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) |
+| [O verdadeiro ponto da controvérsia acerca dos futuros condicionados](#def-m23-s3-005) | *Punctus controversiae de futuris conditionatis* | t. II, I p., q. 14, disp. 20, a. 6 (pp. 677–678) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) |
 | [Objeto da esperança (bem árduo passivo e ativo)](#def-m05-s1-004) | *Objectum spei (bonum fruendum ut arduum)* | t. I, Proleg., Isagoge, 2-2, q. 17 (p. 236) | [la](la/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) / [pt](pt/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) |
 | [Objeto da teologia: Deus sob a razão de deidade](#def-m04-s1-003) | *Objectum theologiae (pelagus essendi)* | t. I, Proleg., Isagoge (p. 190) | [la](la/prolegomena/isagoge/01-explicatio-connexionis.md) / [pt](pt/prolegomena/isagoge/01-explicatio-connexionis.md) |
 | [Objeto do consenso matrimonial](#def-m03-s4-006) | *Consensus in societatem conjugalem* | t. I, Proleg., Lib. IV Sent., d. XXVIII (p. 168) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
 | [Objeto formal da fé e suas duas condições](#def-m05-s1-001) | *Objectum formale fidei (veritas prima revelans)* | t. I, Proleg., Isagoge, 2-2, q. 1 (p. 233) | [la](la/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) / [pt](pt/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) |
+| [Objeto primário e especificativo do intelecto divino](#def-m20-s3-004) | *Ens divinum ut objectum primarium* | t. II, I p., q. 14, disp. 17, a. 1 (p. 456) | [la](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md) |
+| [Ocultação conatural do livre como livre](#def-m18-s10-001) | *Occultatio connaturalis liberi ut liberum* | t. II, I p., q. 12, disp. 15, a. 2, § I (p. 328) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) |
 | [Onipotência divina](#def-m01-s4-006) | *Omnipotentia* | t. I, Proleg., Lib. I Sent., d. XLII (p. 49) | [la](la/prolegomena/summa-sententiarum/lib-01-d35-d48.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d35-d48.md) |
+| [Operação imanente de Deus como razão formal do contato divino](#def-m13-s2-001) | *Operatio Dei ut ratio formalis praesentiae* | t. II, I p., q. VIII, d. VIII, a. III, n. VIII (p. 20) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) |
+| [Ordem dos conceitos transcendentais (ente, divisão, uno, multidão)](#def-m15-s1-004) | *Ordo conceptuum (ens, divisio, unum, multitudo)* | t. II, I p., q. 11, d. 11, a. 1, § XIII (p. 134) | [la](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) / [pt](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) |
 | [Ordem geral do Livro II das Sentenças](#def-m02-s1-001) | *Processio creaturarum a Deo* | t. I, Proleg., Sent. II (p. 56) | [la](la/prolegomena/summa-sententiarum/lib-02-d01-d11.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d01-d11.md) |
+| [Ordenação divina como remoção do impedimento moral extrínseco](#def-m18-s10-008) | *Ordinatio divina tamquam sublatio impedimenti moralis extrinseci* | t. II, I p., q. 12, disp. 15, a. 2, § XVIII (p. 337) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) |
 | [Origem e sujeito do mal](#def-m02-s4-001) | *Origo et subjectum mali* | t. I, Proleg., Lib. II Sent., d. XXXIV (p. 90) | [la](la/prolegomena/summa-sententiarum/lib-02-d34-d43.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d34-d43.md) |
+| [Os atributos divinos nunca se reduzem a objeto secundário](#def-m20-s3-005) | *Attributa ut objectum primarium ex parte rei* | t. II, I p., q. 14, disp. 17, a. 1 (pp. 457–458) | [la](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md) |
 | [Os cinco atributos radicais e os três acessórios da entidade divina](#def-m04-s2-003) | *Octo attributa entitativa* | t. I, Proleg., Isag. (pp. 196–197) | [la](la/prolegomena/isagoge/02-ordinatio-primae-partis.md) / [pt](pt/prolegomena/isagoge/02-ordinatio-primae-partis.md) |
 | [Os dez lugares teológicos](#def-m09-s4-004) | *Decem loci theologici* | t. I, I p., q. 1, disp. 2, a. 12, §§ VII–X (pp. 523–524) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-12.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-12.md) |
 | [Os dois testemunhos do Crucifixo a São Tomás (Paris e Nápoles)](#def-m06-s2-002) | *Bene scripsisti de me, Thoma* | t. I, Proleg., De Approb., d. I, a. II (pp. 296–297) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-02.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-02.md) |
 | [Os doze atos do ato humano (da apreensão do fim à fruição perfeita)](#def-m04-s3-004) | *Duodecim actus humani* | t. I, Proleg., Isagoge, 1-2, Tract. I (p. 216) | [la](la/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) / [pt](pt/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) |
 | [Os três bens do matrimônio](#def-m03-s4-008) | *Tria bona conjugii* | t. I, Proleg., Lib. IV Sent., d. XXXI (p. 170) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
+| [Paixões próprias absolutas versus devidas apenas ao estado formado](#def-m24-s6-006) | *Passio propria absolute vs. pro statu perfecto* | t. II, I p., De op. sex dierum, q. 67, § XXVIII (pp. 712–713) | [la](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) |
+| [Papel do lume da glória na potência passiva (disposição, não capacidade)](#def-m15-s3-005) | *Lumen gloriae ut dispositio et proportio* | t. II, I p., q. 12, disp. 12, a. 2 (p. 169) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-02.md) |
+| [Paridade de ordem entre espécie expressa e objeto](#def-m16-s8-004) | *Ordo intelligibilitatis speciei expressae* | t. II, I p., q. 12, d. 13, a. 5, § IX (p. 228) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) |
 | [Parte integral substancial vs. essencial da forma sacramental](#def-m07-s4-004) | *Substantia formae pro integritate vs. pro ratione essentiali* | t. I, Proleg., De Approb., disp. 2, a. 4 (pp. 379–380) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-04.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-04.md) |
 | [Partes integrais e potenciais da fortaleza (aggredi e sustinere)](#def-m05-s2-008) | *Partes integrales et potentiales fortitudinis* | t. I, Proleg., Isag. (p. 253) | [la](la/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) / [pt](pt/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) |
 | [Partes integrais, subjetivas e potenciais da temperança](#def-m05-s3-002) | *Partes temperantiae* | t. I, Proleg., Isagoge, 2-2, Temperantia (p. 257) | [la](la/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) / [pt](pt/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) |
@@ -287,47 +552,82 @@ Este catálogo organiza todas as definições e formulações doutrinais em duas
 | [Pecado por malícia certa](#def-m04-s4-011) | *Malitia (peccare ex certa electione)* | t. I, Proleg., Isag., 1-2, q. LXXVIII (p. 227) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
 | [Pena e pecado como privação](#def-m02-s4-003) | *Poena et peccatum ut privatio boni* | t. I, Proleg., Lib. II Sent., d. XXXV (p. 92) | [la](la/prolegomena/summa-sententiarum/lib-02-d34-d43.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d34-d43.md) |
 | [Perfeição em gênero de causa formal versus causa final](#def-m12-s2-004) | *Perfectio formalizans vs. finalizans* | t. I, I p., q. VI, d. VI, a. I, n. XIII (p. 664) | [la](la/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-01.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-01.md) |
+| [Perfeição real de medida na eternidade sem ente de razão](#def-m14-s5-009) | *Perfectio mensurae in aeternitate (absque opere intellectus)* | t. II, I p., q. 10, disp. 9, a. 1, § XVIII (pp. 63–64) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) |
 | [Perfeições naturais e desigualdades dos Anjos](#def-m02-s1-004) | *Perfectiones naturales Angelorum* | t. I, Proleg., Sent. II, dist. 3 (p. 58) | [la](la/prolegomena/summa-sententiarum/lib-02-d01-d11.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d01-d11.md) |
 | [Permanência do hábito teológico na pátria celeste](#def-m09-s2-003) | *Identitas theologiae in via et in patria* | t. I, I p., q. I, d. II, a. V, n. XVI (p. 467) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-05.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-05.md) |
+| [Pessoas divinas como modos inadequados da natureza](#def-m18-s9-008) | *Personae divinae ut modi inadaequati naturae* | t. II, I p., q. 12, d. 15, a. 1, § XXXI (p. 324) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) |
 | [Pluralidade de sentidos literais sem equivocação](#def-m09-s4-007) | *Pluralitas sensuum litteralium sine aequivocatione* | t. I, I p., q. 1, disp. 2, a. 12, § XIX (pp. 527–528) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-12.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-12.md) |
 | [Poder e ministério no batismo](#def-m03-s3-005) | *Potestas et ministerium baptismi* | t. I, Proleg., Sent. IV, d. 5 (p. 142) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
+| [Ponto essencial da doutrina molinista segundo Tomás de Lemos (Congregação XXXIII)](#def-m22-s10-003) | *Basis totius doctrinae Molinae* | t. II, I p., q. 14, disp. 20, a. 1, § IV (p. 558) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) |
 | [Por que a matéria-prima não recebe existência sem forma](#def-m12-s3-002) | *Materia non est immediate capax existentiae* | t. I, I p., q. 6, disp. 6, a. 2 (p. 673) | [la](la/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-02.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-02.md) |
+| [Por que as espécies no ar não produzem conhecimento](#def-m20-s1-005) | *Species in aere (entitative, non repraesentative)* | t. II, I p., q. 14, d. 16, a. 1, § XXVI (p. 429) | [la](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) |
+| [Por que detectar um ente fictício não equivale a fingi-lo](#def-m21-s7-004) | *Ficta vere detegere non est fingere* | t. II, I p., q. 14, disp. 18, a. 4, § XIV (p. 513) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) |
 | [Por que Deus, bem infinito, não exclui todo mal das criaturas](#def-m10-s2-005) | *Exclusio mali formalis et effectiva (ex Cajetano)* | t. I, I p., q. II, d. III, a. II, n. XXVII (p. 549) | [la](la/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-02.md) / [pt](pt/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-02.md) |
+| [Por que o firmamento é a segunda região do ar e não a ínfima](#def-m24-s7-006) | *Firmamentum ut secunda regio aeris* | t. II, I p., De op. sex dierum, q. 68, § XXVI (p. 727) | [la](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) |
+| [Por que o intelecto opera *per* lume da glória, não imprimindo *in* ele](#def-m19-s3-006) | *Operari media virtute vs per instrumentum* | t. II, I p., q. 12, disp. 15, a. 7 (pp. 402–403) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) |
+| [Por que o objeto secundário (criaturas em Deus) não especifica a visão](#def-m19-s3-002) | *Objectum secundarium non specificat visionem* | t. II, I p., q. 12, disp. 15, a. 7 (p. 397) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) |
 | [Por que os entes matemáticos abstraem privativamente do bem](#def-m12-s3-004) | *Quantitas mathematica ut interminata* | t. I, I p., q. 6, disp. 6, a. 2 (p. 681) | [la](la/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-02.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-02.md) |
 | [Por que São Tomás trata da vontade separadamente de seus atos](#def-m04-s2-005) | *Voluntas ut appetitus elicitus* | t. I, Proleg., Isag. (p. 199) | [la](la/prolegomena/isagoge/02-ordinatio-primae-partis.md) / [pt](pt/prolegomena/isagoge/02-ordinatio-primae-partis.md) |
+| [Por que só o Pai gera o Verbo e por que o Verbo é imagem da essência](#def-m20-s3-006) | *Verbum ut imago essentiae fecundantis* | t. II, I p., q. 14, disp. 17, a. 1 (p. 463) | [la](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md) |
+| [Posição da ciência média quanto ao concurso indiferente](#def-m22-s12-001) | *Scientia media et concursus indifferens* | t. II, I p., q. 14, disp. 20, a. 3, § IV (p. 597) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) |
+| [Possibilidade da criatura como denominação extrínseca](#def-m14-s5-002) | *Possibilitas creaturae (denominatio extrinseca)* | t. II, I p., q. 9, not., § V (p. 54) | [la](la/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) / [pt](pt/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) |
+| [Possibilidade formal e possibilidade radical das criaturas](#def-m18-s11-006) | *Possibilitas formalis et radicalis creaturarum* | t. II, I p., q. 12, disp. 15, a. 3, § XXV (p. 350) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) |
 | [Potência de pecar e resistência ao poder iníquo](#def-m02-s4-012) | *Potestas peccandi a Deo* | t. I, Proleg., Lib. II Sent., d. XLIII (pp. 99–100) | [la](la/prolegomena/summa-sententiarum/lib-02-d34-d43.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d34-d43.md) |
 | [Potência generativa no Pai e no Filho](#def-m01-s1-012) | *Potentia generandi (eadem natura, diversa proprietas)* | t. I, Proleg., Sent. I, dist. 7 (pp. 16–17) | [la](la/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) |
+| [Potência obediencial e capacidade acidental](#def-m14-s5-005) | *Potentia obedientialis respectu Dei* | t. II, I p., q. 9, not., § X (p. 56) | [la](la/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) / [pt](pt/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) |
 | [Práxis formal vs. objetiva](#def-m09-s4-001) | *Praxis formaliter et objective* | t. I, I p., q. 1, disp. 2, a. 10, § IV (p. 506) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-10.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-10.md) |
 | [Predestinação](#def-m01-s4-004) | *Praedestinatio* | t. I, Proleg., Lib. I Sent., d. XL (p. 47) | [la](la/prolegomena/summa-sententiarum/lib-01-d35-d48.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d35-d48.md) |
 | [Predicação em abstrato na geração divina](#def-m01-s1-009) | *Essentia divina non generat nec generatur* | t. I, Proleg., Sent. I, dist. 5 (p. 15) | [la](la/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) |
 | [Prerrogativa de Doutor da Igreja (Sisto V)](#def-m06-s1-004) | *Praerogativa doctoris Ecclesiae* | t. I, De Approb., d. 1, a. 1 (p. 293) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-01.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-01.md) |
+| [Presciência explorativa dos massilienses](#def-m22-s12-004) | *Praescientia explorativa Massiliensium* | t. II, I p., q. 14, disp. 20, a. 3, § VIII (p. 598) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) |
 | [Presença das perfeições puramente criadas em Deus (virtual e eminente)](#def-m12-s1-005) | *Perfectiones creatae virtualiter eminenter in Deo* | t. I, I p., q. 4, d. 5, a. 2, § X (p. 648) | [la](la/prima-pars/q-04-de-perfectione-dei/disp-05-de-modo-perfectionis-divinae/a-02.md) / [pt](pt/prima-pars/q-04-de-perfectione-dei/disp-05-de-modo-perfectionis-divinae/a-02.md) |
+| [Presença real e pessoal da substância divina pela graça santificante](#def-m13-s4-004) | *Inhabitatio realis et physica secundum substantiam* | t. II, I p., q. 8, disp. 8, a. 6, §§ VIII–X (pp. 49–50) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-06.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-06.md) |
+| [Presencialidade durativa e física versus objetiva e cognoscitiva](#def-m14-s6-003) | *Praesentialitas durativa et physica vs. objectiva et cognita* | t. II, I p., q. 10, disp. 9, a. 2, § V (pp. 73–74) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) |
+| [Primeira conclusão: as visões beatíficas de fato não diferem em espécie](#def-m19-s3-001) | *Unitas specifica visionum beatificarum* | t. II, I p., q. 12, disp. 15, a. 7 (p. 394) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) |
 | [Primeira conclusão: ausência de erro e indefensabilidade em Santo Tomás](#def-m06-s3-001) | *Conclusio I (sine ullo errore)* | t. I, Proleg., De Approb., disp. 1, a. 3 (p. 310) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-03.md) |
 | [Primeira conclusão: unidade específica da teologia](#def-m09-s3-001) | *Unitas specifica theologiae* | t. I, I p., q. 1, disp. 2, a. 7 (p. 480) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-07.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-07.md) |
 | [Primeira razão tomista: gênero e diferença implicam ato e potência](#def-m11-s3-001) | *Prima ratio (genus et differentia)* | t. I, I p., q. 3, disp. 4, a. 5 (p. 608) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-05.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-05.md) |
+| [Primeiro inconveniente: via para o semipelagianismo](#def-m23-s1-002) | *Primum inconveniens scientiae mediae* | t. II, I p., q. 14, d. 20, a. 4, § XI (p. 621) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) |
+| [Princípio comum de Pelágio e Calvino contra a necessidade da consequência](#def-m23-s4-001) | *Principium commune Pelagii et Calvini* | t. II, I p., q. 14, disp. 20, a. 7, § II (p. 678) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) |
 | [Princípio da distinção real pela contingência da existência](#def-m11-s1-002) | *Existentia praedicatum reale contingens* | t. I, I p., q. 3, d. 4, a. 3, § XII (p. 582) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-03.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-03.md) |
 | [Princípio da perfeição na causa eficiente](#def-m12-s1-001) | *Quidquid perfectionis est in effectu* | t. I, I p., q. 4, d. 5, a. 1, § I (p. 636) | [la](la/prima-pars/q-04-de-perfectione-dei/disp-05-de-modo-perfectionis-divinae/a-01.md) / [pt](pt/prima-pars/q-04-de-perfectione-dei/disp-05-de-modo-perfectionis-divinae/a-01.md) |
+| [Princípio da primeira instituição natural das coisas (contra a iluminação imediata)](#def-m24-s6-003) | *Regula primae institutionis rerum* | t. II, I p., De op. sex dierum, q. 67, § X (p. 704) | [la](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) |
+| [Princípio do concurso simultâneo](#def-m17-s8-004) | *Concursus simultaneus non est in causa* | t. II, I p., q. 12, d. 14, a. 5, § X (p. 301) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) |
+| [Princípio fundamental contra a ciência média (a verdade condicionada exige decreto)](#def-m23-s1-001) | *Veritas determinata futuri conditionati ex decreto* | t. II, I p., q. 14, d. 20, a. 4, § IV (p. 617) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) |
 | [Princípios intrínsecos e extrínsecos dos atos humanos](#def-m04-s4-001) | *Principia moralia efficientia intrinseca et extrinseca* | t. I, Proleg., Isag., 1-2, Tract. II (p. 220) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
 | [Prioridade cronológica das Sentenças sobre a Suma Teológica](#def-m06-s4-006) | *Prioritas Commentariorum in Sententias respectu Summae Theologiae* | t. I, Proleg., De Approb., disp. 1, a. 5 (p. 331) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-05.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-05.md) |
 | [Prioridade da cognoscibilidade passiva sobre a cognoscividade ativa](#def-m04-s2-004) | *Cognoscibilitas passiva prior activa* | t. I, Proleg., Isag. (p. 197) | [la](la/prolegomena/isagoge/02-ordinatio-primae-partis.md) / [pt](pt/prolegomena/isagoge/02-ordinatio-primae-partis.md) |
 | [Prioridade subjetiva do ente e prioridade objetiva do bem na intenção](#def-m12-s2-005) | *Prioritas entis subjective et boni objective* | t. I, I p., q. VI, d. VI, a. I, n. XIX (p. 667) | [la](la/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-01.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-01.md) |
 | [Processão do Espírito Santo do Pai e do Filho](#def-m01-s2-006) | *Processio Spiritus Sancti a Patre Filioque* | t. I, Proleg., Lib. I Sent., d. XI (pp. 20–21) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
 | [Processão temporal (missão) do Espírito Santo](#def-m01-s2-009) | *Processio temporalis seu missio Spiritus Sancti* | t. I, Proleg., Lib. I Sent., d. XIV (pp. 22–23) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
+| [Produção atual das plantas em execução de «germinet»](#def-m24-s8-007) | *Executio imperii germinet per ly protulit* | t. II, I p., OSD, q. 69, § XXIV (p. 740) | [la](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) |
 | [Progresso dos Anjos bem-aventurados fora do Verbo](#def-m02-s1-012) | *Profectus Angelorum in scientia extra Verbum* | t. I, Proleg., Sent. II, dist. 11 (p. 66) | [la](la/prolegomena/summa-sententiarum/lib-02-d01-d11.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d01-d11.md) |
+| [Proporção entre o intelecto criado e seu objeto especificativo conatural](#def-m17-s7-008) | *Objectum specificativum connaturale intellectus creati* | t. II, I p., q. 12, disp. 14, a. 4, § XVII (p. 288) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) |
+| [Proposição de verdade eterna versus existência na eternidade](#def-m14-s7-008) | *Propositio veritatis aeternae vs. existentia in aeternitate* | t. II, I p., q. 10, disp. 9, a. 3, § XL (pp. 99–100) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) |
 | [Providência predestinativa e livro da vida](#def-m04-s2-006) | *Praedestinatio et liber vitae* | t. I, Proleg., Isag. (p. 200) | [la](la/prolegomena/isagoge/02-ordinatio-primae-partis.md) / [pt](pt/prolegomena/isagoge/02-ordinatio-primae-partis.md) |
 | [Prudência e relação com a sindérese](#def-m05-s1-009) | *Prudentia (agibile vs. factibile; syndaeresis)* | t. I, Proleg., Isagoge, 2-2, q. 47 (p. 241) | [la](la/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) / [pt](pt/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) |
+| [Quádrupla acepção de simul em Eclesiástico XVIII](#def-m25-s11-006) | *Quadruplex simultas in creatione omnium* | t. II, I p., De opere sex dierum, q. 74, § XII (p. 787) | [la](la/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) |
 | [Quatro espécies da modéstia](#def-m05-s3-005) | *Quatuor species modestiae* | t. I, Proleg., Isagoge, 2-2, Temperantia (p. 262) | [la](la/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) / [pt](pt/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) |
 | [Quatro estados da natureza humana assumidos por Cristo](#def-m03-s1-011) | *Quatuor status* | t. I, Proleg., Sent. III, dist. 16 (p. 115) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
 | [Quatro estados do livre-arbítrio](#def-m02-s3-003) | *Quatuor status liberi arbitrii* | t. I, Proleg., Sent. II, d. 25 (p. 80) | [la](la/prolegomena/summa-sententiarum/lib-02-d24-d33.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d24-d33.md) |
+| [Quatro fins dos luminares no quarto dia](#def-m25-s9-002) | *Quatuor fines luminarium* | t. II, De op. sex dierum, q. 70, § XV (p. 750) | [la](la/prima-pars/de-opere-sex-dierum/q-70-de-quarta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-70-de-quarta-die.md) |
+| [Quatro gêneros de obras divinas na criação do mundo visível](#def-m24-s5-001) | *Quatuor genera operum divinorum* | t. II, Op. Sex D., Prooem., § II (p. 685) | [la](la/prima-pars/de-opere-sex-dierum/00-prooemium.md) / [pt](pt/prima-pars/de-opere-sex-dierum/00-prooemium.md) |
 | [Quatro gêneros de obras divinas na formação do mundo](#def-m04-s2-009) | *Quatuor genera operum divinorum* | t. I, Proleg., Isag. (p. 205) | [la](la/prolegomena/isagoge/02-ordinatio-primae-partis.md) / [pt](pt/prolegomena/isagoge/02-ordinatio-primae-partis.md) |
 | [Quatro gêneros de temor](#def-m03-s2-010) | *Quatuor genera timorum* | t. I, Proleg., Lib. III Sent., d. XXXIV (p. 130) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
+| [Quatro interpretações do nome luz da glória](#def-m17-s5-002) | *Quadruplex acceptio luminis gloriae* | t. II, I p., q. 12, disp. 14, a. 1, § II (p. 239) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) |
 | [Quatro modos da operação divina e noção de matéria informe](#def-m02-s2-001) | *Quatuor modi operationis Dei; materia informis* | t. I, Proleg., Lib. II Sent., d. XII (p. 67) | [la](la/prolegomena/summa-sententiarum/lib-02-d12-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d12-d23.md) |
 | [Quatro ordens dos que hão de ser julgados](#def-m03-s4-013) | *Quatuor ordines judicandorum* | t. I, Proleg., Lib. IV Sent., d. XLVII (p. 184) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
 | [Quatro propriedades das virtudes](#def-m04-s4-007) | *Quatuor proprietates virtutum* | t. I, Proleg., Isag., 1-2, qq. LXIV–LXVII (pp. 223–224) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
 | [Quatro tratados principais da Terceira Parte](#def-m04-s1-007) | *Quatuor tractatus Tertiae Partis* | t. I, Proleg., Isagoge (pp. 194–195) | [la](la/prolegomena/isagoge/01-explicatio-connexionis.md) / [pt](pt/prolegomena/isagoge/01-explicatio-connexionis.md) |
 | [Quiddidade do pecado original (fomes e concupiscência)](#def-m02-s3-009) | *Peccatum originale (fomes)* | t. I, Proleg., Sent. II, d. 30 (p. 86) | [la](la/prolegomena/summa-sententiarum/lib-02-d24-d33.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d24-d33.md) |
 | [Quididade do Sacramento (sinal prático)](#def-m05-s4-010) | *Quidditas Sacramenti (signum practicum rei sacrae)* | t. I, Proleg., Isag., III p., q. LX (pp. 280–281) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
+| [Raiz de permanência das qualidades dependentes ou não do agente](#def-m24-s6-002) | *Qualitates primi et secundi generis quoad conservationem* | t. II, I p., De op. sex dierum, q. 67, § V (p. 702) | [la](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) |
+| [Razão absoluta da medida versus relação de medida](#def-m14-s8-007) | *Ratio mensurae vs. relatio mensurae* | t. II, I p., q. 10, d. 10, a. 2, § XVI (p. 116) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) |
+| [Razão da ausência de espécie criada de fato na visão beatífica](#def-m16-s5-005) | *Intelligibilitas per se essentiae divinae loco speciei* | t. II, I p., q. 12, disp. 13, a. 2, § VII (p. 197) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md) |
+| [Razão da imensidade divina: virtude incriada cuja suspensão aniquila](#def-m13-s1-002) | *Suspensio influxus annihilativa totius esse* | t. II, I p., q. 8, d. 8, a. 1, § X (p. 5) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-01.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-01.md) |
+| [Razão de chamar-se o primeiro dia um por exemplaridade](#def-m25-s11-008) | *Unus dies per principalitatem et antonomasiam* | t. II, I p., De opere sex dierum, q. 74, § XXVII (p. 795) | [la](la/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) |
 | [Razão do dom de conselho face à prudência](#def-m05-s1-011) | *Donum consilii (bene mobilem a Spiritu Sancto)* | t. I, Proleg., Isagoge, 2-2, q. 52 (p. 242) | [la](la/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) / [pt](pt/prolegomena/isagoge/05-ordinatio-2-2-fides-prudentia.md) |
+| [Razão formal de objeto purificada no ato puro (unidade, não distinção)](#def-m20-s3-003) | *Ratio objecti purificata ab imperfectione* | t. II, I p., q. 14, disp. 17, a. 1 (p. 454) | [la](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md) |
 | [Razão formal de todas as heresias](#def-m08-s4-001) | *Formalis ratio haeresum* | t. I, I p., q. 1, disp. 1, a. 3, § I (p. 429) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-03.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-03.md) |
 | [Razão formal do bem transcendental: perfeição intrínseca como apetecível](#def-m12-s2-003) | *Ratio formalis boni transcendentalis* | t. I, I p., q. VI, d. VI, a. I, n. XII (p. 663) | [la](la/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-01.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-01.md) |
 | [Razão formal dos dons da sabedoria e da ciência (experiência interna)](#def-m09-s3-005) | *Experientia interna divinorum* | t. I, I p., q. 1, disp. 2, a. 8 (p. 496) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-08.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-08.md) |
@@ -337,31 +637,56 @@ Este catálogo organiza todas as definições e formulações doutrinais em duas
 | [Reduplicação de ente enquanto ente e partícula diminuente](#def-m12-s3-001) | *Ens in quantum ens vs ens in potentia* | t. I, I p., q. 6, disp. 6, a. 2 (p. 672) | [la](la/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-02.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-02.md) |
 | [Regra da doutrina cristã versus regra da fé (bula Mirabilis Deus)](#def-m06-s2-005) | *Regula christianae doctrinae vs. fidei* | t. I, Proleg., De Approb., d. I, a. II (p. 303) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-02.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-02.md) |
 | [Regra de Agostinho para discordar de doutores aprovados](#def-m06-s4-005) | *Regula S. Augustini de correctione doctorum* | t. I, Proleg., De Approb., disp. 1, a. 4 (p. 329) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-04.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-04.md) |
+| [Regra de Clemente VIII sobre as fontes em matérias de fé](#def-m23-s3-001) | *Tres fontes fidei (Clemens VIII)* | t. II, I p., q. 14, disp. 20, a. 6 (p. 669) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) |
 | [Regra de disputa contra judeus e hereges (Escritura e Igreja)](#def-m08-s3-001) | *Regula disputationis contra Judaeos* | t. I, I p., q. 1, disp. 1, a. 2 (p. 410) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) |
+| [Regra de Santo Agostinho sobre presciência e predestinação](#def-m23-s2-003) | *Regula Augustini de praescientia* | t. II, I p., q. XIV, d. XX, a. V, n. XXIV (p. 654) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) |
+| [Regra geral de Agostinho contra a ciência média](#def-m22-s12-007) | *Regula generalis Augustini de praescientia et praedestinatione* | t. II, I p., q. 14, disp. 20, a. 3, § XXI (p. 607) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) |
 | [Regra geral dos nomes absolutos e relativos](#def-m01-s3-007) | *Regula generalis eorum quae ad se et relative dicuntur* | t. I, Proleg., Sent. I, d. 27 (p. 35) | [la](la/prolegomena/summa-sententiarum/lib-01-d20-d34.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d20-d34.md) |
 | [Regra metódica da razão formal frente ao objeto material](#def-m04-s1-002) | *Formalis ratio ordinativa materialis objecti* | t. I, Proleg., Isagoge (p. 189) | [la](la/prolegomena/isagoge/01-explicatio-connexionis.md) / [pt](pt/prolegomena/isagoge/01-explicatio-connexionis.md) |
 | [Repouso, consumação e santificação do sétimo dia](#def-m02-s2-004) | *Requies, consummatio et sanctificatio sabbati* | t. I, Proleg., Lib. II Sent., d. XV (p. 70) | [la](la/prolegomena/summa-sententiarum/lib-02-d12-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d12-d23.md) |
 | [Reprovação](#def-m01-s4-005) | *Reprobatio* | t. I, Proleg., Lib. I Sent., d. XL (p. 47) | [la](la/prolegomena/summa-sententiarum/lib-01-d35-d48.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d35-d48.md) |
+| [Reserva ao supremo Artífice da mutação de um elemento inteiro](#def-m24-s8-003) | *Immutatio integri elementi soli Deo reservata* | t. II, I p., OSD, q. 69, § IV (p. 730) | [la](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) |
 | [Respeito de razão fundado em independência e perfeição](#def-m12-s2-006) | *Respectus rationis ex perfectione et independentia* | t. I, I p., q. VI, d. VI, a. I, n. XXXIII (p. 672) | [la](la/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-01.md) / [pt](pt/prima-pars/q-06-de-bonitate-dei/disp-06-de-bonitate/a-01.md) |
+| [Resposta de Tomás de Lemos a Bastida sobre S. Anselmo e a necessidade antecedente](#def-m23-s3-004) | *Necessitas antecedens vs suppositio antecedens* | t. II, I p., q. 14, disp. 20, a. 6 (p. 677) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) |
 | [Sacramento da Extrema Unção](#def-m03-s3-016) | *Extrema unctio* | t. I, Proleg., Sent. IV, d. 23 (p. 163) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
 | [Sacramento da ordem e suas sete ordens](#def-m03-s4-001) | *Ordo et septem ordines Ecclesiae* | t. I, Proleg., Lib. IV Sent., d. XXIV (pp. 163–164) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
 | [Sacramento e virtude da penitência](#def-m05-s4-016) | *Sacramentum et virtus poenitentiae* | t. I, Proleg., Isag., III p., qq. LXXXIV–LXXXV (pp. 285–286) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
 | [Sede e reino espiritual de Davi promulgado em Sião](#def-m08-s3-005) | *Regnum David spirituale* | t. I, I p., q. 1, disp. 1, a. 2 (p. 422) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) |
 | [Segunda conclusão: a revelação divina virtual como razão formal sub qua](#def-m09-s3-002) | *Revelatio divina virtualis ut ratio sub qua* | t. I, I p., q. 1, disp. 2, a. 7 (p. 482) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-07.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-07.md) |
+| [Segunda conclusão: nem de potência absoluta há visões de espécie distinta](#def-m19-s3-003) | *Impossibilitas visionum specie distinctarum de potentia absoluta* | t. II, I p., q. 12, disp. 15, a. 7 (p. 398) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) |
 | [Segunda conclusão: prelação positiva da doutrina de Santo Tomás](#def-m06-s3-003) | *Conclusio II (praelatio positiva)* | t. I, Proleg., De Approb., disp. 1, a. 3 (p. 314) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-03.md) |
+| [Segunda razão de São Tomás: o ser inteligível divino como ato puro](#def-m16-s6-007) | *Divina essentia ut actus purus in esse intelligibili* | t. II, I p., q. 12, disp. 13, a. 3, § XXV (pp. 211–212) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) |
 | [Segunda razão tomista: o ente não pode ser gênero de Deus](#def-m11-s3-004) | *Secunda ratio (ens non est genus)* | t. I, I p., q. 3, disp. 4, a. 5 (p. 612) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-05.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-05.md) |
 | [Seis diferenças de lei](#def-m04-s4-014) | *Sex differentiae legis* | t. I, Proleg., Isag., 1-2, q. XCI (p. 230) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
 | [Seis diferenças dos nomes ditos de Deus](#def-m01-s3-003) | *Sex nominum Dei differentiae* | t. I, Proleg., Sent. I, d. 22 (p. 30) | [la](la/prolegomena/summa-sententiarum/lib-01-d20-d34.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d20-d34.md) |
 | [Seis graus de aprovação eclesiástica de uma doutrina](#def-m06-s1-003) | *Sex gradus approbandi doctrinam ab Ecclesia* | t. I, De Approb., d. 1, a. 1 (pp. 291–295) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-01.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-01.md) |
 | [Semanas de Daniel (anos solares, não dias nem anos lunares)](#def-m08-s3-003) | *Septuaginta hebdomadae annorum* | t. I, I p., q. 1, disp. 1, a. 2 (p. 415) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) |
 | [Semelhança de carne de pecado](#def-m03-s1-004) | *Similitudo carnis peccati* | t. I, Proleg., Sent. III, dist. 3 (p. 103) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
+| [Semelhança intencional da espécie versus tendência da visão](#def-m16-s7-002) | *Similitudo intentionalis speciei vs. tendentia visionis* | t. II, I p., q. 12, disp. 13, a. 4, § VI (p. 216) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) |
+| [Semelhança por modo de efeito versus por modo de representação](#def-m16-s6-003) | *Similitudo per modum effectus vs. per modum repraesentationis* | t. II, I p., q. 12, disp. 13, a. 3, § XI (p. 204) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) |
 | [Sensualidade, razão superior e razão inferior](#def-m02-s3-002) | *Sensualitas, ratio superior et inferior* | t. I, Proleg., Sent. II, d. 24 (p. 79) | [la](la/prolegomena/summa-sententiarum/lib-02-d24-d33.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d24-d33.md) |
+| [Sentença tomista sobre o meio de conhecer os futuros](#def-m21-s8-003) | *Sententia Thomistarum de decreto causativo* | t. II, I p., q. 14, d. 19, a. 1, § XV (p. 527) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-01.md) |
+| [Sentido amplo de firmeza (não restrito a corpos sólidos)](#def-m24-s7-008) | *Firmitas non solum de re dura* | t. II, I p., De op. sex dierum, q. 68, § XXVIII (p. 728) | [la](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) |
 | [Sentido composto e sentido dividido (na presciência)](#def-m01-s4-003) | *Sensus compositus et divisus* | t. I, Proleg., Lib. I Sent., d. XXXVIII (p. 46) | [la](la/prolegomena/summa-sententiarum/lib-01-d35-d48.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d35-d48.md) |
+| [Sentido de ciência de aprovação (incluindo a permissão)](#def-m21-s6-001) | *Definitio scientiae approbationis* | t. II, I p., q. 14, disp. 18, a. 3, [§ I] (pp. 495–496) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) |
+| [Sentido de *imaterialidade* como raiz do conhecimento](#def-m20-s1-002) | *Immaterialitas ut radix cognoscendi* | t. II, I p., q. 14, d. 16, a. 1, § X (pp. 422–423) | [la](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) |
 | [Sentido de 'operar pelo Filho' (per Filium)](#def-m02-s2-002) | *Pater operatur per Filium* | t. I, Proleg., Lib. II Sent., d. XIII (p. 68) | [la](la/prolegomena/summa-sententiarum/lib-02-d12-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d12-d23.md) |
+| [Sentido de «postmodum» em São Tomás (I, q. 73, a. 1, ad 3) sobre a formação de Eva](#def-m25-s10-007) | *Sensus vocis postmodum apud S. Thomam* | t. II, I p., OSD, q. 72, § XXX (p. 772) | [la](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) |
+| [Sentido de ser feito o firmamento no meio das águas](#def-m24-s7-004) | *Firmamentum factum in medio aquarum* | t. II, I p., De op. sex dierum, q. 68, § XIX (p. 723) | [la](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) |
+| [Sentido de virtude total atribuído à luz da glória](#def-m17-s6-003) | *Lumen gloriae ut tota virtus operandi* | t. II, I p., q. 12, disp. 14, a. 2, § XIII (pp. 258–259) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) |
+| [Sentido distributivo da máxima «quicumque intelligit»](#def-m16-s8-005) | *Distributio pro generibus singulorum* | t. II, I p., q. 12, d. 13, a. 5, § XVII (p. 232) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) |
+| [Sentido formal da primeira razão de São Tomás](#def-m16-s6-002) | *Similitudo inferioris ordinis formaliter considerata* | t. II, I p., q. 12, disp. 13, a. 3, § X (pp. 203–204) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) |
+| [Sentido lato de predestinação em Santo Agostinho](#def-m22-s12-005) | *Significatio latior praedestinationis apud Augustinum* | t. II, I p., q. 14, disp. 20, a. 3, § XIV (p. 602) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) |
 | [Sentido literal versus sentido místico ou espiritual](#def-m09-s4-005) | *Sensus litteralis vs. sensus mysticus seu spiritualis* | t. I, I p., q. 1, disp. 2, a. 12, § XIV (p. 525) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-12.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-12.md) |
+| [Ser criado terminativamente na ação eterna de Deus](#def-m14-s7-005) | *Esse creatum terminative in actione divina* | t. II, I p., q. 10, disp. 9, a. 3, § XXVII (p. 94) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) |
 | [Sigilo da confissão](#def-m03-s3-014) | *Sigillum confessionis* | t. I, Proleg., Sent. IV, d. 21 (p. 161) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
+| [Significação dos diversos graus de vida na linguagem do Gênesis](#def-m25-s10-001) | *Gradus vitae in modo loquendi Scripturae* | t. II, I p., OSD, q. 72, § II (p. 760) | [la](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) |
 | [Simplicidade divina](#def-m01-s2-003) | *Simplicitas Dei* | t. I, Proleg., Lib. I Sent., d. VIII (p. 18) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
+| [Simultaneidade da eternidade e sucessão das coisas medidas](#def-m22-s9-006) | *Simultaneitas aeternitatis et successio rei mensuratae* | t. II, I p., q. 14, d. 19, a. 4, § XI (p. 553) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) |
+| [Simultaneidade dos infinitos na eternidade versus sucessão no tempo](#def-m21-s7-010) | *Simultas infinitorum ex parte aeternitatis vs. successionis in tempore* | t. II, I p., q. 14, disp. 18, a. 4, § XXX (p. 521) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) |
 | [Soberba e suas quatro espécies](#def-m02-s4-010) | *Superbia ejusque quatuor species* | t. I, Proleg., Lib. II Sent., d. XLI (p. 98) | [la](la/prolegomena/summa-sententiarum/lib-02-d34-d43.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d34-d43.md) |
+| [Sobrenatural por si primeiro versus por si segundo](#def-m16-s6-006) | *Supernaturale per se primo vs. per se secundo* | t. II, I p., q. 12, disp. 13, a. 3, § XIX (p. 209) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) |
+| [Sobrenatural quanto ao modo versus quanto à substância](#def-m17-s7-004) | *Supernaturale quoad modum vs. quoad substantiam* | t. II, I p., q. 12, disp. 14, a. 4, § II (p. 280) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) |
 | [Solução do círculo vicioso (diversidade de gênero causal e Igreja como notário de Deus)](#def-m08-s4-003) | *Solutio circuli (ratio formalis credendi vs. conditio applicativa)* | t. I, I p., q. 1, disp. 1, a. 3, § XIII (p. 437) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-03.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-03.md) |
 | [Solução do círculo vicioso: razão formal versus instrumento aplicante](#def-m08-s2-004) | *Solutio circuli in fide* | t. I, I p., q. I, d. I, a. I, n. XXIV (p. 401) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-01.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-01.md) |
 | [Subalternação essencial da teologia à ciência beata](#def-m09-s2-002) | *Subalternatio essentialis theologiae* | t. I, I p., q. I, d. II, a. V, n. V (p. 463) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-05.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-05.md) |
@@ -370,23 +695,38 @@ Este catálogo organiza todas as definições e formulações doutrinais em duas
 | [Subsistência da alma racional separada](#def-m10-s4-005) | *Subsistentia animae rationalis separatae* | t. I, I p., q. 3, disp. 4, a. 2, § XVIII (pp. 574–575) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-02.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-02.md) |
 | [Subsistência formal vs. radical/originativa nos anjos, nos materiais e em Deus](#def-m10-s3-006) | *Suppositum formaliter vs radicaliter* | t. I, I p., q. 3, disp. 4, a. 1 (p. 565) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-01.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-01.md) |
 | [Suficiência do débito ou culpa na pessoa para a redenção por Cristo](#def-m07-s2-003) | *Debitum vel culpa ad redemptionem* | t. I, Proleg., De Approb., d. II, a. II (p. 349) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-02.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-02.md) |
+| [Suficiência do termo unido sem produção pelo contemplante](#def-m16-s8-006) | *Verbum unitum ut terminus contemplationis* | t. II, I p., q. 12, d. 13, a. 5, § XX (p. 233) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) |
+| [Suficiência dos três atributos que fundam presença geral nas criaturas](#def-m13-s4-002) | *Sufficientia trium modorum existendi Dei* | t. II, I p., q. 8, disp. 8, a. 5, § XV (p. 46) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-05.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-05.md) |
+| [Sujeição da causa segunda à ordem da predestinação](#def-m22-s12-009) | *Subjectio causae secundae ordini praedestinationis* | t. II, I p., q. 14, disp. 20, a. 3, § XXVII (p. 613) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) |
+| [Sujeito da eternidade participada](#def-m14-s8-003) | *Subjectum aeternitatis participatae* | t. II, I p., q. 10, d. 10, a. 1, § XII (p. 106) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) |
 | [Sujeito e duplo objeto (mediato e imediato) da fortaleza](#def-m05-s2-007) | *Subjectum et objectum fortitudinis* | t. I, Proleg., Isag. (p. 252) | [la](la/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) / [pt](pt/prolegomena/isagoge/06-ordinatio-2-2-justitia-fortitudo.md) |
 | [Sujeito formal adequado e material extensivo da teologia](#def-m09-s4-003) | *Subjectum attributionis (Deus sub ratione deitatis) et materiale extensivum* | t. I, I p., q. 1, disp. 2, a. 11, § IV (p. 517) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-11.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-11.md) |
+| [Sujeito formal e material do evo](#def-m14-s8-010) | *Subjectum aevi* | t. II, I p., q. 10, d. 10, a. 2, § XXXII (p. 123) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) |
 | [Sujeito quod e sujeito quo do pecado](#def-m04-s4-010) | *Subjectum quod et subjectum quo peccati* | t. I, Proleg., Isag., 1-2, q. LXXIV (p. 226) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
+| [Supercompreensão divina do livre-arbítrio segundo Molina](#def-m22-s10-007) | *Supercomprehensio liberi arbitrii* | t. II, I p., q. 14, disp. 20, a. 1, § XXIV (p. 571) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) |
 | [Superioridade da existência sobre a essência na ordem da atualidade](#def-m11-s2-004) | *Comparatio perfectionis existentiae et essentiae* | t. I, I p., q. III, d. IV, a. IV, n. XIX (p. 603) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-04.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-04.md) |
 | [Superioridade formal da certeza teológica (e superioridade da evidência natural quoad nos)](#def-m09-s3-007) | *Major certitudo theologiae secundum se vs evidentia quoad nos* | t. I, I p., q. 1, disp. 2, a. 9 (p. 500) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-09.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-09.md) |
+| [Suprimento da formalidade da espécie sem a potencialidade do ato primeiro](#def-m16-s7-008) | *Formalitas speciei sine potentialitate actus primi* | t. II, I p., q. 12, disp. 13, a. 4, § XVIII (p. 224) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) |
+| [Suprimento do verbo pelo Verbo divino nos bem-aventurados](#def-m16-s8-009) | *Verbum divinum ut terminus repraesentativus* | t. II, I p., q. 12, d. 13, a. 5, § XXVIII (p. 238) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) |
 | [Temperança e sua matéria principal](#def-m05-s3-001) | *Temperantia* | t. I, Proleg., Isagoge, 2-2, Temperantia (p. 256) | [la](la/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) / [pt](pt/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) |
 | [Tentação interior e tentação exterior](#def-m02-s2-010) | *Duplex tentatio: interior et exterior* | t. I, Proleg., Lib. II Sent., d. XXI (p. 76) | [la](la/prolegomena/summa-sententiarum/lib-02-d12-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d12-d23.md) |
 | [Teologia na via como ciência própria e substancialmente subalternada](#def-m09-s1-004) | *Theologia in nobis proprie et substantialiter scientia* | t. I, I p., q. 1, d. 2, a. 3, § V (p. 450) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-03.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-03.md) |
 | [Teologia nos bem-aventurados como verdadeira ciência](#def-m09-s1-003) | *Theologia in beatis vere scientia* | t. I, I p., q. 1, d. 2, a. 3, § IV (p. 450) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-03.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-03.md) |
 | [Terceira conclusão: censura contra a irreverência, não contra a disputa modesta](#def-m06-s3-006) | *Conclusio III (censura irreverentiae)* | t. I, Proleg., De Approb., disp. 1, a. 3 (p. 319) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-03.md) |
 | [Terceira razão tomista: o que está em gênero difere em esse e essência](#def-m11-s3-005) | *Tertia ratio (conveniunt in quidditate, differunt in esse)* | t. I, I p., q. 3, disp. 4, a. 5 (p. 614) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-05.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-05.md) |
+| [Terceiro inconveniente: a predestinação reduzida à purificação da condição](#def-m23-s1-003) | *Praedestinatio ut purificatio conditionis (falsitas)* | t. II, I p., q. 14, d. 20, a. 4, § XXVII (p. 633) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) |
 | [Término inicial exato das 70 semanas (sétimo ano de Artaxerxes)](#def-m08-s3-004) | *Initium hebdomadarum (annus VII Artaxerxis)* | t. I, I p., q. 1, disp. 1, a. 2 (p. 417) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) |
+| [Tese: a primeira luz foi feita no corpo solar](#def-m24-s6-004) | *Prima lux facta in sole* | t. II, I p., De op. sex dierum, q. 67, § XV (p. 706) | [la](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) |
+| [Tese de João de Santo Tomás: Deus antes da criação existe só em si e virtualmente nos espaços](#def-m13-s3-002) | *Praesentia virtualis ad spatia imaginaria* | t. II, I p., q. 8, disp. 8, a. 4 (pp. 30–31) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) |
 | [Tese modal da subsistência (termo positivo e modo substancial)](#def-m10-s3-004) | *Subsistentia ut modus substantialis* | t. I, I p., q. 3, disp. 4, a. 1 (pp. 558–559) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-01.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-01.md) |
+| [Tese tomista contra a ciência média](#def-m22-s12-002) | *Exclusio scientiae mediae ante decretum divinum* | t. II, I p., q. 14, disp. 20, a. 3, § V (p. 597) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) |
 | [Todo (pessoa) versus o todo (natureza) em Cristo](#def-m03-s2-002) | *Totus ubique, sed non totum* | t. I, Proleg., Lib. III Sent., d. XXII (p. 120) | [la](la/prolegomena/summa-sententiarum/lib-03-d21-d40.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d21-d40.md) |
 | [Transubstanciação](#def-m05-s4-014) | *Conversio totius substantiae (transubstantiatio)* | t. I, Proleg., Isag., III p., q. LXXV (p. 284) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
+| [Traslado notarial da Congregação XXXIII (7 de junho de 1601)](#def-m23-s3-003) | *Censura Congregationis XXXIII (1601)* | t. II, I p., q. 14, disp. 20, a. 6 (p. 674) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) |
 | [Três condições de Caetano para a máxima da quarta via](#def-m10-s2-004) | *Tres conditiones quartae viae (ex Cajetano)* | t. I, I p., q. II, d. III, a. II, n. XXV (p. 548) | [la](la/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-02.md) / [pt](pt/prima-pars/q-02-an-deus-sit/disp-03-de-deo-an-sit/a-02.md) |
+| [Três condições essenciais da mutação](#def-m14-s5-001) | *Conditiones mutationis (terminus a quo, subjectum, terminus ad quem)* | t. II, I p., q. 9, not., § III (p. 54) | [la](la/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) / [pt](pt/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) |
 | [Três definições do pecado](#def-m02-s4-002) | *Tres definitiones peccati* | t. I, Proleg., Lib. II Sent., d. XXXV (p. 91) | [la](la/prolegomena/summa-sententiarum/lib-02-d34-d43.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d34-d43.md) |
+| [Três elementos concorrentes no pecado quanto à ciência divina](#def-m21-s7-005) | *Tria concurrentia in peccato (materiale, privatio physica, defectus moralis)* | t. II, I p., q. 14, disp. 18, a. 4, § XVII (pp. 514–515) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) |
 | [Três estados das almas e sufrágios](#def-m03-s4-012) | *Receptacula animarum et suffragia* | t. I, Proleg., Lib. IV Sent., d. XLV (p. 182) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
 | [Três formalidades do fim último](#def-m04-s3-001) | *Tres formalitates finis ultimi* | t. I, Proleg., Isagoge, 1-2, Prooem. (p. 211) | [la](la/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) / [pt](pt/prolegomena/isagoge/03-ordinatio-1-2-tractatus-1.md) |
 | [Três gêneros das graças gratuitamente dadas](#def-m05-s3-007) | *Gratiae gratis datae* | t. I, Proleg., Isagoge, 2-2, Status (p. 264) | [la](la/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) / [pt](pt/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) |
@@ -400,42 +740,73 @@ Este catálogo organiza todas as definições e formulações doutrinais em duas
 | [Três modos reconhecidos pela Faculdade de Paris](#def-m06-s1-002) | *Triplex approbatio (Facultas Parisiensis)* | t. I, De Approb., d. 1, a. 1 (pp. 290–291) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-01.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-01.md) |
 | [Três níveis na Eucaristia](#def-m03-s3-006) | *Sacramentum tantum, res et Sacramentum, res tantum* | t. I, Proleg., Sent. IV, d. 8 (p. 145) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
 | [Três níveis no Sacramento da Penitência](#def-m03-s3-015) | *Sacramentum tantum, res et Sacramentum, res tantum (poenitentia)* | t. I, Proleg., Sent. IV, d. 22 (p. 162) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
+| [Três operações da obra do terceiro dia](#def-m24-s8-001) | *Tres effectus tertiae diei* | t. II, I p., OSD, q. 69, § I (p. 728) | [la](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) |
 | [Três opiniões sobre a união hipostática](#def-m03-s1-006) | *Tres sententiae de unione incarnationis* | t. I, Proleg., Sent. III, dist. 6 (p. 106) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
 | [Três partes integrais da penitência](#def-m03-s3-012) | *Tres partes integrales poenitentiae* | t. I, Proleg., Sent. IV, d. 16 (p. 154) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
+| [Três posições sobre o decreto antecedente: Calvino, tomistas e ciência média](#def-m23-s2-004) | *Calvinus, Thomistae et scientia media* | t. II, I p., q. XIV, d. XX, a. V, n. XXIX (p. 658) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) |
+| [Três razões de São Tomás para provar a unicidade de Deus](#def-m15-s2-005) | *Tres rationes unitatis divinae (I, q. 11, a. 3)* | t. II, I p., q. XI, d. XI, a. III, n. VI (p. 150) | [la](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-03.md) / [pt](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-03.md) |
 | [Trevas exteriores](#def-m03-s4-014) | *Tenebrae exteriores* | t. I, Proleg., Lib. IV Sent., d. L (p. 187) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
+| [Tripla habitude do lume da glória no intelecto](#def-m17-s8-001) | *Triplex habitudo luminis gloriae* | t. II, I p., q. 12, d. 14, a. 5, § I (p. 297) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) |
 | [Tríplice causa da instituição dos Sacramentos](#def-m03-s3-002) | *Triplex causa institutionis Sacramentorum* | t. I, Proleg., Sent. IV, d. 1 (p. 137) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
 | [Tríplice ciência criada de Cristo](#def-m05-s4-006) | *Triplex scientia creata in Christo* | t. I, Proleg., Isag., III p., qq. IX–XII (pp. 274–275) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
 | [Tríplice ciência infundida do primeiro homem](#def-m02-s2-012) | *Triplex scientia primi hominis* | t. I, Proleg., Lib. II Sent., d. XXIII (p. 78) | [la](la/prolegomena/summa-sententiarum/lib-02-d12-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d12-d23.md) |
 | [Tríplice condição da fé (Sal. XVIII) contra pagãos, judeus e hereges](#def-m08-s2-001) | *Triplex conditio fidei ex Psal. XVIII* | t. I, I p., q. I, d. I, n. I (p. 389) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-01.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-01.md) |
 | [Tríplice condição da graça de cabeça](#def-m05-s4-005) | *Triplex conditio gratiae capitis* | t. I, Proleg., Isag., III p., q. VIII (p. 274) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
+| [Tríplice condição da visão beatífica](#def-m18-s9-002) | *Triplex conditio visionis beatificae* | t. II, I p., q. 12, d. 15, a. 1, § II (p. 311) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) |
+| [Tríplice consideração das negações](#def-m21-s7-006) | *Negatio tripliciter considerata* | t. II, I p., q. 14, disp. 18, a. 4, § XX (p. 516) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) |
 | [Tríplice distinção dos simoníacos](#def-m03-s4-003) | *Triplex simoniacorum distinctio* | t. I, Proleg., Lib. IV Sent., d. XXV (p. 165) | [la](la/prolegomena/summa-sententiarum/lib-04-d24-d50.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d24-d50.md) |
 | [Tríplice estado do homem quanto à imortalidade](#def-m02-s2-008) | *Triplex status hominis* | t. I, Proleg., Lib. II Sent., d. XIX (p. 73) | [la](la/prolegomena/summa-sententiarum/lib-02-d12-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d12-d23.md) |
+| [Tríplice gênero das perfeições atribuídas a Deus](#def-m20-s3-001) | *Triplex genus perfectionum* | t. II, I p., q. 14, disp. 16, a. 3 (p. 448) | [la](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-03.md) |
 | [Tríplice gênero de recipientes do batismo](#def-m03-s3-004) | *Triplex genus recipientium baptismum* | t. I, Proleg., Sent. IV, d. 4 (pp. 140–141) | [la](la/prolegomena/summa-sententiarum/lib-04-d01-d23.md) / [pt](pt/prolegomena/summa-sententiarum/lib-04-d01-d23.md) |
 | [Tríplice gênero de testemunhos contra os judeus](#def-m08-s3-002) | *Triplex genus testimoniorum* | t. I, I p., q. 1, disp. 1, a. 2 (p. 412) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-02.md) |
 | [Tríplice infinitude da graça de Cristo](#def-m05-s4-004) | *Triplex infinitas gratiae Christi* | t. I, Proleg., Isag., III p., q. VII (p. 274) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
 | [Tríplice instrumento proponente das verdades da fé](#def-m08-s2-005) | *Triplex instrumentum proponens* | t. I, I p., q. I, d. I, a. I, n. XXVI (p. 402) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-01.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-01-de-certitudine-principiorum/a-01.md) |
+| [Tríplice modo da presença de Deus nas coisas (essência, presença, potência)](#def-m13-s1-001) | *Deus in rebus per essentiam, praesentiam et potentiam* | t. II, I p., q. 8, expl. (pp. 1–2) | [la](la/prima-pars/q-08-de-existentia-dei-in-rebus/explicatio-litterae.md) / [pt](pt/prima-pars/q-08-de-existentia-dei-in-rebus/explicatio-litterae.md) |
+| [Tríplice modo de haver-se a qualidade ativa superveniente](#def-m17-s6-005) | *Triplex modus qualitatis activae supervenientis* | t. II, I p., q. 12, disp. 14, a. 2, § XXIX (pp. 267–268) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) |
 | [Tríplice modo de liberdade](#def-m02-s3-004) | *Triplex modus libertatis* | t. I, Proleg., Sent. II, d. 25 (pp. 80–81) | [la](la/prolegomena/summa-sententiarum/lib-02-d24-d33.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d24-d33.md) |
+| [Tríplice modo de uma disposição se haver para com a forma](#def-m17-s7-006) | *Triplex habitudo dispositionis ad formam* | t. II, I p., q. 12, disp. 14, a. 4, § VIII (p. 284) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) |
+| [Tríplice modo de uma visão atingir várias coisas](#def-m18-s11-002) | *Triplex modus attingendi plura in aliqua visione* | t. II, I p., q. 12, disp. 15, a. 3, § II (pp. 338–339) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) |
 | [Tríplice ordem dos atributos divinos absolutos](#def-m04-s2-001) | *Triplex ordo attributorum* | t. I, Proleg., Isag. (p. 195) | [la](la/prolegomena/isagoge/02-ordinatio-primae-partis.md) / [pt](pt/prolegomena/isagoge/02-ordinatio-primae-partis.md) |
+| [Tríplice semelhança na potência cognoscitiva](#def-m16-s5-001) | *Triplex similitudo in potentia cognoscitiva* | t. II, I p., q. 12, disp. 13, a. 1, § III (p. 183) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md) |
+| [Tríplice sentença sobre a eternidade como medida das criaturas](#def-m14-s6-001) | *Triplex sententia de aeternitate ut mensura creaturarum* | t. II, I p., q. 10, disp. 9, a. 2, § II (p. 72) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) |
 | [Tríplice virgindade (natural, de estado e virtude especial)](#def-m05-s3-003) | *Triplex virginitas* | t. I, Proleg., Isagoge, 2-2, Temperantia (pp. 258–259) | [la](la/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) / [pt](pt/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) |
+| [Triplo modo de unidade ou indivisão: transcendente, formal e numérica](#def-m15-s2-001) | *Triplex modus unitatis* | t. II, I p., q. XI, d. XI, a. II, n. I (p. 141) | [la](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-02.md) / [pt](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-02.md) |
+| [União da essência divina ao intelecto bem-aventurado por modo de termo](#def-m16-s5-008) | *Unio essentiae divinae per modum termini (non formae inhaerentis)* | t. II, I p., q. 12, disp. 13, a. 2, § XIII (p. 200) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md) |
 | [União eminente e formal do prático e especulativo na teologia](#def-m09-s4-002) | *Theologia simul practica et speculativa (eminenter et formaliter)* | t. I, I p., q. 1, disp. 2, a. 10, §§ VI, XII (pp. 508, 511) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-10.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-10.md) |
 | [União hipostática segundo a fé católica](#def-m05-s4-002) | *Unio hypostatica (natura humana suppositanda)* | t. I, Proleg., Isag., III p., q. II (p. 272) | [la](la/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) / [pt](pt/prolegomena/isagoge/08-ordinatio-tertiae-partis.md) |
 | [União pessoal sem assunção de pessoa humana](#def-m03-s1-005) | *Persona assumpsit naturam, non personam* | t. I, Proleg., Sent. III, dist. 5 (p. 105) | [la](la/prolegomena/summa-sententiarum/lib-03-d01-d20.md) / [pt](pt/prolegomena/summa-sententiarum/lib-03-d01-d20.md) |
+| [Unicidade da existência no supósito completo](#def-m24-s5-007) | *Unica existentia pro toto composito* | t. II, Op. Sex D., q. 66, § XV (p. 697) | [la](la/prima-pars/de-opere-sex-dierum/q-66-de-informitate-materiae.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-66-de-informitate-materiae.md) |
+| [Unicidade do evo na duração mais uniforme](#def-m14-s8-008) | *Unitas aevi* | t. II, I p., q. 10, d. 10, a. 2, § XXIII (p. 118) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) |
 | [Unicidade e indivisibilidade formal da existência nos compostos](#def-m11-s2-001) | *Unitas et indivisibilitas existentiae* | t. I, I p., q. III, d. IV, a. IV, n. III (p. 595) | [la](la/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-04.md) / [pt](pt/prima-pars/q-03-de-simplicitate-dei/disp-04-de-simplicitate-dei/a-04.md) |
+| [Unicidade formal do tempo discreto no Anjo supremo](#def-m14-s8-012) | *Unitas temporis discreti* | t. II, I p., q. 10, d. 10, a. 3, § IV (p. 125) | [la](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-03.md) / [pt](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-03.md) |
+| [Unidade da potência intelectiva sob objeto terminativo e motivo](#def-m15-s3-006) | *Unitas potentiae intellectivae* | t. II, I p., q. 12, disp. 12, a. 2 (p. 173) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-02.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-02.md) |
 | [Unidade de princípio do Espírito Santo (espiração ativa)](#def-m01-s3-009) | *Unicum principium Spiritus Sancti* | t. I, Proleg., Sent. I, d. 29 (pp. 36–37) | [la](la/prolegomena/summa-sententiarum/lib-01-d20-d34.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d20-d34.md) |
 | [Unidade de princípio e espiração vs. número de espiradores](#def-m07-s3-002) | *Unum principium spirandi / spirator* | t. I, Proleg., De Approb., disp. 2, a. 3 (p. 355) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) |
+| [Unidade de separação e abstração (universal metafísico)](#def-m15-s2-003) | *Unitas separationis seu abstractionis* | t. II, I p., q. XI, d. XI, a. II, n. X (pp. 146–147) | [la](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-02.md) / [pt](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-02.md) |
 | [Unidade do pecado original e pena da carência da visão divina](#def-m02-s3-011) | *Unitas peccati originalis* | t. I, Proleg., Sent. II, d. 33 (p. 89) | [la](la/prolegomena/summa-sententiarum/lib-02-d24-d33.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d24-d33.md) |
 | [Unidade do princípio espirante e ausência de prioridade temporal](#def-m01-s2-007) | *Unum spirandi principium sine prioritate temporis* | t. I, Proleg., Lib. I Sent., d. XII (p. 21) | [la](la/prolegomena/summa-sententiarum/lib-01-d08-d19.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d08-d19.md) |
+| [Unidade respectiva e de continuidade dos mares](#def-m24-s8-006) | *Unitas loci aquarum* | t. II, I p., OSD, q. 69, § XX (p. 738) | [la](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) / [pt](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) |
 | [Uso da dicção exclusiva «só» em Deus](#def-m01-s3-002) | *Dictio exclusiva solus* | t. I, Proleg., Sent. I, d. 21 (pp. 29–30) | [la](la/prolegomena/summa-sententiarum/lib-01-d20-d34.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d20-d34.md) |
 | [Valor autoritativo (não meramente hiperbólico) dos decretos pontifícios sobre São Tomás](#def-m06-s2-007) | *Auctoritas pontificia vs. amplificatio laudatoria* | t. I, Proleg., De Approb., d. I, a. II (pp. 306–308) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-02.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-02.md) |
 | [Valor doutrinal das orações litúrgicas da Igreja universal](#def-m06-s2-003) | *Oratio Ecclesiae clarissima testificatio* | t. I, Proleg., De Approb., d. I, a. II (p. 298) | [la](la/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-02.md) / [pt](pt/prolegomena/de-approbatione/disp-01-de-approbatione-ecclesiae/a-02.md) |
 | [Valor remissivo/exclusivo dos nomes numéricos em Deus](#def-m01-s3-004) | *Nomina unitatem vel pluralitatem dicentia* | t. I, Proleg., Sent. I, d. 24 (p. 32) | [la](la/prolegomena/summa-sententiarum/lib-01-d20-d34.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-d20-d34.md) |
+| [Ver Deus todo mas não totalmente](#def-m19-s4-005) | *Videre totum Deum sed non totaliter* | t. II, I p., q. 12, disp. 15, a. 8, § XVI (p. 414) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) |
+| [Ver Deus todo, mas não totalmente](#def-m18-s9-004) | *Videre Deum totum, sed non totaliter* | t. II, I p., q. 12, d. 15, a. 1, § XVIII (p. 317) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) |
+| [Verdade disjuntiva das contraditórias de futuro contingente](#def-m21-s8-008) | *Veritas disjunctiva contradictoriarum* | t. II, I p., q. 14, d. 19, a. 3, § IV (p. 541) | [la](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-03.md) |
 | [Verdadeira teologia escolástica](#def-m01-s1-002) | *Vera theologia scholastico more* | t. I, Proleg., Lectori (p. 2) | [la](la/prolegomena/01-admonitio-lectori.md) / [pt](pt/prolegomena/01-admonitio-lectori.md) |
 | [Verdades definidas pela Igreja como imediatamente de fé](#def-m09-s1-007) | *Veritates definitione declarativa fidei definitae* | t. I, I p., q. 1, d. 2, a. 4, § VI (p. 457) | [la](la/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-04.md) / [pt](pt/prima-pars/q-01-de-sacra-doctrina/disp-02-de-scientia-theologiae/a-04.md) |
+| [Via média católica e divergência tomista-molinista](#def-m23-s4-002) | *Via media catholicorum (Thomistae vs. scientia media)* | t. II, I p., q. 14, disp. 20, a. 7, § III (pp. 678–679) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) |
 | [Vida contemplativa (motivada na vontade, formal no intelecto)](#def-m05-s3-010) | *Vita contemplativa* | t. I, Proleg., Isagoge, 2-2, Status (p. 268) | [la](la/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) / [pt](pt/prolegomena/isagoge/07-ordinatio-2-2-temperantia-status.md) |
 | [Virtudes cardeais](#def-m04-s1-006) | *Virtutes cardinales* | t. I, Proleg., Isagoge (p. 193) | [la](la/prolegomena/isagoge/01-explicatio-connexionis.md) / [pt](pt/prolegomena/isagoge/01-explicatio-connexionis.md) |
 | [Virtudes políticas, purgatórias, de ânimo purgado e exemplares](#def-m04-s4-005) | *Virtutes politicae, purgatoriae, purgati animi et exemplares* | t. I, Proleg., Isag., 1-2, q. LXI (p. 223) | [la](la/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) / [pt](pt/prolegomena/isagoge/04-ordinatio-1-2-tractatus-2.md) |
+| [Visão das criaturas pelos bem-aventurados em Deus como causa e espécie mediata](#def-m18-s11-003) | *Conclusio de visione creaturarum in essentia divina* | t. II, I p., q. 12, disp. 15, a. 3, § VIII (pp. 340–341) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) |
+| [Visão das privações existentes via sujeito, aprovação e permissão](#def-m21-s7-009) | *Visio existentiae privationum per approbationem vel permissionem* | t. II, I p., q. 14, disp. 18, a. 4, § XXVIII (pp. 520–521) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) |
+| [Visão de Deus sem criatura em particular, mas em comum](#def-m18-s12-001) | *Visio Dei nulla creatura in particulari visa, sed in communi* | t. II, I p., q. 12, disp. 15, a. 4, § IV (p. 357) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) |
+| [Visão dos possíveis em múltiplos atributos segundo diversas formalidades](#def-m21-s5-008) | *Cognitio possibilium per plura attributa* | t. II, I p., q. 14, disp. 18, a. 2, § XXII (p. 494) | [la](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-02.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-02.md) |
+| [Vitalidade elevativa dos hábitos sobrenaturais (ut quo)](#def-m17-s5-007) | *Virtutes vitales ut quo elevabiliter* | t. II, I p., q. 12, disp. 14, a. 1, § XX (p. 251) | [la](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) / [pt](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) |
 | [Voluntariedade de todo pecado](#def-m02-s4-008) | *Omne peccatum voluntarium* | t. I, Proleg., Lib. II Sent., d. XL (p. 97) | [la](la/prolegomena/summa-sententiarum/lib-02-d34-d43.md) / [pt](pt/prolegomena/summa-sententiarum/lib-02-d34-d43.md) |
 | [Vontade antecedente e concomitante na geração divina](#def-m01-s1-011) | *Voluntas antecedens et concomitans* | t. I, Proleg., Sent. I, dist. 6 (p. 16) | [la](la/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) / [pt](pt/prolegomena/summa-sententiarum/lib-01-prologus-d01-d07.md) |
+| [Vontade divina absoluta do ato e condicionada do objeto](#def-m22-s12-010) | *Voluntas absoluta ex parte actus, conditionata ex parte voliti* | t. II, I p., q. 14, disp. 20, a. 3, § XXVIII (p. 614) | [la](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) / [pt](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) |
 | [Voto simples e constituição de religioso por aceitação da Igreja](#def-m07-s3-001) | *Votum simplex in religione* | t. I, Proleg., De Approb., disp. 2, a. 3 (p. 353) | [la](la/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) / [pt](pt/prolegomena/de-approbatione/disp-02-de-propositionibus-erroneis/a-03.md) |
 
 ---
@@ -5085,3 +5456,3959 @@ Este catálogo organiza todas as definições e formulações doutrinais em duas
   > *"ad summum probat infinitatem negativam, et syncategorematicam, scilicet quod nihil majus Deo potest dari, vel cogitari, sed quolibet dato melior est Deus, infinitatem autem positivam, et categorematicam non videtur directe probare"*
 * **Tradução etimológica estrita:**
   > "quando muito prova infinitude negativa e sincategoremática — a saber, que nada maior que Deus pode dar-se ou pensar-se, mas dado qualquer um é melhor Deus —; infinitude positiva e categoremática, porém, não parece provar diretamente"
+
+### Tomo II, *Prima Pars* — Q. VIII (*De existentia Dei in rebus*): Explicatio e Disp. VIII, aa. 1–7
+
+#### Quaestio VIII — De existentia Dei in rebus
+
+<a id="def-m13-s1-001"></a>
+##### Tríplice modo da presença de Deus nas coisas (essência, presença, potência) (*Deus in rebus per essentiam, praesentiam et potentiam*)
+
+* **Localização:** t. II, I p., q. 8, expl. (pp. 1–2)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/explicatio-litterae.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/explicatio-litterae.md)
+* **Texto latino literal:**
+  > *"generaliter respectu omnium rerum in quantum sunt effectus Dei participantes ab illo esse, est Deus in rebus triplici habitudine, et modo, scilicet *per essentiam, praesentiam, et potentiam*; at vero respectu creaturarum rationalium speciali quodam modo Deus existit per gratiam, non solum tamquam in re effecta a se, sed tamquam objectum cognitum, et amatum convivens illis familiariter. Ac denique singularissimo modo est in humanitate Christi, tamquam trahens illam ad suum proprium esse personale."*
+* **Tradução etimológica estrita:**
+  > "geralmente a respeito de todas as coisas enquanto (*in quantum*) são efeitos de Deus participando dEle o ser, está Deus nas coisas por tríplice habitude e modo, a saber (*scilicet*), *por essência, presença e potência*; ao contrário, porém (*at vero*), a respeito das criaturas racionais, por certo modo especial Deus existe pela graça — não tão somente (*non solum*) como em coisa efetuada por si, mas como objeto conhecido e amado convivendo com elas familiarmente. E enfim de modo singularíssimo está na humanidade de Cristo, como atraindo-a ao seu próprio ser pessoal."
+
+#### Disputatio VIII, Articulus I
+
+<a id="def-m13-s1-002"></a>
+##### Razão da imensidade divina: virtude incriada cuja suspensão aniquila (*Suspensio influxus annihilativa totius esse*)
+
+* **Localização:** t. II, I p., q. 8, d. 8, a. 1, § X (p. 5)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-01.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-01.md)
+* **Texto latino literal:**
+  > *"Ergo quaelibet res sive creetur *ex nihilo*, sive producatur cum causa secunda, ita dependet a Deo, quod potest totum esse ejus per suspensionem influxus annihilare, ergo signum est, quod dependebat a Deo quantum ad totum esse, non minus, quam res illae, quae simpliciter creantur."*
+* **Tradução etimológica estrita:**
+  > "Logo (*ergo*) qualquer coisa — quer se crie *do nada*, quer se produza com causa segunda — de tal modo depende de Deus que pode aniquilar todo o ser dela pela suspensão do influxo; logo (*ergo*) é sinal de que dependia de Deus quanto a (*quantum ad*) todo o ser, não menos que aquelas coisas que simplesmente (*simpliciter*) são criadas."
+
+<a id="def-m13-s1-003"></a>
+##### Como o ser é o mais íntimo na coisa (em ato segundo, não constituindo a essência) (*Esse magis intimum in actu secundo*)
+
+* **Localização:** t. II, I p., q. 8, d. 8, a. 1, § XI (p. 6)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-01.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-01.md)
+* **Texto latino literal:**
+  > *"Quare existentia profundissime inest, quia nihil praesupponit, quod non attingat, et ingrediatur, quod si ad aliquid non ingreditur, vel non informat, illud manet nihil, et intra causas."*
+* **Tradução etimológica estrita:**
+  > "Pelo que a existência está profundissimamente dentro, porque nada pressupõe que não atinja e penetre — que se em algo não penetra ou não informa, aquilo permanece nada e dentro das causas."
+
+<a id="def-m13-s1-004"></a>
+##### Imediação de virtude e coincidência com imediação de supósito em Deus (*Immediatio virtutis vs. immediatio suppositi*)
+
+* **Localização:** t. II, I p., q. 8, d. 8, a. 1, § XXV (pp. 10–11)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-01.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-01.md)
+* **Texto latino literal:**
+  > *"In Deo autem ex ipsa immediatione virtutis qua agit, optime colligitur, et non solum supponitur immediatio, et indistantia suppositi, quia ita operatur universalissimo modo in omnes res, quod omnes sunt effectus ejus dependentes ab eo quoad influxum ipsius esse, ita quod per suspensionem ejus possunt annihilari, et virtus sic influxiva, et annihilativa non potest esse creata, et extra Deum diffusa, sed ipsa substantia Dei, et sic immediatio talis virtutis, et suppositi in Deo est idem."*
+* **Tradução etimológica estrita:**
+  > "Em Deus, porém, pela própria imediação de virtude pela qual age otimamente se colige — e não tão somente (*non solum*) se supõe — a imediação e indistância de supósito, porque opera de modo tão universalíssimo em todas as coisas que todas são efeitos dEle dependentes dEle quanto ao (*quoad*) influxo do próprio ser, de modo que pela suspensão dele podem aniquilar-se, e virtude assim influxiva e aniquilativa não pode ser criada e difundida fora de Deus, mas a própria substância de Deus — e assim a imediação de tal virtude e de supósito em Deus é o mesmo."
+
+#### Disputatio VIII, Articulus II
+
+<a id="def-m13-s1-005"></a>
+##### O ser como efeito próprio de Deus (atualidade universal vs. especificação criada) (*Esse proprius effectus Dei (ratio actualitatis vs. specificatio)*)
+
+* **Localização:** t. II, I p., q. 8, d. 8, a. 2, § XV (p. 16)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-02.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-02.md)
+* **Texto latino literal:**
+  > *"esse est effectus proprius Dei secundum rationem ultimae actualitatis, et secundum universalitatem suam, qua correspondet enti, ut ens est; sed secundum id quod habet de restrictione, et specificatione ex parte talis, vel talis naturae, cujus est esse: sic correspondet etiam agenti creato, quod producendo formam seu naturam producit etiam esse, ut restrictum ad talem formam."*
+* **Tradução etimológica estrita:**
+  > "o ser é efeito próprio de Deus segundo a razão de última atualidade e segundo a sua universalidade pela qual corresponde ao ente como é ente; mas segundo aquilo que tem de restrição e especificação da parte de tal ou tal natureza da qual é ser, assim corresponde também ao agente criado, que produzindo a forma ou natureza produz também o ser como restrito a tal forma."
+
+#### Disputatio VIII — De immensitate et contactu divino ad res (a. III)
+
+<a id="def-m13-s2-001"></a>
+##### Operação imanente de Deus como razão formal do contato divino (*Operatio Dei ut ratio formalis praesentiae*)
+
+* **Localização:** t. II, I p., q. VIII, d. VIII, a. III, n. VIII (p. 20)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md)
+* **Texto latino literal:**
+  > *"sententia D. Thomae est, quod ipsa operatio Dei immanens secundum quod virtualiter est transiens, et ponens effectum in esse, est formalis ratio a priori contactus divini ad creaturas, et existentiae Dei in rebus quantum ad contactum."*
+* **Tradução etimológica estrita:**
+  > "a sentença do Divino Tomás é que a própria operação imanente de Deus — segundo que é virtualmente transeunte e pondo o efeito no ser — é a razão formal a priori do contato divino com as criaturas e da existência de Deus nas coisas quanto ao contato."
+
+<a id="def-m13-s2-002"></a>
+##### Contato divino não aplicável à criatura, mas aplicativo dela a si (*Contactus applicativus creaturae ad Deum*)
+
+* **Localização:** t. II, I p., q. VIII, d. VIII, a. III, n. XI (p. 22)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md)
+* **Texto latino literal:**
+  > *"substantia Dei non est applicabilis ad alterum extremum, sed applicativa alterius extremi ad se, in quo supereminet Deus ad omnem contactum creatum"*
+* **Tradução etimológica estrita:**
+  > "a substância de Deus não é aplicável ao outro extremo, mas aplicativa do outro extremo a si — no que sobreexcede Deus a todo contato criado"
+
+<a id="def-m13-s2-003"></a>
+##### Dupla relação do atributo da imensidade: à infinidade e à virtude operativa (*Duplex respectus immensitatis*)
+
+* **Localização:** t. II, I p., q. VIII, d. VIII, a. III, n. XIV (p. 23)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md)
+* **Texto latino literal:**
+  > *"Primo enim immensitas consideratur quantum ad suam extensionem, et sphaeram cui potest assistere... sequitur ad attributum infinitatis... At vero immensitas secundum quod dicit rationem formalem, et modum habendi contactum ad res, quibus assistit, sic consequitur ad virtutem operativam"*
+* **Tradução etimológica estrita:**
+  > "Primeiro com efeito considera-se a imensidade quanto à sua extensão e esfera à qual pode assistir... segue-se ao atributo da infinidade... Porém a imensidade segundo que diz razão formal e modo de ter contato às coisas às quais assiste, assim se segue à virtude operativa"
+
+<a id="def-m13-s2-004"></a>
+##### Distinção entre onipotência e imensidade na operação ad extra (*Immensitas vs. omnipotentia*)
+
+* **Localização:** t. II, I p., q. VIII, d. VIII, a. III, n. XVI (p. 24)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md)
+* **Texto latino literal:**
+  > *"omnipotentia in quantum producit, et praebet esse rebus; immensitas vero, ut tali modo sit in rebus, quibus praebet esse, scilicet, immediate illis assistendo, et conjungendo sibi per immediatam dependentiam a se, per quod fit contactus intimus ad res"*
+* **Tradução etimológica estrita:**
+  > "a onipotência enquanto produz e provê ser às coisas; a imensidade porém para estar de tal modo nas coisas às quais provê ser — a saber, assistindo-lhes imediatamente e conjugando-as a si por imediata dependência de si, pelo que se faz contato íntimo às coisas"
+
+<a id="def-m13-s2-005"></a>
+##### Fundamento da imensidade no concurso simultâneo (e não no prévio) (*Immensitas in concursu simultaneo fundata*)
+
+* **Localização:** t. II, I p., q. VIII, d. VIII, a. III, n. XXV (p. 27)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-03.md)
+* **Texto latino literal:**
+  > *"Unde magis fundatur immensitas Dei in concursu simultaneo, quo influit esse in effectus, quam in concursu praevio quo determinat causas, quia contactus Dei in tantum est summe intimus, et illapsivus in quantum influit ipsum esse, quod est maxime intimum"*
+* **Tradução etimológica estrita:**
+  > "Donde mais se funda a imensidade de Deus no concurso simultâneo (pelo qual influi o ser nos efeitos) do que no concurso prévio (pelo qual determina as causas): porque o contato de Deus tanto é sumamente íntimo e ilapsivo quanto influi o próprio ser (que é maximamente íntimo)"
+
+#### Articulus IV — Utrum Deus existat actu in spatiis imaginariis?
+
+<a id="def-m13-s3-001"></a>
+##### Dupla acepção de existir em ato nos espaços imaginários (*Esse actu in spatiis (comparative vs absolute)*)
+
+* **Localização:** t. II, I p., q. 8, disp. 8, a. 4 (p. 28)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md)
+* **Texto latino literal:**
+  > *"Esse actu in spatiis potest sumi dupliciter, uno modo comparative ad terminum, cui coexistit, et praesens est : alio modo absolute in ordine tantum ad ipsam rem, quae est praesens, seu assistens in spatio,"*
+* **Tradução etimológica estrita:**
+  > "O esse em ato nos espaços pode tomar-se duplamente: de um modo comparativamente ao termo ao qual coexiste e está presente; de outro modo absolutamente, em ordem tão somente à própria coisa que está presente ou assistente no espaço,"
+
+<a id="def-m13-s3-002"></a>
+##### Tese de João de Santo Tomás: Deus antes da criação existe só em si e virtualmente nos espaços (*Praesentia virtualis ad spatia imaginaria*)
+
+* **Localização:** t. II, I p., q. 8, disp. 8, a. 4 (pp. 30–31)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md)
+* **Texto latino literal:**
+  > *"Nos ergo dicimus Deum ante omnem creaturam, a se productam existere quidem in se, ad quod non requiritur praesentia, sed sufficit existentia qua in se existens est : respectu vero spatii imaginarii nullam habere praesentiam absolutam actualem, [...] sed solum habere Deum virtutem infinitam, et immensam respicientem infinita spatia mediate,"*
+* **Tradução etimológica estrita:**
+  > "Nós, logo, dizemos que Deus antes de toda criatura produzida por si existe por certo em si — para o que não se requer presença, mas basta a existência pela qual é existente em si —; a respeito porém do espaço imaginário nenhuma presença absoluta atual tem [...] mas tão somente tem Deus virtude infinita e imensa que olha mediatamente aos espaços infinitos,"
+
+<a id="def-m13-s3-003"></a>
+##### Diferença entre espírito criante (Deus) e espírito criado (anjo) face ao espaço imaginário (*Substantia creans vs creata respectu spatii*)
+
+* **Localização:** t. II, I p., q. 8, disp. 8, a. 4 (p. 32)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md)
+* **Texto latino literal:**
+  > *"Verum quidem est in hoc esse differentiam inter spiritualem substantiam creantem, et spiritualem substantiam creatam, quod haec non respicit in spatio imaginario aliquid quod immediate possit facere in illo, bene tamen Deus, eo quod Deus potest ex nihilo creare,"*
+* **Tradução etimológica estrita:**
+  > "É por certo verdadeiro haver nisto diferença entre a substância espiritual criante e a substância espiritual criada: que esta não olha no espaço imaginário algo que possa fazer imediatamente nele; bem contudo Deus, pelo fato de que Deus pode criar do nada,"
+
+#### Solvuntur Argumenta
+
+<a id="def-m13-s3-004"></a>
+##### Efeito formal da imensidade divina (tornar Deus contactivo) (*Effectus formalis immensitatis*)
+
+* **Localização:** t. II, I p., q. 8, disp. 8, a. 4 (p. 36)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md)
+* **Texto latino literal:**
+  > *"effectus formalis ejus est reddere Deum contactivum, seu potentem agere in omnem creaturam extra se in quacumque parte spatii, sicut effectus formalis omnipotentiae non est producere res effective, sed reddere Deum potentem producere ;"*
+* **Tradução etimológica estrita:**
+  > "o efeito formal dela é tornar Deus contactivo ou potente para agir em toda criatura fora de si em qualquer parte do espaço — assim como o efeito formal da onipotência não é produzir efetivamente as coisas, mas tornar Deus potente para produzir —;"
+
+<a id="def-m13-s3-005"></a>
+##### Distinção entre a presença ativa da imensidade e o abraço imutável da eternidade (*Immensitas vs aeternitas quoad praesentiam rerum*)
+
+* **Localização:** t. II, I p., q. 8, disp. 8, a. 4 (p. 41)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-04.md)
+* **Texto latino literal:**
+  > *"At vero aeternitas licet faciat Deum aeternum in se, [...] tamen respectu earum rerum, quae mensurantur aeternitate non se habet per modum immutantis illas, neque producentis in propria mensura, sed immutabili modo, et aeterno in sua mensura complectitur, et ita opposito modo procedit ad immensitatem,"*
+* **Tradução etimológica estrita:**
+  > "Mas na verdade a eternidade, embora faça Deus eterno em si [...] contudo a respeito daquelas coisas que se mensuram pela eternidade não se há por modo de imutando-as nem de produzindo-as na própria medida, mas abrange-as por modo imutável e eterno na sua medida, e assim procede por modo oposto à imensidade,"
+
+#### Articuli V–VII (Essentia, praesentia, potentia; inhabitatio per gratiam; ubiquitas)
+
+<a id="def-m13-s4-001"></a>
+##### Distinção dos três modos gerais: essência, potência e presença (*Modi existendi per essentiam, potentiam et praesentiam*)
+
+* **Localização:** t. II, I p., q. 8, disp. 8, a. 5, §§ VII–IX (pp. 43–44)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-05.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-05.md)
+* **Texto latino literal:**
+  > *"modus existendi per essentiam est idem, quod modus existendi per contacum [sic: pro contactum] immediate, quo ipsa substantia Dei est in rebus [...] Modus autem existendi per potentiam dicit modum existendi in rebus per modum continentis, non continentia contactus, sed continentia potestatis gubernativae [...] tertius modus existendi in rebus per praesentiam nihil aliud est, quam res ipsas quas producit in sua propria mensura, facere etiam subjectas conspectui suo per intuitionem"*
+* **Tradução etimológica estrita:**
+  > "o modo de existir por essência é o mesmo que o modo de existir por contato (contacum [sic: por contactum]) imediato pelo qual a própria substância de Deus está nas coisas [...] O modo de existir por potência, porém, diz modo de existir nas coisas por modo de continente — não por continência de contato, mas por continência de poder governativo [...] o terceiro modo de existir nas coisas por presença nada mais é que fazer as próprias coisas que produz na sua própria medida também sujeitas à sua vista por intuição"
+
+<a id="def-m13-s4-002"></a>
+##### Suficiência dos três atributos que fundam presença geral nas criaturas (*Sufficientia trium modorum existendi Dei*)
+
+* **Localização:** t. II, I p., q. 8, disp. 8, a. 5, § XV (p. 46)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-05.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-05.md)
+* **Texto latino literal:**
+  > *"Et haec solum sunt attributa a D. Thoma enumerata, nempe quod facit [sic: pro faciunt], substantiam Dei praesentem secundum contactum, quod est immensitas ut contactiva contactu operativo et potentia ut gubernativa, et visio ut faciens omnia praesentia suo conspectui."*
+* **Tradução etimológica estrita:**
+  > "E estes são só os atributos enumerados por São Tomás (D. Thoma): a saber, o que faz (facit [sic: por faciunt]) presente a substância de Deus segundo contato (que é a imensidade como contactiva por contato operativo), a potência como governativa, e a visão como fazendo todas as coisas presentes à sua vista."
+
+<a id="def-m13-s4-003"></a>
+##### Deus como objeto conhecido e amado possessiva e fruivelmente (*Deus ut cognitus et amatus possessive et fruibiliter*)
+
+* **Localização:** t. II, I p., q. 8, disp. 8, a. 6, § IV (p. 47)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-06.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-06.md)
+* **Texto latino literal:**
+  > *"Deus, ut cognitus, et amatus non quomodocumque: sed possessive, et fruibiliter dicit specialem rationem existendi in anima, eo quod possessio, et fruitio Dei non posset fieri si esset absens, et non intra nos"*
+* **Tradução etimológica estrita:**
+  > "Deus como conhecido e amado não de qualquer modo, mas possessiva e fruivelmente, diz razão especial de existir na alma pelo fato de não poder fazer-se a posse e fruição de Deus se estivesse ausente e não dentro de nós"
+
+<a id="def-m13-s4-004"></a>
+##### Presença real e pessoal da substância divina pela graça santificante (*Inhabitatio realis et physica secundum substantiam*)
+
+* **Localização:** t. II, I p., q. 8, disp. 8, a. 6, §§ VIII–X (pp. 49–50)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-06.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-06.md)
+* **Texto latino literal:**
+  > *"non solum ratione immensitatis, sed etiam speciali modo Deus fit realiter, et physice praesens secundum substantiam animae habentis [sic: pro habenti] gratiam [...] talis modus specialis existendi Dei per possessionem, et fruitionem in anima non invenitur extra gratiam gratum facientem."*
+* **Tradução etimológica estrita:**
+  > "não só em razão da imensidade mas também de modo especial Deus se torna real e fisicamente presente segundo a substância à alma que tem (habentis [sic: por habenti]) a graça [...] tal modo especial de existir Deus por posse e fruição na alma não se encontra fora da graça santificante (gratum facientem)."
+
+<a id="def-m13-s4-005"></a>
+##### Modo indivisível da ubiquidade divina: todo em qualquer lugar, não totalmente (*Deus totus in quolibet loco, sed non totaliter*)
+
+* **Localização:** t. II, I p., q. 8, disp. 8, a. 7, § II (p. 51)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-07.md) | [Versão em Português](pt/prima-pars/q-08-de-existentia-dei-in-rebus/disp-08-de-immensitate/a-07.md)
+* **Texto latino literal:**
+  > *"Deus dicitur esse ubique simpliciter, et per se, quia non per partes existit in omnibus locis, quasi una pars Dei sit in uno loco, et alia pars in alio cum careat partibus, sed totus Deus, et tota ejus immensitas est in quolibet loco, sed non totaliter"*
+* **Tradução etimológica estrita:**
+  > "Deus diz-se estar em toda parte simpliciter e per se: porque não existe por partes em todos os lugares — como se uma parte de Deus estivesse em um lugar e outra parte em outro, visto carecer de partes —, mas todo Deus e toda a sua imensidade está em qualquer lugar, mas não totalmente"
+
+### Tomo II, *Prima Pars* — QQ. IX–X (*De immutabilitate et aeternitate Dei*): Disp. IX, aa. 1–3 e Disp. X, aa. 1–3
+
+#### Q. IX (Explicatio) e Q. X (Explicatio, Disp. IX, a. 1)
+
+<a id="def-m14-s5-001"></a>
+##### Três condições essenciais da mutação (*Conditiones mutationis (terminus a quo, subjectum, terminus ad quem)*)
+
+* **Localização:** t. II, I p., q. 9, not., § III (p. 54)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) | [Versão em Português](pt/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md)
+* **Texto latino literal:**
+  > *"Requiritur autem ad mutationem, seu motum primo, potentialitas cum privatione, quae se habet, ut terminus a quo. Secundo, requiritur subjectum mutabile, et susceptivum diversarum formarum ad quas fit mutatio, licet in mutatione metaphysica, qualis est creatio non requiratur subjectum, sed solum est transitus, ex termino a quo ad terminum ad quem. Tertio, requiritur ad mutationem terminus ad quem, qui est forma de novo producta."*
+* **Tradução etimológica estrita:**
+  > "Requer-se para a mutação ou movimento, porém: primeiro, potencialidade com privação, que se comporta como termo a quo. Segundo, requer-se sujeito mutável e suscetivo de diversas formas às quais se faz a mutação — embora na mutação metafísica, qual é a criação, não se requeira sujeito, mas tão somente há trânsito do termo a quo ao termo ad quem. Terceiro, requer-se para a mutação termo ad quem, que é a forma de novo produzida."
+
+<a id="def-m14-s5-002"></a>
+##### Possibilidade da criatura como denominação extrínseca (*Possibilitas creaturae (denominatio extrinseca)*)
+
+* **Localização:** t. II, I p., q. 9, not., § V (p. 54)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) | [Versão em Português](pt/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md)
+* **Texto latino literal:**
+  > *"possibilitas creaturae non est aliud quam denominatio extrinseca proveniens a potentia, quae est in agente, qua ratione creaturae dicuntur possibiles denominative, seu objective denominatione derivata a potentia Dei, non autem per aliquid intrinsecum in creatura, quae nulla est ante actualem productionem."*
+* **Tradução etimológica estrita:**
+  > "a possibilidade da criatura não é outra coisa senão denominação extrínseca proveniente da potência que está no agente — em cuja razão as criaturas se dizem possíveis denominativa ou objetivamente, por denominação derivada da potência de Deus, não porém por algo intrínseco na criatura, que é nada antes da produção atual."
+
+<a id="def-m14-s5-003"></a>
+##### Incorruptibilidade e aniquilabilidade das substâncias incorpóreas (*Substantiae incorruptibiles sed annihilabiles*)
+
+* **Localização:** t. II, I p., q. 9, not., § VI (p. 55)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) | [Versão em Português](pt/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md)
+* **Texto latino literal:**
+  > *"sunt aliquae substantiae incorruptibiles, licet sint annihilabiles a Deo per subtractionem influxus dantis esse. [...] bene tamen habent potentiam recipientem esse ex influxu Dei, et per suspensionem talis influxus vertibilem in nihil."*
+* **Tradução etimológica estrita:**
+  > "haver algumas substâncias incorruptíveis, embora sejam aniquiláveis por Deus pela subtração do influxo que dá o ser. [...] bem têm, todavia, potência recipiente do ser pelo influxo de Deus e vertível em nada pela suspensão de tal influxo."
+
+<a id="def-m14-s5-004"></a>
+##### Causa material compatível com a criação (*Causa materialis ex parte termini ad quem*)
+
+* **Localização:** t. II, I p., q. 9, not., § VII (p. 55)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) | [Versão em Português](pt/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md)
+* **Texto latino literal:**
+  > *"causa materialis non repugnat creationi, quando ipsa etiam producitur, et tenet se ex parte termini ad quem, sed quando praesupponitur, ita quod ex ipsa aliquid educitur, tunc repugnat creationi"*
+* **Tradução etimológica estrita:**
+  > "não repugnar a causa material à criação quando ela mesma também se produz e se mantém da parte do termo ad quem, mas quando se pressupõe — de sorte que dela algo se eduza —, então repugna à criação"
+
+<a id="def-m14-s5-005"></a>
+##### Potência obediencial e capacidade acidental (*Potentia obedientialis respectu Dei*)
+
+* **Localização:** t. II, I p., q. 9, not., § X (p. 56)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md) | [Versão em Português](pt/prima-pars/q-09-de-immutabilitate-dei/explicatio-litterae.md)
+* **Texto latino literal:**
+  > *"omnis creatura habet potentiam obedientialem respectu Dei, ut immutetur ab ipso sicut ei placuerit, vel quoad novam perfectionem, vel quoad novam operationem, non posset autem potentia ista obedientialis intelligi si non esset capax accidentium substantia illa"*
+* **Tradução etimológica estrita:**
+  > "toda criatura tem potência obediencial a respeito de Deus, para que seja imutada por ele como lhe aprouver, ou quanto a nova perfeição ou quanto a nova operação; não poderia entender-se esta potência obediencial, porém, se não fosse capaz de acidentes aquela substância"
+
+<a id="def-m14-s5-006"></a>
+##### Distinção entre eternidade, evo e tempo (*Aeternitas, aevum et tempus*)
+
+* **Localização:** t. II, I p., q. 10, explic. (p. 57)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/explicatio-litterae.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/explicatio-litterae.md)
+* **Texto latino literal:**
+  > *"aevum mensurat illa, quae in suo esse non habent transmutationem, bene tamen in operationibus, vel accidentibus, sicut e contra tempus mensurat ea, quae sunt mutabilia secundum esse, et non solum secundum operationem. Aeternitas vero mensurat id quod neque in esse, neque in operatione, vel in aliquo alio compatitur mutationem."*
+* **Tradução etimológica estrita:**
+  > "o evo mede aquelas coisas que no seu ser não têm transmutação, bem todavia nas operações ou acidentes — assim como e contra o tempo mede aquelas que são mutáveis segundo o ser, e não tão somente segundo a operação. A eternidade, porém, mede aquilo que nem no ser, nem na operação, nem em alguma outra coisa admite mutação."
+
+<a id="def-m14-s5-007"></a>
+##### Elementos formais da definição de eternidade (*Interminabilis vitae tota simul et perfecta possessio*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 1, § I (p. 58)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md)
+* **Texto latino literal:**
+  > *"duo includit aeternitas; alterum pertinens quasi ad extensionem illius, scilicet quod careat omni termino durationis, quod est habere infinitatem in ipsa duratione. Alterum quod pertinet ad modum ipsius durationis, scilicet quod caret omni successione, et mutabilitate. Et ideo dicitur interminabilis vitae tota simul, et perfecta possessio."*
+* **Tradução etimológica estrita:**
+  > "duas coisas inclui a eternidade: uma pertencente como que à extensão dela, a saber, que careça de todo termo de duração, o que é ter infinitude na própria duração; outra que pertence ao modo da própria duração, a saber, que carece de toda sucessão e mutabilidade. E por isso diz-se posse toda simultânea e perfeita de vida interminável."
+
+<a id="def-m14-s5-008"></a>
+##### Medida extrínseca versus medida intrínseca (*Mensura extrinseca vs. intrinseca*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 1, § XIV (p. 62)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md)
+* **Texto latino literal:**
+  > *"Extrinseca est, quae mensurat aliquid extra se, et ideo per applicationem, vel continentiam illius dicitur mensura [...]. Unde talis mensura terminat relationem realem sui mensurati. Intrinseca mensura est illa, quae inest rei mensuratae, et ita non mensurat per applicationem, sed per informationem, unde habet perfectionem mensurae, licet non relationem realem, et imperfectionem dependentiae"*
+* **Tradução etimológica estrita:**
+  > "Extrínseca é a que mede algo fora de si, e por isso por aplicação ou continência daquilo se diz medida [...]. Donde tal medida termina relação real do seu medido. Medida intrínseca é aquela que inere na coisa medida, e assim não mede por aplicação mas por informação — donde tem a perfeição de medida, embora não a relação real e a imperfeição de dependência"
+
+<a id="def-m14-s5-009"></a>
+##### Perfeição real de medida na eternidade sem ente de razão (*Perfectio mensurae in aeternitate (absque opere intellectus)*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 1, § XVIII (pp. 63–64)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md)
+* **Texto latino literal:**
+  > *"Aeternitas realiter, et positive includit perfectionem mensurae secundum uniformitatem durationis, neque ista perfectio mensurae requirit formaliter quoad sui constitutionem, vel complementum aliquid rationis, licet illud supponat, aut consequatur."*
+* **Tradução etimológica estrita:**
+  > "A eternidade inclui real e positivamente perfeição de medida segundo a uniformidade da duração, nem esta perfeição de medida requer formalmente, quanto à sua constituição ou complemento, algo de razão, embora o suponha ou siga."
+
+<a id="def-m14-s5-010"></a>
+##### A medida como fundamento de relação, não relação formal (*Mensura ut fundamentum relationis*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 1, § XXII (p. 65)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md)
+* **Texto latino literal:**
+  > *"mensura formaliter non est relatio, sed fundamentum relationis, fundantur enim quaedam relationes in mensura, ut dicitur in V metaph. sicut aliae fundantur in actione, et passione, et sicut actio, neque formaliter, neque completive constituitur per relationem, ita neque mensura, licet illam fundet."*
+* **Tradução etimológica estrita:**
+  > "a medida formalmente não é relação, mas fundamento de relação: fundam-se certas relações na medida, com efeito, como se diz no V Metaph., assim como outras se fundam na ação e paixão — e assim como a ação nem formal nem completivamente se constitui por relação, assim nem a medida, embora a funde."
+
+<a id="def-m14-s5-011"></a>
+##### Distinção virtual entre medido e medida na duração divina (*Quantitas virtualis (interminabilis) vs. uniformitas (perfecta possessio)*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 1, § XXIII (p. 66)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-01.md)
+* **Texto latino literal:**
+  > *"eadem duratio secundum diversas formalitates, et conceptus est mensurans et mensuratum, ut explicat quantitatem seu extensionem qua perseverat in duratione, est mensurata; ut explicat uniformitatem, est mensura, licet in re utrumque identificetur."*
+* **Tradução etimológica estrita:**
+  > "a mesma duração segundo diversas formalidades e conceitos é medinte e medido: enquanto explica a quantidade ou extensão pela qual persevera na duração, é medida; enquanto explica a uniformidade, é medida (mensura), embora na coisa ambos se identifiquem."
+
+#### Q. X, Disp. IX, a. 2 — Utrum aeternitas sit mensura rerum creatarum?
+
+<a id="def-m14-s6-001"></a>
+##### Tríplice sentença sobre a eternidade como medida das criaturas (*Triplex sententia de aeternitate ut mensura creaturarum*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 2, § II (p. 72)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md)
+* **Texto latino literal:**
+  > *"Triplex est sententia in hac parte. Prima est Aureoli [...] qui absolute loquendo affirmat Deum non coexistere alicui rei creatae secundum durationem, et consequenter non mensurare illam [...] Secunda sententia docet aeternitatem habere coexistentiam cum rebus creatis, non tamen ratione mensurae, sed solum materialiter coexistunt [...] Tertia sententia admittit aeternitatem coexistere rebus creatis, et mensurare illas, non tamen semper, sed quando illae existunt [...]"*
+* **Tradução etimológica estrita:**
+  > "Tríplice é a sentença nesta parte. A primeira é de Auréolo [...] o qual, falando absolutamente, afirma não coexistir Deus a alguma coisa criada segundo a duração e consequentemente não a medir [...] A segunda sentença ensina ter a eternidade coexistência com as coisas criadas, não todavia em razão de medida, mas tão somente coexistem materialmente [...] A terceira sentença admite coexistir a eternidade às coisas criadas e medi-las, não todavia sempre, mas quando elas existem [...]"
+
+<a id="def-m14-s6-002"></a>
+##### Eternidade como medida inadequada e excedente das durações criadas (*Aeternitas ut mensura vera, inadaequata et excedens*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 2, § III (pp. 72–73)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md)
+* **Texto latino literal:**
+  > *"Dicendum est ergo aeternitatem vere, et proprie esse mensuram durationum creatarum, inadaequatam tamen, et excedentem. Qui excessus attenditur in duobus, primo, quantum ad extensionem, quia omnes durationes comprehendit sine principio et fine [...] secundo, quantum ad modum mensurandi, quia modo immutabili mensurat, nec per numerationem, sed per summam unitatem, et indivisibilitatem."*
+* **Tradução etimológica estrita:**
+  > "Deve dizer-se, logo, ser a eternidade verdadeira e propriamente medida das durações criadas, inadequada todavia e excedente. O qual excesso se atende em dois pontos: primeiro, quanto à extensão, porque compreende todas as durações sem princípio e fim [...] segundo, quanto ao modo de medir, porque mede de modo imutável, nem por numeração, mas por suma unidade e indivisibilidade."
+* **Divisões e especificações:**
+  * **Excesso quanto à extensão** (*Excessus quantum ad extensionem*): Compreende todas as durações sem princípio e fim, sem restringir-se a um único gênero delas.
+  * **Excesso quanto ao modo de medir** (*Excessus quantum ad modum mensurandi*): Mede de modo imutável, não por numeração sucessiva, mas por suma unidade e indivisibilidade.
+
+<a id="def-m14-s6-003"></a>
+##### Presencialidade durativa e física versus objetiva e cognoscitiva (*Praesentialitas durativa et physica vs. objectiva et cognita*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 2, § V (pp. 73–74)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md)
+* **Texto latino literal:**
+  > *"igitur si non solum hoc modo inquit esse praesentia, sed prout sunt in sua praesentialitate in aeternitate Dei, non loquitur de praesentialitate objectiva, et cognita tantum, sed de praesentialitate durativa, et physica"*
+* **Tradução etimológica estrita:**
+  > "portanto, se diz não estarem presentes tão somente deste modo, mas conforme estão na sua presencialidade na eternidade de Deus, não fala de presencialidade objetiva e conhecida apenas, mas de presencialidade durativa e física"
+
+<a id="def-m14-s6-004"></a>
+##### Dupla consideração da ação divina quanto ao termo criado (*Immutatio passiva termini vs. actio Dei ut aeterna*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 2, § IX (pp. 75–76)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md)
+* **Texto latino literal:**
+  > *"Si ergo consideretur creatura, ut immutata passive in se per divinam productionem, sic fundat mensuram propriam, et creatam, licet subjectam, et causatam ab aeternitate. Secundo vero modo ipsa actio Dei, ut mensurata aeternitate elevat terminum quem respicit ad suam mensuram."*
+* **Tradução etimológica estrita:**
+  > "Se, logo, se considerar a criatura como imutada passivamente em si pela produção divina, assim funda a própria medida e criada, embora sujeita e causada pela eternidade. Pelo segundo modo, porém, a própria ação de Deus, como medida pela eternidade, eleva o termo a que diz respeito à sua medida."
+
+<a id="def-m14-s6-005"></a>
+##### Diferença entre a imensidade e a eternidade divinas (*Dispar ratio inter immensitatem et aeternitatem*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 2, § XVI (p. 78)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md)
+* **Texto latino literal:**
+  > *"unde potius aeternitas reducit res mutabiles ad uniformem modum immutabilitatis, immensitas vero constituit illas in statu mutabilitatis, tangendo illas contactu immutativo, et activo in suo proprio esse, et mensura."*
+* **Tradução etimológica estrita:**
+  > "donde antes a eternidade reduz as coisas mutáveis ao modo uniforme de imutabilidade, a imensidade porém as constitui em estado de mutabilidade, tocando-as com contato imutativo e ativo no seu próprio ser e medida."
+
+<a id="def-m14-s6-006"></a>
+##### Distinção reduplicativa da medida própria criada face à eternidade (*Reduplicatio propriae mensurae*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 2, § XIX (p. 79)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md)
+* **Texto latino literal:**
+  > *"tamen non repugnat, quod ista propria mensura non ut ratio mensurandi, sed ut res mensurata subsit modo immutabili mensurandi aeternitatis."*
+* **Tradução etimológica estrita:**
+  > "todavia não repugna que esta própria medida, não como razão de medir mas como coisa medida, esteja sujeita ao modo imutável de medir da eternidade."
+
+<a id="def-m14-s6-007"></a>
+##### Medição mediata das coisas na eternidade (*Mensuratio mediata rerum in aeternitate*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 2, § XXII (p. 80)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-02.md)
+* **Texto latino literal:**
+  > *"res non sunt in aeternitate immediate ratione sui, aut per aliquam elevationem passivam [...] sed mensurantur mediate, quatenus aeternitas mensurando actionem divinam, consequenter mensurat terminum, quem respicit, ut stat sub respectu actionis, et non respectu passionis [...]"*
+* **Tradução etimológica estrita:**
+  > "as coisas não estão na eternidade imediatamente em razão de si ou por alguma elevação passiva [...] mas são medidas mediatamente, enquanto a eternidade, medindo a ação divina, consequentemente mede o termo a que diz respeito enquanto está sob o respeito da ação, e não sob o respeito da paixão [...]"
+
+#### Q. X, Disp. IX, a. 3 — Da presença real das coisas físicas na eternidade
+
+<a id="def-m14-s7-001"></a>
+##### Coexistência real do tempo e das coisas criadas na eternidade (*Coexistentia realis rerum in aeternitate*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 3, § II (pp. 80–81)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md)
+* **Texto latino literal:**
+  > *"res omnes creatas esse praesentes realiter ipsi aeternitati, ita indivisibiliter, quod toti aeternitati coexistant, et licet inter se secundum proprias mensuras simul non sint, ratione tamen mensurae superioris, quae est aeternitas simul esse in ipsa"*
+* **Tradução etimológica estrita:**
+  > "estarem todas as coisas criadas realmente presentes à própria eternidade, tão indivisivelmente que coexistem a toda a eternidade, e embora entre si segundo as próprias medidas não sejam simultâneas, todavia em razão da medida superior, que é a eternidade, estão simultaneamente nela"
+
+<a id="def-m14-s7-002"></a>
+##### Coexistência adequada (totalmente) versus inadequada com a eternidade (*Coexistentia adaequata vs. inadaequata cum aeternitate*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 3, § XII (p. 87)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md)
+* **Texto latino literal:**
+  > *"dicuntur ergo res temporales coexistere aeternitati, indivisibiliter quidem et immutabiliter toti aeternitati, sed non totaliter, et adaequate, id est, non sub omni respectu et habitudine, qua correspondet virtualiter aeternitas omni durationi temporis"*
+* **Tradução etimológica estrita:**
+  > "dizem-se, logo, as coisas temporais coexistir à eternidade indivisível e imutavelmente certamente a toda a eternidade, mas não total e adequadamente, isto é, não sob todo respeito e habitude pela qual a eternidade corresponde virtualmente a toda duração do tempo"
+
+<a id="def-m14-s7-003"></a>
+##### Mensuração da eternidade por posse simultânea versus numeração e replicação (*Mensuratio per modum possessionis perfectae vs. numerationis*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 3, § XVIII (p. 90)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md)
+* **Texto latino literal:**
+  > *"aeternitas non potest esse mensura rerum creatarum coexistendo illis per multas numerationes succedentes, sed unica mensuratione exhaurit totam quantitatem mensurati, eo quod per modum possessionis perfectae mensurat, non per modum numerationis, et replicationis"*
+* **Tradução etimológica estrita:**
+  > "a eternidade não pode ser medida das coisas criadas coexistindo-lhes por muitas numerações sucedentes, mas por única mensuração exaure toda a quantidade do medido, pelo fato de medir por modo de posse perfeita, não por modo de numeração e replicação"
+
+<a id="def-m14-s7-004"></a>
+##### Coexistência concomitante versus coexistência formal como medido (*Coexistentia concomitanter vs. ut mensuratum*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 3, § XXI (p. 92)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md)
+* **Texto latino literal:**
+  > *"sub hac praecisione intelligitur coexistere solum concomitanter, et non per modum mensurati ad suam mensuram, ad cujus uniformitatem reducitur, quia ad hanc mensuram non nisi immutabiliter pertinet"*
+* **Tradução etimológica estrita:**
+  > "sob esta precisão entende-se coexistir tão somente concomitantemente e não por modo de medido à sua medida, à cuja uniformidade se reduz — porque a esta medida não pertence nem se reduz senão imutavelmente"
+
+<a id="def-m14-s7-005"></a>
+##### Ser criado terminativamente na ação eterna de Deus (*Esse creatum terminative in actione divina*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 3, § XXVII (p. 94)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md)
+* **Texto latino literal:**
+  > *"res in actione divina habent esse creatum terminative, tamquam respectae ab actione, non ut immutatae in se, et habendo esse in propria mensura ut passive factae, licet actio in se sit divina, et aeterna formaliter"*
+* **Tradução etimológica estrita:**
+  > "as coisas na ação divina têm ser criado terminativamente, como respeitadas pela ação — não como imutadas em si e tendo ser na própria medida como passivamente feitas —, embora a ação em si seja divina e eterna formalmente"
+
+<a id="def-m14-s7-006"></a>
+##### Dupla consideração da dependência em relação à ação divina (*Dependentia juxta modum actionis vs. immutationis passivae*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 3, § XXX (p. 95)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md)
+* **Texto latino literal:**
+  > *"dependere ab actione dupliciter consideratur, vel juxta modum actionis, et prout praecise est terminus ejus in ipsa ratione actionis vel prout etiam immutatur passive, in se, et juxta modum immutationis passivae."*
+* **Tradução etimológica estrita:**
+  > "depender da ação se considera duplamente: ou conforme o modo da ação e conforme precisamente é termo dela na própria razão de ação, ou conforme também é imutada passivamente em si e conforme o modo da imutação passiva."
+
+<a id="def-m14-s7-007"></a>
+##### O tempo contido na eternidade como medido, não como mensurante (*Tempus in aeternitate ut mensuratum, non ut mensurans*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 3, § XXXIII (p. 97)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md)
+* **Texto latino literal:**
+  > *"aeternitas continet tempus ut rem mensuratam et derivatam a se, non ut exercentem ibi modum suae mensurationis, sed ut petentem exercere illam in sua mensura propria, non in mensura superiori aeternitatis"*
+* **Tradução etimológica estrita:**
+  > "a eternidade contém o tempo como coisa medida e derivada de si, não como exercendo ali o modo da sua mensuração, mas como pedindo exercê-la na sua própria medida, não na medida superior da eternidade"
+
+<a id="def-m14-s7-008"></a>
+##### Proposição de verdade eterna versus existência na eternidade (*Propositio veritatis aeternae vs. existentia in aeternitate*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 3, § XL (pp. 99–100)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md)
+* **Texto latino literal:**
+  > *"Connexio enim aeternae veritatis abstrahit ab omni existentia, et duratione, non solum in tempore, sed etiam in aeternitate. Aeternitas enim non mensurat aliquid ratione veritatis, et connexionis extremorum essentialis, sed ratione existentia [sic: pro existentiae], et durationis"*
+* **Tradução etimológica estrita:**
+  > "A conexão da verdade eterna, com efeito, abstrai de toda existência e duração, não só no tempo, mas também na eternidade. A eternidade, com efeito, não mede algo em razão de verdade e de conexão essencial dos extremos, mas em razão da existência (existentia [sic: por existentiae]) e duração"
+
+<a id="def-m14-s7-009"></a>
+##### Instante da eternidade e proposição de termo infinito (*Instans aeternitatis et propositio de termino infinito*)
+
+* **Localização:** t. II, I p., q. 10, disp. 9, a. 3, § XLIII (p. 101)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-09-de-aeternitate-dei/a-03.md)
+* **Texto latino literal:**
+  > *"instans aeternitatis licet formaliter sit divisibile [sic: pro indivisibile], virtualiter est multiplex, quia aequivalet multis durationibus quas continet, unde verificari potest praedicatum infinitatum respectu unius durationis, et non alterius"*
+* **Tradução etimológica estrita:**
+  > "o instante da eternidade, embora formalmente seja divisível (divisibile [sic: por indivisibile]), virtualmente é múltiplo, porque equivale a muitas durações que contém — donde pode verificar-se o predicado infinitado a respeito de uma duração e não de outra"
+
+#### Disputatio X, Articulus I
+
+<a id="def-m14-s8-001"></a>
+##### Eternidade participada como medida da visão beatífica (*Aeternitas participata*)
+
+* **Localização:** t. II, I p., q. 10, d. 10, a. 1, § III (p. 102)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md)
+* **Texto latino literal:**
+  > *"visionem beatificam mensurari quadam peculiari mensura, quae vocatur aeternitas participata, quae distinguitur ab aevo, et mensurat res ordinis divini habentes, et participantes immutabilitatem."*
+* **Tradução etimológica estrita:**
+  > "a visão beatífica se mede por certa medida peculiar, que se chama eternidade participada, a qual se distingue do evo e mede as coisas de ordem divina que têm e participam a imutabilidade."
+
+<a id="def-m14-s8-002"></a>
+##### Diversificação das medidas das durações (*Diversificatio mensurarum durationis*)
+
+* **Localização:** t. II, I p., q. 10, d. 10, a. 1, § VI (p. 103)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md)
+* **Texto latino literal:**
+  > *"mensuras durationum diversificari, secundum quod duratio ipsa magis, vel minus recedet [sic: pro recedit] ab immutabilitate, sic enim magis receditur ab unitate ad multiplicitatem, et sic mensura ipsa est diversae uniformitatis."*
+* **Tradução etimológica estrita:**
+  > "diversificarem-se as medidas das durações segundo a própria duração mais ou menos se afasta (*recedet* [sic: por *recedit*]) da imutabilidade: assim, com efeito, mais se afasta da unidade para a multiplicidade, e assim a própria medida é de diversa uniformidade."
+
+<a id="def-m14-s8-003"></a>
+##### Sujeito da eternidade participada (*Subjectum aeternitatis participatae*)
+
+* **Localização:** t. II, I p., q. 10, d. 10, a. 1, § XII (p. 106)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md)
+* **Texto latino literal:**
+  > *"satis probabile esse quod aeternitas participata subjective est in intellectu perfectissimi beati, scilicet in anima Christi"*
+* **Tradução etimológica estrita:**
+  > "ser assaz provável que a eternidade participada esteja subjetivamente no intelecto do perfeitíssimo bem-aventurado, a saber, na alma de Cristo"
+
+<a id="def-m14-s8-004"></a>
+##### Evo sobrenatural das formas habituais fora da via (*Aevum supernaturale (modus aevi)*)
+
+* **Localização:** t. II, I p., q. 10, d. 10, a. 1, § XV (p. 107)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md)
+* **Texto latino literal:**
+  > *"a multis vocatur specialiter illa mensura non aevum, sed modus aevi, id est, aevum supernaturale, cujus immutabilitas se habet ad modum aevi, eo quod importat immutabilitatem in esse, cum mutabilitate in operari, quod est proprium aevi."*
+* **Tradução etimológica estrita:**
+  > "por muitos se chama especialmente aquela medida não evo, mas modo do evo, isto é, evo sobrenatural, cuja imutabilidade se há ao modo do evo pelo fato de importar imutabilidade no ser com mutabilidade no operar, que é próprio do evo."
+
+<a id="def-m14-s8-005"></a>
+##### Medida da união hipostática (*Mensura unionis hypostaticae*)
+
+* **Localização:** t. II, I p., q. 10, d. 10, a. 1, § XVIII (pp. 108–109)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-01.md)
+* **Texto latino literal:**
+  > *"Non tamen tollitur, quod mensuretur aeternitate participata, sicut visio beata, et lumen gloriae, quia etiam ista possunt tales mutationes extrinsecas habere, vel ex suspensione concursus divini vel ex deficientia subjecti, si annihilaretur a Deo, et ideo mensurantur aeternitate participata, quae solum istas mutationes extrinsecas compatitur."*
+* **Tradução etimológica estrita:**
+  > "Não todavia se tira que se meça pela eternidade participada, como a visão beata e o lume da glória, porque também estes podem ter tais mutações extrínsecas, quer pela suspensão do concurso divino quer pela deficiência do sujeito se fosse aniquilado por Deus — e por isso se medem pela eternidade participada, que só se compadece com estas mutações extrínsecas."
+
+#### Disputatio X, Articulus II
+
+<a id="def-m14-s8-006"></a>
+##### Ausência de sucessão formal e quantidade virtual no evo (*Aevum et quantitas virtualis permanentiae*)
+
+* **Localização:** t. II, I p., q. 10, d. 10, a. 2, § III (p. 111)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md)
+* **Texto latino literal:**
+  > *"aevum nihil includit formaliter de successione, licet includat quantitatem virtualem ratione permanentiae."*
+* **Tradução etimológica estrita:**
+  > "o evo nada inclui formalmente de sucessão, embora inclua quantidade virtual em razão da permanência."
+* **Divisões e especificações:**
+  * **Sucessão privativa** (*Successio privativa*): Ordem de anterior e posterior entre o ser e o não-ser na criação no tempo ou numa possível aniquilação.
+  * **Sucessão entre durações diversas** (*Ordo inter diversas durationes*): Precedência extrínseca de uma duração eviterna criada antes sobre outra criada depois.
+  * **Sucessão por coexistência temporal** (*Successio extrinseca penes assistentiam*): Coexistência e aplicação extrínseca da substância angélica às coisas temporais sucessivas.
+
+<a id="def-m14-s8-007"></a>
+##### Razão absoluta da medida versus relação de medida (*Ratio mensurae vs. relatio mensurae*)
+
+* **Localização:** t. II, I p., q. 10, d. 10, a. 2, § XVI (p. 116)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md)
+* **Texto latino literal:**
+  > *"Ratio mensurae non est aliquid relativum, sed absolutum, in quo relatio illa fundatur, nam secundum philosophum, V met. unum genus relationum est quod fundatur in mensura, supponitur ergo pro fundamento ratio mensurae, seu mensura fundamentaliter, et super illam relatio consurgit."*
+* **Tradução etimológica estrita:**
+  > "A razão de medida não é algo relativo mas absoluto, no qual aquela relação se funda: pois segundo o Filósofo, V *Met.*, um gênero de relações é o que se funda na medida; supõe-se, logo, por fundamento a razão de medida, ou a medida fundamentalmente, e sobre ela surge a relação."
+
+<a id="def-m14-s8-008"></a>
+##### Unicidade do evo na duração mais uniforme (*Unitas aevi*)
+
+* **Localização:** t. II, I p., q. 10, d. 10, a. 2, § XXIII (p. 118)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md)
+* **Texto latino literal:**
+  > *"sumendo aevum non pro qualibet duratione rei interruptibilis [sic: pro incorruptibilis], sed pro duratione maxime regulari, et uniformi, sententia est D. Thomae dari unum aevum, quod inter omnes durationes angelicas sit uniformius, et simplicius"*
+* **Tradução etimológica estrita:**
+  > "tomando o evo não por qualquer duração de coisa incorruptível (*interruptibilis* [sic: por *incorruptibilis*]), mas pela duração sumamente regular e uniforme, é sentença de São Tomás (*D. Thomae*) dar-se um só evo que entre todas as durações angélicas seja mais uniforme e mais simples"
+
+<a id="def-m14-s8-009"></a>
+##### Definição caetaniana do evo (*Aevum (definitio Cajetani)*)
+
+* **Localização:** t. II, I p., q. 10, d. 10, a. 2, § XXXI (p. 122)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md)
+* **Texto latino literal:**
+  > *"Est unitas vitae immutabilis mutabilitati conjuncta."*
+* **Tradução etimológica estrita:**
+  > "É unidade de vida imutável conjuntada à mutabilidade."
+
+<a id="def-m14-s8-010"></a>
+##### Sujeito formal e material do evo (*Subjectum aevi*)
+
+* **Localização:** t. II, I p., q. 10, d. 10, a. 2, § XXXII (p. 123)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-02.md)
+* **Texto latino literal:**
+  > *"aevum prout est naturalis mensura durationem [sic: pro durationum] subjective est in supremo bonorum Angelorum, qui simpliciter retinuit majorem uniformitatem in suis operationibus vitalibus"*
+* **Tradução etimológica estrita:**
+  > "o evo, conforme é medida natural das durações (*durationem* [sic: por *durationum*]), está subjetivamente no supremo dos Anjos bons, que simplesmente (*simpliciter*) reteve maior uniformidade nas suas operações vitais"
+
+#### Disputatio X, Articulus III
+
+<a id="def-m14-s8-011"></a>
+##### Definição de tempo discreto (*Tempus discretum*)
+
+* **Localização:** t. II, I p., q. 10, d. 10, a. 3, § I (p. 123)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-03.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-03.md)
+* **Texto latino literal:**
+  > *"Tempus discretum vocatur illa mensura, quae constat ex pluribus indivisibilibus operationibus, quarum una succedit alteri, sine motu fluente intermedio"*
+* **Tradução etimológica estrita:**
+  > "Tempo discreto chama-se aquela medida que consta de várias operações indivisíveis, das quais uma sucede à outra sem movimento fluente intermédio"
+
+<a id="def-m14-s8-012"></a>
+##### Unicidade formal do tempo discreto no Anjo supremo (*Unitas temporis discreti*)
+
+* **Localização:** t. II, I p., q. 10, d. 10, a. 3, § IV (p. 125)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-03.md) | [Versão em Português](pt/prima-pars/q-10-de-aeternitate-dei/disp-10-de-mensuris-creatis/a-03.md)
+* **Texto latino literal:**
+  > *"dari unum tempus discretum formaliter, quod subjective est in supremo Angelo magis ordinate, et regulariter operante, sicut nostrum tempus est in motu coeli."*
+* **Tradução etimológica estrita:**
+  > "dar-se um só tempo discreto formalmente, que subjetivamente está no Anjo supremo operando mais ordenada e regularmente, assim como o nosso tempo está no movimento do céu."
+
+### Tomo II, *Prima Pars* — Q. XI (*De unitate Dei*, Disp. XI) e Q. XII (*Quomodo Deus cognoscatur*, Disp. XII, aa. 1–3)
+
+#### Disputatio XI, Articulus I — Prima difficultas
+
+<a id="def-m15-s1-001"></a>
+##### Definição clássica do uno (*Unum (indivisum a se, divisum ab alio)*)
+
+* **Localização:** t. II, I p., q. 11, d. 11, a. 1, § III (p. 128)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) | [Versão em Português](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md)
+* **Texto latino literal:**
+  > *"et ita definiri solet unum: *Quod est indivisum a se, et divisum a quolibet alio.*"*
+* **Tradução etimológica estrita:**
+  > "e assim costuma definir-se o uno: *Aquilo que é indiviso de si e dividido de qualquer outro.*"
+
+<a id="def-m15-s1-002"></a>
+##### Constitutivo formal da unidade (entidade positiva + conotação privativa) (*Ratio formalis unitatis*)
+
+* **Localização:** t. II, I p., q. 11, d. 11, a. 1, § VIII (p. 130)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) | [Versão em Português](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md)
+* **Texto latino literal:**
+  > *"formalis ratio constitutiva unitatis, non sit privatio, sed entitas positiva, privatio autem se habet ut connotatio seu modus ad constitutionem istam requisitus."*
+* **Tradução etimológica estrita:**
+  > "a razão formal constitutiva da unidade não é a privação mas a entidade positiva, e a privação porém se comporta como conotação ou modo requerido para esta constituição."
+
+#### Disputatio XI, Articulus I — Secunda difficultas
+
+<a id="def-m15-s1-003"></a>
+##### A privação importada na unidade é diretamente da divisão (não da multidão) (*Privatio divisionis (vs. multitudinis)*)
+
+* **Localização:** t. II, I p., q. 11, d. 11, a. 1, § XIII (p. 134)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) | [Versão em Português](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md)
+* **Texto latino literal:**
+  > *"Privatio, quae importatur in unitate directe, et per se est privatio divisionis, quatenus res constituitur indivisa in se; respectu vero multitudinis solum dicit privationem in quantum in multitudine invenitur divisio, qua [sic: pro quam] directe privat indivisio unitatis."*
+* **Tradução etimológica estrita:**
+  > "A privação que se importa na unidade direta e por si é a privação da divisão, enquanto a coisa se constitui indivisa em si; a respeito da multidão, porém, tão somente diz privação enquanto na multidão se encontra a divisão, da qual (qua [sic: por quam]) diretamente priva a indivisão da unidade."
+
+<a id="def-m15-s1-004"></a>
+##### Ordem dos conceitos transcendentais (ente, divisão, uno, multidão) (*Ordo conceptuum (ens, divisio, unum, multitudo)*)
+
+* **Localização:** t. II, I p., q. 11, d. 11, a. 1, § XIII (p. 134)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) | [Versão em Português](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md)
+* **Texto latino literal:**
+  > *"Quod prior est conceptus entis, secundo est divisio per hoc quod dividimus inter ens, et non ens. Tertio est unum, quarto est multitudo."*
+* **Tradução etimológica estrita:**
+  > "Que primeiro é o conceito de ente; segundo é a divisão por isto que dividimos entre ente e não ente. Terceiro é o uno, quarto é a multidão."
+
+#### Disputatio XI, Articulus I — Tertia difficultas
+
+<a id="def-m15-s1-005"></a>
+##### A divisão de outro pertence ao *aliquid*, não ao conceito formal de uno (*Divisio ab alio (aliquid vs. unum)*)
+
+* **Localização:** t. II, I p., q. 11, d. 11, a. 1, § XX (p. 136)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md) | [Versão em Português](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-01.md)
+* **Texto latino literal:**
+  > *"in uno formaliter ut unum, et sub conceptu unitatis solum includitur positivum cum in divisione [sic: pro indivisione], seu negatione divisionis in se. Divisio vero a quolibet alio, non includitur formaliter in conceptu unius, ut unius, sed ut distincti, seu diversi"*
+* **Tradução etimológica estrita:**
+  > "no uno formalmente como uno e sob o conceito de unidade tão somente se inclui o positivo com a indivisão (in divisione [sic: por indivisione]), ou negação da divisão em si. A divisão, porém, de qualquer outro não se inclui formalmente no conceito de uno como uno, mas como distinto ou diverso"
+
+#### Disputatio XI — De unitate entis et Dei (aa. II–III)
+
+<a id="def-m15-s2-001"></a>
+##### Triplo modo de unidade ou indivisão: transcendente, formal e numérica (*Triplex modus unitatis*)
+
+* **Localização:** t. II, I p., q. XI, d. XI, a. II, n. I (p. 141)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-02.md) | [Versão em Português](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-02.md)
+* **Texto latino literal:**
+  > *"Primo, est unitas transcendens, quae est unitas, et indivisio entis, ut ens est. Secundo, est unitas formalis, quae est unitas seu indivisio alicujus in formali constitutivo, et quidditate. [...] Tertia, est unitas numerica, quae est unitas in individuatione"*
+* **Tradução etimológica estrita:**
+  > "Primeiro, é a unidade transcendente, que é a unidade e indivisão do ente como ente é. Segundo, é a unidade formal, que é a unidade ou indivisão de algo no constitutivo formal e na quididade. [...] Terceira, é a unidade numérica, que é a unidade na individuação"
+* **Divisões e especificações:**
+  * **Unidade transcendente** (*Unitas transcendens*): Indivisão do ente como ente; desce a todos os inferiores.
+  * **Unidade formal** (*Unitas formalis*): Indivisão na quididade genérica ou específica.
+  * **Unidade numérica / individual** (*Unitas numerica / materialis*): Indivisão terminada e incomunicável pela individuação.
+
+<a id="def-m15-s2-002"></a>
+##### Multiplicação material das unidades superiores na divisão individual (*Multiplicatio unitatis formalis et transcendentalis*)
+
+* **Localização:** t. II, I p., q. XI, d. XI, a. II, n. VI (p. 144)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-02.md) | [Versão em Português](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-02.md)
+* **Texto latino literal:**
+  > *"in multiplicata unitate inferiori, seu facta divisione individuali, ipsamet unitas formalis, et transcendentalis multiplicatur, nec remanet unitas formalis nisi in quolibet individuo, licet verum sit, quod non multiplicetur formaliter, sed materialiter. Itaque manet convenientia formalis in pluribus individuis, non unitas."*
+* **Tradução etimológica estrita:**
+  > "multiplicada a unidade inferior ou feita a divisão individual, a própria unidade formal e transcendental se multiplica — nem permanece unidade formal senão em cada indivíduo, embora seja verdadeiro que não se multiplica formalmente mas materialmente. E assim permanece conveniência formal em muitos indivíduos, não unidade."
+
+<a id="def-m15-s2-003"></a>
+##### Unidade de separação e abstração (universal metafísico) (*Unitas separationis seu abstractionis*)
+
+* **Localização:** t. II, I p., q. XI, d. XI, a. II, n. X (pp. 146–147)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-02.md) | [Versão em Português](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-02.md)
+* **Texto latino literal:**
+  > *"abstractiva autem unitas dicit indivisionem per negationem contractionis dividentis. Et praeterea unitas formalis, et transcendentalis etiam in individuis inveniuntur, et ad ea descendunt, non vero unitas abstractionis, et universalitatis"*
+* **Tradução etimológica estrita:**
+  > "a unidade abstrativa porém diz indivisão por negação de contração divisora. E além disso a unidade formal e a transcendental encontram-se também nos indivíduos e descem a eles — não porém a unidade de abstração e universalidade"
+
+<a id="def-m15-s2-004"></a>
+##### Argumento da suma perfeição e unicidade de Deus (Tertuliano) (*Deus si non unus est, non est*)
+
+* **Localização:** t. II, I p., q. XI, d. XI, a. III, n. IV (p. 149)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-03.md) | [Versão em Português](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-03.md)
+* **Texto latino literal:**
+  > *"de ratione autem summi magni est, ut illi nihil adaequetur, nec par habeat, quia si habet par, non est summum (scilicet positive super omnia) ergo debet esse unicum, quia si aliud sit summum magnum, aliquid ei erit par, eique adaequabitur."*
+* **Tradução etimológica estrita:**
+  > "da razão do sumo grande porém é que nada se lhe adeque nem tenha igual (par), porque se tem igual não é sumo (a saber, positivamente sobre todas as coisas); logo, deve ser único, porque se outro for o sumo grande algo lhe será igual e se lhe adequará."
+
+<a id="def-m15-s2-005"></a>
+##### Três razões de São Tomás para provar a unicidade de Deus (*Tres rationes unitatis divinae (I, q. 11, a. 3)*)
+
+* **Localização:** t. II, I p., q. XI, d. XI, a. III, n. VI (p. 150)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-03.md) | [Versão em Português](pt/prima-pars/q-11-de-unitate-dei/disp-11-de-unitate-entis-et-dei/a-03.md)
+* **Texto latino literal:**
+  > *"Prima deducitur ex omnimoda simplicitate Dei. Secunda, ex summa perfectione. Tertia, ex ordinatione creaturarum inter se, et earum gubernatione."*
+* **Tradução etimológica estrita:**
+  > "A primeira deduz-se da omnímoda simplicidade de Deus. A segunda, da suma perfeição. A terceira, da ordenação das criaturas entre si e do governo delas."
+* **Divisões e especificações:**
+  * **1ª razão (simplicidade)** (*Ex omnimoda simplicitate*): Em Deus, ato puro, essência e singularidade identificam-se: logo é imultiplicável.
+  * **2ª razão (suma perfeição)** (*Ex summa perfectione*): Dois deuses infinitos não poderiam diferir sem privação mútua de perfeição.
+  * **3ª razão (ordem do universo)** (*Ex ordinatione creaturarum*): Uma só ordem requer causa una per se; um segundo deus seria impotente ou supérfluo.
+
+#### Quaestio XII — Quomodo Deus a nobis cognoscatur: Summa textus quaestionis
+
+<a id="def-m15-s3-001"></a>
+##### Divisão dos quatro elementos da visão beatífica na Questão XII (*Quatuor in visione beatifica*)
+
+* **Localização:** t. II, I p., q. 12, explic. (p. 153)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/explicatio-litterae.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/explicatio-litterae.md)
+* **Texto latino literal:**
+  > *"Considerat autem D. Thomas quatuor inveniri in ista visione. Primum, potentia ipsa intellectiva. Secundum, species, seu similitudo rei visae. Tertium, lumen, seu virtus proportionata intellectus erga tale intelligibile. Quartum, ipsa visio,"*
+* **Tradução etimológica estrita:**
+  > "Considera porém D. Tomás encontrarem-se quatro coisas nesta visão. A primeira, a própria potência intelectiva. A segunda, a espécie ou semelhança da coisa vista. A terceira, a luz ou virtude proporcionada do intelecto para com tal inteligível. A quarta, a própria visão"
+
+#### Articulus I — Utrum ex Scriptura, et patribus constet Deum posse a nobis videri in se?
+
+<a id="def-m15-s3-002"></a>
+##### Definição dogmática da visão beatífica (Florença e Bento XII) (*Definitio fidei de visione clara Dei*)
+
+* **Localização:** t. II, I p., q. 12, disp. 12, a. 1 (pp. 154–155)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-01.md)
+* **Texto latino literal:**
+  > *"Catholica autem fides aperte docet esse possibilem claram Dei visionem in se, et per illam beatificari intellectum creatum. Ita constat ex Concilio Florentino in litteris sanctae unionis ubi definitur : « Animas plene purgatas intueri Deum clare trinum, et unum sicuti est. »"*
+* **Tradução etimológica estrita:**
+  > "A fé católica porém ensina abertamente ser possível a clara visão de Deus em si e por ela ser beatificado o intelecto criado. Assim consta do Concílio de Florença nas letras da santa união onde se define: « Verem as almas plenamente purgadas a Deus claramente trino e uno assim como é. »"
+
+#### Solvuntur Argumenta
+
+<a id="def-m15-s3-003"></a>
+##### Distinção patrística entre inacessível e incompreensível (*Inaccessibile vs incomprehensibile*)
+
+* **Localização:** t. II, I p., q. 12, disp. 12, a. 1 (p. 160)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-01.md)
+* **Texto latino literal:**
+  > *"Est autem Deus inaccessibilis a nobis, quantum ad notitiam intuitivam, [...] Dicitur ergo lux illa inaccessibilis, quia intuitive videri non potest a nobis, et tamen Chrysostomus non solum hoc modo inaccessibilem, sed etiam aliquo modo perfectiori dicit esse incomprehensibilem :"*
+* **Tradução etimológica estrita:**
+  > "É porém Deus inacessível por nós quanto à notícia intuitiva, [...] Diz-se, logo, aquela luz inacessível porque não pode ser vista intuitivamente por nós, e contudo Crisóstomo não tão somente (solum) por este modo diz ser inacessível, mas também por algum modo mais perfeito ser incompreensível:"
+
+#### Articulus II — An contineatur Deus clare visus intra objectum nostri intellectus?
+
+<a id="def-m15-s3-004"></a>
+##### Capacidade passiva do intelecto fundada na imaterialidade genérica (*Capacitas passiva vs virtus activa intellectus*)
+
+* **Localização:** t. II, I p., q. 12, disp. 12, a. 2 (p. 165)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-02.md)
+* **Texto latino literal:**
+  > *"non enim ex parte capacitatis passivae intellectus distinguitur, quia haec non fundatur in ipsa specifica ratione actualitatis et virtutis, sed in ipsa generica ratione immaterialitatis, ratione cujus habet intellectus capacitatem, et potentiam passivam respectu omnis entis intelligibilis sub quocumque modo intelligibilitatis finito,"*
+* **Tradução etimológica estrita:**
+  > "pois não por parte da capacidade passiva se distingue o intelecto, porque esta não se funda na própria razão específica de atualidade e virtude, mas na própria razão genérica da imaterialidade —, em razão da qual tem o intelecto capacidade e potência passiva a respeito de todo ente inteligível sob qualquer modo finito de inteligibilidade,"
+
+<a id="def-m15-s3-005"></a>
+##### Papel do lume da glória na potência passiva (disposição, não capacidade) (*Lumen gloriae ut dispositio et proportio*)
+
+* **Localização:** t. II, I p., q. 12, disp. 12, a. 2 (p. 169)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-02.md)
+* **Texto latino literal:**
+  > *"Respondetur quod lumen gloriae requiritur etiam ex parte potentiae passivae, non per modum capacitatis, sed dispositionis, et propositionis [sic: pro proportionis]. Unde non praebet modum recipiendi qui est communis objectis intelligibilibus, et spiritualibus, sed hanc capacitatem, et modum disponit et proportionat huic formae elevando ad illam non capacitatem dando."*
+* **Tradução etimológica estrita:**
+  > "Responde-se que o lume da glória se requer também por parte da potência passiva não por modo de capacidade, mas de disposição e proporção (propositionis [sic: por proportionis]). Donde não fornece o modo de receber que é comum aos objetos inteligíveis e espirituais, mas esta capacidade e modo dispõe e proporciona a esta forma elevando a ela, não dando a capacidade."
+
+<a id="def-m15-s3-006"></a>
+##### Unidade da potência intelectiva sob objeto terminativo e motivo (*Unitas potentiae intellectivae*)
+
+* **Localização:** t. II, I p., q. 12, disp. 12, a. 2 (p. 173)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-02.md)
+* **Texto latino literal:**
+  > *"Ad confirmationem respondetur potentiam passivam immaterialem intellectus non esse distinctam ab ipsa virtute activa, et vitali, qua intellectus producit cognitionem, sed esse eamdem potentiam, quae secundum gradum communem potentiae spiritualis, et immaterialis fundat capacitatem, ut perfici possit, et immutari a quocumque intelligibili ; secundum vero gradum specificum, et particularem fundat modum cognoscendi determinatum et specialem,"*
+* **Tradução etimológica estrita:**
+  > "À confirmação responde-se não ser a potência passiva imaterial do intelecto distinta da própria virtude ativa e vital pela qual o intelecto produz a cognição, mas ser a mesma potência, que segundo o grau comum da potência espiritual e imaterial funda capacidade para que possa aperfeiçoar-se e imutar-se por qualquer inteligível; segundo porém o grau específico e particular funda modo determinado e especial de conhecer"
+
+#### Articulus III — De inclinatione naturali ad claram Dei visionem
+
+<a id="def-m15-s4-001"></a>
+##### Apetite natural versus elicito (eficaz e ineficaz) (*Appetitus naturalis vs. elicitus*)
+
+* **Localização:** t. II, I p., q. 12, disp. 12, a. 3, § IV (pp. 174–175)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md)
+* **Texto latino literal:**
+  > *"appetitus naturalis fundatur in ipso impetu naturae secundum se, et remota omni cognitione, sicut lapis appetit centrum [...] Appetitus autem elicitus fundatur in cognitione, ideoque elicitus dicitur, quia per elicientiam actus, et productionem operationis habetur."*
+* **Tradução etimológica estrita:**
+  > "o apetite natural se funda no próprio ímpeto da natureza segundo si e removida toda cognição, assim como a pedra apetece o centro [...] O apetite elicito, porém, funda-se na cognição, e por isso se diz elicito porque se tem por eliciência do ato e produção da operação."
+
+<a id="def-m15-s4-002"></a>
+##### Inexistência de apetite inato para a visão clara de Deus (*Negatio appetitus innati ad visionem Dei*)
+
+* **Localização:** t. II, I p., q. 12, disp. 12, a. 3, § VII (p. 176)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md)
+* **Texto latino literal:**
+  > *"Non datur in intellectu creato appetitus innatus ad visionem claram Dei in se, nec D. Thomas de illo loquitur in praesenti ratione."*
+* **Tradução etimológica estrita:**
+  > "Não se dá no intelecto criado apetite inato para a visão clara de Deus em si, nem São Tomás fala dele na presente razão."
+
+<a id="def-m15-s4-003"></a>
+##### Impossibilidade de apetite elicito eficaz natural para a visão beatífica (*Negatio appetitus eliciti efficacis ordinis naturalis*)
+
+* **Localização:** t. II, I p., q. 12, disp. 12, a. 3, § X (p. 177)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md)
+* **Texto latino literal:**
+  > *"Non potest homo habere appetitum elicitum efficacem ordinis naturalis ad visionem Dei claram, et in se ipso."*
+* **Tradução etimológica estrita:**
+  > "Não pode o homem ter apetite elicito eficaz de ordem natural para a visão clara de Deus e em si mesmo."
+
+<a id="def-m15-s4-004"></a>
+##### Apetite ineficaz (simples) versus eficaz (*Appetitus inefficax (simplex) vs. efficax*)
+
+* **Localização:** t. II, I p., q. 12, disp. 12, a. 3, § XII (p. 178)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md)
+* **Texto latino literal:**
+  > *"Appetitus simplex, seu inefficax solum respicit bonitatem absolutam objecti sine ordine ad assequibilitatem ejus [...] Appetitus autem efficax non respicit solam bonitatem absolutam rei in se, sed sub aliquo ordine possibilitatis, et assequibilitatis respectu ipsius appetentis."*
+* **Tradução etimológica estrita:**
+  > "O apetite simples ou ineficaz só respeita a bondade absoluta do objeto sem ordem à alcançabilidade dele [...] O apetite eficaz, porém, não respeita só a bondade absoluta da coisa em si, mas sob alguma ordem de possibilidade e alcançabilidade a respeito do próprio apetente."
+
+<a id="def-m15-s4-005"></a>
+##### Força demonstrativa da terceira razão de São Tomás pelos efeitos sobrenaturais (*Vis rationis D. Thomae ex effectibus supernaturalibus*)
+
+* **Localização:** t. II, I p., q. 12, disp. 12, a. 3, §§ XIII, XIX (pp. 178, 180)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-12-de-potentia-elevabili/a-03.md)
+* **Texto latino literal:**
+  > *"Deus est causa gratiae, et effectuum supernaturalium, non solum per modum agentis universalissimi, sed etiam per modum agentis proprii et immediati, et quasi univoci [...] non solum est connaturale desiderium visis illis velle videre Deum, ut praecise est causa effectiva, et universalissima talium effectuum, sed ad videndum Deum in se, ut specificativum eorum."*
+* **Tradução etimológica estrita:**
+  > "Deus é causa da graça e dos efeitos sobrenaturais não só por modo de agente universalíssimo, mas também por modo de agente próprio e imediato e como que unívoco [...] não só é conatural o desejo, vistos eles, de querer ver Deus como precisamente é causa efetiva e universalíssima de tais efeitos, mas para ver Deus em si como especificativo deles."
+
+### Tomo II, *Prima Pars* — Q. XII (*Quomodo Deus cognoscatur*): Disp. XIII (*De specie impressa et expressa visionis divinae*), aa. 1–5
+
+#### Q. XII, Disp. XIII, aa. 1–2 (De specie impressa et expressa visionis divinae)
+
+<a id="def-m16-s5-001"></a>
+##### Tríplice semelhança na potência cognoscitiva (*Triplex similitudo in potentia cognoscitiva*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 1, § III (p. 183)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md)
+* **Texto latino literal:**
+  > *"Est enim triplex similitudo in potentia cognoscitiva respectu objecti [...]. Prima est ex parte potentiae, et sic similitudo non est aliud, quam virtus, seu proportio, et efficacia potentiae ad eliciendum cognitionem circa tale, vel tale objectum. Secunda est ex parte ipsius objecti, impressa tamen potentiae, et non est aliud quam repraesentatio, seu species [...]. Tertia similitudo est ex parte medii, quae non est aliud quam res aliqua prius cognita"*
+* **Tradução etimológica estrita:**
+  > "Há, com efeito, tríplice semelhança na potência cognoscitiva a respeito do objeto [...]. A primeira é da parte da potência, e assim a semelhança não é outra coisa senão a virtude ou proporção e eficácia da potência para elicitar cognição acerca de tal ou tal objeto. A segunda é da parte do próprio objeto, impressa todavia na potência, e não é outra coisa senão representação ou espécie [...]. A terceira semelhança é da parte do meio, que não é outra coisa senão alguma coisa previamente conhecida"
+* **Divisões e especificações:**
+  * **Da parte da potência (sub quo)** (*Similitudo ex parte potentiae*): Virtude, proporção e eficácia da potência para elicitar a cognição (na visão beatífica, o lume da glória).
+  * **Da parte do objeto impressa na potência (quo)** (*Species impressa*): Representação ou espécie não previamente conhecida que torna o objeto inteligível e unido à potência.
+  * **Da parte do meio previamente conhecido (in quo)** (*Medium objectivum*): Coisa previamente conhecida na qual ou a partir da qual se atinge outra, como espelho ou imagem exterior.
+
+<a id="def-m16-s5-002"></a>
+##### Dupla determinação da potência cognoscitiva (*Determinatio ex parte virtutis vs. determinatio objectiva*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 1, § IV (pp. 183–184)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md)
+* **Texto latino literal:**
+  > *"duplex enim determinatio potest intelligi in potentia cognoscitiva in ordine ad eliciendum cognitionem. Prima ex parte ipsius virtutis quatenus virtus activa est, et elicitiva cognitionis per modum virtutis [...]. Alia determinatio est ex parte objecti [...]. Haec ergo determinatio, quae ultra totam activitatem, et determinationem virtutis requiritur ad cognoscendum objectum, dicitur a nobis determinatio objectiva, quia repraesentando objectum unit illud potentiae, et determinat illam determinatione specificativa, et intentionali."*
+* **Tradução etimológica estrita:**
+  > "dupla determinação, com efeito, pode entender-se na potência cognoscitiva em ordem a elicitar cognição. A primeira da parte da própria virtude, enquanto é virtude ativa e elicitiva de cognição por modo de virtude [...]. Outra determinação é da parte do objeto [...]. Esta determinação, logo, que além de toda atividade e determinação da virtude se requer para conhecer o objeto, diz-se por nós determinação objetiva, porque representando o objeto une-o à potência e determina-a com determinação especificativa e intencional."
+
+<a id="def-m16-s5-003"></a>
+##### Natureza representativa da espécie enquanto vigária do objeto (*Natura speciei intentionalis*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 1, § IX (p. 186)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md)
+* **Texto latino literal:**
+  > *"natura speciei non debet sumi penes id quod entitativum habet respectu subjecti, sed penes id quod repraesentativum respectu objecti, nam munus praecipuum, et essentiale speciei est actuare potentiam loco objecti"*
+* **Tradução etimológica estrita:**
+  > "a natureza da espécie não deve tomar-se segundo (penes) aquilo que tem de entitativo a respeito do sujeito, mas segundo (penes) aquilo que tem de representativo a respeito do objeto: pois o ofício precípuo e essencial da espécie é atuar a potência em lugar do objeto"
+
+<a id="def-m16-s5-004"></a>
+##### Negação da espécie intencional criada na visão beatífica segundo São Tomás (*Negatio speciei impressae in visione Dei*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 1, § XII (p. 188)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-01.md)
+* **Texto latino literal:**
+  > *"an detur similitudo creata ex parte objecti ad videndum Deum in se non solum negare similitudinem, quae se habet ut medium prius cognitum, in quo Deus videatur, sed principaliter negare speciem intentionalem, seu medium quo videatur, imo de hoc solum est difficultas, quam tractat."*
+* **Tradução etimológica estrita:**
+  > "se se dá semelhança criada da parte do objeto para ver Deus em si —, não tão somente nega a semelhança que se comporta como meio previamente conhecido no qual Deus se veja, mas principalmente nega a espécie intencional ou meio quo pelo qual se veja; antes (imo), só disto é a dificuldade que trata."
+
+<a id="def-m16-s5-005"></a>
+##### Razão da ausência de espécie criada de fato na visão beatífica (*Intelligibilitas per se essentiae divinae loco speciei*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 2, § VII (p. 197)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md)
+* **Texto latino literal:**
+  > *"ideo de facto non datur species creata, quia essentia divina est sufficienter intelligibilis ex se ipsa etiam in ordine ad intellectum creatum, et consequenter non indiget aliqua specie quae gerat vices illius, quia per se solum id potest facere."*
+* **Tradução etimológica estrita:**
+  > "por isso de fato não se dá espécie criada porque a essência divina é suficientemente inteligível por si mesma também em ordem ao intelecto criado, e consequentemente não precisa de alguma espécie que faça as vezes dela, porque por si só pode fazê-lo."
+
+<a id="def-m16-s5-006"></a>
+##### Imaterialidade real versus objetiva (*Immaterialitas realis vs. objectiva*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 2, § IX (p. 198)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md)
+* **Texto latino literal:**
+  > *"distinguendo in Deo duplicem immaterialitatem, scilicet realem, et objectivam. Realis qua in se ipso ab omni potentialitate, et materialitate purificatur: objectiva qua applicatur, et praesens redditur potentiae."*
+* **Tradução etimológica estrita:**
+  > "distinguindo em Deus dupla imaterialidade, a saber, real e objetiva. Real, pela qual em si mesmo se purifica de toda potencialidade e materialidade; objetiva, pela qual se aplica e se torna presente à potência."
+
+<a id="def-m16-s5-007"></a>
+##### Diferença entre causa instrumental e espécie representativa (*Causa instrumentalis vs. species vicaria objecti*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 2, § XII (p. 200)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md)
+* **Texto latino literal:**
+  > *"causa instrumentalis non repraesentat, nec supplet totaliter vicem causae principalis, sed solum ipsi ministrat [...]. Species vero ita repraesentat objectum, et vices ejus gerit, quod non instrumentaliter illi deservit, nec cum ejus consortio, aut influxu repraesentat, sed per se solam integre vices ejus gerit"*
+* **Tradução etimológica estrita:**
+  > "a causa instrumental não representa nem supre totalmente as vezes da causa principal, mas tão somente lhe ministra [...]. A espécie, porém, assim representa o objeto e faz as vezes dele que não lhe serve instrumentalmente nem representa com o consórcio ou influxo dele, mas por si só faz inteiramente as vezes dele"
+
+<a id="def-m16-s5-008"></a>
+##### União da essência divina ao intelecto bem-aventurado por modo de termo (*Unio essentiae divinae per modum termini (non formae inhaerentis)*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 2, § XIII (p. 200)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-02.md)
+* **Texto latino literal:**
+  > *"divina essentia non per solam assistentiam extrinsecam, sed per intimam unionem veram, et realem actuat intellectum, non in genere causae formalis inhaerentis, vel componentis aliquam naturam entitative, sed objective, et intelligibiliter determinantis potentiam. Et haec informatio non repugnat Deo, quia potius se habet per modum termini, quam per modum formae"*
+* **Tradução etimológica estrita:**
+  > "a essência divina não por só assistência extrínseca, mas por íntima união verdadeira e real atua o intelecto — não em gênero de causa formal inerente ou componente de alguma natureza entitativamente, mas objetiva e inteligivelmente determinante da potência. E esta informação não repugna a Deus, porque antes se comporta por modo de termo do que por modo de forma"
+
+#### Q. XII, Disp. XIII, a. 3 — Utrum implicet dari speciem impressam repraesentativam Dei clare visi?
+
+<a id="def-m16-s6-001"></a>
+##### Implicação absoluta de espécie impressa representativa de Deus (*Implicatio speciei impressae Dei clare visi*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 3, § III (p. 201)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md)
+* **Texto latino literal:**
+  > *"Secunda sententia docet implicare speciem ejusmodi impressam. Quam esse sententiam D. Thomae in praesenti articulo statim ostendimus ejus rationes explicando, nam certe ita negat dari hanc speciem ex ipsa intrinseca, et propria ratione speciei, ut vel ejus rationes absolutam implicationem probent, vel nihil probent."*
+* **Tradução etimológica estrita:**
+  > "A segunda sentença ensina implicar uma espécie impressa desse modo. A qual ser a sentença de São Tomás no presente artigo imediatamente mostramos explicando as razões dele, pois certamente assim nega dar-se esta espécie pela própria razão intrínseca e própria da espécie, que ou as razões dele provam implicação absoluta ou nada provam."
+
+<a id="def-m16-s6-002"></a>
+##### Sentido formal da primeira razão de São Tomás (*Similitudo inferioris ordinis formaliter considerata*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 3, § X (pp. 203–204)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md)
+* **Texto latino literal:**
+  > *"Ergo ut species creata sit oportet, quod etiam ex ipsa formalissima ratione similitudinis inventa intrinsece in tali specie sit etiam creata in quantum similitudo est, et consequenter in quantum talis, erit inferioris ordinis, et consequenter debebit esse de re, seu objecto inferioris ordinis."*
+* **Tradução etimológica estrita:**
+  > "Logo para que seja espécie criada convém que mesmo pela própria formalíssima razão de semelhança encontrada intrinsecamente em tal espécie seja também criada enquanto é semelhança, e consequentemente enquanto tal será de ordem inferior, e consequentemente deverá ser de coisa ou objeto de ordem inferior."
+
+<a id="def-m16-s6-003"></a>
+##### Semelhança por modo de efeito versus por modo de representação (*Similitudo per modum effectus vs. per modum repraesentationis*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 3, § XI (p. 204)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md)
+* **Texto latino literal:**
+  > *"Caeterum similitudo repraesentativa non solum debet esse effectus ad causam, nec respicere Deum solum ut causantem, sed ut est in ipso absolute, si quidem similitudo repraesentativa formaliter loquendo non respicit objectum ut efficienter causantem se, sed ut imbibens in se repraesentative id, quod in se objectum est realiter."*
+* **Tradução etimológica estrita:**
+  > "De resto, a semelhança representativa não tão somente deve ser efeito para a causa, nem dizer respeito a Deus tão somente como causante, mas como está em si mesmo absolutamente, visto que a semelhança representativa falando formalmente não diz respeito ao objeto como eficientemente causante de si, mas como embebendo em si representativamente aquilo que o objeto é realmente em si."
+
+<a id="def-m16-s6-004"></a>
+##### Inadequação da inteligibilidade criada ao ser inteligível divino (*Adaequatio speciei et objecti in eodem intelligibili*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 3, § XII (p. 205)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md)
+* **Texto latino literal:**
+  > *"Si autem esse intelligibile objecti quod transfertur in specie ad intellectum sit etiam essentiale ipsi Deo, et actus purus in genere intelligibili, non poterit transferri ad speciem, nisi transferatur tota entitas divina, quia id quod est actus purus, necessario est substantia a se, et ens a se."*
+* **Tradução etimológica estrita:**
+  > "Se porém o ser inteligível do objeto que se transfere na espécie para o intelecto for também essencial ao próprio Deus e ato puro no gênero inteligível, não poderá transferir-se para a espécie salvo se se transferir toda a entidade divina, porque aquilo que é ato puro é necessariamente substância por si e ente por si."
+
+<a id="def-m16-s6-005"></a>
+##### Informação por inerência versus informação cognoscível na espécie (*Informatio inhaesionis vs. informatio cognoscibilis*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 3, § XVII (pp. 207–208)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md)
+* **Texto latino literal:**
+  > *"in informatione inhaesionis informatur subjectum ab ipsa specie, ut qualitas est, per informationem autem cognoscibilem non informat sola entitas speciei, sed objectum per ipsam repraesentatum, licet de facto intercedat etiam inhaerentia ipsius speciei."*
+* **Tradução etimológica estrita:**
+  > "na informação de inesão informa-se o sujeito pela própria espécie como é qualidade; pela informação cognoscível, porém, não informa a só entidade da espécie, mas o objeto representado por ela, embora de fato intervenha também a inerência da própria espécie."
+
+<a id="def-m16-s6-006"></a>
+##### Sobrenatural por si primeiro versus por si segundo (*Supernaturale per se primo vs. per se secundo*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 3, § XIX (p. 209)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md)
+* **Texto latino literal:**
+  > *"Distingue ergo in rebus supernaturalibus, seu superioris ordinis, quod aliquid potest esse superioris ordinis primo, et per se, aliud quasi secundario, et consecutive [...] Quod est *per se primo* non potest esse accidentaliter ordinis divini [...] Esse autem aliquid supernaturale *per se secundo* est tamquam accidens participans illum ordinem, sicut id quod est virtus, vel propria passio alicujus substantiae"*
+* **Tradução etimológica estrita:**
+  > "Distingue, logo, nas coisas sobrenaturais ou de ordem superior que algo pode ser de ordem superior primeiro e por si, outro como secundária e consecutivamente [...] O que é *per se primo* não pode ser acidentalmente de ordem divina [...] Ser porém algo sobrenatural *per se secundo* é como acidente participante daquela ordem — assim como aquilo que é virtude ou paixão própria de alguma substância"
+* **Divisões e especificações:**
+  * **Por si primeiro (*per se primo*)** (*Per se primo*): A própria essência divina, o seu ser inteligível e o que o contivesse virtualmente como semente inteligível (espécie própria); não pode ser acidente criado.
+  * **Por si segundo (*per se secundo*)** (*Per se secundo*): Acidente participante da ordem divina por modo de virtude elevante ou paixão própria (como o lume da glória).
+
+<a id="def-m16-s6-007"></a>
+##### Segunda razão de São Tomás: o ser inteligível divino como ato puro (*Divina essentia ut actus purus in esse intelligibili*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 3, § XXV (pp. 211–212)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md)
+* **Texto latino literal:**
+  > *"Divina essentia est suum esse, et actus purus non solum in esse entitativo, sed etiam in esse intelligibili, quia esse intelligibile Dei non accidentaliter illi convenit, sed substantialiter, et per modum actus puri [...] Itaque haec ratio ex eodem fundamento procedit, ex quo praecedens, et solum explicat, quod nulla similitudo, seu repraesentatio creata potest dari, quae sit suum esse, etiam intelligibiliter"*
+* **Tradução etimológica estrita:**
+  > "A essência divina é o seu ser e ato puro não tão somente no ser entitativo mas também no ser inteligível, porque o ser inteligível de Deus não lhe convém acidentalmente, mas substancialmente e por modo de ato puro [...] Portanto, esta razão procede do mesmo fundamento do qual a precedente, e tão somente explica não poder dar-se nenhuma semelhança ou representação criada que seja o seu ser mesmo inteligivelmente"
+
+<a id="def-m16-s6-008"></a>
+##### Crítica à explicação do P. Arrubal sobre a presença divina (*Rejectio explicationis P. Arrubal de implicatione speciei*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 3, § XXX (p. 213)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-03.md)
+* **Texto latino literal:**
+  > *"Unde enervatur tota implicatio allata, quia illud munus speciei intelligibilis non probatur impossibile ab intrinseco ex vi ipsius repraesentationis speciei, sed ab extrinseco ex applicatione alterius causae, illud per se ipsum praestantis"*
+* **Tradução etimológica estrita:**
+  > "Donde se enerva toda a implicação aduzida, porque aquele múnus da espécie inteligível não se prova impossível pelo intrínseco por força da própria representação da espécie, mas pelo extrínseco pela aplicação de outra causa que realiza aquilo por si mesma"
+
+#### Q. XII, Disp. XIII, a. 4 — Da união da essência divina ao intelecto como forma terminante
+
+<a id="def-m16-s7-001"></a>
+##### Impossibilidade de meio-termo na espécie representativa de Deus (*Nullum medium in specie repraesentativa Dei*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 4, § II (p. 215)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md)
+* **Texto latino literal:**
+  > *"respectu Dei non est dare medium in specie repraesentativa, quia vel debet esse ejusdem ordinis cum ipsa intelligibilitate Dei, et sic non solum quidditative, sed etiam comprehensive ipsum repraesentare, et continere, vel debet esse inferioris ordinis, scilicet intelligibilitatis creatae, et sic neque quidditative ipsum repraesentabit"*
+* **Tradução etimológica estrita:**
+  > "a respeito de Deus não há dar meio na espécie representativa: porque ou deve ser da mesma ordem com a própria inteligibilidade de Deus — e assim não só quiditativa, mas também compreensivamente representá-lo e contê-lo —, ou deve ser de ordem inferior, a saber, de inteligibilidade criada — e assim nem quiditativamente o representará"
+
+<a id="def-m16-s7-002"></a>
+##### Semelhança intencional da espécie versus tendência da visão (*Similitudo intentionalis speciei vs. tendentia visionis*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 4, § VI (p. 216)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md)
+* **Texto latino literal:**
+  > *"vocatur haec similitudo intentionalis, non quia se habeat per modum intentionis, et tendentiae ad objectum in esse entitativo, sed in esse repraesentativo, quod intentionale dicitur, quia sub eo res intenduntur, seu apprehenduntur, etiamsi in se non existant."*
+* **Tradução etimológica estrita:**
+  > "chama-se esta semelhança intencional não porque se haja por modo de intenção e tendência para o objeto no ser entitativo, mas no ser representativo — que se diz intencional porque sob ele as coisas se intendem ou apreendem, mesmo se em si não existam."
+
+<a id="def-m16-s7-003"></a>
+##### Insuficiência da luz da glória sem o concurso objetivo da espécie (*Lumen gloriae sine ultima determinatione objectiva*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 4, § VII (p. 217)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md)
+* **Texto latino literal:**
+  > *"lumen non est determinatum ultima determinatione, id est, determinatione ex parte objecti, ita ut specie, seu objecti motione, aut concursu, et determinatione non egeat."*
+* **Tradução etimológica estrita:**
+  > "a luz não está determinada por última determinação — isto é, determinação da parte do objeto —, de sorte que não precise da espécie ou moção ou concurso e determinação do objeto."
+
+<a id="def-m16-s7-004"></a>
+##### Atuação inteligível e representativa além da simples inerência (*Actuatio intelligibilis speciei praeter inhaerentiam*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 4, § XII (pp. 219–220)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md)
+* **Texto latino literal:**
+  > *"sicut objectum non entitative est in specie, nec entitative debet immutare potentiam, sed intelligibiliter ita intelligibili et repraesentativo modo debet actuare, non componendo tertiam naturam sed pure perficiendo intellectum."*
+* **Tradução etimológica estrita:**
+  > "assim como o objeto não está entitativamente na espécie nem deve imutar entitativamente a potência, mas inteligivelmente, assim de modo inteligível e representativo deve atuar, não compondo uma terceira natureza, mas puramente aperfeiçoando o intelecto."
+
+<a id="def-m16-s7-005"></a>
+##### Informação por modo de forma terminante (*Informare terminando (forma terminans et objectiva)*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 4, § XIII (p. 220)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md)
+* **Texto latino literal:**
+  > *"tunc autem forma dicitur informare terminando, quando non ordinatur ut formalis, et incompleta ad aliquod tertium, quod est totum et perfectius suis extremis seu partibus, sed ita est perfectum quod ad suum esse, et ad communicationem sui trahit aliud, sicut persona naturam"*
+* **Tradução etimológica estrita:**
+  > "diz-se que uma forma informa terminando, porém, quando não se ordena como formal e incompleta a algum terceiro que seja todo e mais perfeito que seus extremos ou partes, mas é tão perfeita que trai outro ao seu ser e à comunicação de si, como a pessoa à natureza"
+
+<a id="def-m16-s7-006"></a>
+##### Composição em razão do número versus composição de partes (*Compositum ratione numeri*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 4, § XIV (p. 222)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md)
+* **Texto latino literal:**
+  > *"appellatur compositum ratione numeri, quando est compositio qua aliqua duo inter se communicant, sine ordinatione dependentiae ad unum tertium, quod ex illis constituatur, sed solum resultat, quod alterum extremum maneat perfectum, et attractum ad esse alterius."*
+* **Tradução etimológica estrita:**
+  > "chama-se composto em razão do número quando há composição pela qual dois quaisquer comunicam entre si sem ordenação de dependência a um terceiro que deles se constitua, mas apenas resulta que um dos extremos permaneça perfeito e atraído ao ser do outro."
+
+<a id="def-m16-s7-007"></a>
+##### Ilapso íntimo de Deus no intelecto como condição da união inteligível (*Illapsus Dei in intellectu ratione immensitatis*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 4, § XV (p. 222)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md)
+* **Texto latino literal:**
+  > *"Deus est intime praesens intellectui per modum agentis, et dantis esse ratione immensitatis, quod est habere illapsum in intellectu, quod non habet unus Angelus respectu alterius."*
+* **Tradução etimológica estrita:**
+  > "Deus está intimamente presente ao intelecto por modo de agente e dador do ser em razão da imensidade, o que é ter ilapso no intelecto — o que não tem um Anjo a respeito de outro."
+
+<a id="def-m16-s7-008"></a>
+##### Suprimento da formalidade da espécie sem a potencialidade do ato primeiro (*Formalitas speciei sine potentialitate actus primi*)
+
+* **Localização:** t. II, I p., q. 12, disp. 13, a. 4, § XVIII (p. 224)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-04.md)
+* **Texto latino literal:**
+  > *"ita unitur divina essentia in ratione speciei comprincipiantis visionem, quod non in ratione actuabilis ab ipso intelligere creato, ut ab actu ultimo sui, eo quod illa species unitur ut intelligibile, quod in se est actus purus, et ita non amplius actuabilis, sicque supplet formalitatem speciei quod [sic: pro quidem], non potentialitatem actus primi, eo quod supplet semotis imperfectionibus."*
+* **Tradução etimológica estrita:**
+  > "assim une-se a essência divina em razão de espécie comprincipiante da visão, que não em razão de atuável pelo próprio inteligir criado como pelo ato último de si — pelo fato de aquela espécie unir-se como inteligível, que em si é ato puro e assim não mais atuável —, e assim supre certamente (quod [sic: por quidem]) a formalidade da espécie, não a potencialidade do ato primeiro, pelo fato de suprir removidas as imperfeições."
+
+#### Disputatio XIII, Articulus V
+
+<a id="def-m16-s8-001"></a>
+##### Cinco razões do verbo da parte do objeto (*Quinque necessitates verbi ex parte objecti*)
+
+* **Localização:** t. II, I p., q. 12, d. 13, a. 5, § II (p. 225)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md)
+* **Texto latino literal:**
+  > *"Alii vero sumunt necessitatem ponendi verbum et speciem expressam in intellectu non tam ratione actionis, quam ratione ipsius objecti intelligibilis"*
+* **Tradução etimológica estrita:**
+  > "Outros, porém, tomam a necessidade de pôr o verbo e espécie expressa no intelecto não tanto em razão da ação quanto em razão do próprio objeto inteligível"
+* **Divisões e especificações:**
+  * **Entendido em ato último** (*Objectum intellectum in actu ultimo*): Tornar o objeto entendido terminativamente, como pela espécie impressa se torna inteligível em ato primeiro.
+  * **Presença terminativa** (*Praesentia in ratione termini*): Tornar o objeto presente à potência em razão de termo entendido.
+  * **Notícia formal** (*Conceptus et notitia formalis*): Dar ao intelecto conceito e notícia formal, que não existe sem representação.
+  * **Locução mental** (*Dicere et manifestare*): Possibilitar dizer e manifestar a coisa entendida, pois pelo verbo fala o intelecto.
+  * **Atração representativa** (*Trahere rem intra se*): Atrair a coisa para dentro de si representativamente no ato de conhecer.
+
+<a id="def-m16-s8-002"></a>
+##### Inexistência de verbo criado na visão beatífica (*Negatio verbi creati in visione beatifica*)
+
+* **Localização:** t. II, I p., q. 12, d. 13, a. 5, § VI (p. 226)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md)
+* **Texto latino literal:**
+  > *"Beati ex vi visionis beatificae non formant verbum, neque in ratione imaginis repraesentantis, et reddentis objectum intellectum in actu, neque in ratione locutionis manifestantis objectum, neque inadaequate, et partialiter repraesentans attributa divina cum aliqua distinctione, aut creaturas prout in Deo."*
+* **Tradução etimológica estrita:**
+  > "Os bem-aventurados por força da visão beatífica não formam verbo: nem em razão de imagem que representa e torna o objeto entendido em ato, nem em razão de locução que manifesta o objeto, nem que represente inadequada e parcialmente os atributos divinos com alguma distinção, ou as criaturas conforme estão em Deus."
+
+<a id="def-m16-s8-003"></a>
+##### Exclusão de conceito quiditativo criado de Deus (*Conceptio quidditativa creata Dei impossibilis*)
+
+* **Localização:** t. II, I p., q. 12, d. 13, a. 5, § VII (p. 227)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md)
+* **Texto latino literal:**
+  > *"idem est dari verbum repraesentans Deum clare, et in se, et illud esse comprehensivum, quia increatum."*
+* **Tradução etimológica estrita:**
+  > "o mesmo é dar-se verbo representando a Deus clara e em si e ser ele compreensivo, porque incriado."
+
+<a id="def-m16-s8-004"></a>
+##### Paridade de ordem entre espécie expressa e objeto (*Ordo intelligibilitatis speciei expressae*)
+
+* **Localização:** t. II, I p., q. 12, d. 13, a. 5, § IX (p. 228)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md)
+* **Texto latino literal:**
+  > *"Ergo oportet quod sit ejusdem ordinis, et immaterialitatis, seu intelligibilitatis, cum objecto repraesentato, imo magis in actu, quia magis expresse, si quidem species impressa repraesentat objectum ut intelligibile, species autem expressa, ut intellectum in actu secundo."*
+* **Tradução etimológica estrita:**
+  > "Logo, convém que seja da mesma ordem e imaterialidade ou inteligibilidade com o objeto representado — mais ainda (*imo*), mais em ato porque mais expressamente, visto que a espécie impressa representa o objeto como inteligível, a espécie expressa porém como entendido em ato segundo."
+
+<a id="def-m16-s8-005"></a>
+##### Sentido distributivo da máxima «quicumque intelligit» (*Distributio pro generibus singulorum*)
+
+* **Localização:** t. II, I p., q. 12, d. 13, a. 5, § XVII (p. 232)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md)
+* **Texto latino literal:**
+  > *"illa propositio: *Quicumque intelligit ex hoc, quod intelligit producit verbum, etc.* intelligenda est secundum distributionem accommodam pro generibus singulorum, non pro singulis generum"*
+* **Tradução etimológica estrita:**
+  > "aquela proposição — *Todo aquele que entende, por isto que entende produz verbo, etc.* — deve entender-se segundo distribuição acomodada pelos gêneros dos singulares, não pelos singulares dos gêneros"
+
+<a id="def-m16-s8-006"></a>
+##### Suficiência do termo unido sem produção pelo contemplante (*Verbum unitum ut terminus contemplationis*)
+
+* **Localização:** t. II, I p., q. 12, d. 13, a. 5, § XX (p. 233)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md)
+* **Texto latino literal:**
+  > *"ad hoc enim ut sit terminus contemplationis sufficit, quod verbum ipsum sit conjunctum intellectioni, non autem ab eo formatum."*
+* **Tradução etimológica estrita:**
+  > "para isto, com efeito, que seja termo de contemplação, basta que o próprio verbo esteja conjuntado à intelecção, não porém formado por ela."
+
+<a id="def-m16-s8-007"></a>
+##### Natureza formal da operação imanente (*Operatio immanens non est actio praedicamentalis*)
+
+* **Localização:** t. II, I p., q. 12, d. 13, a. 5, § XXIV (p. 235)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md)
+* **Texto latino literal:**
+  > *"actus immanentes non sunt formaliter actiones de praedicamento actionis, licet virtualiter, et eminenter possint habere rationem actionis quatenus sunt actus secundi, licet non semper de necessitate producant."*
+* **Tradução etimológica estrita:**
+  > "os atos imanentes não são formalmente ações do predicamento da ação, embora virtual e eminentemente possam ter razão de ação enquanto são atos segundos, embora nem sempre de necessidade produzam."
+
+<a id="def-m16-s8-008"></a>
+##### Distinção entre intelecção e verbo (*Distinctio intellectionis a verbo*)
+
+* **Localização:** t. II, I p., q. 12, d. 13, a. 5, § XXV (p. 237)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md)
+* **Texto latino literal:**
+  > *"intellectio ipsa non se habet, ut objectum terminans, seu imago repraesentans illud, sed ut attingentia vitalis, et actus elicitus a potentia, quo tale objectum attingit, et cognoscit."*
+* **Tradução etimológica estrita:**
+  > "a própria intelecção não se há como objeto terminante ou imagem que o representa, mas como atingimento vital e ato elicito pela potência pelo qual atinge e conhece tal objeto."
+
+<a id="def-m16-s8-009"></a>
+##### Suprimento do verbo pelo Verbo divino nos bem-aventurados (*Verbum divinum ut terminus repraesentativus*)
+
+* **Localização:** t. II, I p., q. 12, d. 13, a. 5, § XXVIII (p. 238)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-13-de-specie-visionis/a-05.md)
+* **Texto latino literal:**
+  > *"solum supplet, quod hoc Verbum divinum dicatur repraesentare objectum huic intellectui per modum termini repraesentativi, non per modum termini procedentis ab isto intellectu."*
+* **Tradução etimológica estrita:**
+  > "tão somente supre que este Verbo divino se diga representar o objeto a este intelecto por modo de termo representativo, não por modo de termo procedente deste intelecto."
+
+### Tomo II, *Prima Pars* — Q. XII (*Quomodo Deus cognoscatur*): Disp. XIV (*De lumine gloriae*), aa. 1–5
+
+#### Q. XII, Disp. XIV, a. 1 (De lumine gloriae)
+
+<a id="def-m17-s5-001"></a>
+##### Definição do Concílio de Viena sobre a necessidade da luz da glória (*Concilium Viennense (Clementina Ad nostrum)*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 1, § I (p. 238)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md)
+* **Texto latino literal:**
+  > *"Quod quaelibet intellectualis natura in se ipsa naturaliter est beata, quodque anima non indiget lumine gloriae ipsam elevante ad Deum videndum, et eo beate fruendum;"*
+* **Tradução etimológica estrita:**
+  > "Que qualquer natureza intelectual em si mesma é naturalmente bem-aventurada, e que a alma não precisa da luz da glória que a eleve para ver a Deus e dele gozar bem-aventuradamente"
+
+<a id="def-m17-s5-002"></a>
+##### Quatro interpretações do nome luz da glória (*Quadruplex acceptio luminis gloriae*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 1, § II (p. 239)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md)
+* **Texto latino literal:**
+  > *"Quatuor autem modis glossari potest, et intelligi quale sit hoc lumen gloriae. Primo, nomine luminis gloriae intelligendo visionem ipsam in actu secundo nobis a Deo communicatam [...]. Secundo, alii per lumen gloriae intelligunt ipsam divinam essentiam [...]. Tertio, aliqui nomine luminis gloriae intelligunt aliquid confortans intellectum per modum auxilii, et concursus [...]. Quarto, alii nomine luminis gloriae intelligunt aliquam virtutem per modum habitus permanentis quo confortetur intellectus ad eliciendam visionem supernaturalem"*
+* **Tradução etimológica estrita:**
+  > "De quatro modos, porém, pode glosar-se e entender-se qual seja esta luz da glória. Primeiro, entendendo pelo nome de luz da glória a própria visão em ato segundo comunicada a nós por Deus [...]. Segundo, outros pela luz da glória entendem a própria essência divina [...]. Terceiro, alguns pelo nome de luz da glória entendem algo que conforta o intelecto por modo de auxílio e concurso [...]. Quarto, outros pelo nome de luz da glória entendem alguma virtude por modo de hábito permanente pela qual se conforte o intelecto para elicitar a visão sobrenatural"
+* **Divisões e especificações:**
+  * **Própria visão comunicada** (*Visio in actu secundo*): Atribuída a Auréolo (e indicada condicionalmente por Escoto antes do Concílio).
+  * **Própria essência divina** (*Divina essentia manifestans se vel loco speciei*): Posições de Durando (manifestação imediata) e de Vásquez (substituindo a espécie).
+  * **Auxílio ou concurso** (*Auxilium et concursus*): Conforto por modo de auxílio transeunte ou concurso (referido por Soto).
+  * **Virtude habitual permanente (sentença tomista)** (*Virtus per modum habitus permanentis*): Hábito permanente na pátria (ou transeunte em casos extraordinários como Moisés e Paulo).
+
+<a id="def-m17-s5-003"></a>
+##### Concurso simultâneo versus auxílio e predeterminação (*Concursus simultaneus vs. auxilium et praedeterminatio*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 1, § X (pp. 244–245)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md)
+* **Texto latino literal:**
+  > *"Uno modo pro concursu simultaneo, et concomitante cum ipsa potentia, et influente in actum, non autem in ipsam potentiam, et iste proprie vocatur concursus, seu cooperatio [...]. Alio modo concursus sumi potest pro influxu Dei non immediate in actum, neque tantum concomitanter cum ipsa potentia, sed influente in ipsam potentiam et eam immutante, ut operetur, et hoc proprie vocatur auxilium"*
+* **Tradução etimológica estrita:**
+  > "De um modo pelo concurso simultâneo e concomitante com a própria potência e influente no ato, não porém na própria potência — e este propriamente se chama concurso ou cooperação [...]. De outro modo o concurso pode tomar-se pelo influxo de Deus não imediatamente no ato, nem tão somente concomitantemente com a própria potência, mas influente na própria potência e imutando-a para que opere — e isto propriamente se chama auxílio"
+
+<a id="def-m17-s5-004"></a>
+##### Aumento da virtude do intelecto por nova forma (não por intensão) (*Augmentum virtutis per novae formae appositionem*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 1, § XII (p. 246)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md)
+* **Texto latino literal:**
+  > *"potest enim crescere et augetur virtus intellectus non per modum intensionis, sicut augetur calor, sed per elevationem virtutis supervenientis, et distinctae speciei ab eo quod elevatur, et augetur in virtute, sicut manifestat exemplum de diaphano"*
+* **Tradução etimológica estrita:**
+  > "pode crescer e aumenta-se a virtude do intelecto, com efeito, não por modo de intensão como se aumenta o calor, mas por elevação de virtude superveniente e de espécie distinta daquilo que se eleva e aumenta em virtude — como manifesta o exemplo do diáfano"
+
+<a id="def-m17-s5-005"></a>
+##### Duplo silogismo de São Tomás sobre a necessidade da luz da glória (*Duplex syllogismus D. Thomae (I, q. 12, a. 5)*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 1, § XIII (p. 247)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md)
+* **Texto latino literal:**
+  > *"In primo syllogismo explicat D. Thomas munus luminis gloriae per modum dispositionis ad unionem divinae essentiae, in secundo, munus virtutis requisitae ad eliciendam visionem."*
+* **Tradução etimológica estrita:**
+  > "No primeiro silogismo explica São Tomás (D. Thomas) o ofício da luz da glória por modo de disposição para a união da essência divina; no segundo, o ofício da virtude requerida para elicitar a visão."
+
+<a id="def-m17-s5-006"></a>
+##### Distinção entre distância infinita entitativa e improporção de ordem (*Distantia infinita vs. improportio diversi ordinis*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 1, § XVI (p. 249)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md)
+* **Texto latino literal:**
+  > *"licet inter intellectum creatum, et Deum se ipso entitative vel infinito modo cognoscibilem sit infinita distantia, nec vinci possit per aliquod lumen creatum, tamen ad Deum finito modo visibilem non est infinita distantia simpliciter, sed est diversus ordo: scilicet naturalis et supernaturalis"*
+* **Tradução etimológica estrita:**
+  > "embora entre o intelecto criado e Deus cognoscível por si mesmo entitativamente ou de modo infinito haja distância infinita nem possa vencer-se por alguma luz criada, todavia para Deus visível de modo finito não há distância infinita simplesmente, mas há diversa ordem — a saber, natural e sobrenatural"
+
+<a id="def-m17-s5-007"></a>
+##### Vitalidade elevativa dos hábitos sobrenaturais (ut quo) (*Virtutes vitales ut quo elevabiliter*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 1, § XX (p. 251)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md)
+* **Texto latino literal:**
+  > *"licet istae virtutes non sint vitales ut quod, et quasi radicaliter habendo vitam, bene tamen ut quo elevabiliter tamquam formae de se ordinatae ad elevandum ad altiorem vitam"*
+* **Tradução etimológica estrita:**
+  > "embora estas virtudes não sejam vitais como quod e como que radicalmente tendo vida, bem todavia como quo elevavelmente, como formas de si ordenadas a elevar a vida mais alta"
+
+<a id="def-m17-s5-008"></a>
+##### Hábito sobrenatural quanto à substância do ato (não só quanto ao modo) (*Habitus supernaturalis ad substantiam actus*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 1, § XXIII (p. 253)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-01.md)
+* **Texto latino literal:**
+  > *"Dicimus ergo habitus supernaturales, et infusos non dari solum ad modum, sed ad ipsam substantiam actus faciendi. [...] datur per modum virtutis elevantis, id est, transferentis virtutem vitalem in superiorem ordinem vitae"*
+* **Tradução etimológica estrita:**
+  > "Dizemos, logo, não se darem os hábitos sobrenaturais e infusos tão somente para o modo, mas para fazer a própria substância do ato. [...] dá-se por modo de virtude elevante, isto é, transferente da virtude vital para ordem superior de vida"
+
+#### Q. XII, Disp. XIV, a. 2 — An lumen gloriae se habeat ut virtus partialis, vel instrumentalis respectu visionis?
+
+<a id="def-m17-s6-001"></a>
+##### Duplo múnus da luz da glória quanto ao intelecto possível (*Duplex munus luminis gloriae (efficiens et dispositivum)*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 2, § III (p. 254)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md)
+* **Texto latino literal:**
+  > *"Circa potentiam ergo intellectivam habet lumen gloriae duplex illud munus reductum ad genus causae efficientis, et dispositivae, non quod ipsum lumen agat intellectum effective, sed quia informando intellectum, et elevando per informationem, praebet illi activitatem elicitivam visionis, et hoc est munus causae effectivae, scilicet ad visionem. Et similiter disponit intellectum ad unionem divinae essentiae per modum speciei impressae, et ad recipiendam visionem elicitam a se."*
+* **Tradução etimológica estrita:**
+  > "Acerca da potência intelectiva, logo, tem a luz da glória aquele duplo múnus reduzido ao gênero de causa eficiente e dispositiva — não que a própria luz aja efetivamente o intelecto, mas porque informando o intelecto e elevando por informação lhe presta atividade elicitiva da visão, e este é o múnus de causa efetiva, a saber para a visão. E semelhantemente dispõe o intelecto à união da essência divina por modo de espécie impressa e a receber a visão elicitada por si."
+
+<a id="def-m17-s6-002"></a>
+##### Constituição da potência obediencial na doutrina tomista (*Potentia obedientialis ut non repugnantia*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 2, § IX (pp. 256–257)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md)
+* **Texto latino literal:**
+  > *"Nullus ergo Thomistarum potentiam obedientialem constituit in motione, seu qualitate transeunte, sed ad motionem in rebus creatis supponitur obedientialis potentia, consistens in non repugnantia, ut Deus ex illa, vel in illa, et per illam efficiat, quod voluerit"*
+* **Tradução etimológica estrita:**
+  > "Nenhum dos Tomistas, logo, constitui a potência obediencial em moção ou qualidade transeunte, mas para a moção nas coisas criadas supõe-se a potência obediencial consistente na não repugnância a que Deus a partir dela ou nela e por ela efetue o que quiser"
+
+<a id="def-m17-s6-003"></a>
+##### Sentido de virtude total atribuído à luz da glória (*Lumen gloriae ut tota virtus operandi*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 2, § XIII (pp. 258–259)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md)
+* **Texto latino literal:**
+  > *"Potest enim ly *tota* excludere consortium alterius principii influentis etiam ut elevatum, et subjectum lumini gloriae, vel potest excludere aliam formalem rationem praeter ipsum lumen gloriae [...] Nos autem dicimus intellectum quidem concurrere ad visionem, et procedere ab ipso vitaliter, sed tamen totam rationem formalem, et virtutem influendi esse elevatam, et ut talem haberi ab ipso lumine gloriae, et excludere omnem aliam rationem formalem activam ut propriam, etiam partialem."*
+* **Tradução etimológica estrita:**
+  > "Pode com efeito ly *total* excluir o consórcio de outro princípio influente mesmo enquanto elevado e sujeito à luz da glória, ou pode excluir outra razão formal além da própria luz da glória [...] Nós porém dizemos que o intelecto por certo concorre para a visão e ela procede dele vitalmente, mas todavia toda a razão formal e virtude de influir é elevada e como tal se tem pela própria luz da glória, e exclui toda outra razão formal ativa como própria, mesmo parcial."
+
+<a id="def-m17-s6-004"></a>
+##### Diferença entre a virtude adequada e a proporcionada (*Virtus adaequata vs. proportionata*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 2, § XXV (p. 265)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md)
+* **Texto latino literal:**
+  > *"Unde aliud est virtutem esse adaequatam, aliud proportionatam, duo enim portantes lapidem proportionatam habent vim, quia non excedit natura illius actus proportionem, et ordinem agentium, sed adaequatam quilibet non habet, quia imperfecta est. Intellectus vero ad videndum Deum non solum habet virtutem imperfectam, et inadaequatam, sed etiam improportionatam, et tamquam alterius ordinis, et speciei"*
+* **Tradução etimológica estrita:**
+  > "Donde uma coisa é ser a virtude adequada, outra proporcionada: pois dois carregando uma pedra têm força proporcionada, porque a natureza daquele ato não excede a proporção e ordem dos agentes, mas adequada nenhum dos dois tem porque é imperfeita. O intelecto porém para ver Deus não tão somente tem virtude imperfeita e inadequada, mas também desproporcionada e como que de outra ordem e espécie"
+
+<a id="def-m17-s6-005"></a>
+##### Tríplice modo de haver-se a qualidade ativa superveniente (*Triplex modus qualitatis activae supervenientis*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 2, § XXIX (pp. 267–268)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md)
+* **Texto latino literal:**
+  > *"Primo modo, ut qualitas pure recepta in subjecto [...] Alio modo forma superaddita ad agendum, se habet ut motio non quidem elevativa virtutis ut reddatur elevatior in agendo, et movendo se, sed elevativa operationis [...] Tertio modo qualitas activa impressa ab extrinseco habet se ut elevans, non solum ipsam operationem, sed elevans, et habitans [sic: pro habilitans] aliquod principium activum de se"*
+* **Tradução etimológica estrita:**
+  > "Pelo primeiro modo, como qualidade puramente recebida no sujeito [...] Por outro modo a forma sobreacrescentada para agir se há como moção não elevativa da virtude para que se torne mais elevada no agir e mover-se, mas elevativa da operação [...] Pelo terceiro modo a qualidade ativa impressa do extrínseco se há como elevante não tão somente da própria operação, mas elevante e habilitante (*habitans* [sic: por *habilitans*]) de algum princípio ativo de si"
+* **Divisões e especificações:**
+  * **Qualidade puramente recebida** (*Qualitas pure recepta*): Como o calor no ferro ou na água, sustentado por sujeito passivo que age quase por acidente.
+  * **Moção elevativa da operação** (*Motio elevativa operationis*): Próprio dos instrumentos, que agem precisamente movidos por outro e servindo ao agente superior.
+  * **Virtude elevante de princípio ativo** (*Qualitas elevans et habilitans principium activum*): Próprio da luz da glória e dos hábitos sobrenaturais que elevam as potências vitais também quanto à vitalidade.
+
+<a id="def-m17-s6-006"></a>
+##### Duas condições essenciais da causa instrumental (*Duae conditiones essentiales instrumenti*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 2, § XXXIII (p. 270)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md)
+* **Texto latino literal:**
+  > *"alteram, quod instrumentum in quantum instrumentum operetur, ut pure motum ab alio, ita quod tota ratio operandi sit motio [...] Et hinc nascitur secunda conditio omnino requisita ad rationem instrumenti, scilicet quod actus seu effectus procedens ab instrumento non assimiletur ipsi, sed principali agenti cui deservit, et ministrat"*
+* **Tradução etimológica estrita:**
+  > "uma, que o instrumento enquanto instrumento opere como puramente movido por outro, de tal modo que toda a razão de operar seja a moção [...] E daqui nasce a segunda condição inteiramente requerida para a razão de instrumento: a saber, que o ato ou efeito procedente do instrumento não se assimile a ele, mas ao agente principal ao qual serve e ministra"
+
+<a id="def-m17-s6-007"></a>
+##### O intelecto como causa principal elevada na visão bem-aventurada (*Intellectus ut causa principalis elevata (non instrumentum)*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 2, § XXXIV (p. 270)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md)
+* **Texto latino literal:**
+  > *"sine dubio praeponderat illa sententia, quae negat intellectum in visione beata concurrere instrumentaliter, sed habere se ut causam principalem, operantem tamen ex virtute participata."*
+* **Tradução etimológica estrita:**
+  > "sem dúvida prepondera aquela sentença que nega concorrer o intelecto na visão bem-aventurada instrumentalmente, mas haver-se como causa principal operante todavia por virtude participada."
+
+<a id="def-m17-s6-008"></a>
+##### Critério de discernimento entre causa principal e instrumental (*Discrimen causae principalis ab instrumentali*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 2, § XXXVII (p. 273)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-02.md)
+* **Texto latino literal:**
+  > *"Quare ad discernendum causam principalem ab instrumentali, non debet attendi a quo principio virtus operans derivetur, et an sit elevata vel extra proportionem propriae et nativae virtutis ejus cui datur, an non sed solum ad quem finem datur, scilicet ad assimilandum sibi, et modus secundum quem datur, scilicet ad operandum ratione sui et pro se et per virtutem postulantem concursum debitum et connaturalem, an ut praecise motum ab alio."*
+* **Tradução etimológica estrita:**
+  > "Por isso para discernir a causa principal da instrumental não deve atender-se de que princípio deriva a virtude operante, e se é elevada ou fora da proporção da virtude própria e nativa daquele a quem se dá ou não, mas tão somente para que fim se dá — a saber, para assimilar a si — e o modo segundo o qual se dá — a saber, para operar em razão de si e para si e por virtude que postula concurso devido e conatural —, ou como precisamente movido por outro."
+
+#### Q. XII, Disp. XIV, aa. 3–4 — Da luz da glória como causa dispositiva e sua sobrenaturalidade
+
+<a id="def-m17-s7-001"></a>
+##### A luz da glória como disposição material à união com a essência divina (*Lumen gloriae ut causa materialis et dispositiva*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 3, § VII (p. 276)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-03.md)
+* **Texto latino literal:**
+  > *"cum essentia divina non informet intellectum per modum qualitatis, et inhaesionis, quod est impossibile, sed pure in esse intelligibili, consequenter ad talem unionem, seu informationem necessario requirit potentiam esse proxime habilitatam, et proportionatam per lumen gloriae ad utendum illa specie"*
+* **Tradução etimológica estrita:**
+  > "visto não informar a essência divina o intelecto por modo de qualidade e inesão (o que é impossível), mas puramente no ser inteligível, consequentemente para tal união ou informação requer necessariamente estar a potência proximamente habilitada e proporcionada pela luz da glória para usar daquela espécie"
+
+<a id="def-m17-s7-002"></a>
+##### Duplo modo de um ato vital inerir em um sujeito (*Subjectatio actus vitalis: simpliciter vs. vitaliter*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 3, § VII (p. 276)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-03.md)
+* **Texto latino literal:**
+  > *"Supponimus qualitates istas vitales posse in aliquo subjecto dupliciter subjectari, uno modo in ratione communi accidentis per simpliciter [sic: pro simplicem] inhaerentiam [...] Alio modo possunt isti actus inhaerere, et actuare subjectum speciali ratione quatenus vitales sunt, et modo vitali subjectum perficiunt, et determinant"*
+* **Tradução etimológica estrita:**
+  > "Supomos poderem estas qualidades vitais sujeitar-se duplamente em algum sujeito: de um modo, em razão comum de acidente por simplesmente (simpliciter [sic: por simplicem]) inerência [...] De outro modo, podem estes atos inerir e atuar o sujeito por razão especial enquanto são vitais e de modo vital aperfeiçoam e determinam o sujeito"
+
+<a id="def-m17-s7-003"></a>
+##### Distinção entre meio de receber ut quo e sujeito sustentante (*Medium recipiendi ut quo vs. subjectum sustentans*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 3, § X (p. 279)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-03.md)
+* **Texto latino literal:**
+  > *"accidentia proprie non educuntur ex illo quod se habet, tamquam medium quo recipiendi aliquid, quia hoc proprie non est subjectum sustentans, sed medium recipiendi accidens, quod ordinate recipitur in subjecto post aliud: eductio autem proprie fit ex subjecto, a quo tale accidens sustentantur [sic: pro sustentatur]."*
+* **Tradução etimológica estrita:**
+  > "os acidentes propriamente não se eduzem daquilo que se há como meio quo de receber algo, porque isto propriamente não é sujeito sustentante, mas meio de receber o acidente que ordenadamente se recebe no sujeito depois de outro: a edução, porém, faz-se propriamente do sujeito pelo qual tal acidente é sustentado (sustentantur [sic: por sustentatur])."
+
+<a id="def-m17-s7-004"></a>
+##### Sobrenatural quanto ao modo versus quanto à substância (*Supernaturale quoad modum vs. quoad substantiam*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 4, § II (p. 280)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md)
+* **Texto latino literal:**
+  > *"Supernaturale quoad modum dicitur illud quod substantiam, et naturam habet naturalis ordinis, sed fieri ejus supernaturale est [...] Supernaturale quod [sic: pro quoad] substantiam est illud, quod secundum suam speciem, et quidditatem qua constituitur est supernaturale, seu excedens totum ordinem creaturae"*
+* **Tradução etimológica estrita:**
+  > "Sobrenatural quanto ao modo diz-se aquilo que tem substância e natureza de ordem natural, mas o seu fazer-se é sobrenatural [...] Sobrenatural quanto à substância (quod [sic: por quoad]) é aquilo que segundo a sua espécie e quididade pela qual se constitui é sobrenatural ou excedente de toda a ordem da criatura"
+
+<a id="def-m17-s7-005"></a>
+##### Implicação de uma substância criada sobrenatural (*Implicatio substantiae creatae supernaturalis*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 4, § V (p. 282)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md)
+* **Texto latino literal:**
+  > *"Implicat dari substantiam seu intellectum creatum supernaturalem, cui connaturale sit lumen gloriae."*
+* **Tradução etimológica estrita:**
+  > "implica dar-se substância ou intelecto criado sobrenatural ao qual seja conatural a luz da glória."
+
+<a id="def-m17-s7-006"></a>
+##### Tríplice modo de uma disposição se haver para com a forma (*Triplex habitudo dispositionis ad formam*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 4, § VIII (p. 284)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md)
+* **Texto latino literal:**
+  > *"dispositio aliqua triplici modo se potest habere ad aliquam formam. Uno modo aut introducens illam aut faciendo, ut uniendo, qui magis videtur respectus causae efficientis [...] Alio modo se habet ex parte causae materialis seu subjecti habilitando illud ad formam. Et hoc dupliciter; vel quia pure se habet ut medium recipiendi passive talem formam [...] vel quia dispositio illa se habet ut ordinans, et adaequans subjectum erga talem formam"*
+* **Tradução etimológica estrita:**
+  > "alguma disposição pode haver-se de tríplice modo para com alguma forma. De um modo, ou introduzindo-a ou fazendo-a como unindo — o que parece antes respeito da causa eficiente [...] De outro modo, há-se da parte da causa material ou do sujeito, habilitando-o para a forma. E isto duplamente: ou porque puramente se há como meio de receber passivamente tal forma [...] ou porque aquela disposição se há como ordenante e adequante do sujeito para tal forma"
+
+<a id="def-m17-s7-007"></a>
+##### Duplo modo de um acidente ser conatural ao sujeito (*Duplex connaturalitas accidentis (inhaerentiae vs. activitatis)*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 4, § X (pp. 284–285)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md)
+* **Texto latino literal:**
+  > *"Accidens enim dupliciter potest esse connaturale alicui subjecto. Primo, ut est praecise subjectum seu sustentans, et accidens praecise inhaerens et informans [...] Alio modo potest dici accidens connaturale subjecto, non in ratione formae inhaerentis tantum, sed in ratione virtutis seu activitatis proximae, quando accidens est virtus et ratio operandi."*
+* **Tradução etimológica estrita:**
+  > "Um acidente, com efeito, pode ser conatural duplamente a algum sujeito. Primeiro, como é precisamente sujeito ou sustentante e acidente precisamente inerente e informante [...] De outro modo, pode dizer-se um acidente conatural ao sujeito não em razão de forma inerente apenas, mas em razão de virtude ou atividade próxima, quando o acidente é virtude e razão de operar."
+
+<a id="def-m17-s7-008"></a>
+##### Proporção entre o intelecto criado e seu objeto especificativo conatural (*Objectum specificativum connaturale intellectus creati*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 4, § XVII (p. 288)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md)
+* **Texto latino literal:**
+  > *"omnis intellectus creatus quantumcumque perfectus debet habere pro objecto specificativo connaturali immaterialitatem illam, quae est conformis et propria suo intellectui, ita quod specificativum proprium est ipsamet immaterialitas creata, in qua fundatur; sed lumen gloriae habet pro specificativo connaturali, et immediato ipsum Deum in se, et non creatum intelligibile"*
+* **Tradução etimológica estrita:**
+  > "todo intelecto criado, por mais perfeito que seja, deve ter por objeto especificativo conatural aquela imaterialidade que é conforme e própria ao seu intelecto, de sorte que o especificativo próprio é a mesmíssima imaterialidade criada na qual se funda; mas a luz da glória tem por especificativo conatural e imediato o próprio Deus em si e não inteligível criado"
+
+<a id="def-m17-s7-009"></a>
+##### Acidentes com sujeito próprio de origem distinto do de recepção (*Subjectum proprium originis vs. receptionis*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 4, § XXIV (p. 293)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md)
+* **Texto latino literal:**
+  > *"aliqua accidentia esse, quae non habent proprium subjectum receptionis, et informationis, sed solum habent subjectum proprium originis, et derivationis, nam aliqua accidentia sunt, quae ad hoc solum deserviunt ut superior natura communicetur accidentali modo naturae inferiori"*
+* **Tradução etimológica estrita:**
+  > "haver alguns acidentes que não têm próprio sujeito de recepção e informação, mas apenas têm próprio sujeito de origem e derivação: pois há alguns acidentes que servem tão somente para que a natureza superior se comunique de modo acidental à natureza inferior"
+
+<a id="def-m17-s7-010"></a>
+##### A exigência passiva radical também exclui a sobrenaturalidade (*Principium radicale passivum et connaturalitas*)
+
+* **Localização:** t. II, I p., q. 12, disp. 14, a. 4, § XXVIII (p. 295)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-04.md)
+* **Texto latino literal:**
+  > *"ut aliquod lumen, vel forma sit connaturalis alicui subjecto non requiritur, quod active emanet ab ipso, sed sufficit, quod passive exigat ipsam connaturaliter [...] posita connaturalitate inter aliquam formam, et subjectum, ita quod subjectum sit radicale principium illius sive activum, sive passivum, non stat quod sit participatio propria, et elevativa superioris naturae"*
+* **Tradução etimológica estrita:**
+  > "para alguma luz ou forma ser conatural a algum sujeito, não se requer que emane ativamente dele, mas basta que passivamente a exija conaturalmente [...] posta a conaturalidade entre alguma forma e o sujeito — de sorte que o sujeito seja princípio radical dela, seja ativo seja passivo —, não fica que seja participação própria e elevativa da natureza superior"
+
+#### Disputatio XIV, Articulus V
+
+<a id="def-m17-s8-001"></a>
+##### Tripla habitude do lume da glória no intelecto (*Triplex habitudo luminis gloriae*)
+
+* **Localização:** t. II, I p., q. 12, d. 14, a. 5, § I (p. 297)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md)
+* **Texto latino literal:**
+  > *"Lumen gloriae ut constat ex dictis triplici modo se habet in intellectu beati."*
+* **Tradução etimológica estrita:**
+  > "O lume da glória, como consta do dito, há-se de triplo modo no intelecto do bem-aventurado."
+* **Divisões e especificações:**
+  * **Causa formal** (*In genere causae formalis*): Torna o intelecto formalmente iluminado, elevado e potente para ver a Deus em si.
+  * **Causa dispositiva e material** (*Per modum causae dispositivae et materialis*): Dispõe o intelecto para receber a essência divina como espécie impressa.
+  * **Causa efetiva** (*Ratio causae effectivae*): Atua como virtude intrínseca para elicir a visão beatífica.
+
+<a id="def-m17-s8-002"></a>
+##### Necessidade absoluta do lume da glória intrínseco (*Necessitas absoluta luminis gloriae*)
+
+* **Localização:** t. II, I p., q. 12, d. 14, a. 5, § IV (p. 298)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md)
+* **Texto latino literal:**
+  > *"Secunda sententia affirmat requiri etiam de potentia absoluta lumen gloriae ad eliciendam visionem, nec sufficere solam extrinsecam assistentiam Dei neque solum concursum simultaneum, sed requiri necessario impressionem alicujus virtutis receptae in intellectu."*
+* **Tradução etimológica estrita:**
+  > "A segunda sentença afirma requerer-se também de potência absoluta o lume da glória para elicir a visão, nem bastar a só assistência extrínseca de Deus nem o só concurso simultâneo, mas requerer-se necessariamente a impressão de alguma virtude recebida no intelecto."
+
+<a id="def-m17-s8-003"></a>
+##### Implicação da ação vital sem virtude proporcionada (*Repugnantia causae principalis sine virtute proportionata*)
+
+* **Localização:** t. II, I p., q. 12, d. 14, a. 5, § VII (p. 300)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md)
+* **Texto latino literal:**
+  > *"Constituitur autem aliquod agens in ratione causae principalis per hoc, quod habeat virtutem principalem, id est, ita proportionatam actui, seu effectui, quod possit producere aliquid sibi simile, vel omnino aequale si sit causa univoca, vel inferius si sit causa aequivoca."*
+* **Tradução etimológica estrita:**
+  > "Constitui-se algum agente em razão de causa principal por isto, porém: que tenha virtude principal — isto é, tão proporcionada ao ato ou efeito que possa produzir algo semelhante a si, ou inteiramente igual se for causa unívoca, ou inferior se for causa equívoca."
+
+<a id="def-m17-s8-004"></a>
+##### Princípio do concurso simultâneo (*Concursus simultaneus non est in causa*)
+
+* **Localização:** t. II, I p., q. 12, d. 14, a. 5, § X (p. 301)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md)
+* **Texto latino literal:**
+  > *"concursus simultaneus non dat vires, neque roborat causam creatam, aut elevat illam, sed praesupponit in illa totum, quod requiritur ex parte virtutis in ipsa causa creata ad cooperandum sibi, et influendum in effectum."*
+* **Tradução etimológica estrita:**
+  > "o concurso simultâneo não dá forças, nem robora a causa criada ou a eleva, mas pressupõe nela tudo o que se requer da parte da virtude na própria causa criada para cooperar consigo e influir no efeito."
+
+<a id="def-m17-s8-005"></a>
+##### Efeito formal de causar versus efeito absoluto (*Distinctio effectus absoluti et causae formalis causandi*)
+
+* **Localização:** t. II, I p., q. 12, d. 14, a. 5, § XX (p. 307)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md)
+* **Texto latino literal:**
+  > *"Licet enim Deus possit se solo efficere effectum quem facit cum causa secunda, non tamen se solo efficere, ut effectus aliquis dicatur esse effectus talis causae, et ab ea procedere si causa non habeat facultatem, et vim ad emittendum ex se effectum."*
+* **Tradução etimológica estrita:**
+  > "Embora Deus possa por si só efetuar o efeito que faz com a causa segunda, com efeito, não todavia por si só efetuar que algum efeito se diga ser efeito de tal causa e proceder dela se a causa não tiver faculdade e força para emitir de si o efeito."
+
+<a id="def-m17-s8-006"></a>
+##### Diferença entre auxílio prévio e concurso simultâneo (*Auxilium praevium vs. concursus concomitans*)
+
+* **Localização:** t. II, I p., q. 12, d. 14, a. 5, § XXIII (p. 308)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md)
+* **Texto latino literal:**
+  > *"non tamen de auxilio praevio, et praebente virtutem, quod in ipsam causam imprimit, eamque fortificat, et elevat licet per modum transeuntis."*
+* **Tradução etimológica estrita:**
+  > "não todavia acerca do auxílio prévio e prestante de virtude, que imprime na própria causa, a fortifica e eleva, embora por modo de transeunte."
+
+<a id="def-m17-s8-007"></a>
+##### Estado transeunte do lume da glória no viador (*Lumen gloriae transeuns ex defectu causae permanentis*)
+
+* **Localização:** t. II, I p., q. 12, d. 14, a. 5, § XXV (p. 309)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-14-de-lumine-gloriae/a-05.md)
+* **Texto latino literal:**
+  > *"ex defectu causae permanenter influentis, dicitur lumen datum viatori dari per modum transeuntis, non quia ex specie sua permanentiam non exigat."*
+* **Tradução etimológica estrita:**
+  > "por defeito da causa que influi permanentemente diz-se dar-se o lume dado ao viador por modo de transeunte, não porque pela sua espécie não exija permanência."
+
+### Tomo II, *Prima Pars* — Q. XII (*Quomodo Deus cognoscatur*): Disp. XV (*De actu divinae et beatificae visionis*), aa. 1–4
+
+#### Q. XII, Disp. XV, a. 2 — De que modo a visão beatífica penetra os decretos divinos livres
+
+<a id="def-m18-s10-001"></a>
+##### Ocultação conatural do livre como livre (*Occultatio connaturalis liberi ut liberum*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 2, § I (p. 328)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md)
+* **Texto latino literal:**
+  > *"liberum ut liberum ex ipsa ratione sui occultum est cognoscenti, imo et comprehendenti quidditatem alicujus rationalis naturae, ut patet in creaturis rationalibus"*
+* **Tradução etimológica estrita:**
+  > "o livre como livre, pela própria razão de si, é oculto a quem conhece — mais ainda, mesmo a quem compreende — a quididade de alguma natureza racional, como é patente nas criaturas racionais"
+
+<a id="def-m18-s10-002"></a>
+##### Necessidade do objeto livremente querido para ver o ato livre como livre (*Cognitio actus liberi sub formalitate liberi*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 2, § IV (p. 330)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md)
+* **Texto latino literal:**
+  > *"actus liberi non possunt videri nisi attingantur etiam ipsa objecta libere volita [...] denominatio autem, et connotatio liberi non attingitur in Deo sine objecto libere volito"*
+* **Tradução etimológica estrita:**
+  > "os atos livres não podem ser vistos salvo se se atingirem também os próprios objetos livremente queridos [...] a denominação e conotação de livre, porém, não se atinge em Deus sem o objeto livremente querido"
+
+<a id="def-m18-s10-003"></a>
+##### Duplo ofício da luz da glória: visão quiditativa e revelação dos decretos livres (*Duplex munus luminis gloriae*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 2, § VI (p. 330)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md)
+* **Texto latino literal:**
+  > *"illud enim lumen ob suam eminentiam utrumque munus habet et quidditative cognoscendi essentiam divinam, et manifestandi per modum revelationis ea quae Deus libere vult quantum, et quomodo Deus"*
+* **Tradução etimológica estrita:**
+  > "aquela luz, com efeito, por causa da sua eminência, tem ambos os ofícios: tanto o de conhecer quiditativamente a essência divina, quanto o de manifestar por modo de revelação aquelas coisas que Deus livremente quer, quanto e de que modo Deus"
+
+<a id="def-m18-s10-004"></a>
+##### Manifestação do ato livre divino sem infusão de luz distinta (*Cognitio actus liberi Dei sine distincti luminis infusione*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 2, § VII (p. 331)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md)
+* **Texto latino literal:**
+  > *"per ipsummet lumen, quo cognoscitur divina natura, et quidquid ad quidditatem divinam pertinet, quod est lumen gloriae, cognosci etiam potest actus liber Dei, sine distincti luminis infusione, per hoc solum quod velit Deus ordinare actum suum liberum, quatenus talis actus liber est, et erga tale objectum versatur ad intellectum beati"*
+* **Tradução etimológica estrita:**
+  > "pela mesmíssima luz pela qual se conhece a natureza divina e tudo o que pertence à quididade divina — que é a luz da glória — pode conhecer-se também o ato livre de Deus, sem infusão de luz distinta, só pelo fato de querer Deus ordenar ao intelecto do bem-aventurado o seu ato livre enquanto tal ato é livre e versa em torno de tal objeto"
+
+<a id="def-m18-s10-005"></a>
+##### Ato livre em Deus como realidade eminente explicada por respeito de razão (*Eminentia actus divini loco respectus rationis*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 2, § XI (p. 333)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md)
+* **Texto latino literal:**
+  > *"formaliter actus liber in Deo aliquid reale est, licet non sit realiter distinctum ab actu necessario, sed solum per rationem, quatenus intelligitur terminari ad creaturas, quod nos per respectum rationis ad creaturas explicamus"*
+* **Tradução etimológica estrita:**
+  > "formalmente o ato livre em Deus é algo real, embora não seja realmente distinto do ato necessário, mas tão somente pela razão enquanto se entende terminar-se às criaturas — o que nós explicamos por respeito de razão às criaturas"
+
+<a id="def-m18-s10-006"></a>
+##### Disparidade entre absoluto e relativo real versus livre e necessário na visão beatífica (*Dispar ratio de absoluto et relativo reali atque de libero et necessario*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 2, § XIII (p. 334)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md)
+* **Texto latino literal:**
+  > *"relativum, et absolutum pertinent ad ipsum Deum ut intra se constituitur, seu terminatur, non autem ut se habet erga creaturas extra se [...] Caeterum ratio liberi non pertinet ad constituendum, vel terminandum Deum realiter ut est intra se, sed ad terminationem erga creaturas qua libere illas Deus attingit"*
+* **Tradução etimológica estrita:**
+  > "o relativo e o absoluto pertencem ao próprio Deus enquanto dentro de si se constitui ou se termina, não porém enquanto se há para com as criaturas fora de si [...] De resto, a razão de livre não pertence a constituir ou terminar Deus realmente como está dentro de si, mas à terminação para com as criaturas pela qual Deus livremente as atinge"
+
+<a id="def-m18-s10-007"></a>
+##### Crescimento intrínseco (intensivo) versus extrínseco (extensivo) da visão beatífica (*Augmentum visionis intrinsece et intensive vs. extrinsece vel extensive*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 2, § XVI (p. 336)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md)
+* **Texto latino literal:**
+  > *"si visio crescit in penetratione majori sui objecti primarii in ordine ad cognoscendum secundarium [...] oportet quod etiam visio major, et perfectior reddatur, et intrinsece crescat. Si autem major penetratio ipsius Dei non requiratur, sed sola revelatio aut manifestatio voluntatis liberae Dei, hoc praecise non requirit perfectionem visionem [sic: pro visionis] intrinsece, et quasi intensive, sed solum extrinsece, vel extensive"*
+* **Tradução etimológica estrita:**
+  > "se a visão cresce em maior penetração do seu objeto primário em ordem a conhecer o secundário [...] convém que também a visão se torne maior e mais perfeita e intrinsecamente cresça. Se, porém, não se requerer maior penetração do próprio Deus, mas só revelação ou manifestação da vontade livre de Deus, isto precisamente não requer a perfeição da visão (*visionem* [sic: por *visionis*]) intrinsecamente e como que intensivamente, mas tão somente extrínseca ou extensivamente"
+
+<a id="def-m18-s10-008"></a>
+##### Ordenação divina como remoção do impedimento moral extrínseco (*Ordinatio divina tamquam sublatio impedimenti moralis extrinseci*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 2, § XVIII (p. 337)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-02.md)
+* **Texto latino literal:**
+  > *"nihil intrinsecum ponere in lumine, vel in specie, sed solum tollere impedimentum morale extrinsecum, quo impeditur lumen, seu species repraesentans illam naturalem entitatem voluntatis, vel actus, cognoscere exercitium liberum, et morale ejus independenter ab ipsa voluntate libera"*
+* **Tradução etimológica estrita:**
+  > "nada intrínseco pôr na luz ou na espécie, mas tão somente tirar o impedimento moral extrínseco pelo qual se impede a luz ou espécie que representa aquela entidade natural da vontade ou do ato de conhecer o exercício livre e moral dele independentemente da própria vontade livre"
+
+#### Q. XII, Disp. XV, a. 3 (*De actu divinae et beatificae visionis*)
+
+<a id="def-m18-s11-001"></a>
+##### Cognição das criaturas pela força da visão divina: formal e causal (*Cognitio ex vi visionis divinae formaliter et causaliter*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 3, § I (p. 338)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md)
+* **Texto latino literal:**
+  > *"dupliciter posse aliquid cognosci ex vi visionis divinae. Primo formaliter, secundo causaliter. Formaliter, quando ex vi alicujus connexionis inter Deum, et creaturas cognoscuntur creaturae viso Deo, vel eadem formali cognitione complectente utrumque ratione talis connexionis, vel inferente unum ex alio, tamquam ex medio manifestandi, et cognoscendi. Causaliter, quando alia cognitione attingitur Deus, alia creaturae sine ulla connexione aut illatione, et similiter alio lumine, quia scilicet cognoscuntur in proprio genere, et per species creatas, non in Deo, nec per speciem ipsam increatam."*
+* **Tradução etimológica estrita:**
+  > "algo pode ser conhecido duplamente pela força da visão divina. Primeiro formalmente, segundo causalmente. Formalmente, quando pela força de alguma conexão entre Deus e as criaturas são conhecidas as criaturas visto Deus, ou pela mesma cognição formal que abrange ambos em razão de tal conexão, ou inferindo um a partir do outro como de meio de manifestar e conhecer. Causalmente, quando por uma cognição se atinge Deus e por outra as criaturas, sem conexão ou ilação alguma, e semelhantemente por outro lume, porque, a saber, são conhecidas no próprio gênero e por espécies criadas, não em Deus nem pela própria espécie incriada."
+* **Divisões e especificações:**
+  * **Formalmente** (*Formaliter*): Conhecimento das criaturas na própria visão beatífica em razão de conexão com Deus ou inferindo-as dele como meio manifestativo.
+  * **Causalmente** (*Causaliter*): Conhecimento das criaturas no próprio gênero por lume e espécies criadas fora do Verbo, concedido em vista ou derivação da visão beatífica.
+
+<a id="def-m18-s11-002"></a>
+##### Tríplice modo de uma visão atingir várias coisas (*Triplex modus attingendi plura in aliqua visione*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 3, § II (pp. 338–339)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md)
+* **Texto latino literal:**
+  > *"visio aliqua potest attingere plura, vel quia concomitanter repraesentantur in eadem specie, et attinguntur in eadem cognitione, vel quia unum dicit habitudinem aut connotationem aliquam ad alterum [...] Vel tandem unum se habet ut medium et ratio cognoscendi aliud, quatenus sumitur ex ipso ratio manifestandi aliud, et manifestando reddit illud cognoscibile per tale medium et per tale manifestativum."*
+* **Tradução etimológica estrita:**
+  > "alguma visão pode atingir várias coisas: ou porque se representam concomitantemente na mesma espécie e se atingem na mesma cognição; ou porque uma diz alguma habitude ou conotação a outra [...] Ou, por fim, uma se comporta como meio e razão de conhecer a outra, enquanto se toma dela a razão de manifestar a outra, e manifestando torna-a cognoscível por tal meio e por tal manifestativo."
+
+<a id="def-m18-s11-003"></a>
+##### Visão das criaturas pelos bem-aventurados em Deus como causa e espécie mediata (*Conclusio de visione creaturarum in essentia divina*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 3, § VIII (pp. 340–341)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md)
+* **Texto latino literal:**
+  > *"Beati per ipsam visionem beatificam formaliter qua attingunt divinam essentiam possunt in illa attingere creaturas tamquam in causa et medio prius cognito, non tamen attingunt omnes, sed plures, vel pauciores, juxta majorem vel minorem penetrationem divinae essentiae. Servit etiam divina essentia tamquam species repraesentativa creaturarum mediate et supponendo objectum primarium, quod est Deus primo repraesentatum, et attactum."*
+* **Tradução etimológica estrita:**
+  > "Os bem-aventurados, pela própria visão beatífica formalmente pela qual atingem a essência divina, podem nela atingir as criaturas como em causa e meio previamente conhecido; não todavia atingem todas, mas mais ou menos, conforme a maior ou menor penetração da essência divina. Serve também a essência divina como espécie representativa das criaturas mediatamente e supondo o objeto primário, que é Deus primeiramente representado e atingido."
+
+<a id="def-m18-s11-004"></a>
+##### Fundamento causal do conhecimento do efeito na independência e eminência da causa (*Ratio cognoscendi effectum per causam independentem*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 3, § X (p. 342)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md)
+* **Texto latino literal:**
+  > *"medium seu ratio cognoscendi effectum per causam non est dependentia causae ab effectu, sed e contra dependentia effectus a causa, si quidem dependentia causae ab effectu non pertinet ad perfectionem causae, sed ad imperfectionem et inferioritatem [...] manifestatio autem effectus per causam pertinet ad perfectionem causae et fundatur in ejus virtute et continentia effectus."*
+* **Tradução etimológica estrita:**
+  > "o meio ou razão de conhecer o efeito pela causa não é a dependência da causa em relação ao efeito, mas ao contrário a dependência do efeito em relação à causa, visto que a dependência da causa em relação ao efeito não pertence à perfeição da causa, mas à imperfeição e inferioridade [...] a manifestação do efeito pela causa, porém, pertence à perfeição da causa e funda-se na sua virtude e continência do efeito."
+
+<a id="def-m18-s11-005"></a>
+##### Comunicação da essência divina como espécie representativa das criaturas ao intelecto bem-aventurado (*Essentia divina ut species intelligibilis creaturarum pro beato*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 3, § XVI (p. 345)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md)
+* **Texto latino literal:**
+  > *"beatus utitur divina essentia tamquam specie intelligibili: ergo eo modo quo ista essentia divina manifestat Deo creaturas, etiam communicata intellectui beati manifestabit illas, licet modo finito, quia non est amplius capax intellectus creatus"*
+* **Tradução etimológica estrita:**
+  > "o bem-aventurado usa da essência divina como de espécie inteligível: logo, do modo pelo qual esta essência divina manifesta a Deus as criaturas, também comunicada ao intelecto do bem-aventurado as manifestará, embora de modo finito, porque não é capaz de mais o intelecto criado"
+
+<a id="def-m18-s11-006"></a>
+##### Possibilidade formal e possibilidade radical das criaturas (*Possibilitas formalis et radicalis creaturarum*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 3, § XXV (p. 350)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md)
+* **Texto latino literal:**
+  > *"Licet autem creaturas esse possibiles formaliter sit aliqua veritas creata, et participata a Deo, et sic inferior illo, tamen creaturas esse possibiles radicaliter, est veritas divina, quia radix possibilitatis creaturarum Deus est [...] est ergo possibilitas formalis aliqua non repugnantia, et denominatio proveniens a possibilitate activa et radicali quae est in Deo."*
+* **Tradução etimológica estrita:**
+  > "Embora ser possível formalmente as criaturas seja alguma verdade criada e participada de Deus, e assim inferior a ele, todavia ser possível radicalmente as criaturas é verdade divina, porque a raiz da possibilidade das criaturas é Deus [...] é, logo, a possibilidade formal alguma não repugnância e denominação proveniente da possibilidade ativa e radical que está em Deus."
+
+<a id="def-m18-s11-007"></a>
+##### Distinção formal sobre a conexão exigida para manifestar outro (*Connexio per eminentiam in uno et dependentiam in alio*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 3, § XXVI (p. 351)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md)
+* **Texto latino literal:**
+  > *"ubi non est connexio per mutuam dependentiam utriusque extremi, est tamen per eminentiam in uno et dependentiam in alio, nego; ubi non est connexio ullo modo, neque dependentiae in utroque extremo, neque saltem dependentiae in uno et eminentiae in altero, concedo. Deus autem habet connexionem eminentiae ex parte sua, et dependentiae ex parte creaturae, et sic est sufficiens principium manifestandi creaturas."*
+* **Tradução etimológica estrita:**
+  > "onde não há conexão por mútua dependência de ambos os extremos, há todavia por eminência em um e dependência no outro, nego; onde não há conexão de modo nenhum, nem de dependência em ambos os extremos, nem ao menos de dependência em um e de eminência no outro, concedo. Deus, porém, tem conexão de eminência da parte sua e de dependência da parte da criatura, e assim é princípio suficiente de manifestar as criaturas."
+
+<a id="def-m18-s11-008"></a>
+##### Duplo modo de ver as criaturas excelentíssimas em Deus (*Duplex modus videndi creaturas excellentissimas in Deo*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 3, § XXXII (p. 354)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md)
+* **Texto latino literal:**
+  > *"quod istae creaturae excellentissimae possunt dupliciter videri; uno modo quantum ad sui existentiam, vel etiam quoad aliqualem quidditatis notitiam, alio modo quoad sui comprehensionem et rationes omnes intelligibiles, quae illi conveniunt."*
+* **Tradução etimológica estrita:**
+  > "poderem estas criaturas excelentíssimas ser vistas duplamente: de um modo quanto à sua existência ou mesmo quanto a alguma notícia da quididade; de outro modo quanto à sua compreensão e a todas as razões inteligíveis que lhe convêm."
+* **Divisões e especificações:**
+  * **Quanto à existência (quoad an est)** (*Quoad existentiam et decretum liberum*): Manifesta-se a todos os bem-aventurados pelo decreto livre de Deus e pela ordem do universo, sem exigir penetração profunda da virtude divina.
+  * **Compreensiva ou penetrativamente** (*Quoad comprehensionem et rationes intelligibiles*): Penetração das razões inteligíveis sob a providência divina, proporcional ao grau do lume da glória.
+
+<a id="def-m18-s11-009"></a>
+##### Concurso dos atributos divinos e estatuto das ideias divinas como causa exemplar (*Concursus omnium attributorum et ideae ut causa exemplaris*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 3, § XXXV (p. 355)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-03.md)
+* **Texto latino literal:**
+  > *"cum dicimus beatos videre creaturas in Deo ut in causa, non intelligi solum nomine causae attributum omnipotentiae, sed omnia attributa quae suo modo ad creaturarum productionem et esse concurrunt [...] Quod vero sint conceptus, nihil obstat quia repraesentant essentiam divinam ut participandam et videndam, et consequenter ut causam exemplarem in qua relucent creaturae ut ideatae et exemplatae ab arte Dei"*
+* **Tradução etimológica estrita:**
+  > "quando dizemos verem os bem-aventurados as criaturas em Deus como em causa, não se entende só pelo nome de causa o atributo da onipotência, mas todos os atributos que a seu modo concorrem para a produção e ser das criaturas [...] Que sejam conceitos, porém, nada obsta, porque representam a essência divina como participável e visível, e consequentemente como causa exemplar na qual reluzem as criaturas como ideadas e exempladas pela arte de Deus"
+
+#### Q. XII, Disp. XV, a. 4 — Se os bem-aventurados podem ver todas as criaturas ou mesmo nenhuma
+
+<a id="def-m18-s12-001"></a>
+##### Visão de Deus sem criatura em particular, mas em comum (*Visio Dei nulla creatura in particulari visa, sed in communi*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 4, § IV (p. 357)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md)
+* **Texto latino literal:**
+  > *"non implicare quod videatur Deus quidditative, et intuitive in se et quod nulla creatura in particulari videatur, sed solum possibilitas entis creati in communi, et in confuso."*
+* **Tradução etimológica estrita:**
+  > "não implicar que se veja Deus quiditativa e intuitivamente em si e que nenhuma criatura em particular seja vista, mas tão somente a possibilidade do ente criado em comum e em confuso."
+
+<a id="def-m18-s12-002"></a>
+##### Necessidade de ver o termo da potência criativa ao menos em comum (*Necessitas videndi terminum potentiae creativae saltem in communi*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 4, § VII (p. 358)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md)
+* **Texto latino literal:**
+  > *"implicat videri Deum quidditative, nisi videatur in eo esse potentiam generativam, et spirativam, et creativam [...] ergo oportet, quod videat terminum creative [sic: pro creativae] potentiae saltem in communi, quod est ens creatum, sicut terminum generativae, quod est Persona Filii consubstantialis Patri."*
+* **Tradução etimológica estrita:**
+  > "implica ver-se Deus quiditativamente salvo se se vir haver nele potência generativa, e espirativa, e criativa [...] logo, convém que veja o termo da potência criativa (*creative* [sic: por *creativae*]) ao menos em comum, que é o ente criado, assim como o termo da generativa, que é a Pessoa do Filho consubstancial ao Pai."
+
+<a id="def-m18-s12-003"></a>
+##### Eminência divina em lugar de dependência e respeito de razão (*Eminentia divina erga creaturas loco dependentiae et respectus rationis*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 4, § VIII (p. 359)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md)
+* **Texto latino literal:**
+  > *"in re autem solum est eminentialis respectus seu virtualis, non autem respectus formalis, et haec eminentia erga creaturas intrinseca est ipsis attributis [...] quod enim in potentiis creatis est dependentia erga suum objectum, in omnipotentia divina, est eminentia erga suum effectum."*
+* **Tradução etimológica estrita:**
+  > "na coisa, porém, há tão somente respeito eminencial ou virtual, não porém respeito formal —, e esta eminência para com as criaturas é intrínseca aos próprios atributos [...] o que nas potências criadas é dependência para com o seu objeto, com efeito, na onipotência divina é eminência para com o seu efeito."
+
+<a id="def-m18-s12-004"></a>
+##### Constituição quiditativa da causa e exercício de causar (*Constitutio quidditativa causae vs. exercitium causandi*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 4, § X (p. 360)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md)
+* **Texto latino literal:**
+  > *"Ad cognoscendum autem causam, et quidditative, sufficit videre id quod formaliter pertinet ad rationem talis causae in ratione causandi effectus, non id quod pertinet materialiter, et ex parte exercitii causandi."*
+* **Tradução etimológica estrita:**
+  > "Para conhecer a causa e quiditativamente, porém, basta ver aquilo que pertence formalmente à razão de tal causa em razão de causar os efeitos, não aquilo que pertence materialmente e da parte do exercício de causar."
+
+<a id="def-m18-s12-005"></a>
+##### Impossibilidade de ver todas as criaturas em Deus sem compreensão (*Impossibilitas videndi omnes creaturas in Deo sine comprehensione*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 4, § XII (p. 360)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md)
+* **Texto latino literal:**
+  > *"Nullus autem intellectus creatus potest totaliter Deum comprehendere, nullus ergo intellectus creatus potest videndo Deum, cognoscere omnia quae Deus facit, vel potest facere"*
+* **Tradução etimológica estrita:**
+  > "Nenhum intelecto criado, porém, pode compreender totalmente a Deus; nenhum intelecto criado, logo, pode, vendo a Deus, conhecer todas as coisas que Deus faz ou pode fazer"
+
+<a id="def-m18-s12-006"></a>
+##### Consideração subjetiva e objetiva da virtude divina (*Consideratio virtutis divinae subjective et objective*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 4, § XVI (p. 362)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md)
+* **Texto latino literal:**
+  > *"virtus aliqua non potest cognosci, nisi vel quantum ad absolutam entitatem, ut est in se res quaedam [...] vel potest cognosci comparative respectu eorum in quae potest, quod est unico verbo dicere, quod virtus aliqua potest considerari, vel subjective, vel objective."*
+* **Tradução etimológica estrita:**
+  > "alguma virtude não pode conhecer-se senão ou quanto à entidade absoluta, enquanto é em si certa coisa [...] ou pode conhecer-se comparativamente a respeito daquelas coisas nas quais pode, que é dizer numa única palavra que alguma virtude pode considerar-se ou subjetivamente ou objetivamente."
+
+<a id="def-m18-s12-007"></a>
+##### Compreensão da virtude enquanto causa e compreensão da essência divina (*Comprehensio virtutis ut causae et essentiae divinae*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 4, § XVIII (p. 363)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md)
+* **Texto latino literal:**
+  > *"ratio virtutis est ratio ipsa activitatis: ergo idem est comprehendere virtutem Dei in ratione virtutis, et cognoscere activitatem talis virtutis, ergo et actualitatem ejus, quia actualitas est fundamentum, et radix activitatis, illa autem actualitas virtutis est actus purus"*
+* **Tradução etimológica estrita:**
+  > "a razão de virtude é a própria razão da atividade; logo, o mesmo é compreender a virtude de Deus em razão de virtude e conhecer a atividade de tal virtude; logo, também a atualidade dela, porque a atualidade é fundamento e raiz da atividade; aquela atualidade da virtude, porém, é ato puro"
+
+<a id="def-m18-s12-008"></a>
+##### Impossibilidade de espécie criada representativa de todo ente criado (*Impossibilitas speciei creatae totius generis entis creati*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 4, § XXVII (p. 366)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md)
+* **Texto latino literal:**
+  > *"Ponere autem, quod unica entitas speciei continet intelligibiliter totum genus entis creati est ponere, quod talis species quantum ad perfectionem intelligibilitatis non ponitur sub determinato genere entis creati, sed super totum genus illud: nulli autem rei creatae in particulari potest convenire quod sit supra totum genus entis creati."*
+* **Tradução etimológica estrita:**
+  > "Pôr que uma única entidade de espécie contém inteligivelmente todo o gênero do ente criado, porém, é pôr que tal espécie quanto à perfeição da inteligibilidade não se põe sob gênero determinado do ente criado, mas sobre todo aquele gênero: a nenhuma coisa criada em particular, porém, pode convir que esteja sobre todo o gênero do ente criado."
+
+<a id="def-m18-s12-009"></a>
+##### Disparidade entre ciência de visão e ciência de simples inteligência (*Disparitas inter scientiam visionis et simplicis intelligentiae*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 4, §§ XXX–XXXI (pp. 367–368)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md)
+* **Texto latino literal:**
+  > *"scientia quae potest plura continere quam de facto continet (sicut scientia visionis ut visionis plura potest videre, quam nunc videt vel pauciora posset, si Deus tot non vellet producere) non dicitur comprehendi ex eo quod praecise videantur ea quae de facto videt, et non quae potest videre."*
+* **Tradução etimológica estrita:**
+  > "a ciência que pode conter mais coisas do que de fato contém (como a ciência de visão enquanto de visão pode ver mais coisas do que agora vê, ou poderia menos se Deus não quisesse produzir tantas) não se diz compreender-se pelo fato de precisamente se verem aquelas que de fato vê e não as que pode ver."
+
+<a id="def-m18-s12-010"></a>
+##### Conhecimento dos efeitos conforme o modo de penetração da causa (*Cognitio effectuum juxta modum penetrationis causae*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 4, § XXXIV [XXXVIII] (p. 369)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-04.md)
+* **Texto latino literal:**
+  > *"Non sequitur autem quod manifestata virtute causae, omnes debeant penetrari, sed juxta modum penetrationis causae, sequitur effectuum cognitio"*
+* **Tradução etimológica estrita:**
+  > "Não se segue, porém, que, manifestada a virtude da causa, todas devam penetrar-se, mas conforme o modo da penetração da causa segue-se o conhecimento dos efeitos"
+
+#### Disputatio XV, Articulus I
+
+<a id="def-m18-s9-001"></a>
+##### Explicação da partícula «sicuti est» na visão beatífica (*Particula «sicuti est» in visione beatifica*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 1, § I (p. 310)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md)
+* **Texto latino literal:**
+  > *"Itaque particula illa *sicuti est*, explicatur a Concilio, quod sit videre Deum trinum, et unum, id est, quoad personas, et quoad unitatem essentiae, quae constat ex attributis."*
+* **Tradução etimológica estrita:**
+  > "Portanto, aquela partícula *assim como é* é explicada pelo Concílio como sendo ver Deus trino e um, isto é, quanto às Pessoas e quanto à unidade da essência, que consta dos atributos."
+
+<a id="def-m18-s9-002"></a>
+##### Tríplice condição da visão beatífica (*Triplex conditio visionis beatificae*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 1, § II (p. 311)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md)
+* **Texto latino literal:**
+  > *"Est enim illa visio intuitiva Dei, est quidditativa respectu praedicatorum quae in Deo sunt; et est beatifica reddens intellectum in ultimo fine suo quietum."*
+* **Tradução etimológica estrita:**
+  > "É, com efeito, aquela visão intuitiva de Deus, é quiditativa a respeito dos predicados que estão em Deus e é beatífica, tornando o intelecto quieto no seu último fim."
+* **Divisões e especificações:**
+  * **Intuitiva** (*Visio intuitiva*): Atinge imediatamente Deus em si, sem meio criado que possa obscurecê-lo.
+  * **Quiditativa** (*Visio quidditativa*): Atinge a própria essência e todos os predicados essenciais de Deus, pois em Deus a existência é quiditativa.
+  * **Beatífica** (*Visio beatifica*): Quieta o intelecto no seu último fim enquanto atinge e frui o sumo bem.
+
+<a id="def-m18-s9-003"></a>
+##### Implicação de ver Deus sem todos os atributos e Pessoas (*Implicatio videndi Deum sine omnibus formaliter in eo*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 1, § VII (p. 312)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md)
+* **Texto latino literal:**
+  > *"Dico ergo primo: Implicat Deum videri immediate ut est in se, quin videantur omnia attributa, et Personae, et quidquid formaliter in Deo est."*
+* **Tradução etimológica estrita:**
+  > "Digo, logo, primeiro: Implica ver-se Deus imediatamente como é em si sem que se vejam todos os atributos e Pessoas e tudo o que formalmente está em Deus."
+
+<a id="def-m18-s9-004"></a>
+##### Ver Deus todo, mas não totalmente (*Videre Deum totum, sed non totaliter*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 1, § XVIII (p. 317)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md)
+* **Texto latino literal:**
+  > *"Et sic videtur Deus totus, sed non totaliter, id est, totus entitative et absolute, non totus comparative et penetranter respectu creaturarum."*
+* **Tradução etimológica estrita:**
+  > "E assim vê-se Deus todo, mas não totalmente — isto é, todo entitativa e absolutamente, não todo comparativa e penetrativamente a respeito das criaturas."
+* **Divisões e especificações:**
+  * **Todo entitativa e absolutamente** (*Totus entitative et absolute*): Tudo o que é a própria entidade divina considerada em si é visto.
+  * **Não todo comparativamente** (*Non totus comparative et penetranter*): Nem toda ordem, comparação ou modo de imitabilidade face às criaturas é penetrado por todos os bem-aventurados.
+
+<a id="def-m18-s9-005"></a>
+##### Distinção de diversidade vs. distinção de particularidade (*Distinctio diversitatis vs. distinctio particularitatis*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 1, § XIX (p. 318)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md)
+* **Texto latino literal:**
+  > *"Itaque aliud est distincte videri distinctione diversitatis seu divisionis, et hoc est falsum, aliud distincte distinctione particularitatis tollente confusionem et manifestantis propriam et peculiarem rationem rei, et hoc modo videntur a beatis, quia videntur ut sunt."*
+* **Tradução etimológica estrita:**
+  > "Portanto, uma coisa é ver-se distintamente com distinção de diversidade ou divisão, e isto é falso; outra coisa é distintamente com distinção de particularidade que tira a confusão e manifesta a própria e peculiar razão da coisa, e deste modo se veem pelos bem-aventurados, porque se veem como são."
+* **Divisões e especificações:**
+  * **Distinção de diversidade** (*Distinctio diversitatis seu divisionis*): Envolve limitação e imperfeição; falsa na visão beatífica dentro do Verbo.
+  * **Distinção de particularidade** (*Distinctio particularitatis*): Remove a confusão e manifesta a razão própria e peculiar de cada perfeição conforme é ato puro.
+
+<a id="def-m18-s9-006"></a>
+##### Disparidade entre comunicação real e visão beatífica (*Disparitas inter communicationem realem et visionem beatificam*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 1, § XXIV (p. 320)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md)
+* **Texto latino literal:**
+  > *"Quare explicando amplius istas solutiones, dicimus quod disparitas praecise sumitur ex eo, quod visio illa est Dei ut in se est, communicatio vero realis sive ad intra per processionem, sive ad extra per unionem est communicatio juxta capacitatem extremi cui communicatio fit, et aliquando est capax ut communicetur sub ista ratione et non sub alia."*
+* **Tradução etimológica estrita:**
+  > "Pelo que, explicando mais amplamente estas soluções, dizemos que a disparidade se toma precisamente disto: que aquela visão é de Deus como é em si, a comunicação real porém — quer *ad intra* por processão, quer *ad extra* por união — é comunicação conforme a capacidade do extremo ao qual se faz a comunicação, e alguma vez é capaz de que se comunique sob esta razão e não sob outra."
+
+<a id="def-m18-s9-007"></a>
+##### Definição de notícia intuitiva (*Definitio notitiae intuitivae*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 1, § XXX (p. 324)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md)
+* **Texto latino literal:**
+  > *"Ad confirmationem respondetur, quod definitio notitiae intuitivae est, quod fit rei praesentis seu existentis prout existens est, id est, ut in exercitio existit, et prout existentia et praesentia ipsa exercetur in re."*
+* **Tradução etimológica estrita:**
+  > "À confirmação responde-se que a definição de notícia intuitiva é que se faz de coisa presente ou existente conforme é existente — isto é, enquanto existe em exercício e conforme a própria existência e presença se exerce na coisa."
+
+<a id="def-m18-s9-008"></a>
+##### Pessoas divinas como modos inadequados da natureza (*Personae divinae ut modi inadaequati naturae*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 1, § XXXI (p. 324)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md)
+* **Texto latino literal:**
+  > *"Ad secundam partem argumentim [sic: pro argumenti] respondetur Personas non esse de conceptu essentiae tamquam praedicatum constitutivum naturae, sed tamquam terminus, seu modus naturae divinae non superadditus, sed identificatus illi et substantia ipsa: et quaelibet Persona seorsum se habet ut modus inadaequatus divinae naturae, omnes autem tres Personae, illi adaequate conveniunt."*
+* **Tradução etimológica estrita:**
+  > "À segunda parte do argumento (*argumentim* [sic: por *argumenti*]) responde-se que as Pessoas não são do conceito da essência como predicado constitutivo da natureza, mas como termo ou modo da natureza divina não superacrescentado, mas identificado a ela e a própria substância: e qualquer Pessoa separadamente se tem como modo inadequado da natureza divina, todas as três Pessoas, porém, convêm-lhe adequadamente."
+
+<a id="def-m18-s9-009"></a>
+##### Antecedência objetiva vs. prioridade nocional (*Antecedentia objectiva vs. prioritas notionalis*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 1, § XXXVII (p. 328)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-01.md)
+* **Texto latino literal:**
+  > *"Non enim sequitur, quod praecedat ipsum Patrem prioritate aliqua notionali, quia antecedentia objectiva seu per modum objecti non est antecedentia seu prioritas notionalis, ut patet in ipsa essentia, quae se habet ut objectum foecundans intellectum Patris, nec tamen dicitur prior illo prioritate aliqua originis, nulla enim origo est inter essentiam, et Patrem."*
+* **Tradução etimológica estrita:**
+  > "Não se segue, com efeito, que preceda ao próprio Pai com alguma prioridade nocional, porque a antecedência objetiva ou por modo de objeto não é antecedência ou prioridade nocional — como é patente na própria essência, que se tem como objeto fecundante do intelecto do Pai, nem todavia se diz anterior a ele por alguma prioridade de origem: nenhuma origem há entre a essência e o Pai, com efeito."
+
+### Tomo II, *Prima Pars* — Q. XII (*Quomodo Deus cognoscatur*): Disp. XV, aa. 5–8 (Conclusão da Q. XII)
+
+#### Disputatio XV, Articulus V
+
+<a id="def-m19-s1-001"></a>
+##### Causa extrínseca da diversidade de criaturas vistas pelos bem-aventurados (*Causa extrinseca videndi diversas creaturas*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 5, § I (p. 369)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md)
+* **Texto latino literal:**
+  > *"Causa extrinseca, ratione cujus aliquae creaturae videntur a beatis potius, quam aliae loquendo de creaturis existentibus vel futuris est status ipsius beati, quia pertinent ad statum ejus, loquendo vero de possibilibus quae videntur ex penetratione divinae essentiae, causa videndi diversas creaturas sumitur ex ipsa natura creaturarum, quia quaedam sunt de se latentiores, quaedam manifestiores"*
+* **Tradução etimológica estrita:**
+  > "A causa extrínseca, em razão da qual algumas criaturas se veem pelos bem-aventurados antes que outras — falando das criaturas existentes ou futuras — é o estado do próprio bem-aventurado, porque pertencem ao estado dele; falando porém das possíveis que se veem pela penetração da essência divina, a causa de ver diversas criaturas toma-se da própria natureza das criaturas, porque umas de si são mais latentes, outras mais manifestas"
+
+<a id="def-m19-s1-002"></a>
+##### Causa intrínseca da diversidade de criaturas vistas (luz da glória e espécie) (*Causa intrinseca (determinatio luminis gloriae)*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 5, § V (p. 370)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md)
+* **Texto latino literal:**
+  > *"Causa intrinseca, a qua provenit quod istae creaturae potius, quam illae videantur, est ipsa determinatio luminis gloriae, ut quod sit tantae, vel tantae intensionis, vel perfectionis individualis, et similiter quod ipsa essentia divina in ratione speciei intelligibilis applicetur, ac determinetur juxta exigentiam luminis"*
+* **Tradução etimológica estrita:**
+  > "A causa intrínseca da qual provém verem-se estas criaturas antes que aquelas é a própria determinação da luz da glória — como que seja de tanta ou tanta intensão ou perfeição individual —, e semelhantemente que a própria essência divina em razão de espécie inteligível se aplique e determine segundo a exigência da luz"
+
+<a id="def-m19-s1-003"></a>
+##### O que todo bem-aventurado vê de fato na ordem natural e sobrenatural (*Quid de facto quilibet beatus videat*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 5, § VIII (p. 372)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md)
+* **Texto latino literal:**
+  > *"De facto, quilibet beatus videt ex rebus naturalis ordinis omnia, quia [sic: pro quae] hoc universum componunt quantum ad genera et species, omnia autem individua praesertim contingentia, et libera non est necesse, quod videat nisi prout pertinent ad cujusque beati statum."*
+* **Tradução etimológica estrita:**
+  > "De fato, qualquer bem-aventurado vê das coisas de ordem natural todas as que (quia [sic: por quae]) compõem este universo quanto aos gêneros e espécies; todos os indivíduos, porém — mormente contingentes e livres —, não é necessário que veja senão enquanto pertencem ao estado de cada bem-aventurado."
+
+#### Disputatio XV, Articulus V — Solvuntur argumenta
+
+<a id="def-m19-s1-004"></a>
+##### O sentido metafórico de Deus como *espelho voluntário* (*Deus speculum voluntarium (metaphorice)*)
+
+* **Localização:** t. II, I p., q. 12, d. 15, a. 5, § XX (pp. 378–379)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-05.md)
+* **Texto latino literal:**
+  > *"Et sic dicitur Deus speculum quatenus repraesentat creaturas ut causa earum, non quia species creaturarum resultent in Deo sicut imagines in speculo. [...] Dicitur autem *voluntarium speculum*, quia Deus sua voluntate commmunicat [sic: pro communicat] visionem suis creaturis."*
+* **Tradução etimológica estrita:**
+  > "E assim se diz Deus espelho enquanto (*quatenus*) representa as criaturas como causa delas, não porque as espécies das criaturas resultem em Deus como imagens no espelho. [...] Diz-se porém *espelho voluntário* porque Deus por sua vontade comunica (*commmunicat* [sic: por *communicat*]) a visão às suas criaturas."
+
+#### Disputatio XV — De actu divinae et beatificae visionis (a. VI)
+
+<a id="def-m19-s2-001"></a>
+##### Desigualdade dos bem-aventurados na glória (dogma de fé) (*Inaequalitas beatitudinis juxta merita*)
+
+* **Localização:** t. II, I p., q. XII, d. XV, a. VI, n. I (p. 380)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md)
+* **Texto latino literal:**
+  > *"Sine controversia apud omnes de fide habetur beatitudinem non esse aequalem in omnibus sed diversam juxta cujusque meritum."*
+* **Tradução etimológica estrita:**
+  > "Sem controvérsia junto a todos se tem de fé não ser a bem-aventurança igual em todos mas diversa conforme o mérito de cada um."
+
+<a id="def-m19-s2-002"></a>
+##### Exposição patrística da unidade do denário na parábola da vinha (*Expositio patrum de denario vineae*)
+
+* **Localização:** t. II, I p., q. XII, d. XV, a. VI, n. VIII (p. 385)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md)
+* **Texto latino literal:**
+  > *"dicimus cum sanctis patribus in ipsa unitate denarii significatam unitatem vitae aeternae ex parte rei fruendae, quae est Deus, non ex parte modi fruendi, in quo erit inaequalitas"*
+* **Tradução etimológica estrita:**
+  > "dizemos com os santos padres significar-se na própria unidade do denário a unidade da vida eterna por parte da coisa a fruir (que é Deus), não por parte do modo de fruir (no qual haverá desigualdade)"
+
+<a id="def-m19-s2-003"></a>
+##### Desigualdade da visão exclusivamente pelo lume da glória (*Inaequalitas visionis ex solo lumine gloriae*)
+
+* **Localização:** t. II, I p., q. XII, d. XV, a. VI, n. XIII (p. 386)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md)
+* **Texto latino literal:**
+  > *"Secunda ergo sententia principalis negat aequalitatem, vel inaequalitatem visionis ullo modo sumi ex potentia intellectus ejusque naturali vi, et diversa perfectione, sed solum ex ipso lumine, ejusque diversitate."*
+* **Tradução etimológica estrita:**
+  > "A segunda sentença principal, logo, nega tomar-se de modo algum a igualdade ou desigualdade da visão da potência do intelecto e da força natural e diversa perfeição dela, mas tão somente do próprio lume e da diversidade dele."
+
+<a id="def-m19-s2-004"></a>
+##### O instrumento não se confunde com a causa universal (*Instrumentum vs. causa universalis*)
+
+* **Localização:** t. II, I p., q. XII, d. XV, a. VI, n. XXIV (pp. 390–391)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md)
+* **Texto latino literal:**
+  > *"instrumentum movetur a principali agente, tamquam ei deserviens, et ministrans in operando; causa autem universalis movet particularem, et perfectior atque altior est ipsa in movendo"*
+* **Tradução etimológica estrita:**
+  > "o instrumento é movido pelo agente principal como servindo-o e ministrando no operar; a causa universal porém move a particular e é mais perfeita e mais alta que ela no mover"
+
+<a id="def-m19-s2-005"></a>
+##### O lume da glória como único princípio proporcionante da visão (*Lumen gloriae ut unicum principium proportionans*)
+
+* **Localização:** t. II, I p., q. XII, d. XV, a. VI, n. XXVI (p. 392)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-06.md)
+* **Texto latino literal:**
+  > *"tota virtus proxima, et proportionata ad visionem est ipsum lumen gloriae, et virtus activa intellectus solum se habet ut elevabilis ad altiorem ordinem"*
+* **Tradução etimológica estrita:**
+  > "toda a virtude próxima e proporcionada à visão é o próprio lume da glória — e a virtude ativa do intelecto tão somente se há como elevável a ordem mais alta"
+
+#### Articulus VII — An dentur visiones specie essentiali distinctae?
+
+<a id="def-m19-s3-001"></a>
+##### Primeira conclusão: as visões beatíficas de fato não diferem em espécie (*Unitas specifica visionum beatificarum*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 7 (p. 394)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md)
+* **Texto latino literal:**
+  > *"Dico primo: Visiones quae de facto dantur non sunt specie essentiali diversae. Fundamentum est, quia diversitas specifica visionum ex nullo principio sumi potest: ergo non datur."*
+* **Tradução etimológica estrita:**
+  > "Digo primeiro: as visões que de fato se dão não são diversas em espécie essencial. O fundamento é que a diversidade específica das visões não pode tomar-se de nenhum princípio: logo não se dá."
+
+<a id="def-m19-s3-002"></a>
+##### Por que o objeto secundário (criaturas em Deus) não especifica a visão (*Objectum secundarium non specificat visionem*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 7 (p. 397)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md)
+* **Texto latino literal:**
+  > *"quia ratio formalis specificandi actum nunquam potest sumi ab objecto secundario, sed primario, quia secundarium non attingitur, nisi supponendo primarium, et tamquam ad illud pertinens,"*
+* **Tradução etimológica estrita:**
+  > "porque a razão formal de especificar o ato nunca pode tomar-se do objeto secundário mas do primário — porque o secundário não se atinge senão supondo o primário e como pertencente a ele"
+
+<a id="def-m19-s3-003"></a>
+##### Segunda conclusão: nem de potência absoluta há visões de espécie distinta (*Impossibilitas visionum specie distinctarum de potentia absoluta*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 7 (p. 398)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md)
+* **Texto latino literal:**
+  > *"Dico secundo : Probabilis [sic: pro Probabile] est, nec de potentia absoluta posse dari visiones specie distinctas."*
+* **Tradução etimológica estrita:**
+  > "Digo segundo: é provável (Probabilis [sic: por Probabile]) nem de potência absoluta poderem dar-se visões distintas em espécie."
+
+<a id="def-m19-s3-004"></a>
+##### Contraste entre a graça em geral e a visão da glória (*Gratia se accommodat naturae vs gloria naturam ad se rapit*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 7 (p. 400)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md)
+* **Texto latino literal:**
+  > *"In sola visione gloriae gratia sibi naturam accommodat et ad se rapit, et elevat ut omnino operetur supra se, quia elevatur ad operandum modo immutabili seu aeterno,"*
+* **Tradução etimológica estrita:**
+  > "Na só visão da glória a graça acomoda a natureza a si e arrebata-a para si e eleva-a para que opere inteiramente acima de si: porque se eleva a operar por modo imutável ou eterno"
+
+#### Solvuntur Argumenta
+
+<a id="def-m19-s3-005"></a>
+##### Capacidade obediencial infinita sincategorematicamente e igual em anjos e homens (*Capacitas obedientialis infinita syncategorematice*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 7 (pp. 401–402)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md)
+* **Texto latino literal:**
+  > *"Quae capacitas est infinita syncategorematice in omnibus, utpote infinitae Dei virtuti subjecta. Quod si est infinita in omnibus, etiam est aequalis, et ad omnia ad quae potest elevari Angelus, potest et homo."*
+* **Tradução etimológica estrita:**
+  > "A qual capacidade é infinita sincategorematicamente em todos, como sujeita à virtude infinita de Deus. Que se é infinita em todos, também é igual, e a todas as coisas às quais pode elevar-se o Anjo pode também o homem."
+
+<a id="def-m19-s3-006"></a>
+##### Por que o intelecto opera *per* lume da glória, não imprimindo *in* ele (*Operari media virtute vs per instrumentum*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 7 (pp. 402–403)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-07.md)
+* **Texto latino literal:**
+  > *"Lumen autem habet se ut virtus qua agens, id est, intellectus constituitur habile [sic: pro habilis] et proxime potens in ordine supernaturali, et sic non in ipsum imprimit aut influit intellectus, sed solum per ipsum."*
+* **Tradução etimológica estrita:**
+  > "O lume porém há-se como virtude pela qual o agente — isto é, o intelecto — se constitui hábil (habile [sic: por habilis]) e proximamente potente na ordem sobrenatural, e assim não imprime ou influi nele o intelecto, mas tão somente (solum) por ele."
+
+#### Articulus VIII — De incomprehensibilitate divina
+
+<a id="def-m19-s4-001"></a>
+##### Incompreensibilidade divina como artigo de fé distinto da invisibilidade (*Incomprehensibilitas Dei de fide distincta ab invisibilitate*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 8, § III (p. 406)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md)
+* **Texto latino literal:**
+  > *"est de fide Deum esse incomprehensibilem, sumendo incomprehensibilitatem pro aliquo peculiari attributo, et perfectione quam non explicat ly invisibilis vel ineffabilis"*
+* **Tradução etimológica estrita:**
+  > "é de fé ser Deus incompreensível, tomando a incompreensibilidade por algum atributo e perfeição peculiar que não explica ly invisibilis ou ineffabilis"
+
+<a id="def-m19-s4-002"></a>
+##### Definição agostiniana de compreensão e totalidade do objeto (*Definitio comprehensionis (exhaurire objectum)*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 8, § V (p. 408)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md)
+* **Texto latino literal:**
+  > *"ad comprehensivam cognitionem spectat totum quod in objecto est, exhauriri (apurar el objecto). [...] Quod illud comprehenditur quod ita videtur, ut nihil ejus lateat videntem, aut cujus fines circumspici possunt."*
+* **Tradução etimológica estrita:**
+  > "compete ao conhecimento compreensivo esgotar tudo o que está no objeto (apurar el objecto). [...] Que se compreende aquilo que assim se vê que nada dele se oculta a quem vê, ou cujos limites podem ser circunspecionados."
+
+<a id="def-m19-s4-003"></a>
+##### Compreensão tomada pela totalidade da coisa conhecida, não do cognoscente (*Comprehensio ex totalitate rei cognitae (exclusa potentia obedientialis)*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 8, § VII (p. 409)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md)
+* **Texto latino literal:**
+  > *"comprehensionem alicujus objecti non sumi ex totalitate cognoscendi ex parte ipsius cognoscentis, sed ex totalitate ipsius rei cognitae, ita ut ex vi cognitionis qua res aliqua attingitur, videantur omnia non solum quae constituunt talem naturam [...] sed etiam quae ex tali natura oriri possunt, aut illi convenire etiamsi extrinseca sint."*
+* **Tradução etimológica estrita:**
+  > "não se tomar a compreensão de algum objeto da totalidade de conhecer da parte do próprio cognoscente, mas da totalidade da própria coisa conhecida — de modo que em força do conhecimento pelo qual se atinge alguma coisa se vejam todas as coisas: não só aquelas que constituem tal natureza [...] mas também aquelas que podem nascer de tal natureza ou convir-lhe, ainda que sejam extrínsecas."
+
+<a id="def-m19-s4-004"></a>
+##### Incompreensibilidade pela infinidade da eminência divina comparada às criaturas (*Visio Dei constitutive vs. comparative*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 8, § XIII (p. 412)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md)
+* **Texto latino literal:**
+  > *"Et hoc est plus videre quam solum Deum constitutive, scilicet videre Deum comparative, et evolvendo omnes participationes ejus, ut ab ipso sunt, non solum ut in se extra Deum sunt."*
+* **Tradução etimológica estrita:**
+  > "E isto é ver mais do que só Deus constitutivamente: a saber, ver Deus comparativamente, e desenvolvendo todas as participações dele como são dele, não só como estão em si fora de Deus."
+
+<a id="def-m19-s4-005"></a>
+##### Ver Deus todo mas não totalmente (*Videre totum Deum sed non totaliter*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 8, § XVI (p. 414)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md)
+* **Texto latino literal:**
+  > *"Et hoc est videre totum, sed non totaliter, id est, sic videre totum ut constitutum, quod non videat totum, ut comparatum ad ea, quae ex ipso esse possunt, et sic vident ipsum ut habentem omne esse, non ut dantem omne esse"*
+* **Tradução etimológica estrita:**
+  > "E isto é ver o todo, mas não totalmente — isto é, ver de tal modo o todo como constituído que não veja o todo como comparado àquelas coisas que podem ser dele; e assim o veem como tendo todo ser, não como dando todo ser"
+
+<a id="def-m19-s4-006"></a>
+##### Essência divina formalmente simples e virtualmente múltipla (*Essentia divina virtualiter multiplex*)
+
+* **Localização:** t. II, I p., q. 12, disp. 15, a. 8, § XVIII (p. 414)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md) | [Versão em Português](pt/prima-pars/q-12-quomodo-deus-cognoscatur/disp-15-de-actu-visionis-beatificae/a-08.md)
+* **Texto latino literal:**
+  > *"divina essentia, et modus ejus (idem quippe sunt) virtualiter est multiplex, licet formaliter sit simplicissima res, et illud virtualiter multiplex non est habere in se, et in suo esse plures virtualitates existentes, sed unam virtutem ad plura tendentem, et in plura se explicantem"*
+* **Tradução etimológica estrita:**
+  > "a essência divina e o modo dela (são o mesmo, com efeito) é virtualmente múltipla, embora formalmente seja coisa simplicíssima — e aquele virtualmente múltiplo não é ter em si e no seu ser várias virtualidades existentes, mas uma só virtude tendente a várias coisas e explicando-se em várias"
+
+### Tomo II, *Prima Pars* — QQ. XIII–XIV (*De nominibus et scientia Dei*): Disp. XVI (*De intelligere divino*) e Disp. XVII (*De objecto cognitionis*)
+
+#### Disputatio XVI, Articulus I
+
+<a id="def-m20-s1-001"></a>
+##### Etimologia de *Theos* segundo João Damasceno (*Theos (a theaste)*)
+
+* **Localização:** t. II, I p., q. 14, d. 16, a. 1, § I (p. 420)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md)
+* **Texto latino literal:**
+  > *"nam ut dicit Damascenus, libro I de fide, cap. XI: *Theos* quod secundum Graecos Deum significat, dicitur a *theaste* quod est considerare, vel videre."*
+* **Tradução etimológica estrita:**
+  > "pois como diz Damasceno, livro I *De fide*, cap. XI: *Theos*, que segundo os gregos significa Deus, diz-se de *theaste*, que é considerar ou ver."
+
+#### Disputatio XVI, Articulus I — Explicatur mens Divi Thomae
+
+<a id="def-m20-s1-002"></a>
+##### Sentido de *imaterialidade* como raiz do conhecimento (*Immaterialitas ut radix cognoscendi*)
+
+* **Localização:** t. II, I p., q. 14, d. 16, a. 1, § X (pp. 422–423)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md)
+* **Texto latino literal:**
+  > *"nomine immaterialitatis in hac ratione D. Thomae intelligitur non solum purificatio a materia prout praecise dicit negationem seu carentiam illius, sed prout dicit elevationem supra modum materiae, quantum ad hoc quod est recipere alia a se."*
+* **Tradução etimológica estrita:**
+  > "pelo nome de imaterialidade nesta razão de S. Tomás (*D. Thomae*) entende-se não tão somente (*non solum*) a purificação da matéria enquanto precisamente diz negação ou carência dela, mas enquanto diz elevação sobre o modo da matéria quanto a isto que é receber outras coisas distintas de si."
+
+<a id="def-m20-s1-003"></a>
+##### Distinção entre *forma altera* e *forma rei alterius* (*Forma altera vs. forma alterius*)
+
+* **Localização:** t. II, I p., q. 14, d. 16, a. 1, § XII (p. 424)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md)
+* **Texto latino literal:**
+  > *"nam *forma altera* est idem quod forma ab extrinseco proveniens et non ex propriis, sed haec ipsa forma hoc ipso quod informative et entitative conjungitur subjecto fit forma sua, hoc est possessa ab eo in quo est, et ab ipso habita entitative. Sed *forma alterius*, est idem quod forma quae res alteras in sua distinctione manentes trahat et conjungat ipsi cognoscenti"*
+* **Tradução etimológica estrita:**
+  > "pois *outra forma* é o mesmo que forma proveniente de fora e não dos próprios princípios, mas esta mesma forma por isto mesmo que informativa e entitativamente se conjunge ao sujeito faz-se forma sua, isto é, possuída por aquilo em que está e por ele havida entitativamente. Mas *forma de outro* é o mesmo que forma que atraia e conjunga ao próprio cognoscente outras coisas que permanecem em sua distinção"
+
+#### Disputatio XVI, Articulus I — Solvuntur difficultates
+
+<a id="def-m20-s1-004"></a>
+##### O modo de receber intencionalmente (receber a forma de outro como de outro) (*Modus recipiendi intentionaliter*)
+
+* **Localização:** t. II, I p., q. 14, d. 16, a. 1, § XVIII (p. 427)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md)
+* **Texto latino literal:**
+  > *"Modus vero recipiendi intentionaliter est modus recipiendi formam alterius etiam ut alterius, id est, quae existendo entitative in altero communicetur repraesentative intentionaliter sibi, ita quod fiat alterum a se repraesentative."*
+* **Tradução etimológica estrita:**
+  > "O modo de receber intencionalmente, porém, é modo de receber a forma de outro também como de outro: isto é, que existindo entitativamente em outro se comunique representativa e intencionalmente a si, de modo que se faça outro distinto de si representativamente."
+
+<a id="def-m20-s1-005"></a>
+##### Por que as espécies no ar não produzem conhecimento (*Species in aere (entitative, non repraesentative)*)
+
+* **Localização:** t. II, I p., q. 14, d. 16, a. 1, § XXVI (p. 429)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-01.md)
+* **Texto latino literal:**
+  > *"formas intentionales recipi in aere, vel in aliis rebus inanimatis non repraesentative nec formaliter ut sunt vice objecta [sic: pro objecti] et formae alterius, sed pure entitative ut sunt quaedam accidentia inhaerentia"*
+* **Tradução etimológica estrita:**
+  > "receberem-se as formas intencionais no ar ou nas outras coisas inanimadas não representativa nem formalmente como em lugar de objetos (*objecta* [sic: por *objecti*]) e formas de outro, mas puramente entitativamente como são certos acidentes inerentes"
+
+#### Disputatio XVI — De intelligere divino secundum se (a. II)
+
+<a id="def-m20-s2-001"></a>
+##### O ser a se não discerne a natureza divina dos atributos e Pessoas (*Esse a se ut conceptus quasi transcendentalis*)
+
+* **Localização:** t. II, I p., q. XIV, d. XVI, a. II, n. VIII (pp. 432–433)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md)
+* **Texto latino literal:**
+  > *"Non potest natura divina secundum conceptum naturae nostro modo intelligendi constitui per ipsum esse quantumcumque sumatur in abstracto, sed per ipsum esse a se, seu substantiam a se constituitur formaliter ratio entis increati seu divini sub conceptu communi, et quasi transcendentali ad naturam, attributa, et Personas"*
+* **Tradução etimológica estrita:**
+  > "Não pode a natureza divina segundo conceito de natureza (ao nosso modo de inteligir) constituir-se pelo próprio ser por mais que se tome em abstrato — mas pelo próprio ser por si (a se) ou substância a se constitui-se formalmente a razão de ente incriado ou divino sob conceito comum e como que transcendental à natureza, atributos e Pessoas"
+
+<a id="def-m20-s2-002"></a>
+##### O inteligir em ato segundo como constitutivo formal da natureza divina (*Intelligere in actu secundo constitutivum naturae*)
+
+* **Localização:** t. II, I p., q. XIV, d. XVI, a. II, n. X (p. 434)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md)
+* **Texto latino literal:**
+  > *"ita operatio exuta a ratione accidentis, et egressionis, et solum considerata in ratione actus ultimi substantialis, formaliter constituit gradum naturae, qui est actus purus, et summus gradus vitae."*
+* **Tradução etimológica estrita:**
+  > "assim a operação despida da razão de acidente e egressão e tão somente considerada em razão de ato último substancial constitui formalmente o grau de natureza, que é ato puro e sumo grau de vida."
+
+<a id="def-m20-s2-003"></a>
+##### Coincidência formal de princípio e operação no ato puro (*Principium et operatio in actu puro*)
+
+* **Localização:** t. II, I p., q. XIV, d. XVI, a. II, n. XIX (p. 438)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md)
+* **Texto latino literal:**
+  > *"in quo idem est formalissime principium et terminus, primum et ultimum, Alpha et Omega."*
+* **Tradução etimológica estrita:**
+  > "no qual é formalissimamente o mesmo princípio e termo, primeiro e último, Alfa e Ômega."
+
+<a id="def-m20-s2-004"></a>
+##### Exclusão do ato primeiro mesmo virtual na linha inteligível divina (*Exclusio actus primi etiam virtualis*)
+
+* **Localização:** t. II, I p., q. XIV, d. XVI, a. II, n. XXII (p. 439–440)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md)
+* **Texto latino literal:**
+  > *"Itaque ratio actus puri in Deo non compatitur aliquam rationem actus primi, neque virtualiter, neque formaliter."*
+* **Tradução etimológica estrita:**
+  > "E assim a razão de ato puro em Deus não compatibiliza razão alguma de ato primeiro, nem virtual nem formalmente."
+
+<a id="def-m20-s2-005"></a>
+##### Inteligir absoluto como natureza vs. conotativo como atributo (*Intelligere absolute vs. connotative*)
+
+* **Localização:** t. II, I p., q. XIV, d. XVI, a. II, n. XLI (pp. 447–448)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-02.md)
+* **Texto latino literal:**
+  > *"intelligere absolute sumptum constituit naturam divinam, sumptum autem sub aliqua connotatione, vel respectu particulari ad hoc vel illud objectum, explicat rationem attributi."*
+* **Tradução etimológica estrita:**
+  > "inteligir tomado absolutamente constitui a natureza divina, tomado porém sob alguma conotação ou respeito particular a este ou aquele objeto explica razão de atributo."
+
+#### Articulus III — In Deo formaliter est scientia.
+
+<a id="def-m20-s3-001"></a>
+##### Tríplice gênero das perfeições atribuídas a Deus (*Triplex genus perfectionum*)
+
+* **Localização:** t. II, I p., q. 14, disp. 16, a. 3 (p. 448)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-03.md)
+* **Texto latino literal:**
+  > *"Distinguamus ergo juxta ea quae supra disputatione quinta tradidimus triplex genus perfectionum. Primum est, quod explicat perfectiones quae tantum sunt divinae, [...] Secundum est, quod explicat perfectiones simpliciter simplices, [...] Tertium est, quod explicat perfectiones cum modo quo sunt in creaturis,"*
+* **Tradução etimológica estrita:**
+  > "Distingamos, logo, segundo as coisas que acima na disputação quinta transmitimos, o tríplice gênero das perfeições. O primeiro é o que explica perfeições que tão somente (tantum) são divinas [...] O segundo é o que explica perfeições simplesmente simples [...] O terceiro é o que explica perfeições com o modo pelo qual estão nas criaturas,"
+
+<a id="def-m20-s3-002"></a>
+##### Ciência em Deus estritamente dita: único ato pelas causas (*Scientia proprie dicta in Deo*)
+
+* **Localização:** t. II, I p., q. 14, disp. 16, a. 3 (p. 450)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-16-de-intelligere-divino/a-03.md)
+* **Texto latino literal:**
+  > *"Dicendum est in Deo dari scientiam proprie et stricte sumptam, quae ex parte quidem cognoscentis solum importat unicam et simplicissimam cognitionem, ex parte autem rei cognitae vere et proprie per causam cognoscat [sic: pro cognoscit], scilicet unum esse causam vel rationem alterius."*
+* **Tradução etimológica estrita:**
+  > "Há de dizer-se dar-se em Deus ciência tomada própria e estritamente — a qual por parte por certo do cognoscente tão somente (solum) importa única e simplicíssima cognição, por parte porém da coisa conhecida verdadeira e propriamente conhece (cognoscat [sic: por cognoscit]) pela causa, a saber, ser um causa ou razão do outro."
+
+#### Articulus I — Quod [sic: pro Quid] sit objectum primarium et specificativum divinae cognitionis?
+
+<a id="def-m20-s3-003"></a>
+##### Razão formal de objeto purificada no ato puro (unidade, não distinção) (*Ratio objecti purificata ab imperfectione*)
+
+* **Localização:** t. II, I p., q. 14, disp. 17, a. 1 (p. 454)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md)
+* **Texto latino literal:**
+  > *"Unde formalis ratio objecti non petit distinctionem ab intellectu, sed magis unitatem, et identitatem ; distinctio autem, et divisio inter objectum, et intellectum nascitur ex limitatione, et imperfectione intelligibilitatis,"*
+* **Tradução etimológica estrita:**
+  > "Donde a razão formal do objeto não pede distinção do intelecto, mas antes unidade e identidade; a distinção porém e divisão entre o objeto e o intelecto nasce da limitação e imperfeição da inteligibilidade,"
+
+#### Prima Difficultas
+
+<a id="def-m20-s3-004"></a>
+##### Objeto primário e especificativo do intelecto divino (*Ens divinum ut objectum primarium*)
+
+* **Localização:** t. II, I p., q. 14, disp. 17, a. 1 (p. 456)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md)
+* **Texto latino literal:**
+  > *"objectum primarium, et specificativum divini intellectus ex parte rei cognitae, et attactae per rationem formalem cognoscendi est ens divinum, ut est in se in tota sua latitudine, ut etiam includit attributa, et relationes, et quidquid formaliter est in Deo."*
+* **Tradução etimológica estrita:**
+  > "o objeto primário e especificativo do intelecto divino por parte da coisa conhecida e atingida pela razão formal de conhecer é o ente divino como é em si em toda a sua latitude, enquanto também inclui atributos e relações e tudo o que está formalmente em Deus."
+
+#### Secunda Difficultas
+
+<a id="def-m20-s3-005"></a>
+##### Os atributos divinos nunca se reduzem a objeto secundário (*Attributa ut objectum primarium ex parte rei*)
+
+* **Localização:** t. II, I p., q. 14, disp. 17, a. 1 (pp. 457–458)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md)
+* **Texto latino literal:**
+  > *"Dico secundo: Attributa, et relationes etiam prout a nobis concipiuntur cum distinctione rationis ab essentia, adhuc ex parte sua seu ex parte rei cognitae non possunt habere rationem objecti secundarii,"*
+* **Tradução etimológica estrita:**
+  > "Digo segundo: os atributos e relações mesmo conforme se concebem por nós com distinção de razão em relação à essência ainda por parte sua — ou por parte da coisa conhecida — não podem ter razão de objeto secundário,"
+
+#### Solvuntur Argumenta
+
+<a id="def-m20-s3-006"></a>
+##### Por que só o Pai gera o Verbo e por que o Verbo é imagem da essência (*Verbum ut imago essentiae fecundantis*)
+
+* **Localização:** t. II, I p., q. 14, disp. 17, a. 1 (p. 463)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-01.md)
+* **Texto latino literal:**
+  > *"Unde sola essentia habet rationem principii fcecundantis intellectum paternum per modum principii, et speciei, et sic Verbum procedit ut simile illi in essentia, et est imago illius ratione essentiae seu naturae, quae sibi communicatur,"*
+* **Tradução etimológica estrita:**
+  > "Donde só a essência tem razão de princípio fecundante do intelecto paterno por modo de princípio e espécie, e assim o Verbo procede como semelhante a ele na essência e é imagem dele em razão da essência ou natureza que lhe é comunicada"
+
+#### Articulus II — De essentia divina ut unica ratione cognoscendi creaturas
+
+<a id="def-m20-s4-001"></a>
+##### Duplo meio de conhecer algo (*Duplex medium cognoscendi*)
+
+* **Localização:** t. II, I p., q. 14, disp. 17, a. 2, § I (p. 463)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md)
+* **Texto latino literal:**
+  > *"duplex esse medium cognoscendi aliquid; unum quod prius cognitum ducit in cognitionem alterius, sicut praemissae ducunt in conclusionem, effectus in causam, signum et imago exterior in rem praesentatam. Aliud est medium quod facit cognoscere sine eo, quod sit prius cognitum, sicut species repraesentat objectum sine eo quod prius cognoscatur."*
+* **Tradução etimológica estrita:**
+  > "ser duplo o meio de conhecer algo, com efeito: um que, conhecido antes, conduz ao conhecimento de outro — assim como as premissas conduzem à conclusão, o efeito à causa, o sinal e imagem exterior à coisa apresentada. Outro é o meio que faz conhecer sem que seja conhecido antes, assim como a espécie apresenta o objeto sem que seja conhecida antes."
+
+<a id="def-m20-s4-002"></a>
+##### Deus conhece-se nas criaturas terminativamente, nunca motivamente (*Cognitio Dei in creaturis ex parte rei cognitae, non motivi*)
+
+* **Localização:** t. II, I p., q. 14, disp. 17, a. 2, § IV (p. 464)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md)
+* **Texto latino literal:**
+  > *"totum hoc quod est creatura et Deus contentus et repraesentatus imperfecte in ipsa creatura pertinet ad objectum terminativum, et materiale cognitionis divinae, cognoscitur autem a Deo sub motivo, et ratione formali suaemet essentiae comprehensive cognitae."*
+* **Tradução etimológica estrita:**
+  > "tudo isto que é a criatura e Deus contido e representado imperfeitamente na própria criatura pertence ao objeto terminativo e material do conhecimento divino — conhece-se por Deus, porém, sob o motivo e razão formal da sua própria essência compreensivamente conhecida."
+
+<a id="def-m20-s4-003"></a>
+##### A essência divina como espécie incriada necessária para conhecer as criaturas (*Species increata (essentia divina) ut medium prius cognitum*)
+
+* **Localização:** t. II, I p., q. 14, disp. 17, a. 2, § XI (p. 467)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md)
+* **Texto latino literal:**
+  > *"Deum non solum ad cognoscendum se, sed etiam ad cognoscendum creaturas non solum uti lumine et virtute intellectiva infinita, sed etiam specie non quidem creata, sed increata, imo ex eo quod increata est non potest repraesentare creaturas nisi mediate, et supponendo priorem repraesentationem ipsius rei increatae."*
+* **Tradução etimológica estrita:**
+  > "usar Deus — não só para conhecer a si mas também para conhecer as criaturas — não só de luz e virtude intelectiva infinita, mas também de espécie, não certamente criada mas incriada; mais ainda (imo), pelo fato de ser incriada não pode representar as criaturas senão mediatamente e supondo anterior representação da própria coisa incriada."
+
+<a id="def-m20-s4-004"></a>
+##### Diferença entre conhecer pela causa (per causam) e na causa (in causa) (*Cognoscere per causam vs. in causa*)
+
+* **Localização:** t. II, I p., q. 14, disp. 17, a. 2, § XVII (p. 470)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md)
+* **Texto latino literal:**
+  > *"ly per causam indicat illationem discursivam; ly vero in causa simplicem attingentiam, solum autem vult D. Thomas excludere discursum a Deo"*
+* **Tradução etimológica estrita:**
+  > "ly per causam indica ilação discursiva; ly vero in causa, simples atingência; São Tomás (D. Thomas) só quer excluir o discurso de Deus"
+
+<a id="def-m20-s4-005"></a>
+##### Conexão eminencial (sem dependência) como fundamento da ciência divina dos efeitos (*Connexio eminentialis sine dependentia*)
+
+* **Localização:** t. II, I p., q. 14, disp. 17, a. 2, § XXVIII (p. 475)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md)
+* **Texto latino literal:**
+  > *"quae connexio ex parte creaturarum est connexio dependentiae, ex parte autem divinae essentiae est connexio consequentiae, seu eminentiae, qua facit res a se omnino, et necessario dependere sine dependentia sui"*
+* **Tradução etimológica estrita:**
+  > "a qual conexão da parte das criaturas é conexão de dependência, da parte da essência divina porém é conexão de consequência ou eminência, pela qual faz dependerem as coisas inteira e necessariamente de si sem dependência sua"
+
+<a id="def-m20-s4-006"></a>
+##### Conexão infalível de consequência do decreto permissivo com o pecado (*Infallibilitas consequentiae decreti permissivi*)
+
+* **Localização:** t. II, I p., q. 14, disp. 17, a. 2, § XXX (pp. 476–477)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-17-de-objecto-cognitionis/a-02.md)
+* **Texto latino literal:**
+  > *"decretum permissivum, licet non sit radix peccati, habet tamen infallibilem connexionem cum illo non infallibilitate influxus, et causalitatis, sed consequentiae [...] sicut ex remotione columnae sequitur casus lapidis"*
+* **Tradução etimológica estrita:**
+  > "o decreto permissivo, embora não seja raiz do pecado, tem todavia conexão infalível com ele — não por infalibilidade de influxo e causalidade, mas de consequência [...] assim como da remoção da coluna se segue a queda da pedra"
+
+### Tomo II, *Prima Pars* — Q. XIV (*De scientia Dei*): Disp. XVIII (*De scientia simplicis intelligentiae*) e Disp. XIX (*De scientia futurorum*, aa. 1–3)
+
+#### Q. XIV, Disp. XVIII, aa. 1–2 (De scientia simplicis intelligentiae)
+
+<a id="def-m21-s5-001"></a>
+##### Definição de ciência de simples inteligência (*Scientia simplicis intelligentiae*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 1, § II (pp. 477–478)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md)
+* **Texto latino literal:**
+  > *"Dicitur itaque simplex intelligentia illa quae pure se tenet intra limites cognitionis, nec aliquid admiscet, vel connotat supra lineam cognitionis, vel de respectu voluntatis, vel de respectu coexistentiae ipsius objecti sub eadem duratione cognitionis."*
+* **Tradução etimológica estrita:**
+  > "Diz-se, portanto, simples inteligência aquela que puramente se mantém dentro dos limites da cognição, nem mistura ou conota algo acima da linha da cognição, seja acerca do respeito da vontade, seja acerca do respeito da coexistência do próprio objeto sob a mesma duração da cognição."
+
+<a id="def-m21-s5-002"></a>
+##### Distinção entre potência lógica e potência física (*Potentia logica vs. potentia physica*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 1, § III (p. 478)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md)
+* **Texto latino literal:**
+  > *"logica solum explicat rationem objecti alicujus potentiae activae, et accipit denominationem possibilitatis a potentia ipsa et virtute activa: potentia physica est potentia subjectiva et per modum materiae, quae potest suscipere id quod produci potest"*
+* **Tradução etimológica estrita:**
+  > "a lógica tão somente explica a razão de objeto de alguma potência ativa e recebe denominação de possibilidade da própria potência e virtude ativa; a potência física é potência subjetiva e por modo de matéria, que pode receber aquilo que pode produzir-se"
+
+<a id="def-m21-s5-003"></a>
+##### Estado de pura possibilidade (*Status purae possibilitatis*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 1, § V (p. 479)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md)
+* **Texto latino literal:**
+  > *"Status ergo non repugnantiae cum exclusione actualis existentiae pro aliqua differentia temporis dicitur status purae possibilitatis: qui status distinguitur manifeste a statu existentiae actualis, tamquam duo status oppositi"*
+* **Tradução etimológica estrita:**
+  > "O estado de não repugnância com exclusão de existência atual para alguma diferença do tempo, logo, diz-se estado de pura possibilidade: o qual estado se distingue manifestamente do estado de existência atual como dois estados opostos"
+
+<a id="def-m21-s5-004"></a>
+##### Critério distintivo entre cognição intuitiva e abstrativa (*Cognitio intuitiva vs. abstractiva*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 1, § VIII (p. 481)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md)
+* **Texto latino literal:**
+  > *"si quidem abstractiva cognitio in hoc praecise distinguitur ab intuitiva, quia intuitiva attingit rem ut existentem et coexistentem cognoscendi [sic: pro cognoscenti], abstractiva autem sine tali coexistentia."*
+* **Tradução etimológica estrita:**
+  > "visto que a cognição abstrativa precisamente nisto se distingue da intuitiva: que a intuitiva atinge a coisa como existente e coexistente ao cognoscente (cognoscendi [sic: por cognoscenti]), a abstrativa porém sem tal coexistência."
+
+<a id="def-m21-s5-005"></a>
+##### A ciência de Deus como eminentemente intuitiva e abstrativa (*Ratio eminens ad abstractivum et intuitivum*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 1, § IX (p. 483)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-01.md)
+* **Texto latino literal:**
+  > *"Unde ratio abstractivi et intuitivi non faciunt speciem diversam in Deo sicut in cognitione creata, sed est ratio quaedam eminens ad abstractivum et intuitivum, sicut idem actus voluntatis in Deo est necessarius et liber respectu diversorum propter suam eminentiam"*
+* **Tradução etimológica estrita:**
+  > "Donde a razão de abstrativo e intuitivo não faz espécie diversa em Deus como na cognição criada, mas há certa razão eminente ao abstrativo e intuitivo — assim como o mesmo ato de vontade em Deus é necessário e livre a respeito de diversos por causa da sua eminência"
+
+<a id="def-m21-s5-006"></a>
+##### A essência divina como continente eminente (não todo homogêneo) das criaturas (*Cognitio creaturarum in alio eminenter*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 2, § VI (p. 487)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-02.md)
+* **Texto latino literal:**
+  > *"cognoscibilitas Dei se habet ut continens creaturas, ita quod videantur in eo tamquam in continente se, et in alio, ut affirmat S. Thomas. Et sic oportet quod in eo contineantur tamquam in eminentiori continente et alterius ordinis: ergo non sicut totum et pars"*
+* **Tradução etimológica estrita:**
+  > "a cognoscibilidade de Deus comporta-se como continente das criaturas, de sorte que se vejam nele como no seu continente e em outro, como afirma São Tomás (S. Thomas). E assim convém que nele se contenham como em continente mais eminente e de outra ordem: logo, não como todo e parte"
+
+<a id="def-m21-s5-007"></a>
+##### A essência divina enquanto inteligível como razão formal de conhecer os possíveis (*Essentia divina ut intelligibilis (non ut radicaliter productiva)*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 2, § XIX (p. 493)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-02.md)
+* **Texto latino literal:**
+  > *"Quare ad essentiam quatenus intelligibilis recurrendum est pro ratione formali intelligendi, non ad essentiam quatenus radicaliter productiva."*
+* **Tradução etimológica estrita:**
+  > "Pelo que à essência enquanto inteligível deve recorrer-se pela razão formal de entender, não à essência enquanto radicalmente produtiva."
+
+<a id="def-m21-s5-008"></a>
+##### Visão dos possíveis em múltiplos atributos segundo diversas formalidades (*Cognitio possibilium per plura attributa*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 2, § XXII (p. 494)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-02.md)
+* **Texto latino literal:**
+  > *"in cognitione creaturarum possibilium sub statu possibilitatis ad plura attributa respicit Deus [...] adaequate vero intelligit illas sub omni respectu, quem habent ad Deum per omnia attributa, quae circa creaturas possibiles quoquo modo versantur."*
+* **Tradução etimológica estrita:**
+  > "na cognição das criaturas possíveis sob o estado de possibilidade olha Deus a vários atributos [...] adequadamente, porém, entende-as sob todo respeito que têm a Deus por todos os atributos que de qualquer modo versam acerca das criaturas possíveis."
+
+#### Q. XIV, Disp. XVIII, a. 3 — Utrum scientia simplicis intelligentiae sit causa rerum, et proxima regula actus liberi?
+
+<a id="def-m21-s6-001"></a>
+##### Sentido de ciência de aprovação (incluindo a permissão) (*Definitio scientiae approbationis*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 3, [§ I] (pp. 495–496)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md)
+* **Texto latino literal:**
+  > *"nomine approbationis intelligimus quamcumque voluntatem efficacem Dei, quae respectu bonorum approbatio est, respectu vero malorum permissio, si sint mala culpae, atque in nomine scientiae approbationis intelligitur scientia habens adjunctam efficaciam voluntatis, sive sit permittens, sive positive causans"*
+* **Tradução etimológica estrita:**
+  > "pelo nome de aprovação entendemos qualquer vontade eficaz de Deus, que a respeito dos bens é aprovação, a respeito dos males porém permissão (se forem males de culpa); e no nome de ciência de aprovação entende-se a ciência que tem adjunta a eficácia da vontade, quer seja permitente quer positivamente causante"
+
+<a id="def-m21-s6-002"></a>
+##### Ciência dos possíveis como causa em virtude versus ciência em ato (*Scientia simplicis intelligentiae ut causa in virtute*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 3, § III (p. 496)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md)
+* **Texto latino literal:**
+  > *"Ergo secundum D. Thomam scientia possibilium est causa rerum in virtute, scilicet quae respicit effectum, tantum ut possibilem, et habet vim producendi illum, non tamen applicationem habet ut producat. Causa autem in actu dicitur illa, quae habet applicationem ad causandum vel actu operatur."*
+* **Tradução etimológica estrita:**
+  > "Logo segundo São Tomás a ciência dos possíveis é causa das coisas em virtude — a saber, que visa o efeito tão somente como possível e tem força de produzi-lo, não todavia tem aplicação para que produza. Causa em ato porém diz-se aquela que tem aplicação para causar ou opera em ato."
+
+<a id="def-m21-s6-003"></a>
+##### A ciência de visão como ciência aplicada e causativa das coisas (*Scientia visionis ut applicata et determinata dicens*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 3, § VIII (p. 498)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md)
+* **Texto latino literal:**
+  > *"ergo scientia visionis est causa rerum, quia est scientia applicata, et determinata dicens, et faciens determinate existentiam."*
+* **Tradução etimológica estrita:**
+  > "logo a ciência de visão é causa das coisas, porque é ciência aplicada e determinada, dizente e fazente determinadamente a existência."
+
+<a id="def-m21-s6-004"></a>
+##### O império prático executivo como ciência de visão (*Imperium intellectus ut causa efficax executionis*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 3, § X (p. 499)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md)
+* **Texto latino literal:**
+  > *"et hanc dicimus esse scientiam visionis, quia jam fundatur super libera et determinata volitione, et ordinat de executione, et sic est causa efficax executionis, et existentiae, quoad exercitium, et tamen est scientia visionis, quia tendit in objectum, ut in executione ponendum a se, et consequenter ut determinate existens"*
+* **Tradução etimológica estrita:**
+  > "e a esta dizemos ser a ciência de visão, porque já se funda sobre volição livre e determinada e ordena acerca da execução, e assim é causa eficaz da execução e da existência quanto ao exercício, e todavia é ciência de visão, porque tende para o objeto como a pôr em execução por si e consequentemente como determinadamente existente"
+
+<a id="def-m21-s6-005"></a>
+##### Identidade da ciência de aprovação e de visão quanto às criaturas (*Identitas scientiae approbationis et visionis*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 3, § XIII (p. 501)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md)
+* **Texto latino literal:**
+  > *"et hoc modo dicimus eamdem esse scientiam approbationis, et visionis, non quia sit idem respectus, et connotatio ly *visionis*, et ly *approbationis*, cum approbatio respiciat voluntatem approbantem, visio existentiam rei approbatae, sed quia uterque respectus requiritur ut scientia visionis sit, eo quod non potest tendere per modum visionis ad existentiam rei, nisi fundetur in respectu approbationis, illumque supponat"*
+* **Tradução etimológica estrita:**
+  > "e por este modo dizemos ser a mesma a ciência de aprovação e de visão, não porque seja o mesmo respeito e conotação ly *visionis* e ly *approbationis* (visto visar a aprovação a vontade aprovante e a visão a existência da coisa aprovada), mas porque ambos os respeitos se requerem para que haja ciência de visão, pelo fato de não poder tender por modo de visão à existência da coisa salvo se se fundar no respeito de aprovação e o supuser"
+
+<a id="def-m21-s6-006"></a>
+##### A visão das criaturas em Deus como visão criativa (*Visio creaturarum ut visio creativa*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 3, § XIX (p. 503)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md)
+* **Texto latino literal:**
+  > *"Sic visio creaturarum est visio creativa, quia efficax est suo dicto, imperio producere, et dare existentiam [...] et sufficit ad hoc, ut aliqua cognitio sit intuitio, quod in eadem duratione, et instanti quo terminatur sit res illi coexistens, licet secundum aliquam prioritatem naturae, et causalitatis, cognitio antecedat objectum."*
+* **Tradução etimológica estrita:**
+  > "Assim a visão das criaturas é visão criativa, porque é eficaz para produzir e dar existência pelo seu dito e império [...] e basta para isto, que alguma cognição seja intuição, que na mesma duração e instante em que se termina seja a coisa coexistente a ela, embora segundo alguma prioridade de natureza e de causalidade a cognição anteceda o objeto."
+
+<a id="def-m21-s6-007"></a>
+##### Dupla ordem de eficácia da vontade divina (*Duplex ordo efficaciae voluntatis divinae*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 3, § XX (pp. 503–504)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-03.md)
+* **Texto latino literal:**
+  > *"Cum ergo voluntas dicitur efficax antecedenter ad scientiam visionis, est quidem sufficienter, et plene efficax in ordine intentionis, et secundum affectum, et electionem, nondum autem intelligitur plene, et sufficienter efficax in ordine executionis, sed dependenter ab aliis actibus, et conditionibus requisitis ut exeat in executionem, et sequatur effectus"*
+* **Tradução etimológica estrita:**
+  > "Quando logo a vontade se diz eficaz antecedentemente à ciência de visão, é por certo suficiente e plenamente eficaz na ordem de intenção e segundo o afeto e a eleição; ainda não todavia se entende plena e suficientemente eficaz na ordem de execução, mas dependentemente de outros atos e condições requeridos para que saia à execução e se siga o efeito"
+* **Divisões e especificações:**
+  * **Ordem de intenção (afeto e eleição)** (*Ordo intentionis (et affectus)*): Plenamente eficaz antes da ciência de visão quanto ao querer imediato da existência.
+  * **Ordem de execução (ou efeito)** (*Ordo executionis (seu effectus)*): Dependente do império prático do intelecto (ciência de visão) e das potências executivas.
+
+#### Q. XIV, Disp. XVIII, a. 4 — Do conhecimento divino das negações, dos males, dos entes de razão e dos infinitos
+
+<a id="def-m21-s7-001"></a>
+##### Conhecimento divino das privações mediante algo positivo criado (*Cognitio privationum per positivum creatum*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 4, § V (p. 507)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md)
+* **Texto latino literal:**
+  > *"Ex parte rei cognitae non cognoscit Deus privationes, et negationes, ut destructivas alicujus immediate per suam essentiam, sed mediante aliquo positivo creato, quoad intelligentiam earum omnino requiritur."*
+* **Tradução etimológica estrita:**
+  > "da parte da coisa conhecida, Deus não conhece as privações e negações como destrutivas de algo imediatamente pela sua essência, mas mediante algo positivo criado, o que quanto ao entendimento delas inteiramente se requer."
+
+<a id="def-m21-s7-002"></a>
+##### O bem oposto como elemento definicional especificativo do mal (*Bonum oppositum in definitione mali*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 4, § IX (p. 509)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md)
+* **Texto latino literal:**
+  > *"Deus non utitur bono creato tamquam ratione formali, aut principio manifestante et inferente mala, sed utitur bono tamquam requisito, et posito in definitione mali, vel a quo dependet ratio, et essentia mali, quaecumque illa sit."*
+* **Tradução etimológica estrita:**
+  > "Deus não usa do bem criado como de razão formal ou princípio manifestante e inferente dos males, mas usa do bem como de requisito e posto na definição do mal ou do qual depende a razão e essência do mal, qualquer que seja ela."
+
+<a id="def-m21-s7-003"></a>
+##### Condição formal para a constituição do ente de razão (*Ratio formationis entis rationis*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 4, § XI (pp. 510–511)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md)
+* **Texto latino literal:**
+  > *"non ergo quaelibet cognitio privationis, aut negationis reddit illam ens rationis, etiam si reddat illam cognitam denominatione extrinseca, sed illa cognitio quae privationem cognoscit tamquam si esset ens, vel ut forma aliqua positiva [...] non exigitur ad formationem entis rationis judicium intellectus, sed sufficit apprehensio, qua id quod non est ens ad instar entis concipitur"*
+* **Tradução etimológica estrita:**
+  > "não torna, logo, qualquer conhecimento de privação ou negação esta ente de razão (mesmo se a tornar conhecida por denominação extrínseca), mas aquele conhecimento que conhece a privação como se fosse ente ou como alguma forma positiva [...] não se exige para a formação do ente de razão juízo do intelecto, mas basta a apreensão pela qual aquilo que não é ente se concebe à semelhança de ente"
+
+<a id="def-m21-s7-004"></a>
+##### Por que detectar um ente fictício não equivale a fingi-lo (*Ficta vere detegere non est fingere*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 4, § XIV (p. 513)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md)
+* **Texto latino literal:**
+  > *"Ea ergo cognitio quae nihil attribuit objecto, sed apprehendit id quod alii tribuunt, aut possunt tribuere, vel naturam talis entis ficti scrutatur, nihil fingit, sed quod verum est in ficto ente seu non vero manifestat et aperit. Ficta autem vere detegere et apprehendere non est fingere, sed vere cognoscere"*
+* **Tradução etimológica estrita:**
+  > "Aquele conhecimento, logo, que nada atribui ao objeto, mas apreende aquilo que outros atribuem ou podem atribuir, ou escrutina a natureza de tal ente fictício, nada finge, mas manifesta e abre o que é verdadeiro no ente fictício ou não verdadeiro. Detetar e apreender verdadeiramente coisas fictícias, porém, não é fingir, mas conhecer verdadeiramente"
+
+<a id="def-m21-s7-005"></a>
+##### Três elementos concorrentes no pecado quanto à ciência divina (*Tria concurrentia in peccato (materiale, privatio physica, defectus moralis)*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 4, § XVII (pp. 514–515)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md)
+* **Texto latino literal:**
+  > *"In his enim tria concurrunt, scilicet materialis enitas [sic: pro entitas] peccati [...] Secundo, est in peccato privatio realis et physica [...] Tertio, invenitur in peccato ratio defectus seu privationis moralis, quatenus scilicet est voluntaria, dicitque non meram et nudam privationem, sed contrarietatem ad rectitudinem regulamque rationis"*
+* **Tradução etimológica estrita:**
+  > "Nestes, com efeito, concorrem três coisas, a saber: a entidade material (enitas [sic: por entitas]) do pecado [...] Segundo, há no pecado privação real e física [...] Terceiro, encontra-se no pecado razão de defeito ou privação moral — enquanto, a saber, é voluntária, e diz não mera e nua privação, mas contrariedade à retidão e regra da razão"
+
+<a id="def-m21-s7-006"></a>
+##### Tríplice consideração das negações (*Negatio tripliciter considerata*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 4, § XX (p. 516)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md)
+* **Texto latino literal:**
+  > *"negationes tripliciter considerari possunt. Primo, ut ordinantur ad tollendam et extinguendam aliquam formam in aliquo subjecto. Secundo, ut ordinantur ad distinguendum et dividendum unum ab alio [...] Et tertio, potest negatio considerari, ut purum nihil, et negans omnia sive Deum, sive creaturam."*
+* **Tradução etimológica estrita:**
+  > "as negações podem considerar-se triplicemente. Primeiro, enquanto se ordenam a tirar e extinguir alguma forma em algum sujeito. Segundo, enquanto se ordenam a distinguir e dividir um do outro [...] E terceiro, pode considerar-se a negação como puro nada e negando todas as coisas, seja Deus seja criatura."
+
+<a id="def-m21-s7-007"></a>
+##### Dupla acepção de cognoscibilidade alheia nas negações (*Cognoscibilitas aliena attributa vs. connotata*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 4, § XXII (p. 517)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md)
+* **Texto latino literal:**
+  > *"cognoscere negationes et mala, cognoscibilitate aliena stat dupliciter. Uno modo cognoscibilitate aliena ipsis attributa, et constituente illa in ratione entis, vel cognoscibilitate aliena ab ipsis connotata, quae est suae formae oppositae, aut fundamenti, aut subjecti."*
+* **Tradução etimológica estrita:**
+  > "conhecer as negações e males por cognoscibilidade alheia fica duplamente. De um modo, por cognoscibilidade alheia atribuída a eles e constituinte deles em razão de ente; ou por cognoscibilidade alheia conotada por eles, que é da sua forma oposta ou fundamento ou sujeito."
+
+<a id="def-m21-s7-008"></a>
+##### Distinção entre assentimento positivo e representação apreensiva positiva (*Assensus positivus vs. repraesentatio apprehensiva positiva*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 4, § XXVI (p. 519)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md)
+* **Texto latino literal:**
+  > *"assensus importat determinationem intellectus, et adhaesionem circa aliquid sibi propositum per modum veri judicandi, sicut dissensus aversionem et determinationem oppositam; repraesentatio autem apprehensiva nihil de ista determinatione, vel adhaesione dicit, sed solam manifestationem per modum repraesentationis, et cognitionis factam."*
+* **Tradução etimológica estrita:**
+  > "o assentimento importa determinação do intelecto e adesão acerca de algo proposto a si por modo de julgar verdadeiro, assim como o dissenso aversão e determinação oposta; a representação apreensiva, porém, nada diz desta determinação ou adesão, mas a só manifestação feita por modo de representação e conhecimento."
+
+<a id="def-m21-s7-009"></a>
+##### Visão das privações existentes via sujeito, aprovação e permissão (*Visio existentiae privationum per approbationem vel permissionem*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 4, § XXVIII (pp. 520–521)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md)
+* **Texto latino literal:**
+  > *"oportet quod talium privationum exercitium, et convenientia de facto in subjecto cognoscatur, vel per scientiam approbationis si sit aliquid pertinens ad poenalitatem, aut naturalem privationem, vel per oppositum quod est permissio si sint mala culpae."*
+* **Tradução etimológica estrita:**
+  > "convém que o exercício e conveniência de fato de tais privações no sujeito se conheça ou pela ciência de aprovação (se for algo pertencente à penalidade ou privação natural), ou pelo oposto que é a permissão (se forem males de culpa)."
+
+<a id="def-m21-s7-010"></a>
+##### Simultaneidade dos infinitos na eternidade versus sucessão no tempo (*Simultas infinitorum ex parte aeternitatis vs. successionis in tempore*)
+
+* **Localização:** t. II, I p., q. 14, disp. 18, a. 4, § XXX (p. 521)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-18-de-scientia-simplicis-intelligentiae/a-04.md)
+* **Texto latino literal:**
+  > *"esse simul in aeternitate, non est esse simul simpliciter, sed ex parte Dei, mensurae infinitae, quae ambit simul omnia, quae successive sunt in tempore, et ita simultas ex parte aeternitatis non facit infinita esse simul in tempore."*
+* **Tradução etimológica estrita:**
+  > "estar simultaneamente na eternidade não é estar simultaneamente simplesmente (simpliciter), mas da parte de Deus, medida infinita que abarca simultaneamente todas as coisas que sucessivamente estão no tempo; e assim a simultaneidade da parte da eternidade não faz os infinitos estar simultaneamente no tempo."
+
+#### Disputatio XIX, Articulus I
+
+<a id="def-m21-s8-001"></a>
+##### Definição rigorosa da futurição (*Futuritio simpliciter*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 1, § III (p. 523)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-01.md)
+* **Texto latino literal:**
+  > *"Consistit enim futuritio simpliciter, et in rigore in ipsa existentia rei pro aliqua duratione, seu differentia temporis cum negatione incaeptionis."*
+* **Tradução etimológica estrita:**
+  > "Consiste a futurição simplesmente (*simpliciter*) e em rigor na própria existência da coisa para alguma duração ou diferença do tempo com negação de iniciação, com efeito."
+
+<a id="def-m21-s8-002"></a>
+##### Futurição como denominação livre oriunda da vontade divina (*Futuritio ut denominatio libera*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 1, § IV (p. 523)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-01.md)
+* **Texto latino literal:**
+  > *"Quare futuritio rerum simpliciter est denominatio libera in creaturis orta a voluntate, et dispositione libera Dei"*
+* **Tradução etimológica estrita:**
+  > "Pelo que a futurição das coisas simplesmente (*simpliciter*) é denominação livre nas criaturas, nascida da vontade e disposição livre de Deus"
+
+<a id="def-m21-s8-003"></a>
+##### Sentença tomista sobre o meio de conhecer os futuros (*Sententia Thomistarum de decreto causativo*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 1, § XV (p. 527)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-01.md)
+* **Texto latino literal:**
+  > *"docet ex parte Dei futura cognosci in decreto divinae voluntatis causativo ipsius futuritionis rerum, sicut quando illas producit est causativus existentiae praesentis"*
+* **Tradução etimológica estrita:**
+  > "ensina conhecerem-se os futuros da parte de Deus no decreto da divina vontade causativo da própria futurição das coisas: assim como quando as produz é causativo da existência presente"
+
+#### Disputatio XIX, Articulus II
+
+<a id="def-m21-s8-004"></a>
+##### Indeterminação objetiva dos futuros contingentes (*Indeterminatio veritatis futurorum contingentium*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 2, § II (p. 528)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md)
+* **Texto latino literal:**
+  > *"Futura contingentia ex vi objecti sui, seu veritatis objectivae non habent determinatam veritatem, nec sunt cognoscibilia, ut determinate futura."*
+* **Tradução etimológica estrita:**
+  > "Os futuros contingentes por força do seu objeto ou da verdade objetiva não têm verdade determinada, nem são cognoscíveis como determinadamente futuros."
+
+<a id="def-m21-s8-005"></a>
+##### Conhecimento dos futuros no decreto da vontade divina (*Cognitio futurorum in decreto divino*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 2, § VI (p. 532)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md)
+* **Texto latino literal:**
+  > *"Deus inspiciendo decretum suum quo decernit tali, vel tali tempore talem effectum determinate fieri, vel determinate non fieri cognoscit creaturas futuras, non autem in sola essentia sua considerata ante omne decretum liberum"*
+* **Tradução etimológica estrita:**
+  > "Deus, olhando para o seu decreto pelo qual decreta fazer-se determinadamente ou não fazer-se determinadamente tal efeito em tal ou tal tempo, conhece as criaturas futuras — não, porém, na sua só essência considerada antes de todo decreto livre"
+
+<a id="def-m21-s8-006"></a>
+##### Insuficiência do decreto de concurso concomitante (*Insufficientia decreti concursus concomitantis*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 2, § X (p. 535)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md)
+* **Texto latino literal:**
+  > *"Non sufficit ad cognoscendum determinatam veritatem futuri contingentis decretum de concursu concomitante cum causa ipsa contingenti [...] sed omnino requiritur decretum antecedens, et causans illam veritatem, nec debet efficacia decreti sumi ex veritate ipsa praesupposita, et cognita per scientiam mediam."*
+* **Tradução etimológica estrita:**
+  > "Não basta para conhecer a determinada verdade do futuro contingente decreto de concurso concomitante com a própria causa contingente [...] mas inteiramente se requer decreto antecedente e causante daquela verdade, nem deve tomar-se a eficácia do decreto a partir da própria verdade pressuposta e conhecida pela ciência média."
+
+<a id="def-m21-s8-007"></a>
+##### Impossibilidade de Deus conhecer o próprio decreto como futuro (*Negatio futuritionis decreti divini*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 2, § XV (p. 538)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-02.md)
+* **Texto latino literal:**
+  > *"Deus non cognoscit decretum suum liberum ut futurum pro quocumque signo, vel prioritate in qua consideretur."*
+* **Tradução etimológica estrita:**
+  > "Deus não conhece o seu decreto livre como futuro para qualquer signo ou prioridade na qual se considere."
+
+#### Disputatio XIX, Articulus III
+
+<a id="def-m21-s8-008"></a>
+##### Verdade disjuntiva das contraditórias de futuro contingente (*Veritas disjunctiva contradictoriarum*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 3, § IV (p. 541)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-03.md)
+* **Texto latino literal:**
+  > *"Lex enim contradictoriarum, non est quod una sit determinate vera, et altera determinate falsa, sed quod simul non sint verae, nec simul falsae, sed si una est vera, altera sit falsa, et e contra."*
+* **Tradução etimológica estrita:**
+  > "A lei das contraditórias não é que uma seja determinadamente verdadeira e a outra determinadamente falsa, com efeito, mas que simultaneamente não sejam verdadeiras nem simultaneamente falsas — mas se uma for verdadeira, a outra seja falsa, e *e contra*."
+
+<a id="def-m21-s8-009"></a>
+##### Indiferença da liberdade versus indiferença da suspensão (*Indifferentia libertatis vs. suspensionis*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 3, § X (pp. 545–546)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-03.md)
+* **Texto latino literal:**
+  > *"determinatio ad unum ex parte actus, seu rei faciendae, non est determinatio opposita indifferentiae libertatis, sed indifferentiae suspensionis"*
+* **Tradução etimológica estrita:**
+  > "a determinação a um só da parte do ato ou coisa a fazer-se não é determinação oposta à indiferença da liberdade, mas à indiferença da suspensão"
+* **Divisões e especificações:**
+  * **Indiferença da liberdade** (*Indifferentia libertatis*): Tira apenas a coação e exige potência e modo de operar para o oposto, ainda que opere de fato um ato determinado.
+  * **Indiferença da suspensão** (*Indifferentia suspensionis*): Mantém a negação de operar um ato de fato (quem está suspenso nada opera), sendo removida pela predefinição divina.
+
+<a id="def-m21-s8-010"></a>
+##### Conceito tomista de predefinição (*Praedefinitio apud Thomistas*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 3, § XV (p. 548)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-03.md)
+* **Texto latino literal:**
+  > *"Omne autem quod Deus causat etiam ex intentione ejus procedit, quia ex fine operatur sive generali, sive speciali, et hoc dicitur praedefinite [sic: pro praedefinire], id est, remota perplexitate, et indeterminatione, determinandum, efficiendumque intendere."*
+* **Tradução etimológica estrita:**
+  > "Tudo o que Deus causa procede também da intenção dele, porém — porque opera por fim, quer geral quer especial —, e isto se diz predefinir (*praedefinite* [sic: por *praedefinire*]): isto é, removida a perplexidade e indeterminação, intentar o determinando e efetuando."
+
+### Tomo II, *Prima Pars* — Q. XIV (*De scientia Dei*): Disp. XIX, a. 4 (Conclusão) e Disp. XX (*De scientia media*), aa. 1–3
+
+#### Q. XIV, Disp. XX, a. 1 — Explica-se o nome, a origem e o ponto da dificuldade acerca da ciência média
+
+<a id="def-m22-s10-001"></a>
+##### Distinção entre ciência dos condicionados e ciência média (*Scientia conditionatorum vs. scientia media*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 1, § I (pp. 556–557)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md)
+* **Texto latino literal:**
+  > *"Distinguendum est nomen ratioque scientiae mediae a ratione scientiae conditionatorum [...] an detur in Deo scientia media, quam sic primus vocavit Molina, quia eam posuit mediam inter scientiam liberam et necessariam Dei [...] quod videlicet Deus illa cognoscit independenter et antecedenter ad omne decretum voluntatis suae"*
+* **Tradução etimológica estrita:**
+  > "Deve distinguir-se o nome e a razão da ciência média da razão da ciência dos condicionados [...] se se dá em Deus ciência média, à qual assim chamou primeiro Molina porque a pôs média entre a ciência livre e a necessária de Deus [...] a saber, que Deus os conhece independente e antecedentemente a todo decreto da sua vontade"
+
+<a id="def-m22-s10-002"></a>
+##### Formulação pontifícia da controvérsia sobre a ciência média (Clemente VIII, 1604) (*Scriptum XI Clementis Papae VIII*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 1, § III (p. 557)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md)
+* **Texto latino literal:**
+  > *"An sit sententia S. Augustini, quod ante decretum absolutum divinae voluntatis, detur in Deo cognitio certa et infallibilis contingibilium dependentium a causa libera, qualem Molina per scientiam mediam Deo tribuit?"*
+* **Tradução etimológica estrita:**
+  > "Se é sentença de Santo Agostinho que, antes do decreto absoluto da vontade divina, se dá em Deus cognição certa e infalível dos contingíveis dependentes de causa livre, qual Molina atribui a Deus pela ciência média?"
+
+<a id="def-m22-s10-003"></a>
+##### Ponto essencial da doutrina molinista segundo Tomás de Lemos (Congregação XXXIII) (*Basis totius doctrinae Molinae*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 1, § IV (p. 558)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md)
+* **Texto latino literal:**
+  > *"Basis enim totius doctrinae Molinae, sine qua etiam, ut ipse expresse fatetur, omnis ejus sententia penitus evanescit, est illa scientia media, quae Deo tribuit certam cognitionem contingibilium dependentium a causa libera ante omne decretum absolutum divinae voluntatis."*
+* **Tradução etimológica estrita:**
+  > "A base, com efeito, de toda a doutrina de Molina, sem a qual também, como ele próprio expressamente confessa, toda a sua sentença inteiramente se esvai, é aquela ciência média que atribui a Deus certa cognição dos contingíveis dependentes de causa livre antes de todo decreto absoluto da vontade divina."
+
+<a id="def-m22-s10-004"></a>
+##### Conjeturalidade ex parte objecti materialis versus certeza da parte de Deus cognoscente (*Conjecturalitas ex parte objecti materialis*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 1, § VIII (p. 560)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md)
+* **Texto latino literal:**
+  > *"non cognoscit Deus, nisi istam conjecturalitatem et probabilitatem ex parte objecti materialis, ex parte vero cognoscentis, Deus nescit conjecturaliter, sed certo, quia non scit nisi rem illam ut conjecturalem ex se"*
+* **Tradução etimológica estrita:**
+  > "não conhece Deus senão esta conjeturalidade e probabilidade da parte do objeto material; da parte de quem conhece, porém, Deus não sabe conjeturalmente, mas certamente, porque não sabe senão aquela coisa como conjetural de si"
+
+<a id="def-m22-s10-005"></a>
+##### Consenso perpétuo dos tomistas contra a ciência média antecedente ao decreto (*Consensus Thomistarum sine decreto*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 1, § XII (p. 562)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md)
+* **Texto latino literal:**
+  > *"Omnes enim conveniunt tam antiquiores, quam minus antiqui in hoc, quod sine decreto Dei, et antecedenter ad illud, ista futura cognoscibilia non sunt certo [...] quia de se determinationem non habent, sed indifferentiam, et in hoc pari passu currunt conditionata et absoluta futura."*
+* **Tradução etimológica estrita:**
+  > "Todos, com efeito, tanto os mais antigos quanto os menos antigos, convêm nisto: que sem o decreto de Deus e antecedentemente a ele estes futuros não são certamente cognoscíveis [...] porque de si não têm determinação, mas indiferença, e nisto correm a igual passo os condicionados e os futuros absolutos."
+
+<a id="def-m22-s10-006"></a>
+##### Definição da ciência média controvertida e sua afinidade com os massilienses (*Scientia media ante determinationem voluntatis divinae*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 1, § XIV (p. 563)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md)
+* **Texto latino literal:**
+  > *"cum nomine scientiae mediae illa cognitio intelligatur talium conditionatorum, quae ante omnem determinationem divinae voluntatis Deo conveniat, ita quod necessario Deus praevideat quidquid facturum est liberum arbitrium pro quacumque occasione et conditione [...] sic talis modus scientiae fuit familiaris Massiliensibus, et postea Fausto Rhegiensi"*
+* **Tradução etimológica estrita:**
+  > "entendendo-se pelo nome de ciência média aquela cognição de tais condicionados que antes de toda determinação da vontade divina convenha a Deus — de tal modo que necessariamente preveja Deus tudo o que há de fazer o livre-arbítrio para qualquer ocasião e condição [...] assim tal modo de ciência foi familiar aos massilienses e depois a Fausto de Riez (*Rhegiensi*)"
+
+<a id="def-m22-s10-007"></a>
+##### Supercompreensão divina do livre-arbítrio segundo Molina (*Supercomprehensio liberi arbitrii*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 1, § XXIV (p. 571)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md)
+* **Texto latino literal:**
+  > *"Molina affirmat Deum haec conditionata futura contingentia et libera cognoscere in supercomprehensione, seu infinita comprehensione nostri liberi arbitrii, nec sufficere ad id, putat, comprehensionem, sed requiri infinitam eminentiam comprehensionis super rem comprehensam"*
+* **Tradução etimológica estrita:**
+  > "Molina afirma conhecer Deus estes futuros condicionados contingentes e livres em supercompreensão ou infinita compreensão do nosso livre-arbítrio, nem basta para isso, pensa, a compreensão, mas requer-se infinita eminência da compreensão sobre a coisa compreendida"
+
+<a id="def-m22-s10-008"></a>
+##### Duplo sentido da denominação «média» aplicada à ciência média (*Duplex sensus scientiae mediae*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 1, § XXVI (p. 571)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-01.md)
+* **Texto latino literal:**
+  > *"Potest autem dici media, vel inter scientiam visionis, et simplicis intelligentiae [...] Potest secundo dici media inter liberam et necessariam, quia non est necessaria, cum ejus objectum sit liberum, et pendens ex libertate nostra [...] Nec est libera quia antevertit omnem liberum actum Dei, et sic necessario illi convenit."*
+* **Tradução etimológica estrita:**
+  > "Pode, porém, dizer-se média ou entre a ciência de visão e a de simples inteligência [...] Pode segundo dizer-se média entre a livre e a necessária — porque não é necessária, visto ser livre o seu objeto e pendente da nossa liberdade [...] nem é livre, porque antecede todo ato livre de Deus e assim necessariamente lhe convém."
+
+#### Q. XIV, Disp. XX, a. 2 (*De scientia media conditionatorum*)
+
+<a id="def-m22-s11-001"></a>
+##### Condicional em força de ilação (*Conditionalis in vi illationis*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 2, § I (p. 572)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md)
+* **Texto latino literal:**
+  > *"Primo modo conditionalis non respicit veritatem extremorum, sed illationem, et eam denotat illa particula *si*, ut cum dico: Si sol lucet dies est, *ly* *si* subrogatur loco particulae *ergo*, perinde ac si dicas: Sol lucet, ergo dies est, quasi ex praesuppositione, non ex assertione antecedentis procedens"*
+* **Tradução etimológica estrita:**
+  > "Do primeiro modo, a condicional não olha a verdade dos extremos, mas a ilação, e denota-a aquela partícula *se*, como quando digo: *Se o sol luz, é dia* — *ly se* sub-roga-se no lugar da partícula *logo*, do mesmo modo que se dissesses: *O sol luz; logo, é dia* —, procedendo como que por pressuposição, não por asserção do antecedente"
+
+<a id="def-m22-s11-002"></a>
+##### Condicional segundo pura concomitância (condicionados díspares) (*Conditionalis secundum puram concomitantiam*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 2, § II (p. 572)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md)
+* **Texto latino literal:**
+  > *"Secundo modo dicitur conditionalis secundum puram concomitantiam, qualia sunt conditionata disparata, id est, quando inter conditionem et effectum consecutum nulla datur causalitas, et connexio, sed solum significatur quod utrumque simul verificabitur, et concomitanter existet"*
+* **Tradução etimológica estrita:**
+  > "Do segundo modo, diz-se condicional segundo pura concomitância, quais são os condicionados díspares — isto é, quando entre a condição e o efeito seguido nenhuma causalidade e conexão se dá, mas tão somente se significa que um e outro se verificarão simultaneamente e existirão concomitantemente"
+
+<a id="def-m22-s11-003"></a>
+##### Condicional de causalidade ou conducência (*Conditionalis significans causalitatem seu conducentiam*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 2, § III (pp. 572–573)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md)
+* **Texto latino literal:**
+  > *"Tertio modo conditionalis significat aliquam causalitatem seu conducentiam inter conditionem et effectum secutum, non explicando solum bonitatem illationis et consequentiae, sed connexionem antecedentis, et consequentis, quatenus antecedens, quod ponitur per modum conditionis aliquam inclinationem, vel conducentiam, aut causationem importat ad id quod ponitur per modum consequentis"*
+* **Tradução etimológica estrita:**
+  > "Do terceiro modo, a condicional significa alguma causalidade ou conducência entre a condição e o efeito seguido, explicando não só a bondade da ilação e da consequência, mas a conexão do antecedente e do consequente, enquanto o antecedente, que se põe por modo de condição, importa alguma inclinação ou conducência ou causação para aquilo que se põe por modo de consequente"
+
+<a id="def-m22-s11-004"></a>
+##### Conhecimento dos condicionais ilativos pela ciência de simples inteligência (*Cognitio conditionalium in vi illationis per simplicem intelligentiam*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 2, § VI (p. 574)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md)
+* **Texto latino literal:**
+  > *"Conditionalia futura considerata primo modo, id est, ut praecise pertinent ad vim consequentis [sic: pro consequentiae], et illationis, et solum illam explicant, cognoscuntur a Deo, sed non in vi decreti liberi, sed sicut quidditates rerum, et possibilia per scientiam simplicis intelligentiae."*
+* **Tradução etimológica estrita:**
+  > "Os condicionais futuros considerados do primeiro modo — isto é, enquanto pertencem precisamente à força da consequência (*consequentis* [sic: por *consequentiae*]) e da ilação e só a explicam — são conhecidos por Deus, não porém na força de decreto livre, mas assim como as quididades das coisas e os possíveis, pela ciência de simples inteligência."
+
+<a id="def-m22-s11-005"></a>
+##### Conhecimento certo e formal dos futuros contingentes condicionados pelo decreto livre (*Cognitio formalis et certa futurorum conditionatorum ratione decreti*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 2, § IX (p. 575)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md)
+* **Texto latino literal:**
+  > *"Si in conditionibus intelligatur non sola ratio, et forma illationis, sed ipsa veritas extremorum, et eventus futuros [sic: pro futurus] contingens, qui sub conditione designatur, vere a Deo intelligitur, et certe cognoscitur, non solum virtualiter et eminenter, sed etiam formaliter ratione decreti liberi sui circa talia futura, non sine illo"*
+* **Tradução etimológica estrita:**
+  > "Se nas condições se entender não só a razão e forma da ilação, mas a própria verdade dos extremos e o evento futuro (*futuros* [sic: por *futurus*]) contingente que se designa sob condição, é verdadeiramente entendido por Deus e certamente conhecido — não só virtual e eminentemente, mas também formalmente — em razão do seu decreto livre acerca de tais futuros, não sem ele"
+
+<a id="def-m22-s11-006"></a>
+##### Decreto absoluto da parte do ato versus decreto condicionado da parte do ato (*Decretum absolutum ex parte actus vs. conditionatum ex parte actus*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 2, § X (p. 576)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md)
+* **Texto latino literal:**
+  > *"decretum absolutum ex parte actus seu ex parte Dei, et conditionatum circa objectum non esse aliud, quam actum de facto, et in re positum, et habitum a Deo, circa objectum tamen non ponendum de facto, et producendum re, sed sub conditione habendum [...] E contra vero decretum conditionatum, non solum ex parte objecti sed ex parte ipsius actus, et ipsius elicientis est quando de facto non elicit actum [...] sed suspendit modo actum de facto"*
+* **Tradução etimológica estrita:**
+  > "não ser o decreto absoluto da parte do ato (ou da parte de Deus) e condicionado em torno do objeto outra coisa senão o ato de fato e na realidade posto e tido por Deus, em torno de objeto todavia não a pôr-se de fato e a produzir-se na realidade, mas a haver-se sob condição [...] Ao contrário, porém, o decreto condicionado — não só da parte do objeto, mas da parte do próprio ato e do próprio que elicita — é quando de fato não elicita ato [...] mas suspende agora o ato de fato"
+* **Divisões e especificações:**
+  * **Absoluto da parte do ato** (*Absolutum ex parte actus*): Ato de vontade de fato e resolutivamente tido em Deus, embora a execução do objeto permaneça suspensa sob condição.
+  * **Condicionado da parte do ato** (*Conditionatum ex parte actus*): A condição incide sobre o próprio ato elícito, que não é posto de fato até eventual ocasião.
+
+<a id="def-m22-s11-007"></a>
+##### Algo de absoluto suposto em todo futuro condicionado contingente (*Aliquid absoluti suppositum in omni conditionato contingenti*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 2, § XX (p. 583)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md)
+* **Texto latino literal:**
+  > *"nullum est futurum conditionatum contingens, quod non aliquid absoluti in se habeat, vel supponat, ratione cujus decretum absolutum etiam in Deo postulat: nam omne tale conditionatum futurum supponit causas inferiores de se esse ordinatas ad futurum quantum est de se, et hunc ordinem de facto habent"*
+* **Tradução etimológica estrita:**
+  > "nenhum futuro condicionado contingente há que não tenha em si ou suponha algo de absoluto, em razão do qual também postula em Deus decreto absoluto: pois todo tal futuro condicionado supõe que as causas inferiores de si estejam ordenadas ao futuro quanto é de si, e esta ordem têm de fato"
+
+<a id="def-m22-s11-008"></a>
+##### Distinção entre cognição virtual quanto ao modo e cognição formal quanto à certeza (*Cognitio virtualis ex parte modi vs. formalis ex parte certitudinis*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 2, § XXVII (p. 588)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md)
+* **Texto latino literal:**
+  > *"Primo modo cognitio discursiva, v. g. quae in nobis est formaliter, in Deo tantum est virtualiter, quia sine discursu Deus cognoscit modo altiori quam nos per discursum. Secundo modo oportet quod non solum virtualiter, sed formaliter in Deo ponatur cognitio, quod enim nos incerto, et dubitanter cognoscimus, Deus cognoscit certo, sed formaliter certo, non virtualiter, certitudo enim formalis perfectio est."*
+* **Tradução etimológica estrita:**
+  > "Do primeiro modo, a cognição discursiva, v. g., que em nós está formalmente, em Deus está tão somente virtualmente, porque sem discurso Deus conhece de modo mais alto do que nós por discurso. Do segundo modo, convém que se ponha em Deus cognição não só virtual, mas formalmente: o que nós incerta e dubitativamente conhecemos, com efeito, Deus conhece certamente — mas formalmente certo, não virtualmente, pois a certeza é perfeição formal."
+
+<a id="def-m22-s11-009"></a>
+##### Ciência dos condicionados contingentes como ciência livre, abstrativa e de aprovação condicional (*Scientia conditionatorum ut libera, abstractiva et approbationis*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 2, § XL (p. 595)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-02.md)
+* **Texto latino literal:**
+  > *"scientia ista conditionatorum contingentium simpliciter est libera, ut pote fundata in decreto libero Dei, pro ea parte praecise qua respicit futuritionem conditionatam ut determinate veram [...] Et hanc denominationem determinatae futuritionis conditionatae, quoad unam partem addit supra scientiam simplicis intelligentiae, et sic manet de facto libera, licet abstractiva, et non intuitiva"*
+* **Tradução etimológica estrita:**
+  > "esta ciência dos condicionados contingentes é simplesmente (*simpliciter*) livre, visto fundada no decreto livre de Deus, precisamente por aquela parte pela qual olha a futurição condicionada como determinadamente verdadeira [...] E esta denominação de futurição condicionada determinada, quanto a uma parte, acrescenta sobre a ciência de simples inteligência, e assim permanece de fato livre, embora abstrativa e não intuitiva"
+
+#### Q. XIV, Disp. XX, a. 3 — A ciência média é refutada
+
+<a id="def-m22-s12-001"></a>
+##### Posição da ciência média quanto ao concurso indiferente (*Scientia media et concursus indifferens*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 3, § IV (p. 597)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md)
+* **Texto latino literal:**
+  > *"scientia media ejusque defensores dicunt Deum sua infinita intelligentia [...] ante omnem determinationem voluntatis suae videre quid unaquaeque voluntas creata sub quacumque conditione seu statu combinetur, de facto faciet [...] qui tamen concursus pro causis liberis est indifferens, et sub indifferentia oblatus voluntati, ut ipsa eligat et determinet"*
+* **Tradução etimológica estrita:**
+  > "a ciência média e os defensores dela dizem que Deus, pela sua infinita inteligência [...] antes de toda determinação da sua vontade vê o que cada vontade criada, combinada sob qualquer condição ou estado, de fato fará [...] o qual concurso todavia para as causas livres é indiferente e oferecido sob indiferença à vontade para que ela eleja e determine"
+
+<a id="def-m22-s12-002"></a>
+##### Tese tomista contra a ciência média (*Exclusio scientiae mediae ante decretum divinum*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 3, § V (p. 597)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md)
+* **Texto latino literal:**
+  > *"Deum non praescire determinatam veritatem illius futuri conditionati, nisi ab aliquo divino decreto determinatio illa derivatur et procedat, et sic debere antecedere aliquod decretum Dei determinans quid in tali occasione, vel tali conditione supposita faciet voluntas."*
+* **Tradução etimológica estrita:**
+  > "não preconhecer Deus a determinada verdade daquele futuro condicionado salvo se aquela determinação se derivar e proceder de algum decreto divino, e assim dever anteceder algum decreto de Deus determinando o que em tal ocasião ou suposta tal condição fará a vontade."
+
+<a id="def-m22-s12-003"></a>
+##### Argumento silogístico a partir de Santo Agostinho (*Syllogismus ex mente S. Augustini contra scientiam mediam*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 3, § VII (p. 598)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md)
+* **Texto latino literal:**
+  > *"Modus iste cognoscendi futura conditionata ante decretum praeveniens voluntatem nostram [...] fuit a S. Prospero et Hilario propositus Augustino tamquam assertus seu admissus a Massiliensibus. At S. Augustinus illis respondens talem modum scientiae non admisit [...] Ergo scientia media seu cognitio conditionatorum ante decretum praeveniens et absolutum ex parte Dei ut modo ponitur, contra mentem S. Augustini inducitur"*
+* **Tradução etimológica estrita:**
+  > "este modo de conhecer os futuros condicionados antes do decreto preveniente da nossa vontade [...] foi proposto por São Próspero e Hilário a Agostinho como asserido ou admitido pelos massilienses. Mas, Santo Agostinho, respondendo-lhes, não admitiu tal modo de ciência [...] Logo, a ciência média, ou cognição dos condicionados antes do decreto preveniente e absoluto da parte de Deus como agora se põe, é introduzida contra a mente de Santo Agostinho"
+
+<a id="def-m22-s12-004"></a>
+##### Presciência explorativa dos massilienses (*Praescientia explorativa Massiliensium*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 3, § VIII (p. 598)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md)
+* **Texto latino literal:**
+  > *"Unde est illa vox Fausti Rhegiensis libro II de libero arbitrio et gratia, c. IV: «Nisi praescientiam exploraverit, praedestinatio nil decernit.» Supponebant ergo ante omne decretum praeveniens dari praescientiam explorativam, quae utique non potest explorare nisi res sub statu conditionato"*
+* **Tradução etimológica estrita:**
+  > "Donde é aquela voz de Fausto de Riez, livro II *De libero arbitrio et gratia*, c. IV: «Se não houver explorado a presciência, a predestinação nada discerne.» Supunham, logo, dar-se antes de todo decreto preveniente uma presciência explorativa, a qual certamente não pode explorar senão coisas sob estado condicionado"
+
+<a id="def-m22-s12-005"></a>
+##### Sentido lato de predestinação em Santo Agostinho (*Significatio latior praedestinationis apud Augustinum*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 3, § XIV (p. 602)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md)
+* **Texto latino literal:**
+  > *"non sumi ab Augustino praedestinationem in ea stricta significatione qua modo apud scholasticos sumitur pro solo decreto dandi, et transmittendi in vitam aeternam, sed in significatione latiori pro quocumque decreto praeordinante et praedefiniente, seu statuente res quas facere intendit, aut disponit etiam sub conditione."*
+* **Tradução etimológica estrita:**
+  > "não ser tomada a predestinação por Agostinho naquela significação estrita na qual agora junto dos escolásticos se toma pelo só decreto de dar e transmitir à vida eterna, mas em significação mais lata por qualquer decreto preordenante e predefiniente ou estatuente das coisas que intenta fazer ou dispõe mesmo sob condição."
+
+<a id="def-m22-s12-006"></a>
+##### Dilema agostiniano sobre a promessa da fé (*Dilemma augustinianum de promissione fidei*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 3, § XVIII (p. 604)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md)
+* **Texto latino literal:**
+  > *"Quando Deus promittit fidem, aut aliquod opus bonum, promittit ipsum consensum liberum, sine quo neque est fides, neque opus bonum, ergo vel promittit consensum quem praescivit hominem praestiturum si vocetur praescientia antecedente decretum et praedestinationem suam, vel promittit consensum de praedestinatione et decreto suo descendentem."*
+* **Tradução etimológica estrita:**
+  > "quando Deus promete a fé ou alguma obra boa, promete o próprio consentimento livre, sem o qual nem há fé nem obra boa; logo, ou promete o consentimento que preconheceu que o homem prestaria se for chamado por presciência antecedente ao seu decreto e predestinação, ou promete o consentimento descendente da sua predestinação e decreto."
+
+<a id="def-m22-s12-007"></a>
+##### Regra geral de Agostinho contra a ciência média (*Regula generalis Augustini de praescientia et praedestinatione*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 3, § XXI (p. 607)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md)
+* **Texto latino literal:**
+  > *"nihil quod sit donum Dei, seu ipso donante faciendum, aut futurum, praescitur a Deo nisi etiam praedestinatum sit"*
+* **Tradução etimológica estrita:**
+  > "nada que seja dom de Deus, ou que haja de fazer-se ou ser futuro doando-o ele, é preconhecido por Deus salvo se também for predestinado"
+
+<a id="def-m22-s12-008"></a>
+##### Decreto de fato quanto à verdade condicionada (*Decretum de facto de veritate conditionata*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 3, § XXV (pp. 611–612)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md)
+* **Texto latino literal:**
+  > *"licet totum illud exercitium sit conditionatum, tamen veritas illa conditionata de facto manifestatur, et de facto est cognita tamquam certa et determinata quaedam veritas, ergo est de facto praedestinata a Deo, seu decretata sub illo statu conditionato"*
+* **Tradução etimológica estrita:**
+  > "embora todo aquele exercício seja condicionado, todavia aquela verdade condicionada de fato se manifesta e de fato é conhecida como certa e determinada verdade — logo, de fato é predestinada por Deus ou decretada sob aquele estado condicionado"
+
+<a id="def-m22-s12-009"></a>
+##### Sujeição da causa segunda à ordem da predestinação (*Subjectio causae secundae ordini praedestinationis*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 3, § XXVII (p. 613)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md)
+* **Texto latino literal:**
+  > *"causa secunda quam oportet supponere ad inducendum praedestinationis effectum, etiam ordini praedestinationis subjacet [...] et ideo ordo divinae praedestinationis, quamvis sit cum suppositione voluntatis humanae, nihilominus tamen absolutam habet certitudinem."*
+* **Tradução etimológica estrita:**
+  > "a causa segunda que convém supor para induzir o efeito da predestinação também subjaze à ordem da predestinação [...] e por isso a ordem da divina predestinação, embora seja com suposição da vontade humana, nada obstante todavia tem certeza absoluta."
+
+<a id="def-m22-s12-010"></a>
+##### Vontade divina absoluta do ato e condicionada do objeto (*Voluntas absoluta ex parte actus, conditionata ex parte voliti*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 3, § XXVIII (p. 614)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-03.md)
+* **Texto latino literal:**
+  > *"ex parte voliti, et non ex parte voluntatis, sed absolutam ex parte voluntatis, quod sane omnem scientiam mediam solvit, quae non stat cum decreto absoluto ex parte voluntatis, et conditionato ex parte rei volitae."*
+* **Tradução etimológica estrita:**
+  > "da parte do querido e não da parte da vontade, mas absoluta da parte da vontade — o que sadiamente resolve toda ciência média, que não se sustém com decreto absoluto da parte da vontade e condicionado da parte da coisa querida."
+
+#### Disputatio XIX, Articulus IV
+
+<a id="def-m22-s9-001"></a>
+##### Certeza vs. intuição na cognição dos futuros (*Certitudo vs. intuitio in cognitione futurorum*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 4, § I (p. 548)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md)
+* **Texto latino literal:**
+  > *"Nam certitudo in cognitione sumitur ex connexione mediorum cum objecto, et ex lumine illis mediis innixo (lumen enim ex parte intellectus sine medio, et ratione cognoscendi est sicut potentia visiva sine specie, aut sine medio illustrato) at vero intuitio praeter certitudinem etiam praesentiam exigit rei visae, et coexistentiam cum ipsa scientia intuente."*
+* **Tradução etimológica estrita:**
+  > "Pois a certeza na cognição toma-se da conexão dos meios com o objeto e do lume apoiado naqueles meios (o lume da parte do intelecto sem meio e razão de conhecer, com efeito, é como a potência visiva sem espécie ou sem meio ilustrado); mas a intuição além da certeza exige também a presença da coisa vista e a coexistência com a própria ciência que intui."
+
+<a id="def-m22-s9-002"></a>
+##### Dupla presença: física e objetiva (*Duplex praesentia: physica et objectiva*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 4, § II (p. 548)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md)
+* **Texto latino literal:**
+  > *"Physica praesentia est satis nota, importat enim existentiam rei extra causas in duratione nondum praeterita, sed actu mensurata nunc. Objectiva praesentia non est praesentia rei in duratione nunc mensurata, sed in cognitione nunc existente in quacumque duratione res ipsae sint, sive praeterita, sive futura, sive praesenti"*
+* **Tradução etimológica estrita:**
+  > "A presença física é assaz conhecida: importa, com efeito, a existência da coisa fora das causas em duração ainda não pretérita, mas em ato medida agora. A presença objetiva não é presença da coisa em duração medida agora, mas em cognição existente agora em qualquer duração que as próprias coisas estejam — quer pretérita, quer futura, quer presente"
+* **Divisões e especificações:**
+  * **Presença física** (*Praesentia physica*): Existência da coisa fora das causas em duração medida agora em ato.
+  * **Presença objetiva** (*Praesentia objectiva*): Presença meramente na cognição existente agora, ainda que a coisa não exista neste *nunc*.
+
+<a id="def-m22-s9-003"></a>
+##### Cognição intuitiva como discernimento do ser próprio fora das causas (*Cognitio intuitiva et discrimen proprii esse*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 4, § VI (p. 551)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md)
+* **Texto latino literal:**
+  > *"Intuitiva autem cognitio propriissime est illa, quae discernit inter proprium esse rei in se, et alienum, quod est in causa, quia ubi nondum est proprium esse in se, sed contentum in alio, abstrahit a proprio."*
+* **Tradução etimológica estrita:**
+  > "A cognição intuitiva, porém, é propriissimamente aquela que discerne entre o próprio ser da coisa em si e o alheio que está na causa, porque onde ainda não há o próprio ser em si mas contido em outro, abstrai do próprio."
+
+<a id="def-m22-s9-004"></a>
+##### Equivocidade de «conhecer-se em si mesmo» (quididade vs. estado) (*Aequivocatio ly «cognosci in se ipsis»*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 4, § IX (p. 553)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md)
+* **Texto latino literal:**
+  > *"Et bene nota distinctionem de cognoscibilitate rei quoad statum, vel quidditative; nam aequivoce sumi solet ly cognosci in se ipsis, quod aliquando denotat cognoscibilitatem in quidditate, aliquando in statu extra causas, et hoc secundum dependet ab aliqua duratione praesenti, et non in successione tantum et intra causas, sive sit propria et formalis, sive eminentialis ut in aeternitate."*
+* **Tradução etimológica estrita:**
+  > "E nota bem a distinção acerca da cognoscibilidade da coisa quanto ao estado ou quiditativamente; pois equivocamente costuma tomar-se *ly cognosci in se ipsis*, que alguma vez denota cognoscibilidade na quididade, alguma vez no estado fora das causas — e isto segundo depende de alguma duração presente (e não em sucessão tão somente e dentro das causas), quer seja própria e formal, quer eminencial como na eternidade."
+
+<a id="def-m22-s9-005"></a>
+##### Determinação efetiva e formal da verdade dos futuros contingentes (*Determinatio effectiva et formalis veritatis futurorum*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 4, § X (p. 553)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md)
+* **Texto latino literal:**
+  > *"Unde oportet quod ejus determinatio ut a causa effectiva sit a voluntate Dei, ejusque decreto, formaliter autem id habeat ab aliqua existentia et praesentia, seu duratione, vel in proprio genere, et hoc non potest habere futurum, alias futurum non esset; vel in mensura eminenti qualis est aeternitas, quae simul et indivisibiliter omne tempus ambit"*
+* **Tradução etimológica estrita:**
+  > "Donde convém que a determinação dela como por causa efetiva seja pela vontade de Deus e pelo decreto dele; formalmente, porém, tenha isso por alguma existência e presença ou duração — ou no próprio gênero (e isto não pode ter o futuro; de outro modo não seria futuro), ou em medida eminente qual é a eternidade, que simultânea e indivisivelmente abrange todo tempo"
+* **Divisões e especificações:**
+  * **Como causa efetiva** (*Ut a causa effectiva*): Pela vontade e decreto eficaz de Deus.
+  * **Formalmente** (*Formaliter*): Pela existência e presença em duração presente — não no próprio gênero enquanto futuro, mas na eternidade.
+
+<a id="def-m22-s9-006"></a>
+##### Simultaneidade da eternidade e sucessão das coisas medidas (*Simultaneitas aeternitatis et successio rei mensuratae*)
+
+* **Localização:** t. II, I p., q. 14, d. 19, a. 4, § XI (p. 553)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-19-de-scientia-futurorum/a-04.md)
+* **Texto latino literal:**
+  > *"Ad cujus probationem dicitur quod in aeternitate omnia sunt simul ex parte ipsius mensurae, et modi mensurandi; ex parte tamen rei mensuratae est prioritas et posterioritas, futurum et praeteritum, et tota ipsa successio temporis sub modo non successivo contenta"*
+* **Tradução etimológica estrita:**
+  > "A cuja prova diz-se que na eternidade todas as coisas estão simultaneamente da parte da própria medida e do modo de medir; da parte da coisa medida, todavia, há prioridade e posterioridade, futuro e pretérito, e toda a própria sucessão do tempo contida sob modo não sucessivo"
+
+### Tomo II, *Prima Pars* — Q. XIV (*De scientia Dei*): Disp. XX (*De scientia media*), aa. 4–7 (Conclusão da Q. XIV)
+
+#### Disputatio XX, Articulus IV — Veritas determinata
+
+<a id="def-m23-s1-001"></a>
+##### Princípio fundamental contra a ciência média (a verdade condicionada exige decreto) (*Veritas determinata futuri conditionati ex decreto*)
+
+* **Localização:** t. II, I p., q. 14, d. 20, a. 4, § IV (p. 617)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md)
+* **Texto latino literal:**
+  > *"ergo talis determinatio pro illo statu conditionato et ut extracta a ratione purae possibilitatis et indifferentiae, ex aliquo principio et causa oritur. Non ex Deo ut praebente possibilitatem in objecto; non ex ipsa ratione et quidditate seu natura objecti secundum se, ergo ex voluntate divina."*
+* **Tradução etimológica estrita:**
+  > "logo (*ergo*) tal determinação para aquele estado condicionado e como extraída da razão de pura possibilidade e indiferença nasce de algum princípio e causa. Não de Deus como fornecendo a possibilidade no objeto; não da própria razão e quididade ou natureza do objeto segundo si; logo (*ergo*) da vontade divina."
+
+#### Disputatio XX, Articulus IV — Inconvenientia
+
+<a id="def-m23-s1-002"></a>
+##### Primeiro inconveniente: via para o semipelagianismo (*Primum inconveniens scientiae mediae*)
+
+* **Localização:** t. II, I p., q. 14, d. 20, a. 4, § XI (p. 621)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md)
+* **Texto latino literal:**
+  > *"per scientiam mediam sterni viam ad illa duo quae Semipelagiani ponebant circa initium et finem, seu perseverantiam justificationis, enervarique omnia argumenta Augustini et catholicorum contra ipsos in hac parte, admissa scientia media."*
+* **Tradução etimológica estrita:**
+  > "pela ciência média aplanar-se o caminho para aquelas duas coisas que os semipelagianos punham acerca do início e fim (ou perseverança) da justificação, e enervarem-se todos os argumentos de Agostinho e dos católicos contra eles nesta parte, admitida a ciência média."
+
+<a id="def-m23-s1-003"></a>
+##### Terceiro inconveniente: a predestinação reduzida à purificação da condição (*Praedestinatio ut purificatio conditionis (falsitas)*)
+
+* **Localização:** t. II, I p., q. 14, d. 20, a. 4, § XXVII (p. 633)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md)
+* **Texto latino literal:**
+  > *"et sic praedestinatio non est solum voluntas purificandi conditionem praevisam, sed electio factiva ejus quod futurum est. Unde dictum est: *Fecit quae futura sunt*, ut ibidem cap. X dicit Augustinus."*
+* **Tradução etimológica estrita:**
+  > "e assim a predestinação não é tão somente (*solum*) vontade de purificar a condição prevista, mas eleição fativa daquilo que há de ser futuro. Donde (*unde*) se disse: *Fez as coisas que são futuras*, como ali mesmo, cap. X, diz Agostinho."
+
+#### Disputatio XX, Articulus IV — Inconvenientia alia
+
+<a id="def-m23-s1-004"></a>
+##### Dilema contra a ciência média quanto à onipotência e infalibilidade (*Dilemma contra scientiam mediam (antequam decretum)*)
+
+* **Localização:** t. II, I p., q. 14, d. 20, a. 4, § XXX (pp. 635–636)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md)
+* **Texto latino literal:**
+  > *"Si potest velle oppositum, ergo adhuc scientia illa non erat infallibilis, quia adhuc restabat consulenda voluntas divina [...] ergo ex sola suppositione creata sine aliqua suppositione divinae voluntatis, id quod erat possibile redditur Deo impossibile, ergo diminuitur divina potentia et dominium et libertas"*
+* **Tradução etimológica estrita:**
+  > "Se pode querer o oposto, logo (*ergo*) ainda aquela ciência não era infalível, porque ainda restava consultar a vontade divina [...] logo (*ergo*) pela só suposição criada sem alguma suposição da vontade divina aquilo que era possível torna-se impossível a Deus; logo (*ergo*) diminui-se a potência divina e domínio e liberdade"
+
+#### Disputatio XX, Articulus IV — Specialis difficultas
+
+<a id="def-m23-s1-005"></a>
+##### Distinção tomista: o decreto é *meio formal*, não *condição* do objeto (*Decretum ut medium cognoscendi, non ut conditio*)
+
+* **Localização:** t. II, I p., q. 14, d. 20, a. 4, § XXXIX (p. 641)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-04.md)
+* **Texto latino literal:**
+  > *"decretum vero Dei efficax et praedefiniens, et concurrens, et concursus ipse, non ponitur neque pro conditione, neque pro objecto, sed pro medio et ratione formali cognoscendi illud conditionatum contingens."*
+* **Tradução etimológica estrita:**
+  > "o decreto eficaz e predefiniente e concorrente de Deus, porém, e o próprio concurso não se põe nem por condição nem por objeto, mas por meio e razão formal de conhecer aquele condicionado contingente."
+
+#### Disputatio XX — De scientia media conditionatorum (a. V)
+
+<a id="def-m23-s2-001"></a>
+##### O ponto exato da controvérsia sobre a ciência média (*Status quaestionis de scientia media*)
+
+* **Localização:** t. II, I p., q. XIV, d. XX, a. V, n. I (p. 643)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md)
+* **Texto latino literal:**
+  > *"Non est difficultas de cognitione ipsa horum futurorum, sed de modo, an cognoscantur ante omne decretum Dei liberum vel post, et in ipso modo cognoscendi illa, totus scientiae mediae sensus deputatur."*
+* **Tradução etimológica estrita:**
+  > "Não é a dificuldade acerca do próprio conhecimento destes futuros, mas acerca do modo: se se conhecem antes de todo decreto livre de Deus ou depois — e no próprio modo de conhecê-los se deputa todo o sentido da ciência média."
+
+<a id="def-m23-s2-002"></a>
+##### Auxílio suficiente (obrigação) vs. auxílio eficaz (cumprimento) (*Auxilium sufficiens vs. efficax*)
+
+* **Localização:** t. II, I p., q. XIV, d. XX, a. V, n. VIII (p. 646)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md)
+* **Texto latino literal:**
+  > *"obligatio ad operandum inducitur ex sufficienti auxilio, ex efficaci autem non inducitur obligatio, sed impletio, quia efficax non dat virtutem nec posse, sed applicationem: sufficiens autem dat posse, inde vero sequitur obligatio."*
+* **Tradução etimológica estrita:**
+  > "a obrigação de operar se induz do auxílio suficiente, do eficaz porém não se induz obrigação mas cumprimento — porque o eficaz não dá virtude nem o poder, mas a aplicação; o suficiente porém dá o poder, daí porém segue-se a obrigação."
+
+<a id="def-m23-s2-003"></a>
+##### Regra de Santo Agostinho sobre presciência e predestinação (*Regula Augustini de praescientia*)
+
+* **Localização:** t. II, I p., q. XIV, d. XX, a. V, n. XXIV (p. 654)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md)
+* **Texto latino literal:**
+  > *"Quid nos prohibet quando apud aliquos verbi Dei tractatores legimus Dei praescientiam, et agitur de vocatione electorum, eamdem praedestinationem intelligere?"*
+* **Tradução etimológica estrita:**
+  > "Que nos proíbe, quando junto a alguns tratadores da palavra de Deus lemos a presciência de Deus e se trata da vocação dos eleitos, inteligir a mesma predestinação?"
+
+<a id="def-m23-s2-004"></a>
+##### Três posições sobre o decreto antecedente: Calvino, tomistas e ciência média (*Calvinus, Thomistae et scientia media*)
+
+* **Localização:** t. II, I p., q. XIV, d. XX, a. V, n. XXIX (p. 658)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md)
+* **Texto latino literal:**
+  > *"Calvinus dicit, decretum Dei absolute antecedens necessitat, et cogit voluntatem: Thomistae dicunt decretum Dei absolute antecedens non tollit libertatem, sed causat, perficit, et conservat. Defensores scientiae mediae dicunt, non datur decretum Dei absolute antecedens, et praedefiniens, quod si daretur tolleret libertatem."*
+* **Tradução etimológica estrita:**
+  > "Calvino diz: o decreto absolutamente antecedente de Deus necessita e coage a vontade. Os tomistas dizem: o decreto absolutamente antecedente de Deus não tira a liberdade, mas causa-a, aperfeiçoa-a e conserva-a. Os defensores da ciência média dizem: não se dá decreto de Deus absolutamente antecedente e predefiniente — que se se desse tiraria a liberdade."
+
+<a id="def-m23-s2-005"></a>
+##### Duplo modo de formar proposições condicionais sobre o decreto (*Decretum ut conditio vs. ut medium cognoscendi*)
+
+* **Localização:** t. II, I p., q. XIV, d. XX, a. V, n. XXXIV (p. 660)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md)
+* **Texto latino literal:**
+  > *"tunc decretum non se tenet ex parte conditionis, nec pro conditione ponitur, sed ad cognoscendum futurum sub conditione contingenti deservit ut medium, et ratio ex parte Dei. At vero si objectum conditionatum componatur ex ipso decreto tamquam ex conditione, et ex effectu futuro, tunc illa conditionalis redditur necessaria, pertinetque ad scientiam simplicis intelligentiae"*
+* **Tradução etimológica estrita:**
+  > "então o decreto não se tem por parte da condição nem se põe por condição, mas serve como meio e razão por parte de Deus para conhecer o futuro sob condição contingente. Porém se o objeto condicionado se compuser do próprio decreto como de condição e do efeito futuro, então aquela condicional torna-se necessária e pertence à ciência de simples inteligência"
+
+<a id="def-m23-s2-006"></a>
+##### A ciência dos condicionados é de fato abstrativa (não de visão) (*Scientia conditionatorum abstractiva de facto*)
+
+* **Localização:** t. II, I p., q. XIV, d. XX, a. V, n. XLV (p. 667)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-05.md)
+* **Texto latino literal:**
+  > *"simpliciter, et de facto ista scientia est abstractiva, et sic pertinet reductive ad scientiam simplicis intelligentiae, licet etiam sit scientia approbationis, quia libera, et secundum quid, et quasi in potentia, et in fieri est visionis, quod non est simpliciter reduci ad visionem."*
+* **Tradução etimológica estrita:**
+  > "simples e de fato esta ciência é abstrativa — e assim pertence redutivamente à ciência de simples inteligência (embora seja também ciência de aprovação porque livre), e sob certo respeito (secundum quid) e como que em potência e em devir (in fieri) é de visão (o que não é simplesmente reduzir-se à visão)."
+
+#### Articulus VI — De aliis quae ad pleniorem hujus controversiae cognitionem et statum pertinent.
+
+<a id="def-m23-s3-001"></a>
+##### Regra de Clemente VIII sobre as fontes em matérias de fé (*Tres fontes fidei (Clemens VIII)*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 6 (p. 669)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md)
+* **Texto latino literal:**
+  > *"Primo, litteris sacris : secundo, auctoritate approbatorum Conciliorum : tertio, auctoritate sanctorum patrum. « His uti debetis, ait, non autem scholasticis auctoribus quos adducitis. »"*
+* **Tradução etimológica estrita:**
+  > "primeiro, das sagradas letras; segundo, da autoridade dos Concílios aprovados; terceiro, da autoridade dos santos padres. « Destes deveis usar, diz, não porém dos autores escolásticos que aduzis. »"
+
+#### Quae Faciant pro Sententia Thomistarum
+
+<a id="def-m23-s3-002"></a>
+##### O dilema de Santo Agostinho face aos dois modos contraditórios (*Duo modi contradictorii conciliandi libertatem et gratiam*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 6 (p. 670)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md)
+* **Texto latino literal:**
+  > *"alter qui affirmat, decretum Dei et gratiam quae est decreti causatio, et executio, esse ex natura sua efficacia, sed nihilominus salvare libertatem, [...] alter qui negat hoc decretum, et gratiam esse ex natura sua efficacia, sed tamen habere infallibilitatem ex praescientia"*
+* **Tradução etimológica estrita:**
+  > "um que afirma o decreto de Deus e a graça (que é causação e execução do decreto) serem por sua natureza eficazes, mas nada obstante salvarem a liberdade [...] outro que nega serem este decreto e a graça eficazes por sua natureza, mas contudo terem infalibilidade a partir da presciência"
+
+#### Quid de Romanis Censoribus
+
+<a id="def-m23-s3-003"></a>
+##### Traslado notarial da Congregação XXXIII (7 de junho de 1601) (*Censura Congregationis XXXIII (1601)*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 6 (p. 674)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md)
+* **Texto latino literal:**
+  > *"et post longam, et exquisitam disceptationem, exceptis regente Carmelitarum, et procuratore generali Sancti Augustini, in censura persistentes [sic: pro persistentibus], affirmaverunt, et propositionem fuisse a Molina assertam et inventum de scientia media jam a Massiliensibus excogitatum ad extenuandum gratiam effectricem bonae voluntatis."*
+* **Tradução etimológica estrita:**
+  > "e após longa e requintada disceptação — excetuados o regente dos Carmelitas e o procurador geral de Santo Agostinho, persistindo (persistentes [sic: por persistentibus]) na censura —, afirmaram também ter sido a proposição asseverada por Molina e o invento da ciência média já excogitado pelos Massilienses para extenuar a graça efetuadora da boa vontade."
+
+#### Auctores Plures Hujus Temporis Scientiam Mediam Rejiciunt
+
+<a id="def-m23-s3-004"></a>
+##### Resposta de Tomás de Lemos a Bastida sobre S. Anselmo e a necessidade antecedente (*Necessitas antecedens vs suppositio antecedens*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 6 (p. 677)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md)
+* **Texto latino literal:**
+  > *"Et vere ita est, nam Anselmus solum dicit necessitatem antecedentem tollere libertatem, non suppositionem quantumque antecedentem."*
+* **Tradução etimológica estrita:**
+  > "E verdadeiramente assim é, pois Anselmo tão somente (solum) diz tolher a necessidade antecedente a liberdade, não a suposição por mais antecedente que seja."
+
+<a id="def-m23-s3-005"></a>
+##### O verdadeiro ponto da controvérsia acerca dos futuros condicionados (*Punctus controversiae de futuris conditionatis*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 6 (pp. 677–678)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-06.md)
+* **Texto latino literal:**
+  > *"ut proinde advertat prudens lector non facile esse credendum, cum citentur hi auctores, ipsos sentire Deum non solum scire haec futura (quod multi docent, et nos non negamus) sed etiam ante omne decretum ea scire, in quo est punctus controversiae."*
+* **Tradução etimológica estrita:**
+  > "para que por conseguinte (proinde) advirta o prudente leitor não se dever facilmente crer, quando se citam estes autores, que eles sintam saber Deus não tão somente (solum) estes futuros (o que muitos ensinam e nós não negamos), mas também sabê-los antes de todo decreto — no que está o ponto da controvérsia."
+
+#### Articulus VII — Concordia liberi arbitrii cum praescientia Dei
+
+<a id="def-m23-s4-001"></a>
+##### Princípio comum de Pelágio e Calvino contra a necessidade da consequência (*Principium commune Pelagii et Calvini*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 7, § II (p. 678)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md)
+* **Texto latino literal:**
+  > *"haeretici non distinguentes inter necessitatem consequentiae, et consequentis, inter necessitatem ex suppositione, et simpliciter convenerunt in hoc principio quod hoc ipso quod divina praescientia, et decretum efficax est, et infallibile antecedenter et ut causa humanae libertatis tollit illam"*
+* **Tradução etimológica estrita:**
+  > "os hereges, não distinguindo entre necessidade de consequência e do consequente, entre necessidade por suposição e simplesmente, convieram neste princípio: que por isto mesmo que a presciência divina e o decreto são eficazes e infalíveis antecedentemente e como causa da liberdade humana, tiram-na"
+
+<a id="def-m23-s4-002"></a>
+##### Via média católica e divergência tomista-molinista (*Via media catholicorum (Thomistae vs. scientia media)*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 7, § III (pp. 678–679)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md)
+* **Texto latino literal:**
+  > *"Thomistae dicunt quod etiamsi gratia Dei, et praedestinatio ejus sint ab intrinseco, et antecedenter infallibilia, non tamen destruunt libertatem nostram [...] sed inferunt libertatem per infallibilitatem, et necessariam consequentiam eo quod divina voluntas, et praescientia sunt causa non solum ipsius actus nostri in substantia sua, sed etiam contingentiae, et libertatis ejus."*
+* **Tradução etimológica estrita:**
+  > "os Tomistas dizem que, ainda que a graça de Deus e a predestinação dele sejam intrínseca e antecedentemente infalíveis, não todavia destroem a nossa liberdade [...] mas inferem a liberdade por infalibilidade e consequência necessária — pelo fato de a vontade divina e a presciência serem causa não só do próprio ato nosso na sua substância, mas também da contingência e liberdade dele."
+
+<a id="def-m23-s4-003"></a>
+##### Erro de Calvino em oposição dupla a Pelágio (Congregação XXXVIII) (*Sententia Calvini de gratia et libertate (fr. Thomas de Lemos)*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 7, § VII (p. 680)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md)
+* **Texto latino literal:**
+  > *"Catholica autem veritas docet efficacem gratiam utrumque includere et excitantem contra Calvinum, et efficaciter moventem contra Pelagium."*
+* **Tradução etimológica estrita:**
+  > "A verdade católica ensina incluir a graça eficaz ambos, porém: tanto excitante contra Calvino, quanto eficazmente movente contra Pelágio."
+
+<a id="def-m23-s4-004"></a>
+##### Concórdia pela universalidade da causalidade divina (*Concordia ex universalitate causalitatis divinae*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 7, § XII (p. 682)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md)
+* **Texto latino literal:**
+  > *"Infallibilitas autem procedens ex universalitate operandi omnia, non repugnat, sed valde concordat cum libertate, quia ea [sic: pro eam] etiam causat, si causat omnia, et sic concordat cum ipsa sicut causa cum suo effectu, fons cum rivo"*
+* **Tradução etimológica estrita:**
+  > "A infalibilidade procedente da universalidade de operar todas as coisas, porém, não repugna, mas concorda muito com a liberdade: porque também a (ea [sic: por eam]) causa se causa tudo, e assim concorda com ela como a causa com o seu efeito, a fonte com o regato"
+
+<a id="def-m23-s4-005"></a>
+##### A graça não abole mas fomenta o livre-arbítrio (São Próspero) (*Gratia non abolet, sed adolet liberum arbitrium*)
+
+* **Localização:** t. II, I p., q. 14, disp. 20, a. 7, § XIV (p. 684)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) | [Versão em Português](pt/prima-pars/q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md)
+* **Texto latino literal:**
+  > *"Gratia non abolet, sed adolet liberum arbitrium [...] Gratia non aufert, sed transfert voluntatem"*
+* **Tradução etimológica estrita:**
+  > "A graça não abole, mas fomenta (adolet) o livre-arbítrio [...] A graça não tira mas transfere a vontade"
+
+### Tomo II, *Prima Pars* — *Tractatus de Opere Sex Dierum*: Prooemium e QQ. LXV–LXIX
+
+#### Prooemium & QQ. LXV–LXVI (De opere creationis et informitate materiae)
+
+<a id="def-m24-s5-001"></a>
+##### Quatro gêneros de obras divinas na criação do mundo visível (*Quatuor genera operum divinorum*)
+
+* **Localização:** t. II, Op. Sex D., Prooem., § II (p. 685)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/00-prooemium.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/00-prooemium.md)
+* **Texto latino literal:**
+  > *"Invenimus autem in Scriptura distingui quatuor genera operum divinorum, quibus totius mundi visibilis opificium perfectum fuit. Primum est opus creationis [...]. Secundum est opus distinctionis [...]. Tertium fuit opus ornatus [...]. Quartum fuit opus consummationis, et completionis"*
+* **Tradução etimológica estrita:**
+  > "Encontramos na Escritura, porém, distinguirem-se quatro gêneros de obras divinas pelas quais o opifício de todo o mundo visível foi perfeiçoado. O primeiro é a obra da criação [...]. O segundo é a obra da distinção [...]. O terceiro foi a obra do ornato [...]. O quarto foi a obra da consumação e compleição"
+* **Divisões e especificações:**
+  * **Obra da criação** (*Opus creationis*): Produção ex nihilo do céu e da terra (Gên 1, 1).
+  * **Obra da distinção** (*Opus distinctionis*): Separação da luz e das trevas, das águas e da terra árida (dias 1–3).
+  * **Obra do ornato** (*Opus ornatus*): Adorno com luminares, aves, peixes, animais e o homem (dias 4–6).
+  * **Obra da consumação** (*Opus consummationis*): Descanso do sétimo dia: cessação de novos gêneros e início da propagação.
+
+<a id="def-m24-s5-002"></a>
+##### Duplo gênero de criaturas quanto ao tempo e ao movimento (*Duplex genus creaturae (extra tempus vs. conjunctum tempori)*)
+
+* **Localização:** t. II, Op. Sex D., Prooem., § III (p. 686)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/00-prooemium.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/00-prooemium.md)
+* **Texto latino literal:**
+  > *"considerandum est duplex esse genus creaturae: alterum extra omne tempus, et motum, sicut Angeli, et coelum empyreum, quod non movetur: alterum conjunctum, tempori, et motui, sive tempus ipsum efficiendo per suum motum sicut coelum, quod est primum alterans, sive sint res subjectae tempori et motui, a quo alterantur, et corrumpuntur, sicut elementa, et mixta."*
+* **Tradução etimológica estrita:**
+  > "deve considerar-se ser duplo o gênero de criatura: um fora de todo tempo e movimento, como os Anjos e o céu empíreo (que não se move); outro conjunto ao tempo e ao movimento, seja efetuando o próprio tempo pelo seu movimento (como o céu, que é o primeiro alterante), seja sendo coisas sujeitas ao tempo e ao movimento pelo qual se alteram e corrompem (como os elementos e os mistos)."
+
+<a id="def-m24-s5-003"></a>
+##### A criatura corporal como parte essencial e finalizada em Deus (contra Orígenes) (*Creatura corporalis per se intenta propter Deum*)
+
+* **Localização:** t. II, Op. Sex D., q. 65, § III (p. 687)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-65-de-opere-creationis.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-65-de-opere-creationis.md)
+* **Texto latino literal:**
+  > *"creaturam corporalem, ita esse a Deo ut a causa efficiente, quod etiam sit propter Deum, tamquam propter finem ultimum, et per se esse factam ex intentione Dei, non per accidens, et ex secundaria intentione sicut posuit Origenes"*
+* **Tradução etimológica estrita:**
+  > "ser a criatura corporal de Deus como de causa eficiente de tal modo que também seja por causa de Deus como por causa de fim último, e ter sido feita por si por intenção de Deus — não per accidens e por intenção secundária como pôs Orígenes (Origenes)"
+
+<a id="def-m24-s5-004"></a>
+##### Impossibilidade de os Anjos produzirem formas corporais naturais (*Modus medius angelicae operationis in corporibus*)
+
+* **Localização:** t. II, Op. Sex D., q. 65, § VIII (p. 689)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-65-de-opere-creationis.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-65-de-opere-creationis.md)
+* **Texto latino literal:**
+  > *"Facere ergo formas naturales per intellectum, per sapientiam, per ideam, et per artem solum pertinet ad Deum, qui est naturae conditor, et plasmator. [...] Quare hic modus operandi non convenit Angelis, sed medio modo se habent, ut scilicet per motum localem possint applicare activa passivis"*
+* **Tradução etimológica estrita:**
+  > "Fazer formas naturais por intelecto, por sabedoria, por ideia e por arte, logo, só pertence a Deus, que é criador e plasmador da natureza. [...] Pelo que este modo de operar não convém aos Anjos, mas comportam-se por modo médio: que a saber por movimento local possam aplicar ativos a passivos"
+
+<a id="def-m24-s5-005"></a>
+##### Dupla acepção de edução da forma da matéria (*Eductio formalis vs. terminativa*)
+
+* **Localização:** t. II, Op. Sex D., q. 65, § XVI (p. 692)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-65-de-opere-creationis.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-65-de-opere-creationis.md)
+* **Texto latino literal:**
+  > *"eductio dupliciter sumi potest; uno modo formaliter pro ipsa transmutatione materiae de potentia ad actum, vel de una forma ad aliam, alio modo terminative pro ipsa forma dependente a materia in esse, et componente cum illa corpus"*
+* **Tradução etimológica estrita:**
+  > "a edução pode tomar-se duplamente; de um modo formalmente pela própria transmutação da matéria da potência ao ato ou de uma forma a outra; de outro modo terminativamente pela própria forma dependente da matéria no ser e componente com ela o corpo"
+
+<a id="def-m24-s5-006"></a>
+##### A matéria prima como entidade potencial capaz de existência apenas mediatamente (*Materia prima ut entitas potentialis*)
+
+* **Localização:** t. II, Op. Sex D., q. 66, § XII (p. 696)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-66-de-informitate-materiae.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-66-de-informitate-materiae.md)
+* **Texto latino literal:**
+  > *"materia ergo secundum se, et ante omnem formam realis entitas est, et distincta a nihilo, sed est entitas potentialis, et tendens ad existentiam, et capax illius mediate, id est, mediante forma, non immediate, id est, sine forma."*
+* **Tradução etimológica estrita:**
+  > "a matéria segundo si e antes de toda forma é entidade real e distinta do nada, logo, mas é entidade potencial e tendente à existência e capaz dela mediatamente (isto é, mediante forma), não imediatamente (isto é, sem forma)."
+
+<a id="def-m24-s5-007"></a>
+##### Unicidade da existência no supósito completo (*Unica existentia pro toto composito*)
+
+* **Localização:** t. II, Op. Sex D., q. 66, § XV (p. 697)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-66-de-informitate-materiae.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-66-de-informitate-materiae.md)
+* **Texto latino literal:**
+  > *"existentia non plurificatur juxta pluralitatem partium, sed est unicus terminus, et actus ipsius suppositi, seu totius, et unica existentia sufficit pro omnibus partibus constituentibus idem totum, sicut sufficit unica subsistentia pro unico supposito"*
+* **Tradução etimológica estrita:**
+  > "não se plurificar a existência segundo a pluralidade das partes, mas ser único termo e ato do próprio supósito ou todo — e uma única existência basta para todas as partes constituintes do mesmo todo, assim como basta uma única subsistência para um único supósito"
+
+<a id="def-m24-s5-008"></a>
+##### As quatro coisas coevas na criação (*Quatuor coaeva*)
+
+* **Localização:** t. II, Op. Sex D., q. 66, § XXIII (p. 700)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-66-de-informitate-materiae.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-66-de-informitate-materiae.md)
+* **Texto latino literal:**
+  > *"Ex his sequitur verum esse commune dictum, quod quatuor sunt coaeva, id est, simul creata in eadem duratione, scilicet natura angelica, coelum empyreum, materia corporalis informis informitate accidentali, id est, sine formositate, et ornatu; et denique tempus."*
+* **Tradução etimológica estrita:**
+  > "Destas coisas segue-se ser verdadeiro o dito comum: que quatro coisas são coevas — isto é, criadas simultaneamente na mesma duração —, a saber, a natureza angélica, o céu empíreo, a matéria corporal informe por informidade acidental (isto é, sem formosura e ornato), e por fim o tempo."
+
+#### Q. LXVII — De opere distinctionis secundum se, quae incoepit prima die
+
+<a id="def-m24-s6-001"></a>
+##### Natureza da luz como qualidade corporal e sensível (*Definitio naturae lucis*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 67, § IV (p. 701)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md)
+* **Texto latino literal:**
+  > *"Quare lux est qualitas corporalis, et sensibilis habens esse reale et non solum intentionale, et non habet contrarium, dependetque in fieri, et conservari a luminoso: haec omnia declarant naturam lucis."*
+* **Tradução etimológica estrita:**
+  > "Por isso a luz é qualidade corporal e sensível tendo ser real e não tão somente intencional, e não tem contrário, e depende no fazer-se e no conservar-se do luminoso: todas estas coisas declaram a natureza da luz."
+
+<a id="def-m24-s6-002"></a>
+##### Raiz de permanência das qualidades dependentes ou não do agente (*Qualitates primi et secundi generis quoad conservationem*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 67, § V (p. 702)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md)
+* **Texto latino literal:**
+  > *"Qualitates primi generis dependent in fieri ab agente, quia ab ipso dimanant, sed non in conservari, quia retinent aliquam radicem, et inclinationem ex parte subjecti in quo sunt [...] At vero qualitates secundi generis, quae non habent aliquam radicem in subjecto cui communicantur [...] dependent in suo conservari ab agente, quia aliam radicem non habent in subjecto sicut lux in aere, et gratia in anima."*
+* **Tradução etimológica estrita:**
+  > "As qualidades do primeiro gênero dependem no fazer-se do agente porque dele dimanam, mas não no conservar-se porque retêm alguma raiz e inclinação da parte do sujeito no qual estão [...] Mas na verdade as qualidades do segundo gênero, que não têm alguma raiz no sujeito ao qual se comunicam [...] dependem no seu conservar-se do agente porque não têm outra raiz no sujeito, assim como a luz no ar e a graça na alma."
+* **Divisões e especificações:**
+  * **Primeiro gênero (com raiz no sujeito)** (*Qualitates primi generis*): Calor, frio e acidentes próprios ou disponentes à geração/corrupção; conservam-se ausente o agente.
+  * **Segundo gênero (sem raiz no sujeito)** (*Qualitates secundi generis*): Luz no ar e graça na alma; cessam imediatamente cessando a ação do agente.
+
+<a id="def-m24-s6-003"></a>
+##### Princípio da primeira instituição natural das coisas (contra a iluminação imediata) (*Regula primae institutionis rerum*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 67, § X (p. 704)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md)
+* **Texto latino literal:**
+  > *"In prima autem rerum institutione, ut saepe dicit Augustinus, non est ponendum id, quod creatoris potentia facere potest, sed quod naturae, et institutioni rerum convenit."*
+* **Tradução etimológica estrita:**
+  > "Na primeira instituição das coisas porém, como frequentemente diz Agostinho, não há de pôr-se aquilo que a potência do criador pode fazer, mas aquilo que convém à natureza e instituição das coisas."
+
+<a id="def-m24-s6-004"></a>
+##### Tese: a primeira luz foi feita no corpo solar (*Prima lux facta in sole*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 67, § XV (p. 706)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md)
+* **Texto latino literal:**
+  > *"Quare a sufficienti enumeratione, et ad evitanda tot inconvenientia, dicendum est, illam lucem factam esse in aliquo corpore coelesti, neque in alio quam in sole, qui est connaturale subjectum lucis sive sit propria ejus passio, sive accidens inseparabile"*
+* **Tradução etimológica estrita:**
+  > "Por isso, por enumeração suficiente e para evitar tantos inconvenientes, há de dizer-se ter sido feita aquela luz em algum corpo celeste, e não em outro senão no sol, que é o sujeito conatural da luz — quer seja paixão própria dele quer acidente inseparável"
+
+<a id="def-m24-s6-005"></a>
+##### Distinção entre a obra do primeiro dia e a do quarto dia nos luminares (*Formatio luminarium quarta die quoad virtutem et officium*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 67, § XX (p. 708)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md)
+* **Texto latino literal:**
+  > *"in sensu omnino proprio dici, quod facta sunt luminaria quarta die, non quoad substantiam, sed quoad virtutem, et officium in haec inferiora, quatenus tunc acceperunt speciales motus, quibus inter se oppenerentur [sic: pro opponerentur], et congrederentur, aut diverso modo applicarentur"*
+* **Tradução etimológica estrita:**
+  > "dizer-se em sentido inteiramente próprio que foram feitos os luminares no quarto dia não quanto à substância, mas quanto à virtude e ofício nestas coisas inferiores, enquanto então receberam movimentos especiais pelos quais entre si se opusessem (*oppenerentur* [sic: por *opponerentur*]) e se encontrassem ou de diverso modo se aplicassem"
+
+<a id="def-m24-s6-006"></a>
+##### Paixões próprias absolutas versus devidas apenas ao estado formado (*Passio propria absolute vs. pro statu perfecto*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 67, § XXVIII (pp. 712–713)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md)
+* **Texto latino literal:**
+  > *"Sunt enim aliquae passiones quae absolute, et pro omni statu conveniunt rei, sicut risibilitas homini, aut potentia intellectiva: aliae vero sunt quae conveniunt rei ex aliqua suppositione, et statu, et non absolute [...] Si [sic: pro Sic] ergo lux est proprietas solis formati, et in statu perfecto, non solis informis, et solum in sua entitate considerati in primo instanti creationis."*
+* **Tradução etimológica estrita:**
+  > "Há com efeito algumas paixões que convêm absoluta e para todo estado à coisa, como a risibilidade ao homem ou a potência intelectiva; há outras porém que convêm à coisa por alguma suposição e estado e não absolutamente [...] Assim (*Si* [sic: por *Sic*]) logo a luz é propriedade do sol formado e em estado perfeito, não do sol informe e tão somente considerado na sua entidade no primeiro instante da criação."
+
+<a id="def-m24-s6-007"></a>
+##### Intervalo de movimento entre a criação do sol informe e a infusão da luz (*Intervallum motus ante lucem solis*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 67, § XXIX (p. 713)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-67-de-prima-die.md)
+* **Texto latino literal:**
+  > *"Si ergo lux connaturaliter datur in instanti, et quia talis conditionis est in sole, quod est influxiva in generationem horum inferiorum, praesupponit in illo motum, ut ei conveniat, oportuit quod inter instans creationis solis, et instans quo lux data est, aliquis motus intercederet, et consequenter aliquod tempus sine luce, atque adeo in tenebris."*
+* **Tradução etimológica estrita:**
+  > "Se logo a luz conaturalmente se dá num instante e, porque é de tal condição no sol que é influxiva na geração destas coisas inferiores, pressupõe nele movimento para lhe convir, conveio que entre o instante da criação do sol e o instante em que foi dada a luz intercedesse algum movimento, e consequentemente algum tempo sem luz e portanto em trevas."
+
+#### Q. LXVIII — Da obra do segundo dia (*De opere secundae diei*)
+
+<a id="def-m24-s7-001"></a>
+##### Duplo efeito da segunda obra da distinção (segundo dia) (*Secundum opus distinctionis*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 68, § I (p. 714)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md)
+* **Texto latino literal:**
+  > *"Secundum opus distinctionis, quod in secunda die factum est a Deo, continet duos effectus. Primus, est formatio firmamenti, quod Deus appellavit coelum. Secundus, est divisio, seu segregatio inter aquas superiores, quae sunt super ipsum firmamentum ab iis quae sunt sub illo."*
+* **Tradução etimológica estrita:**
+  > "A segunda obra da distinção, que no segundo dia foi feita por Deus, contém dois efeitos. O primeiro é a formação do firmamento, ao qual Deus chamou céu. O segundo é a divisão ou segregação entre as águas superiores, que estão sobre o próprio firmamento, daquelas que estão sob ele."
+
+<a id="def-m24-s7-002"></a>
+##### O firmamento do segundo dia como aéreo segundo os princípios de São Tomás (*Firmamentum aereum ex principiis D. Thomae*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 68, § II (p. 715)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md)
+* **Texto latino literal:**
+  > *"Firmamentum autem sidereum non potuit secundum sententiam D. Thomae fieri nisi per creationem ex nihilo, quia coelum est ingenerabile, et incorruptibile, ergo non secunda die, quia solum per creationem est producibile."*
+* **Tradução etimológica estrita:**
+  > "O firmamento sideral, porém, não pôde segundo a sentença de São Tomás (D. Thomae) fazer-se senão por criação do nada, porque o céu é ingenerável e incorruptível; logo, não no segundo dia, porque só por criação é produzível."
+
+<a id="def-m24-s7-003"></a>
+##### Identificação das águas sobre e sob o firmamento aéreo (*Aquae vaporabiles vs. aquae ordinariae*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 68, § XVII (p. 723)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md)
+* **Texto latino literal:**
+  > *"aquas supra firmamentum esse aquas vaporabiles, seu vapores qui condensantur in nubes: aquae vero quae sunt sub firmamento, sunt aequae [sic: pro aquae] ordinariae, et fluidae quibus utimur."*
+* **Tradução etimológica estrita:**
+  > "serem as águas sobre o firmamento águas vaporáveis ou vapores que se condensam em nuvens; as águas que estão sob o firmamento, porém, são as águas (aequae [sic: por aquae]) ordinárias e fluidas de que usamos."
+
+<a id="def-m24-s7-004"></a>
+##### Sentido de ser feito o firmamento no meio das águas (*Firmamentum factum in medio aquarum*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 68, § XIX (p. 723)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md)
+* **Texto latino literal:**
+  > *"Intelligitur ergo firmamentum factum in medio aquarum, quia in illo loco ubi erant aquae, seu ad quem perveniebant aquae, incoepit esse aer, et aquae incoeperunt deprimi usque ad terram, vel circa: et ille locus aeris qui incoepit esse ubi ante erant aquae, incoepit habere vim, et firmitatem ad retinendum, et condensandum vapores"*
+* **Tradução etimológica estrita:**
+  > "Entende-se, logo, ter sido feito o firmamento no meio das águas porque naquele lugar onde estavam as águas (ou ao qual chegavam as águas) começou a estar o ar, e as águas começaram a deprimir-se até a terra ou perto: e aquele lugar do ar que começou a estar onde antes estavam as águas começou a ter força e firmeza para reter e condensar os vapores"
+
+<a id="def-m24-s7-005"></a>
+##### Natureza do firmamento feito no segundo dia (*Quid sit firmamentum secundae diei*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 68, § XXIII (p. 725)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md)
+* **Texto latino literal:**
+  > *"firmamentum illud esse aerem non de novo tunc creatum quoad substantiam, sed tunc de novo diffusum ad locum secundae regionis, ubi antea erant aquae, et de novo accepit virtutem ad retinendum vapores, et condensandum in nubes, et paulatim resolvendum ne simul decidat tota pluvia"*
+* **Tradução etimológica estrita:**
+  > "ser aquele firmamento o ar não criado de novo então quanto à substância, mas então de novo difundido para o lugar da segunda região onde antes estavam as águas — e de novo recebeu virtude para reter os vapores e condensá-los em nuvens e resolvê-los pouco a pouco, para que não caia simultaneamente toda a chuva"
+
+<a id="def-m24-s7-006"></a>
+##### Por que o firmamento é a segunda região do ar e não a ínfima (*Firmamentum ut secunda regio aeris*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 68, § XXVI (p. 727)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md)
+* **Texto latino literal:**
+  > *"nomine firmamenti non solum intelligitur aliquid dividens tamquam res quaedam interposita, sed tamquam firmans, et retinens ipsas aquas, et quasi ligans illas [...] Infima autem regio aeris non habet vim ligandi, et firmandi aquas, quia ista ligatio et firmatio solum fit per virtutem condensandi, et coagulandi vapores qui solum condensantur in loco, in quo generantur pluviae, quae est secunda aeris regio"*
+* **Tradução etimológica estrita:**
+  > "pelo nome de firmamento não só se entende algo dividente como certa coisa interposta, mas como firmante e retente das próprias águas e como que atando-as [...] A região ínfima do ar não tem força de atar e firmar as águas, porém: porque esta ligação e firmação só se faz pela virtude de condensar e coagular os vapores, que só se condensam no lugar no qual se geram as chuvas — que é a segunda região do ar"
+
+<a id="def-m24-s7-007"></a>
+##### O firmamento como termo e limite (não parede interposta) (*Divisio aquarum ut terminus et limes*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 68, § XXVII (p. 727)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md)
+* **Texto latino literal:**
+  > *"recte dicitur illa secunda regio facta secunda die non quod [sic: pro quoad] suam substantiam, sed quoad officium firmamenti [...] Et rursum dicitur dividere aquas ab aquis, non tamquam medium interpositum ut paries, sed tamquam terminus, et limes, quo perveniunt aquae"*
+* **Tradução etimológica estrita:**
+  > "retamente se diz aquela segunda região feita no segundo dia não quanto (quod [sic: por quoad]) à sua substância, mas quanto ao ofício de firmamento [...] E por sua vez diz-se dividir as águas das águas não como meio interposto qual parede, mas como termo e limite ao qual chegam as águas"
+
+<a id="def-m24-s7-008"></a>
+##### Sentido amplo de firmeza (não restrito a corpos sólidos) (*Firmitas non solum de re dura*)
+
+* **Localização:** t. II, I p., De op. sex dierum, q. 68, § XXVIII (p. 728)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-68-de-secunda-die.md)
+* **Texto latino literal:**
+  > *"firmitas non solum dicitur de re dura, aut solida, sed etiam de forti, et non remissa, aut de valente retinere, et coercere aliam sive in se sit dura, et solida, sive tenuis, dummodo ad id habeat vim"*
+* **Tradução etimológica estrita:**
+  > "firmeza não só se diz de coisa dura ou sólida, mas também de forte e não remissa, ou de valente para reter e coagir outra — seja em si dura e sólida seja tênue —, contanto que tenha força para isto"
+
+#### Quaestio LXIX — Notanda
+
+<a id="def-m24-s8-001"></a>
+##### Três operações da obra do terceiro dia (*Tres effectus tertiae diei*)
+
+* **Localização:** t. II, I p., OSD, q. 69, § I (p. 728)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md)
+* **Texto latino literal:**
+  > *"Tres effectus, seu operationes narrat Scriptura factas hac tertia die, quae pertinent ad opus distinctionis, et segregationis circa infima corpora mundi, quae sunt aqua et terra."*
+* **Tradução etimológica estrita:**
+  > "Três efeitos ou operações narra a Escritura feitas neste terceiro dia, que pertencem à obra de distinção e segregação em torno dos ínfimos corpos do mundo, que são a água e a terra."
+* **Divisões e especificações:**
+  * **Congregação das águas** (*Congregatio aquarum*): Reunião das águas em um só lugar.
+  * **Aparição e enxugamento da terra** (*Apparitio et exsiccatio terrae*): Descoberta da terra árida e secagem imediata por Deus.
+  * **Germinação vegetal** (*Germinatio herbae et arborum*): Produção em ato das espécies vegetais na terra descoberta.
+
+#### Duo praesupposita
+
+<a id="def-m24-s8-002"></a>
+##### Dois pressupostos da obra do terceiro dia (*Duo praesupposita tertiae diei*)
+
+* **Localização:** t. II, I p., OSD, q. 69, § II (p. 728)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md)
+* **Texto latino literal:**
+  > *"ea corpora, circa quae operatio, et distinctio hujus diei facta est, nempe terra et aqua, non sunt facta hac die quoad suam substantiam, sed aliqua solum accidentali mutatione quantum ad situm, et locum divisa. Secundum est, quod causa efficiens immediate istarum operationum, quae hac die factae sunt, fuit ipse Deus"*
+* **Tradução etimológica estrita:**
+  > "aqueles corpos em torno dos quais se fez a operação e distinção deste dia — a saber, a terra e a água — não foram feitos neste dia quanto à sua substância, mas divididos tão somente por alguma mutação acidental quanto ao sítio e lugar. O segundo é que a causa eficiente imediatamente destas operações que neste dia se fizeram foi o próprio Deus"
+
+<a id="def-m24-s8-003"></a>
+##### Reserva ao supremo Artífice da mutação de um elemento inteiro (*Immutatio integri elementi soli Deo reservata*)
+
+* **Localização:** t. II, I p., OSD, q. 69, § IV (p. 730)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md)
+* **Texto latino literal:**
+  > *"Principalis autem finis alicujus artefacti semper reservatur supremo artifici, ergo alii inferiores cooperatores et causae non habent potestatem immutandi ordinem totius universi, qualis esset si integrum elementum immutaretur"*
+* **Tradução etimológica estrita:**
+  > "O principal fim de algum artefato sempre se reserva ao supremo artífice, porém; logo, os outros cooperadores inferiores e causas não têm potestade de mudar a ordem de todo o universo (qual seria se um elemento inteiro se mudasse)"
+
+#### Congregatio aquarum
+
+<a id="def-m24-s8-004"></a>
+##### Explicação conciliar da elevação e cavidade do oceano (*Sententia D. Thomae de congregatione aquarum*)
+
+* **Localização:** t. II, I p., OSD, q. 69, § XV (p. 735)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md)
+* **Texto latino literal:**
+  > *"in loco ubi congregatae sunt aquae, v. g. in oceano sine dubio aliqua concavitas facta est in quam fluxerunt aquae, sed non tanta, quod non fuerit necessaria aliqua elevatio aquae, ut exciperetur tota illa congeries."*
+* **Tradução etimológica estrita:**
+  > "no lugar onde se congregaram as águas (v. g., no oceano) sem dúvida alguma concavidade se fez na qual fluíram as águas, mas não tanta que não fosse necessária alguma elevação da água para se receber todo aquele acúmulo."
+
+#### Qualitates aquae
+
+<a id="def-m24-s8-005"></a>
+##### Duas qualidades adquiridas pela água marinha (*Condensatio et salsedo aquae maris*)
+
+* **Localização:** t. II, I p., OSD, q. 69, § XIX (p. 737)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md)
+* **Texto latino literal:**
+  > *"Duas acquisivit. Prima fuit major quaedam condensatio et crassities [...] Alia qualitas quam mare acquisivit est salsedo"*
+* **Tradução etimológica estrita:**
+  > "Duas adquiriu. A primeira foi certa maior condensação e grossura [...] A outra qualidade que o mar adquiriu é a salinidade (*salsedo*)"
+
+#### Quomodo sit locus unus
+
+<a id="def-m24-s8-006"></a>
+##### Unidade respectiva e de continuidade dos mares (*Unitas loci aquarum*)
+
+* **Localização:** t. II, I p., OSD, q. 69, § XX (p. 738)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md)
+* **Texto latino literal:**
+  > *"Dicitur ille locus unus dupliciter. Uno modo unus respective [...] Secundo, dicitur unus continuitate quadam, quia licet sint plura maria [...] omnia tamen maria habent continuationem, et influentiam ex oceano"*
+* **Tradução etimológica estrita:**
+  > "Diz-se aquele lugar um só duplamente. De um modo um só respectivamente [...] Segundo, diz-se um só por certa continuidade: porque embora haja vários mares [...] todos os mares todavia têm continuação e influência a partir do oceano"
+
+#### Germinatio plantarum in actu
+
+<a id="def-m24-s8-007"></a>
+##### Produção atual das plantas em execução de «germinet» (*Executio imperii germinet per ly protulit*)
+
+* **Localização:** t. II, I p., OSD, q. 69, § XXIV (p. 740)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md)
+* **Texto latino literal:**
+  > *"ly *protulit*, est executio illius imperii *germinet*, illud autem imperium non jussit, ut posset germinare, sed ut germinaret in actu pro aliquo tempore, ergo ly *protulit*, non est quod potuit proferre, sed quod executive protulit."*
+* **Tradução etimológica estrita:**
+  > "o *protulit* é execução daquele império *germinet* — aquele império não mandou que pudesse germinar mas que germinasse em ato para algum tempo, porém; logo, o *protulit* não é que pôde produzir, mas que executivamente produziu."
+
+<a id="def-m24-s8-008"></a>
+##### Inclusão dos minerais na obra de distinção (*Creatio mineralium in tertia die*)
+
+* **Localização:** t. II, I p., OSD, q. 69, § XXVII (p. 741)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-69-de-tertia-die.md)
+* **Texto latino literal:**
+  > *"etiam mineralia, et fossilia, seu lapidicinae hac die creata sunt a Deo, eo quod etiam ista non magis pertinent ad ornatum terrae, quam herbae, et plantae, siquidem illi adhaerent, et intra radicantur"*
+* **Tradução etimológica estrita:**
+  > "também os minerais e fósseis (ou pedreiras) foram neste dia criados por Deus, pelo fato de que também estes não mais pertencem ao ornato da terra que as ervas e plantas — visto que lhe aderem e dentro se radicam"
+
+### Tomo II, *Prima Pars* — *Tractatus de Opere Sex Dierum*: QQ. LXX–LXXIV (Conclusão do Tomo II) & Índice Impresso
+
+#### Q. LXXII — Da obra do sexto dia
+
+<a id="def-m25-s10-001"></a>
+##### Significação dos diversos graus de vida na linguagem do Gênesis (*Gradus vitae in modo loquendi Scripturae*)
+
+* **Localização:** t. II, I p., OSD, q. 72, § II (p. 760)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md)
+* **Texto latino literal:**
+  > *"modus iste loquendi Scripturae est ad significandum diversos gradus vitae, qui sunt in diversis viventibus. Nam plantae habent imperfectissimam vitam et occultam [...] pisces vocat non animam viventem, sed reptile animae viventis, sed terrena animalia vocat animam viventem propter perfectionem vitae in eis [...] Perfectissimus autem gradus vitae est in homine."*
+* **Tradução etimológica estrita:**
+  > "este modo de falar da Escritura é para significar os diversos graus de vida que há nos diversos viventes. Pois as plantas têm vida imperfeitíssima e oculta [...] chama aos peixes não alma vivente, mas réptil de alma vivente; mas aos animais terrenos chama alma vivente por causa da perfeição da vida neles [...] O perfeitíssimo grau de vida, porém, está no homem."
+
+<a id="def-m25-s10-002"></a>
+##### Formação imediata do corpo humano por Deus (contra Fílon e os gnósticos) (*Formatio immediata corporis humani a solo Deo*)
+
+* **Localização:** t. II, I p., OSD, q. 72, § VI (p. 761)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md)
+* **Texto latino literal:**
+  > *"immediate a Deo factum esse corpus hominis sub ea dispositione, et organizatione quae humanum est, id est, susceptivum, et capax animae rationalis."*
+* **Tradução etimológica estrita:**
+  > "ter sido feito imediatamente por Deus o corpo do homem sob aquela disposição e organização que é humana — isto é, suscetivo e capaz da alma racional."
+
+<a id="def-m25-s10-003"></a>
+##### Limite do ministério angélico na formação do corpo humano (*Ministerium Angelorum circa motum localem vs. alterationem*)
+
+* **Localização:** t. II, I p., OSD, q. 72, § IX (p. 762)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md)
+* **Texto latino literal:**
+  > *"Ad motum localem potuit pertinere congregatio terrae, seu limi [...] Primum potuit sine dubio fieri per Angelos et fiet in resurrectione ultima [...] Secundum autem nullatenus possunt facere, quia non habent vim alterandi, et generandi per se ipsos"*
+* **Tradução etimológica estrita:**
+  > "Ao movimento local pôde pertencer a congregação da terra ou limo [...] O primeiro pôde sem dúvida fazer-se pelos Anjos e far-se-á na última ressurreição [...] O segundo, porém, de nenhum modo podem fazer, porque não têm força de alterar e gerar por si mesmos"
+
+<a id="def-m25-s10-004"></a>
+##### Conveniência de o corpo humano ser formado do limo dos quatro elementos (*Conveniencia corporis humani ex quatuor elementis*)
+
+* **Localização:** t. II, I p., OSD, q. 72, § XI (p. 763)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md)
+* **Texto latino literal:**
+  > *"oportuit ex materia quatuor elementorum fieri corpus humanum (est enim mixtum) ut haberet convenientiam cum rebus inferioribus in corpore, sicut in anima ex nihilo creata cum Angelis, tamquam medium inter spirituales, et corporales substantias"*
+* **Tradução etimológica estrita:**
+  > "conveio fazer-se o corpo humano da matéria dos quatro elementos (é misto, com efeito), para que tivesse conveniência com as coisas inferiores no corpo, assim como na alma criada do nada com os Anjos, como meio entre as substâncias espirituais e corporais"
+
+<a id="def-m25-s10-005"></a>
+##### Costela supranumerária de Adão enquanto princípio da espécie (*Costa Adae ut principium speciei*)
+
+* **Localização:** t. II, I p., OSD, q. 72, § XVIII (p. 766)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md)
+* **Texto latino literal:**
+  > *"illa costa fuit de perfectione Adae, non prout erat individuum quoddam, sed prout erat principium speciei."*
+* **Tradução etimológica estrita:**
+  > "aquela costela foi da perfeição de Adão — não enquanto era certo indivíduo, mas enquanto era princípio da espécie."
+
+<a id="def-m25-s10-006"></a>
+##### Edificação de Eva sobre a costela como fundamento material preexistente (*Aedificatio costae in mulierem*)
+
+* **Localização:** t. II, I p., OSD, q. 72, § XX (p. 767)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md)
+* **Texto latino literal:**
+  > *"costam illam per additionem, seu conversionem alterius materiae crevisse; unde utitur Scriptura verbo aedificandi [...] quasi costa fuerit assumpta tamquam fundamentum quae per additionem materiae crevit, sicut aedificium quod ex fundamento fit per additionem lapidum, vel laterum."*
+* **Tradução etimológica estrita:**
+  > "ter crescido aquela costela por adição ou conversão de outra matéria; donde usa a Escritura do verbo edificar [...] como se a costela tivesse sido assumida como fundamento que por adição de matéria cresceu, assim como o edifício que se faz do fundamento por adição de pedras ou tijolos."
+
+<a id="def-m25-s10-007"></a>
+##### Sentido de «postmodum» em São Tomás (I, q. 73, a. 1, ad 3) sobre a formação de Eva (*Sensus vocis postmodum apud S. Thomam*)
+
+* **Localização:** t. II, I p., OSD, q. 72, § XXX (p. 772)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md)
+* **Texto latino literal:**
+  > *"non solum significat post diem, sed post quamcumque durationem etiam intra eumdem diem. Quare D. Thomas nunquam expresse dixit Evam formatam fuisse post sextum, aut septimum diem"*
+* **Tradução etimológica estrita:**
+  > "não só significa após o dia, mas após qualquer duração também dentro do mesmo dia. Pelo que São Tomás (*D. Thomas*) nunca expressamente disse ter sido Eva formada após o sexto ou sétimo dia"
+
+<a id="def-m25-s10-008"></a>
+##### Inverossimilhança da queda no mesmo sexto dia («quasi ad clepsydram») (*Probabilitas non peccasse primos parentes sexto die*)
+
+* **Localização:** t. II, I p., OSD, q. 72, § XXXVIII (pp. 776–777)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-72-de-sexta-die.md)
+* **Texto latino literal:**
+  > *"si rem istam non ita mathematice, et quasi ad clepsydram per singulas horas dividamus cum tanta praescisione [sic: pro praecisione], non videtur verisimile totum hoc negotium sic celeriter fuisse transactum, et probabilius videtur non peccasse primos parentes eodem sexto die, quo creati sunt."*
+* **Tradução etimológica estrita:**
+  > "se não dividirmos esta coisa tão matematicamente e como que à clepsidra por cada hora com tanta precisão (*praescisione* [sic: por *praecisione*]), não parece verossímil todo este negócio ter sido transigido tão celeremente, e mais provável parece não terem pecado os primeiros pais no mesmo sexto dia em que foram criados."
+
+#### Q. LXXIII–LXXIV (*De septimo die et de septem diebus in communi*)
+
+<a id="def-m25-s11-001"></a>
+##### Duplo modo de completar-se algo e perfeição extrínseca do sétimo dia (*Duplex modus complendi aliquid*)
+
+* **Localização:** t. II, I p., De opere sex dierum, q. 73 (p. 779)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-73-de-septimo-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-73-de-septimo-die.md)
+* **Texto latino literal:**
+  > *"dupliciter potest intelligi quod aliquid compleatur. Uno modo faciendo in aliqua re aliquid quod adhuc illi deest, et sic indiget compleri, id est, integrari [...] Alia modo dicitur aliquid compleri per negationem operis, scilicet quia jam res aliqua non indiget aliquo quod sibi addatur [...] Hoc ergo universum dicitur compleri die septima negative et extrinsece, die autem sexto intrinsece."*
+* **Tradução etimológica estrita:**
+  > "duplamente pode entender-se completar-se algo. De um modo, fazendo em alguma coisa algo que ainda lhe falta — e assim precisa ser completada, isto é, integrada [...] De outro modo, diz-se algo completar-se por negação de obra, a saber, porque já alguma coisa não precisa de algo que se lhe acrescente [...] Este universo, logo, diz-se completar-se no sétimo dia negativa e extrinsecamente, no sexto dia, porém, intrinsecamente."
+
+<a id="def-m25-s11-002"></a>
+##### Descanso de Deus oposto ao movimento e não ao labor (*Quies Dei a motu et ab operibus conditis*)
+
+* **Localização:** t. II, I p., De opere sex dierum, q. 73, § II (pp. 779–780)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-73-de-septimo-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-73-de-septimo-die.md)
+* **Texto latino literal:**
+  > *"quies vel opponitur motui, seu acquisitioni termini, vel opponitur labori et defatigationi [...] Deus ergo non dicitur quiescere in suis operibus, seu creaturis primo modo, quia Deus non habuit laborem, vel defatigationem [...] Secundo autem modo requievit Deus cessando novas creaturas facere, et ab illis, seu a productione tamquam a motu tendente in earum acquisitionem requievit in se ipso."*
+* **Tradução etimológica estrita:**
+  > "o descanso ou se opõe ao movimento (ou aquisição de termo), ou se opõe ao labor e fadiga [...] Deus, logo, não se diz descansar nas suas obras ou criaturas do primeiro modo, porque Deus não teve labor nem fadiga [...] Do segundo modo, porém, descansou Deus cessando de fazer novas criaturas, e descansou em si mesmo delas ou da produção como de um movimento tendente para a aquisição delas."
+
+<a id="def-m25-s11-003"></a>
+##### Dupla razão da bênção divina (*Duplex ratio benedictionis in Deo*)
+
+* **Localização:** t. II, I p., De opere sex dierum, q. 73, § III (p. 780)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-73-de-septimo-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-73-de-septimo-die.md)
+* **Texto latino literal:**
+  > *"benedictio in Deo potest referri, et ad largitionem alicujus doni quod benedicendo confert, vel ad approbationem alicujus rei jam factae, quia perfecta, et consummata est [...] benedicit, aut rem factam approbando, seu bonam dicendo, aut rei faciendae donum aliquod tribuens ut fiat."*
+* **Tradução etimológica estrita:**
+  > "a bênção em Deus pode referir-se tanto à largição de algum dom que confere abençoando, quanto à aprovação de alguma coisa já feita, porque é perfeita e consumada [...] abençoa ou aprovando a coisa feita (ou dizendo-a boa), ou dando algum dom à coisa a fazer-se para que se faça."
+
+<a id="def-m25-s11-004"></a>
+##### Criação instantânea como princípio extrínseco do tempo e ordem dos seis dias (*Creatio in instanti extra numerum dierum*)
+
+* **Localização:** t. II, I p., De opere sex dierum, q. 74, § II (p. 782)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md)
+* **Texto latino literal:**
+  > *"creatio omnium illorum corporum, quae ex nihilo facta sunt in instanti, et indivisibiliter facta est. Unde pro ea non est computandum tempus, aut dies, sed instans, seu principium extrinsecum temporis [...] sed incipiunt tales dies, et dierum diversitas numerari ab opere distinctionis, et ornatus."*
+* **Tradução etimológica estrita:**
+  > "a criação de todos aqueles corpos que foram feitos do nada foi feita num instante e indivisivelmente. Donde para ela não se deve computar tempo ou dia, mas instante ou princípio extrínseco do tempo [...] mas começam tais dias e a diversidade dos dias a numerar-se pela obra de distinção e de ornato."
+
+<a id="def-m25-s11-005"></a>
+##### Dias angélicos ou inteligíveis segundo Santo Agostinho (*Dies intelligibiles seu angelici*)
+
+* **Localização:** t. II, I p., De opere sex dierum, q. 74, § V (p. 783)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md)
+* **Texto latino literal:**
+  > *"dicit Augustinus istos dies non esse naturales, seu temporales, sed intelligibiles, seu angelicos, qui distinguuntur non ex parte cognitionis, sed ex parte rerum cognitarum, ita quod primum opus Dei ut cognitum ab Angelo sit primus dies, secundum opus secundus dies, etc."*
+* **Tradução etimológica estrita:**
+  > "diz Agostinho não serem estes dias naturais ou temporais, mas inteligíveis ou angélicos, que se distinguem não da parte da cognição, mas da parte das coisas conhecidas — de modo que a primeira obra de Deus enquanto conhecida pelo Anjo seja o primeiro dia, a segunda obra o segundo dia, etc."
+
+<a id="def-m25-s11-006"></a>
+##### Quádrupla acepção de simul em Eclesiástico XVIII (*Quadruplex simultas in creatione omnium*)
+
+* **Localização:** t. II, I p., De opere sex dierum, q. 74, § XII (p. 787)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md)
+* **Texto latino literal:**
+  > *"in illo loco Ecclesiastici illud verbum *simul* potest intelligi, vel de simultate continuationis [...] vel potest intelligi de simultate aggregationis [...] Vel potest intelligi de simultate durationis, quia scilicet omnia unica duratione, vel instanti produxit. Aut denique de simultate adunationis, qui [sic: pro quia] omnia simul, non dispersa, sed adunata, et inter se concatenata creavit"*
+* **Tradução etimológica estrita:**
+  > "naquele lugar do Eclesiástico aquele vocábulo *simultaneamente* pode entender-se: ou de simultaneidade de continuação [...] ou pode entender-se de simultaneidade de agregação [...] ou pode entender-se de simultaneidade de duração, porque, a saber, produziu tudo em uma única duração ou instante. Ou, por fim, de simultaneidade de adunação, porque (*qui* [sic: por *quia*]) criou tudo simultaneamente — não disperso, mas adunado e concatenado entre si"
+* **Divisões e especificações:**
+  * **Continuação** (*Simultas continuationis*): Sem interrupção, de uma só vez.
+  * **Agregação** (*Simultas aggregationis*): Todo o conjunto das coisas procede de um único princípio.
+  * **Duração** (*Simultas durationis*): Produção no mesmo instante inicial (sentido estrito da criação do nada).
+  * **Adunação** (*Simultas adunationis*): Unidas e concatenadas entre si na ordem do universo.
+
+<a id="def-m25-s11-007"></a>
+##### Dia artificial versus dia natural (*Dies artificialis vs. dies naturalis*)
+
+* **Localização:** t. II, I p., De opere sex dierum, q. 74, § XXV (p. 794)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md)
+* **Texto latino literal:**
+  > *"D. Thomas loquitur de die artificiali, qui incipit a luce, cujus terminus est vespere. [...] At vero nos locuti sumus de die naturali, qui incipit communi nostra computatione a media nocte non ab ortu lucis, seu solis"*
+* **Tradução etimológica estrita:**
+  > "São Tomás fala do dia artificial, que começa da luz, cujo termo é a tarde. [...] Mas nós falamos do dia natural, que começa pela nossa computação comum da meia-noite, não do nascer da luz ou do sol"
+
+<a id="def-m25-s11-008"></a>
+##### Razão de chamar-se o primeiro dia um por exemplaridade (*Unus dies per principalitatem et antonomasiam*)
+
+* **Localização:** t. II, I p., De opere sex dierum, q. 74, § XXVII (p. 795)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md)
+* **Texto latino literal:**
+  > *"primus dies dicitur *unus*, quia unitas diei sumitur ab illo primo ut exemplari, quia reliqui dies in tantum habent unitatem diei, in quantum [sic: omissum *habent*] id quod habuit illa prima dies, scilicet spatium viginti quatuor horarum, et redire solem ad idem punctum, etc. Et sic per principalitatem, et antonomasiam ille primus dies dicitur *unus*."*
+* **Tradução etimológica estrita:**
+  > "o primeiro dia se diz *um* porque a unidade do dia se toma daquele primeiro como exemplar, visto que os demais dias tanto têm unidade de dia quanto [sic: omitido *têm*] aquilo que teve aquele primeiro dia — a saber, o espaço de vinte e quatro horas, e retornar o sol ao mesmo ponto, etc. E assim por principalidade e antonomásia aquele primeiro dia se diz *um*."
+
+#### Quaestio LXX — De quarta die
+
+<a id="def-m25-s9-001"></a>
+##### Definição de ornato em oposição à distinção (*Definitio ornatus*)
+
+* **Localização:** t. II, De op. sex dierum, q. 70, § I (p. 743)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-70-de-quarta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-70-de-quarta-die.md)
+* **Texto latino literal:**
+  > *"Est autem ornatus alicujus corporis proprie id quod ei extrinsecus adhibetur ad compositionem, et apparentiam decentiorem, et non solum ab extrinseco id habet, et ideo ornatus potest moveri in corpore quod ornatur, vel tollendo, vel ponendo, sicut vestimenta in homine, et tapetes in pariete"*
+* **Tradução etimológica estrita:**
+  > "É o ornato de algum corpo propriamente aquilo que extrinsecamente lhe é aplicado para composição e aparência mais decente, porém, e não só extrinsecamente tem isso — e por isso o ornato pode mover-se no corpo que se orna, quer tirando quer pondo, assim como as vestes no homem e os tapetes na parede"
+
+<a id="def-m25-s9-002"></a>
+##### Quatro fins dos luminares no quarto dia (*Quatuor fines luminarium*)
+
+* **Localização:** t. II, De op. sex dierum, q. 70, § XV (p. 750)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-70-de-quarta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-70-de-quarta-die.md)
+* **Texto latino literal:**
+  > *"Respondetur luminaria in quatuor fines diei esse facta a Deo. Primo, ut dividant diem ac noctem. Secundo, ut sint in signa. Tertio, ut sint in tempora, et dies, et annos. Quarto, ut luceant in firmamento, et illuminent terram."*
+* **Tradução etimológica estrita:**
+  > "Responde-se terem sido feitos por Deus os luminares para quatro fins do dia. Primeiro, para que dividam o dia e a noite. Segundo, para que sejam em sinais. Terceiro, para que sejam em tempos e dias e anos. Quarto, para que luzam no firmamento e iluminem a terra."
+* **Divisões e especificações:**
+  * **Dividir dia e noite** (*Ut dividant diem ac noctem*): Com as qualidades e influências próprias dos planetas além do movimento diurno.
+  * **Sinais naturais** (*Ut sint in signa*): Como causas indicando efeitos naturais (chuvas, tempestades), não eventos livres.
+  * **Tempos, dias e anos** (*Ut sint in tempora, et dies, et annos*): Quanto às diversas qualidades e temperamentos das estações e anos.
+  * **Luzir e iluminar** (*Ut luceant et illuminent terram*): Aplicação aos seus movimentos próprios para a formosidade do universo, utilidade do homem e glória de Deus.
+
+<a id="def-m25-s9-003"></a>
+##### Astros como sinais naturais, não convencionais (*Astra ut signa naturalia*)
+
+* **Localização:** t. II, De op. sex dierum, q. 70, § XVII (p. 751)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-70-de-quarta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-70-de-quarta-die.md)
+* **Texto latino literal:**
+  > *"Sunt ergo signa naturalia, non tamquam effectus significantes suas causas, coeli enim non habent causam sui nisi Deum, sed tamquam causae significantes, et indicantes effectus suos."*
+* **Tradução etimológica estrita:**
+  > "São, logo, sinais naturais — não como efeitos significando as suas causas (os céus não têm causa de si senão Deus, com efeito), mas como causas significando e indicando os seus efeitos."
+
+#### Quaestio LXXI — De quinta die
+
+<a id="def-m25-s9-004"></a>
+##### Modo próprio de criação na produção dos peixes e aves (*Sensus verbi «creavit» in quinta die*)
+
+* **Localização:** t. II, De op. sex dierum, q. 71, § IV (p. 754)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-71-de-quinta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-71-de-quinta-die.md)
+* **Texto latino literal:**
+  > *"Et tamen utitur Scriptura verbo creandi ad designandum specialem efficientiae modum, et proprium Dei, quia non consueto modo, quo natura efficit, sed altiori, et proprio ipsius creatoris facta sunt"*
+* **Tradução etimológica estrita:**
+  > "E todavia usa a Escritura do verbo criar para designar modo especial de eficiência e próprio de Deus, porque não pelo modo consueto pelo qual efetua a natureza, mas por mais alto e próprio do próprio criador foram feitas"
+
+<a id="def-m25-s9-005"></a>
+##### Matéria próxima dos peixes e das aves (água e água vaporável) (*Materia proxima piscium et avium*)
+
+* **Localização:** t. II, De op. sex dierum, q. 71, § VII (p. 756)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-71-de-quinta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-71-de-quinta-die.md)
+* **Texto latino literal:**
+  > *"Secundam ergo et tertiam sententiam conjungimus, dicimusque materiam proximam ex qua ortae sunt aves, et pisces esse aquam, nomine aquae intelligendo etiam vaporabilem aquam, ipsumque aerem ingrossatum vaporibus, ut S. Thomas dicit hic ad tertium."*
+* **Tradução etimológica estrita:**
+  > "Conjungimos, logo, a segunda e a terceira sentença, e dizemos ser a água a matéria próxima da qual nasceram as aves e os peixes — pelo nome de água entendendo também a água vaporável e o próprio ar engrossado de vapores, como diz São Tomás (*S. Thomas*) aqui ad III."
+
+<a id="def-m25-s9-006"></a>
+##### Espécies originárias pertencentes à primeira instituição da natureza (*Species originariae in prima institutione*)
+
+* **Localização:** t. II, De op. sex dierum, q. 71, § XI (p. 758)
+* **Fontes no bundle:** [Texto em Latim](la/prima-pars/de-opere-sex-dierum/q-71-de-quinta-die.md) | [Versão em Português](pt/prima-pars/de-opere-sex-dierum/q-71-de-quinta-die.md)
+* **Texto latino literal:**
+  > *"Tertium denique explicatur, quia solae illae species pertinent ad primam institutionem naturae, quae ipsa vi, et perfectione naturae possunt, et natae sunt, produci, et sunt quasi species originariae."*
+* **Tradução etimológica estrita:**
+  > "O terceiro explica-se por fim porque tão somente aquelas espécies pertencem à primeira instituição da natureza que pela própria força e perfeição da natureza podem e são nascidas para produzir-se, e são como que espécies originárias."

@@ -1,0 +1,37 @@
+---
+type: "Theological Course Prolegomena"
+title: "Tractatus de Opere Sex Dierum — Ordo dicendorum"
+description: "Prima Pars, Tractatus de Opere Sex Dierum, Prooemium (Ordo dicendorum): divisio quatuor operum divinorum (creationis, distinctionis, ornatus, consummationis) et ordo quaestionum LXV–LXXIV Summae Theologiae, ex Tomo II Cursus Theologici Ioannis a Sancto Thoma, O.P. (ed. Vivès, 1883, pp. 685–687)."
+tags: ["cursus-theologicus", "joao-de-santo-tomas", "prima-pars", "de-opere-sex-dierum", "prooemium", "creatio"]
+generated: { by: "antigravity/gemini", at: "2026-12-20T18:14:00Z" }
+sources:
+  - id: vives-ct-vol2
+    resource: "https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/Cursus%20theologicus%20in%20Summam%20theologicam%20d.%20Thomae%20(t.%202)%20(8953)/"
+    title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus II (ed. Ludovicus Vivès, Parisiis, 1883)"
+    author: "person:joao-de-santo-tomas"
+x-ct-lingua: "la"
+x-ct-tomo: 2
+x-ct-pars: "Prima Pars — Tractatus de Opere Sex Dierum"
+x-ct-paginas-vives: "685-687"
+x-ct-par: "../../../pt/prima-pars/de-opere-sex-dierum/00-prooemium.md"
+---
+
+# Tractatus de Opere Sex Dierum
+
+## Ordo dicendorum
+
+**I.** — Post considerationem creaturae angelicae, quae est pure spiritualis, restat inquirere de alio genere creaturarum a Deo procedentium, quae est pure corporalis, et constituit hanc machinam visibilem universi. Circa cujus creaturae processionem distribuit D. Thomas ordinem suae doctrinae more theologico secundum quod per fidem, et revelationem Scripturae nobis traditur hujus creaturae productio.
+
+**II.** — Invenimus autem in Scriptura distingui quatuor genera operum divinorum, quibus totius mundi visibilis opificium perfectum fuit. Primum est opus creationis, ut cum dicitur: *In principio creavit Deus coelum et terram*. Secundum est opus distinctionis, ut cum dicitur: *Quod divisit lucem a tenebris, quod divisit aquas ab aquis, etc.* Tertium fuit opus ornatus, ut cum ornavit coelum luminaribus, aerem volatilibus, aquam piscibus, terram animalibus. Quartum fuit opus consummationis, et completionis (licet extra opera positiva numerari possit) ut quando: *Die septimo complevit Deus opus suum, et requievit ab universo opere quod patrarat*, cessando a novis generibus rerum condendis, incipiendo vero generationem, conservationem, et multiplicationem individuorum in toto hoc universo usque ad finem mundi.
+
+**III.** — Cur vero distinxerit Deus ista quatuor opera, cum posset sola creatione producere omnes istas creationes [sic: pro creaturas] cum omni sua perfectione, et ornatu, tam substantiali, quam accidentali, sicut fecit in Angelis creando illos in tota sua perfectione? Respondetur hujus rei duplicem causam esse, ut tradit D. Thomas in II, dist. XII, q. I, art. II ad III et IV, alteram ex parte Dei, ut ostenderetur ejus sapientia in ordinandis, et proportionandis rebus ipsis, tollendo earum imperfectionem, et confusionem; quod fieri non posset, nisi prius sub quodam statu imperfecto, et confuso, et incomposito, producerentur. Altera causa est ex parte ipsius creaturae, ut ostenderetur ejus imperfectio, et dependentia, ac limitatio, dum sic transiret de statu imperfecto ad perfectum. Quod non ita opus erat in Angelis, qui nobis sunt invisibiles; magis autem, id manifestabatur nobis in istis creaturis visibilibus, si ipsas videremus transire de imperfecto ad perfectum paulatim, et per diversas actiones. Licet autem illa prima productio in se non sit visa ab hominibus sicut nec etiam Angelorum, tamen cum in suis similibus nunc videatur quod transit de imperfecto ad perfectum melius etiam cognoscitur ita fuisse in illis primis creaturis corporalibus; quod in Angelis respectu nostrum, seu ut manifestatur nobis, non currit. Itaque considerandum est duplex esse genus creaturae: alterum extra omne tempus, et motum, sicut Angeli, et coelum empyreum, quod non movetur: alterum conjunctum, tempori, et motui, sive tempus ipsum efficiendo per suum motum sicut coelum, quod est primum alterans, sive sint res subjectae tempori et motui, a quo alterantur, et corrumpuntur, sicut elementa, et mixta. Creaturae primi generis postulant perfectionem suam habere sine motu, et ideo eodem instanti quo creantur, perficiuntur, et formantur a Deo. Et sic Angeli, et coelum empyreum creata sunt sine ulla informitate in tota perfectione naturali, quam postulant. Creaturae autem secundi generis, licet creatae sint ex nihilo, quantum ad prima corpora, quae non sunt ex aliis, tamen earum perfectio, et ornatus modo successivo, et mutabili fieri debuit, quia earum natura tempori, et mutationi saltem accidentali alligata est.
+
+**IV.** — Hunc ergo ordinem doctrinae secutus Div. Thomas primo agit in communi, et in generali de processu creaturae corporalis a Deo, quantum ad causam, a qua procedit, quaestione LXV. Deinde, agit in particulari de istis quatuor operibus. Primo quidem de opere divisionis, et segregationis, quaestione LXVI. Tertio, agit de opere distinctionis eo modo, quo Scriptura illud manifestat. Nam ista distinctio incoepit in corporibus superioribus, scilicet in coelo; cum prima die divisit Deus lucem a tenebris, et de hoc agit quaestione LXVII. Deinde, facta est distinctio in aere, et in aquis separando aquas, quae sunt sub firmamento, id est, aquas fluentes, ab aquis super firmamentum, id est, ab aquis vaporabilibus, seu nubibus, quae firmantur, et de-detinentur [sic: pro detinentur] in secunda aeris regione, quae ob hoc firmamentum nominatur, quia firmat, et continet aquas vaporabiles coagulando eas in nubes. Nec enim hoc firmamentum est stellatum, quod est super omnes planetas, ut postea ostendetur, quia hoc firmamentum factum est per creationem prima die: neque potuerunt aquae esse ita altae super omnes coelos planetarum, ut per illud firmamentum stellarum dividi, et segregari debuissent, ut quaestione LXVIII dicitur. Denique, tertia die facta est divisio, et segregatio inter terram et aquas, apparente terra arida cum herba, et germine, et congregatis aquis in locum unum et de hoc opere agit D. Thomas quaestione LXIX.
+
+**V.** — Tandem circa opus ornatus procedit eodem ordine Divus Thomas, quia primo ornati sunt coeli luminaribus in quarta die, non quidem, quia tunc sint producta quoad substantiam, sed quantum ad aliquas virtutes, et diversos motus, atque aspectus, quibus causant varietatem temporum, sicut si componatur horologium in suis motibus ex rotis, et instrumentis antea factis. Et sic agit de illo ornatu et productione luminarium quaestione LXX. Ornatus autem aeris, et aquae productus est quinta die per productionem volucrum in aere et piscium in aqua, et de hoc agit quaestione LXXI. Denique, ornatus terrae in animantibus, et reptilibus, et in homine tamquam eorum praeside factus est sexta die, et de illo agit quaestione LXXII.
+
+**VI.** — Quartum opus, quod est consummationis, et requietionis pertinet ad diem septimum, quem Deus sanctificavit, cessando ab omni opere, et de hoc agit quaestione LXXIII. Pro complemento autem, et perfectione doctrinae agit D. Thomas de omnibus septem diebus simul, secundum quasdam peculiares conditiones quaestione LXIXV [sic: pro LXXIV].
+
+---
+
+[← Q. XIV, Disp. XX, a. 7](../q-14-de-scientia-dei/disp-20-de-scientia-media/a-07.md) · [Index](index.md) · [Q. LXV →](q-65-de-opere-creationis.md) · [Versão em Português](../../../pt/prima-pars/de-opere-sex-dierum/00-prooemium.md)

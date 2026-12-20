@@ -238,4 +238,4 @@ x-ct-par: "../../pt/indices-generales/01-index-tomi-1.md"
 
 ---
 
-[← Q. VII, Disp. VII, a. 1](../prima-pars/q-07-de-infinitate-dei/disp-07-de-infinitate-divinae-essentiae/a-01.md) · [Index](index.md) · [Versão em Português](../../pt/indices-generales/01-index-tomi-1.md)
+[← Q. VII, Disp. VII, a. 1](../prima-pars/q-07-de-infinitate-dei/disp-07-de-infinitate-divinae-essentiae/a-01.md) · [Index](index.md) · [Tomus II, Q. VIII: Explicatio →](../prima-pars/q-08-de-existentia-dei-in-rebus/explicatio-litterae.md) · [Versão em Português](../../pt/indices-generales/01-index-tomi-1.md)
