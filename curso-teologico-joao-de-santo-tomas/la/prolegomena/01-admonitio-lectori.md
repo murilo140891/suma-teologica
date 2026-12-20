@@ -1,0 +1,27 @@
+---
+type: "Theological Course Prolegomena"
+title: "Admonitio Lectori"
+description: "Admonitio auctoris Fr. Joannis a Sancto Thoma, O.P., ad lectorem in fronte Tomi I Cursus Theologici (ed. Vivès, Parisiis, 1883, pp. 1–2)."
+tags: ["cursus-theologicus", "joao-de-santo-tomas", "prolegomena", "admonitio-lectori", "vives", "tomismo"]
+generated: { by: "antigravity/gemini", at: "2026-12-20T15:21:00Z" }
+sources:
+  - id: vives-ct-vol1
+    resource: https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/Cursus%20theologicus%20in%20Summam%20theologicam%20d.%20Thomae%20(t.%201)%20(8947)/
+    title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus I (ed. Ludovicus Vivès, Parisiis, 1883)"
+    author: "person:joao-de-santo-tomas"
+x-ct-lingua: "la"
+x-ct-tomo: 1
+x-ct-pars: "Prolegomena"
+x-ct-paginas-vives: "1-2"
+x-ct-par: "../../pt/prolegomena/01-admonitio-lectori.md"
+---
+
+# Lectori
+
+Ad divinae Sapientiae inaccessibilem lucem, et ad caliginem montis, de quo loquitur Deus, non proprio ausu irruentes, sed ipsius invitatu ex [sic: pro et] auxilio freti properamus. Nec mirari oportet, quod Divinae Sapientiae mons caligine tanta offunditur, et absconditur: nam summa cognitionis humanae altitudo quae de Deo in hac vita haberi potest, non nisi in caligine Deum tangit, coelum videt: « Per effectus enim (inquit D. Thomas III contra gent. cap. XLIX.) de Deo cognoscimus quia est, ac aliis supereminens et ab omnibus remotus, et hoc est ultimum et perfectissimum nostrae cognitionis in hac vita (ut Dionysius dicit in libro de mystica theologia) cum Deo quasi ignoto conjungimur. Unde et ad hujus sublimissimae cognitionis ignorantiam demonstrandam, de Moyse dicitur Exodi XX, quod accessit ad caliginem, in qua erat Deus. » Non potest creata infirmitas ad Deum ascendere in seipso, magis autem descendit Deus ad nos, sicut Exodi XIX, scriptum est: *Descendit Dominus super montem Sinai in ipso montis vertice, et vocavit Moysen in cacumen ejus.* Nec enim in ipso etiam montis cacumine, id est sublimitate contemplationis, posset Moyses ad Deum accedere, nisi ipse Dominus descendisset; ut ex hoc sciamus, quantumcumque sublimis sit contemplationis gradus in hac vita, ad hoc solum posse pertingere, ut quasi descendentem ad se Dominum amplectatur, non ut ultra ad ipsum in se possit ascendere. Descendit autem Deus caligine quasi nube circumdatus effectuum, per quorum gradus in mentes nostras se transfert, sicut in Psal. XVII dicitur: *Inclinavit coelos, et descendit, et caligo sub pedibus ejus;* quasi ex ipso descensu caliginem induens, qui in se splendor lucidissimus est, apud quem tenebrae non sunt ullae. Et ideo, dum in fidei velamine quasi in nubibus coeli Dominum majestatis speculamur, dum vestigia pedum ejus nitimur comprehendere, et ad montis caliginem in qua Deus est, per nostrae rationis circuitus accedere laboramus, alter nobis Moyses optandus est, qui solus intra illam admissus caliginem, securioris conductus inde nobis commeatum reportet, sicut ex ipso ore Domini populi illi non minus durae cervicis, quam intumescentis scientia ductor ille praedicavit et docuit: *Contestare*, inquit, *populum, ne forte velit transcendere terminos ad videndum Dominum, et pereat ex eis plurima multitudo.* Tanta est enim humani cordis impatientia, et irrumpentis curiositatis vis, ut nullis retineri terminis, nullis arceri repagulis, nullis constringi vinculis possit, ne ultra sibi concessa praesumat, ne ardua scandat, ne illicita tentet, et pro consequenda divinitatis scientia sive in bonum, sive in malum, etiam mortis pomum degustare, appetitus nostri mulier non recuset. In ipso igitur theologiae limine, quam favente Domino explicandam aggredimur, contestamur omnes quotquot ad hujus sapientiae montem laborant accedere, ne forte velint transcendere terminos ad videndum Dominum, et sub tali pietatis praetextu (quid enim posset honestius videri, quam ipsam summam honestatem velle videre?) ultra terminos populorum quos constituit Deus praesumamus discurrere. Nam si alio colore, et inanibus propriae gloriae titulis effuderimus super nos animas nostras, quam excusationem poterimus obtendere, cum nec ad videndum Dominum, septa illa montis et designatos limites transcendere populo concedatur? Propter hoc etiam in initio hujus theologici cursus, brevem summam textus Magistri sententiarum, et contexturam totius summae theologicae D. Thomae proponimus, ut in illis attendamus ad petram, de qua excisi sumus, et ad cavernam laci de qua praescisi sumus, nempe ad veram theologiam, quam scholastico more ex sanctorum patrum dictis et intelligentia, illi primi theologiae parentes peperere: hoc tantum nobis contestantes, ne velimus patrum et antiquorum transcendere terminos, etiam ad videndum Dominum, et pereat plurima multitudo. Periclitatur enim multitudo populi, si nimia sit in speculando doctoris praesumptio. Ergo non altum sapientes, sed plane timentes, ad sobrietatem sapere studeamus, et pro solo divinae gloriae intuitu, excrescentes propriae inventionis novitates amputantes, in labores aliorum introeamus, quia etsi alius sit qui seminat, et alius qui metit, tamen juxta verbum veritatis: *Et qui metit mercedem accipit, et congregat fructum in vitam aeternam, et qui seminat simul gaudeat, et qui metit.*
+
+Ita aliquando adimpleri mihi voveo, ita expostulo. Vale.
+
+---
+
+[Index](index.md) · [Notitia Historico-Litteraria →](02-notitia-historico-litteraria.md) · [Versão em Português](../../pt/prolegomena/01-admonitio-lectori.md)

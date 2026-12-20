@@ -1,0 +1,29 @@
+---
+type: "Theological Course Index"
+title: "Cursus Theologicus in Summam Theologicam D. Thomae — Tradução Etimológica Estrita em Português"
+description: "Índice da tradução técnica e etimológica estrita para o português do Cursus Theologicus in Summam Theologicam D. Thomae de João de Santo Tomás, O.P. (ed. Vivès, Paris, 1883–1886, 10 tomos)."
+tags: ["cursus-theologicus", "joao-de-santo-tomas", "tomismo", "vives", "escolastica", "okf", "pt", "index"]
+generated: { by: "antigravity/gemini", at: "2026-12-20T17:16:30Z" }
+sources:
+  - id: vives-ct-vol1
+    resource: https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/Cursus%20theologicus%20in%20Summam%20theologicam%20d.%20Thomae%20(t.%201)%20(8947)/
+    title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus I (ed. Ludovicus Vivès, Parisiis, 1883)"
+    author: "person:joao-de-santo-tomas"
+x-ct-lingua: "pt"
+x-ct-tomo: 1
+x-ct-par: "../la/index.md"
+---
+
+# *Cursus Theologicus in Summam Theologicam D. Thomae* — Tradução Etimológica Estrita em Português
+
+Tradução rigorosa para a língua portuguesa do **Cursus Theologicus in Summam Theologicam D. Thomae** de João de Santo Tomás, O.P. (ed. Vivès, Paris, 1883–1886, 10 tomos), com fidelidade técnico-escolástica e paridade integral de glosas e notas. Retornar ao [Índice Geral](../index.md), [Glossário](../glossario.md), [Catálogo de Definições](../definicoes.md) ou [Histórico de Atualizações](../log.md).
+
+## Tomo I (Paris, 1883) — **100% concluído** *(71 unidades, pp. 1–706; Tomos II–X em preparação)*
+
+* [Prolegômenos (*Prolegomena*)](prolegomena/index.md) *(Marcos 1–7, pp. 1–387, 34 unidades — **100% concluídos**)* — *Advertência*, *Notícia*, *Nota*, [Suma do Texto das Sent.](prolegomena/summa-sententiarum/index.md), [Isagoge](prolegomena/isagoge/index.md) e [Da Aprovação](prolegomena/de-approbatione/index.md).
+* [Sobre a Primeira Parte (*In Primam Partem*)](prima-pars/index.md) *(Marcos 8–12, pp. 388–701, 36 unidades — **100% concluída**)* — [Q. I](prima-pars/q-01-de-sacra-doctrina/index.md), [Q. II](prima-pars/q-02-an-deus-sit/index.md), [Q. III](prima-pars/q-03-de-simplicitate-dei/index.md), [Q. IV](prima-pars/q-04-de-perfectione-dei/index.md), [Q. V](prima-pars/q-05-de-bono-in-communi/index.md), [Q. VI](prima-pars/q-06-de-bonitate-dei/index.md) e [Q. VII](prima-pars/q-07-de-infinitate-dei/index.md).
+* [Índices Gerais (*Indices Generales*)](indices-generales/index.md) *(pp. 703–706, 1 unidade)* — [Índice do Tomo I](indices-generales/01-index-tomi-1.md).
+
+---
+
+[← Índice Geral](../index.md) · [Prolegômenos →](prolegomena/index.md) · [Primeira Parte →](prima-pars/index.md) · [Índices Gerais →](indices-generales/index.md) · [Texto em Latim](../la/index.md)
