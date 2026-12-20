@@ -1,0 +1,335 @@
+---
+import Badge from '@atoms/Badge.astro';
+import Icon from '@atoms/Icon.astro';
+import Prose from '@atoms/Prose.astro';
+import ReaderLayout from '@templates/ReaderLayout.astro';
+import {
+  getTeologiaMoralGlossary,
+  hasTeologiaMoralCorpus,
+  teologiaMoralAdapter,
+  teologiaMoralMeta,
+} from '@lib/books/adapters/teologia-moral';
+import type { TreeNode } from '@lib/books/types';
+import { withBase } from '@lib/url';
+
+const corpusAvailable = hasTeologiaMoralCorpus();
+const [tree, glossary] = corpusAvailable
+  ? await Promise.all([teologiaMoralAdapter.getTree(), getTeologiaMoralGlossary()])
+  : [[] as TreeNode[], null];
+
+function wrapTables(html: string): string {
+  if (!html || html.includes('table-scroll')) return html;
+  return html.replace(/<table\b[\s\S]*?<\/table>/gi, '<div class="table-scroll">$&</div>');
+}
+
+const connectivesHtml = glossary ? wrapTables(glossary.connectivesHtml) : '';
+const abbreviationsHtml = glossary ? wrapTables(glossary.abbreviationsHtml) : '';
+---
+
+<ReaderLayout
+  title={`${teologiaMoralMeta.glossaryLabel || 'Glossário Afonsiano'} — ${teologiaMoralMeta.title}`}
+  description="Vocabulário escolástico-moral latino-português, conectivos lógicos, índice de moralistas/autores e abreviaturas bibliográficas da Theologia Moralis."
+  breadcrumbs={[
+    { label: 'Biblioteca', href: '/' },
+    { label: teologiaMoralMeta.title, href: teologiaMoralMeta.entryPath },
+    { label: 'Glossário' },
+  ]}
+  mobileLabel="Glossário"
+  tree={tree}
+  currentPath={teologiaMoralMeta.glossaryPath || '/teologia-moral-santo-afonso/glossario'}
+  edition={teologiaMoralMeta.baseEdition}
+  bookId={teologiaMoralMeta.id}
+  bookTitle={teologiaMoralMeta.title}
+  bookEntryPath={teologiaMoralMeta.entryPath}
+  glossaryPath={corpusAvailable ? teologiaMoralMeta.glossaryPath : undefined}
+  glossaryLabel={teologiaMoralMeta.glossaryLabel}
+  glossaryTooltip={teologiaMoralMeta.glossaryTooltip}
+  latinEditionLabel={teologiaMoralMeta.latinEditionLabel}
+  navUnitLabel={teologiaMoralMeta.navUnitLabel}
+  tocHeading={teologiaMoralMeta.tocHeading}
+>
+  {corpusAvailable && glossary ? (
+    <article
+      class="tm-glossario-hub"
+      data-pagefind-body
+      data-pagefind-filter="livro:teologia-moral-santo-afonso"
+    >
+      <header class="tm-glossario-header">
+        <div class="tm-glossario-badges" data-pagefind-ignore>
+          <Badge variant="accent">Vocabulário Técnico</Badge>
+          <Badge variant="default">
+            {glossary.totalTerms} termos · {glossary.authorsCount} autores
+          </Badge>
+        </div>
+        <h1
+          class="tm-glossario-title"
+          data-pagefind-meta="title"
+          data-pagefind-filter="parte:Glossário"
+        >
+          {teologiaMoralMeta.glossaryLabel || 'Glossário Afonsiano'}
+        </h1>
+        {glossary.introHtml && (
+          <Prose variant="glossary" class="tm-glossario-intro">
+            <Fragment set:html={glossary.introHtml} />
+          </Prose>
+        )}
+      </header>
+
+      <section class="tm-glossario-section" aria-labelledby="sec-vocabulario" data-pagefind-ignore>
+        <h2 id="sec-vocabulario" class="tm-section-heading">
+          §1 Vocabulário Técnico Escolástico-Moral (A–Z)
+        </h2>
+        <p class="tm-section-desc">
+          Consulte os {glossary.totalTerms} verbetes divididos por letra inicial para carregamento rápido.
+        </p>
+
+        <div class="tm-letter-grid">
+          {glossary.letters.map((letter) => (
+            <a
+              href={withBase(`/teologia-moral-santo-afonso/glossario/${letter.key.toLowerCase()}`)}
+              class="tm-letter-card"
+            >
+              <span class="tm-letter-card__key">{letter.label}</span>
+              <span class="tm-letter-card__count">
+                {letter.count} {letter.count === 1 ? 'termo' : 'termos'}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="tm-glossario-section" aria-labelledby="sec-autores" data-pagefind-ignore>
+        <h2 id="sec-autores" class="tm-section-heading">
+          §3 Moralistas, Doutores e Padres Citados
+        </h2>
+        <a href={withBase('/teologia-moral-santo-afonso/glossario/autores')} class="tm-authors-card">
+          <div class="tm-authors-card__main">
+            <span class="tm-authors-card__eyebrow">Índice Onomástico e Bibliográfico</span>
+            <h3 class="tm-authors-card__title">
+              {glossary.authorsCount} Moralistas, Doutores e Padres
+            </h3>
+            <p class="tm-authors-card__desc">
+              Formas abreviadas nas notas, nomes completos, ordens religiosas, épocas e obras de referência.
+            </p>
+          </div>
+          <span class="tm-authors-card__cta">
+            Abrir índice <Icon name="arrow-right" size={14} />
+          </span>
+        </a>
+      </section>
+
+      {connectivesHtml && (
+        <section class="tm-glossario-section" aria-labelledby="sec-conectivos">
+          <h2 id="sec-conectivos" class="tm-section-heading">
+            §2 Conectivos e Locuções Escolásticas
+          </h2>
+          <Prose variant="glossary" class="tm-glossario-table-prose">
+            <Fragment set:html={connectivesHtml} />
+          </Prose>
+        </section>
+      )}
+
+      {abbreviationsHtml && (
+        <section class="tm-glossario-section" aria-labelledby="sec-abreviaturas">
+          <h2 id="sec-abreviaturas" class="tm-section-heading">
+            §4 Abreviaturas Bibliográficas Latinas Comuns
+          </h2>
+          <Prose variant="glossary" class="tm-glossario-table-prose">
+            <Fragment set:html={abbreviationsHtml} />
+          </Prose>
+        </section>
+      )}
+    </article>
+  ) : (
+    <section class="tm-glossario-hub" data-pagefind-ignore>
+      <div class="tm-empty-state">
+        <p>O glossário de <em>Teologia Moral</em> não está disponível neste ambiente.</p>
+        <a href={withBase('/')} class="tm-back-link">
+          <Icon name="arrow-left" size={14} /> Voltar à Biblioteca
+        </a>
+      </div>
+    </section>
+  )}
+</ReaderLayout>
+
+<style>
+  .tm-glossario-hub {
+    max-width: 78ch;
+    margin: 0 auto;
+    padding: 2.25rem 0 4rem;
+  }
+
+  .tm-glossario-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .tm-glossario-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .tm-glossario-title {
+    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  .tm-glossario-hub :global(.atom-prose.tm-glossario-intro) {
+    color: var(--text-secondary);
+  }
+
+  .tm-glossario-section {
+    margin-top: 2.25rem;
+  }
+
+  .tm-section-heading {
+    margin: 0 0 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .tm-section-desc {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .tm-letter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 0.55rem;
+  }
+
+  .tm-letter-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    padding: 0.75rem 0.85rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .tm-letter-card:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-strong);
+  }
+
+  .tm-letter-card__key {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .tm-letter-card__count {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tm-authors-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    padding: 1.1rem 1.25rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .tm-authors-card:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-strong);
+  }
+
+  .tm-authors-card__main {
+    min-width: 0;
+  }
+
+  .tm-authors-card__eyebrow {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .tm-authors-card__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .tm-authors-card__desc {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .tm-authors-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tm-glossario-hub :global(.atom-prose.tm-glossario-table-prose) {
+    max-width: 100%;
+  }
+
+  .tm-empty-state {
+    padding: 1.5rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+  }
+
+  .tm-empty-state p {
+    margin: 0 0 1rem;
+  }
+
+  .tm-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .tm-glossario-hub {
+      padding: 1.5rem 0 3.25rem;
+    }
+
+    .tm-letter-grid {
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    }
+
+    .tm-authors-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

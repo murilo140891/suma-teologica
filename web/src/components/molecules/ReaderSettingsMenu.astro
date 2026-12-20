@@ -6,9 +6,11 @@ import { withBase } from '@lib/url';
 export interface Props {
   hasLatin?: boolean;
   showBookMode?: boolean;
+  glossaryPath?: string;
+  glossaryLabel?: string;
 }
 
-const { hasLatin = false, showBookMode = false } = Astro.props;
+const { hasLatin = false, showBookMode = false, glossaryPath, glossaryLabel } = Astro.props;
 ---
 
 <div class="mol-settings" data-settings-root>
@@ -78,15 +80,19 @@ const { hasLatin = false, showBookMode = false } = Astro.props;
       <span class="mol-settings__val" data-theme-label>Escuro</span>
     </button>
 
-    <div class="mol-settings__sep" />
+    {glossaryPath && (
+      <>
+        <div class="mol-settings__sep" />
 
-    <a href={withBase('/suma-teologica/glossario')} class="mol-settings__item" role="menuitem">
-      <span class="mol-settings__item-left">
-        <Icon name="glossary" size={15} />
-        <span>Glossário Tomista</span>
-      </span>
-      <Icon name="chevron-right" size={14} />
-    </a>
+        <a href={withBase(glossaryPath)} class="mol-settings__item" role="menuitem">
+          <span class="mol-settings__item-left">
+            <Icon name="glossary" size={15} />
+            <span>{glossaryLabel || 'Glossário'}</span>
+          </span>
+          <Icon name="chevron-right" size={14} />
+        </a>
+      </>
+    )}
   </div>
 </div>
 

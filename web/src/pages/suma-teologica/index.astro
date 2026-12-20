@@ -11,36 +11,52 @@ const tree = await sumaTeologicaAdapter.getTree();
 ---
 
 <ReaderLayout
-  title="Suma Teológica — Santo Tomás de Aquino"
+  title={`${sumaTeologicaMeta.title} — ${sumaTeologicaMeta.author}`}
   description={sumaTeologicaMeta.description}
   breadcrumbs={[
     { label: 'Biblioteca', href: '/' },
-    { label: 'Suma Teológica' },
+    { label: sumaTeologicaMeta.title },
   ]}
-  mobileLabel="Suma Teológica"
+  mobileLabel={sumaTeologicaMeta.title}
   tree={tree}
-  currentPath="/suma-teologica"
+  currentPath={sumaTeologicaMeta.entryPath}
   edition={sumaTeologicaMeta.baseEdition}
   bookId={sumaTeologicaMeta.id}
   bookTitle={sumaTeologicaMeta.title}
+  bookEntryPath={sumaTeologicaMeta.entryPath}
+  glossaryPath={sumaTeologicaMeta.glossaryPath}
+  glossaryLabel={sumaTeologicaMeta.glossaryLabel}
+  glossaryTooltip={sumaTeologicaMeta.glossaryTooltip}
+  latinEditionLabel={sumaTeologicaMeta.latinEditionLabel}
+  navUnitLabel={sumaTeologicaMeta.navUnitLabel}
+  tocHeading={sumaTeologicaMeta.tocHeading}
 >
   <section class="suma-home" data-pagefind-ignore>
     <header class="suma-home__header">
       <div class="suma-home__badges">
-        <Badge variant="accent">Edição Leonina (1888)</Badge>
+        <Badge variant="accent">{sumaTeologicaMeta.baseEdition || 'Edição Leonina (1888)'}</Badge>
         <Badge variant="default">3.125 artigos · 100% traduzido</Badge>
       </div>
-      <h1 class="suma-home__title">Suma Teológica</h1>
-      <p class="suma-home__subtitle" lang="la">Summa Theologiae — Santo Tomás de Aquino</p>
+      <h1 class="suma-home__title">{sumaTeologicaMeta.title}</h1>
+      <p class="suma-home__subtitle">
+        {sumaTeologicaMeta.originalTitle && (
+          <>
+            <span lang="la">{sumaTeologicaMeta.originalTitle}</span> —{' '}
+          </>
+        )}
+        {sumaTeologicaMeta.author}
+      </p>
       <p class="suma-home__desc">{sumaTeologicaMeta.description}</p>
 
       <div class="suma-home__actions">
         <a href={withBase('/suma-teologica/01-prima-pars/prologo')} class="suma-btn suma-btn--primary">
           Prólogo Geral <Icon name="arrow-right" size={14} />
         </a>
-        <a href={withBase('/suma-teologica/glossario')} class="suma-btn suma-btn--secondary">
-          <Icon name="glossary" size={14} /> Glossário
-        </a>
+        {sumaTeologicaMeta.glossaryPath && (
+          <a href={withBase(sumaTeologicaMeta.glossaryPath)} class="suma-btn suma-btn--secondary">
+            <Icon name="glossary" size={14} /> Glossário
+          </a>
+        )}
         <button type="button" class="suma-btn suma-btn--secondary" data-cmd-open>
           <Icon name="search" size={14} /> Referência <Kbd>⌘K</Kbd>
         </button>

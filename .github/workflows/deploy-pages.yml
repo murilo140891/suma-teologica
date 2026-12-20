@@ -6,6 +6,7 @@ on:
     paths:
       - 'web/**'
       - 'suma-teologica/**'
+      - 'teologia-moral-santo-afonso/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 

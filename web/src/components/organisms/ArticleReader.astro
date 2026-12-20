@@ -23,7 +23,7 @@ const pageHref = withBase(page.path);
 <article
   class="org-article"
   data-pagefind-body
-  data-pagefind-filter={page.partCode ? `parte:${page.partCode}` : undefined}
+  data-pagefind-filter={page.bookId ? `livro:${page.bookId}` : undefined}
   data-reading-article={!isDirectory ? 'true' : undefined}
   data-book-id={page.bookId}
   data-page-path={page.path}
@@ -31,7 +31,10 @@ const pageHref = withBase(page.path);
   data-page-ref={page.reference}
   data-page-title={page.title}
 >
-  <header class="org-article__header">
+  <header
+    class="org-article__header"
+    data-pagefind-filter={page.partCode ? `parte:${page.partCode}` : undefined}
+  >
     <div class="org-article__badges">
       <Badge variant="accent">
         <span data-pagefind-meta="ref">{page.reference}</span>
@@ -101,6 +104,7 @@ const pageHref = withBase(page.path);
           {section.laHtml && (
             <LatinDrawer
               laHtml={section.laHtml}
+              edition={page.edition}
               label={
                 section.latinLabel
                   ? `Consultar Latim — ${section.latinLabel}`

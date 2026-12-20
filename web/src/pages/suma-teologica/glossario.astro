@@ -12,24 +12,41 @@ const [tree, glossary] = await Promise.all([
 ---
 
 <ReaderLayout
-  title={`${glossary.title} — Suma Teológica`}
+  title={`${glossary.title} — ${sumaTeologicaMeta.title}`}
   description="Diretrizes de tradução e vocabulário técnico filosófico-teológico tomista (Latim ↔ Português)."
   breadcrumbs={[
     { label: 'Biblioteca', href: '/' },
-    { label: 'Suma Teológica', href: '/suma-teologica' },
+    { label: sumaTeologicaMeta.title, href: sumaTeologicaMeta.entryPath },
     { label: 'Glossário' },
   ]}
   mobileLabel="Glossário"
   tree={tree}
-  currentPath="/suma-teologica/glossario"
+  currentPath={sumaTeologicaMeta.glossaryPath || '/suma-teologica/glossario'}
   edition={sumaTeologicaMeta.baseEdition}
   bookId={sumaTeologicaMeta.id}
   bookTitle={sumaTeologicaMeta.title}
+  bookEntryPath={sumaTeologicaMeta.entryPath}
+  glossaryPath={sumaTeologicaMeta.glossaryPath}
+  glossaryLabel={sumaTeologicaMeta.glossaryLabel}
+  glossaryTooltip={sumaTeologicaMeta.glossaryTooltip}
+  latinEditionLabel={sumaTeologicaMeta.latinEditionLabel}
+  navUnitLabel={sumaTeologicaMeta.navUnitLabel}
+  tocHeading={sumaTeologicaMeta.tocHeading}
 >
-  <article class="glossario-page" data-pagefind-body data-pagefind-filter="parte:Glossário">
+  <article
+    class="glossario-page"
+    data-pagefind-body
+    data-pagefind-filter="livro:suma-teologica"
+  >
     <header class="glossario-header">
       <Badge variant="accent">Vocabulário Técnico</Badge>
-      <h1 class="glossario-title" data-pagefind-meta="title">{glossary.title}</h1>
+      <h1
+        class="glossario-title"
+        data-pagefind-meta="title"
+        data-pagefind-filter="parte:Glossário"
+      >
+        {glossary.title}
+      </h1>
 
       <div class="glossario-search" data-pagefind-ignore>
         <Icon name="search" size={16} />

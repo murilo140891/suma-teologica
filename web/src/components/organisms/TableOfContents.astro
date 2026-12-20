@@ -9,15 +9,34 @@ export interface Props {
   hasLatin?: boolean;
   edition?: string;
   bookId?: string;
+  glossaryPath?: string;
+  glossaryLabel?: string;
+  navUnitLabel?: string;
+  tocHeading?: string;
 }
 
-const { sections, hasLatin = false, edition, bookId = 'suma-teologica' } = Astro.props;
+const {
+  sections,
+  hasLatin = false,
+  edition,
+  bookId = '',
+  glossaryPath,
+  glossaryLabel,
+  navUnitLabel = 'Seção',
+  tocHeading = 'Nesta página',
+} = Astro.props;
+
+const isFeminineUnit = /(?:ç[ãa]o|se[çc][ãa]o|quest[ãa]o|p[áa]gina|parte|d[úu]vida)$/i.test(
+  navUnitLabel.trim()
+);
+const prevUnitLabel = `${navUnitLabel} anterior`;
+const nextUnitLabel = `${isFeminineUnit ? 'Próxima' : 'Próximo'} ${navUnitLabel.toLowerCase()}`;
 ---
 
 <aside class="org-toc" aria-label="Nesta página" data-pagefind-ignore>
   {sections.length > 1 && (
     <div class="org-toc__group">
-      <div class="org-toc__heading">Estrutura do Artigo</div>
+      <div class="org-toc__heading">{tocHeading}</div>
       <ul class="org-toc__list">
         {sections.map((sec, idx) => (
           <li>
@@ -35,30 +54,36 @@ const { sections, hasLatin = false, edition, bookId = 'suma-teologica' } = Astro
     </div>
   )}
 
-  <div class="org-toc__group">
-    <div class="org-toc__heading">Marcador</div>
-    <ContinueReadingBanner bookId={bookId} compact={true} />
-  </div>
+  {bookId && (
+    <div class="org-toc__group">
+      <div class="org-toc__heading">Marcador</div>
+      <ContinueReadingBanner bookId={bookId} compact={true} />
+    </div>
+  )}
 
   <div class="org-toc__group">
     <div class="org-toc__heading">Atalhos</div>
     <ul class="org-toc__shortcuts">
       <li><span>Busca / Referência</span> <Kbd>⌘K</Kbd></li>
-      <li><span>Artigo anterior</span> <Kbd>J</Kbd></li>
-      <li><span>Próximo artigo</span> <Kbd>K</Kbd></li>
+      <li><span>{prevUnitLabel}</span> <Kbd>J</Kbd></li>
+      <li><span>{nextUnitLabel}</span> <Kbd>K</Kbd></li>
       <li><span>Marcar onde parei</span> <Kbd>B</Kbd></li>
       <li><span>Modo Livro</span> <Kbd>R</Kbd></li>
       {hasLatin && <li><span>Alternar Latim</span> <Kbd>L</Kbd></li>}
     </ul>
   </div>
 
-  <div class="org-toc__group">
-    <div class="org-toc__heading">Referência</div>
-    {edition && <p class="org-toc__meta">{edition}</p>}
-    <a href={withBase('/suma-teologica/glossario')} class="org-toc__glossary-link">
-      Consultar Glossário Tomista →
-    </a>
-  </div>
+  {(edition || glossaryPath) && (
+    <div class="org-toc__group">
+      <div class="org-toc__heading">Referência</div>
+      {edition && <p class="org-toc__meta">{edition}</p>}
+      {glossaryPath && (
+        <a href={withBase(glossaryPath)} class="org-toc__glossary-link">
+          Consultar {glossaryLabel || 'Glossário'} →
+        </a>
+      )}
+    </div>
+  )}
 </aside>
 
 <style>

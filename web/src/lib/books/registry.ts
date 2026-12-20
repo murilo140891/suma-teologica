@@ -1,8 +1,13 @@
 import type { BookAdapter, BookMeta } from './types';
 import { sumaTeologicaAdapter } from './adapters/suma-teologica';
+import {
+  hasTeologiaMoralCorpus,
+  teologiaMoralAdapter,
+} from './adapters/teologia-moral';
 
 const ADAPTERS: BookAdapter[] = [
   sumaTeologicaAdapter,
+  ...(hasTeologiaMoralCorpus() ? [teologiaMoralAdapter] : []),
   // Futuros livros (ex.: biblia-cnbb) serão registrados aqui
 ];
 

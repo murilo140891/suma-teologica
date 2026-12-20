@@ -483,6 +483,8 @@ const {
 
       const buildCurrentEntry = () => {
         if (!articleEl) return null;
+        const bookId = articleEl.dataset.bookId || '';
+        if (!bookId) return null;
         const inBookSpread =
           root.getAttribute('data-book-mode') === 'on' &&
           Boolean(bookStageEl) &&
@@ -491,7 +493,7 @@ const {
         if (inBookSpread && bookStageEl) {
           const leafNum = Number(bookStageEl.dataset.bookLeaf || '0');
           return {
-            bookId: articleEl.dataset.bookId || 'suma-teologica',
+            bookId,
             path: articleEl.dataset.pagePath || window.location.pathname,
             href: articleEl.dataset.pageHref || window.location.pathname,
             title: articleEl.dataset.pageTitle || document.title,
@@ -506,7 +508,7 @@ const {
 
         const sec = detectCurrentSection();
         return {
-          bookId: articleEl.dataset.bookId || 'suma-teologica',
+          bookId,
           path: articleEl.dataset.pagePath || window.location.pathname,
           href: articleEl.dataset.pageHref || window.location.pathname,
           title: articleEl.dataset.pageTitle || document.title,
@@ -521,11 +523,11 @@ const {
       const syncReadingUI = () => {
         // 1. Update article bookmark & favorite buttons
         if (articleEl) {
-          const bookId = articleEl.dataset.bookId || 'suma-teologica';
+          const bookId = articleEl.dataset.bookId || '';
           const curPath = articleEl.dataset.pagePath || '';
-          const bm = getBookmark(bookId);
+          const bm = bookId ? getBookmark(bookId) : null;
           const isBm = Boolean(bm && bm.path === curPath);
-          const isFav = isFavorite(bookId, curPath);
+          const isFav = bookId ? isFavorite(bookId, curPath) : false;
 
           document.querySelectorAll<HTMLButtonElement>('[data-bookmark-toggle]').forEach((btn) => {
             btn.setAttribute('aria-pressed', String(isBm));
@@ -590,7 +592,11 @@ const {
         // 4. Update Sidebar Marcadores & Favoritos list
         document.querySelectorAll<HTMLElement>('[data-sidebar-bookmarks]').forEach((box) => {
           const sidebar = box.closest<HTMLElement>('[data-book-id]');
-          const bookId = sidebar?.dataset.bookId || 'suma-teologica';
+          const bookId = sidebar?.dataset.bookId || '';
+          if (!bookId) {
+            box.hidden = true;
+            return;
+          }
           const bm = getBookmark(bookId);
           const favs = getFavorites(bookId);
           const listEl = box.querySelector<HTMLUListElement>('[data-sidebar-fav-list]');

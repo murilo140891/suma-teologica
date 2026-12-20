@@ -1,0 +1,265 @@
+---
+import Badge from '@atoms/Badge.astro';
+import Icon from '@atoms/Icon.astro';
+import Prose from '@atoms/Prose.astro';
+import ReaderLayout from '@templates/ReaderLayout.astro';
+import {
+  getTeologiaMoralGlossary,
+  hasTeologiaMoralCorpus,
+  teologiaMoralAdapter,
+  teologiaMoralMeta,
+} from '@lib/books/adapters/teologia-moral';
+import type { TreeNode } from '@lib/books/types';
+import { withBase } from '@lib/url';
+
+const corpusAvailable = hasTeologiaMoralCorpus();
+const [tree, glossary] = corpusAvailable
+  ? await Promise.all([teologiaMoralAdapter.getTree(), getTeologiaMoralGlossary()])
+  : [[] as TreeNode[], null];
+
+function wrapTables(html: string): string {
+  if (!html || html.includes('table-scroll')) return html;
+  return html.replace(/<table\b[\s\S]*?<\/table>/gi, '<div class="table-scroll">$&</div>');
+}
+
+const authorsHtml = glossary ? wrapTables(glossary.authorsHtml) : '';
+const glossaryHub = teologiaMoralMeta.glossaryPath || '/teologia-moral-santo-afonso/glossario';
+---
+
+<ReaderLayout
+  title={`Moralistas, Doutores e Padres — ${teologiaMoralMeta.glossaryLabel || 'Glossário Afonsiano'}`}
+  description="Índice dos principais moralistas, doutores escolásticos e Padres da Igreja citados na Theologia Moralis de Santo Afonso."
+  breadcrumbs={[
+    { label: 'Biblioteca', href: '/' },
+    { label: teologiaMoralMeta.title, href: teologiaMoralMeta.entryPath },
+    { label: 'Glossário', href: glossaryHub },
+    { label: 'Autores' },
+  ]}
+  mobileLabel="Autores Citados"
+  tree={tree}
+  currentPath={`${glossaryHub}/autores`}
+  edition={teologiaMoralMeta.baseEdition}
+  bookId={teologiaMoralMeta.id}
+  bookTitle={teologiaMoralMeta.title}
+  bookEntryPath={teologiaMoralMeta.entryPath}
+  glossaryPath={corpusAvailable ? teologiaMoralMeta.glossaryPath : undefined}
+  glossaryLabel={teologiaMoralMeta.glossaryLabel}
+  glossaryTooltip={teologiaMoralMeta.glossaryTooltip}
+  latinEditionLabel={teologiaMoralMeta.latinEditionLabel}
+  navUnitLabel={teologiaMoralMeta.navUnitLabel}
+  tocHeading={teologiaMoralMeta.tocHeading}
+>
+  {corpusAvailable && glossary ? (
+    <article class="tm-autores-page" data-pagefind-ignore="all">
+      <header class="tm-autores-header">
+        <a href={withBase(glossaryHub)} class="tm-back-link">
+          <Icon name="arrow-left" size={14} /> Glossário Afonsiano
+        </a>
+
+        <div class="tm-autores-badges">
+          <Badge variant="accent">Índice de Autoridades</Badge>
+          <Badge variant="default">{glossary.authorsCount} autores</Badge>
+        </div>
+
+        <h1 class="tm-autores-title">Moralistas, Doutores e Padres Citados</h1>
+
+        <div class="tm-filter-box">
+          <Icon name="search" size={16} />
+          <input
+            id="tm-authors-filter-input"
+            type="search"
+            placeholder="Filtrar por nome, abreviação, ordem ou obra (ex: Tomás, Suarez, O.P., Séc. XVII)..."
+            autocomplete="off"
+            aria-label="Filtrar moralistas, doutores e padres"
+          />
+        </div>
+        <p
+          id="tm-authors-filter-count"
+          class="tm-filter-count"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+      </header>
+
+      <Prose variant="glossary" class="tm-autores-prose">
+        <div id="tm-authors-content">
+          <Fragment set:html={authorsHtml} />
+        </div>
+      </Prose>
+
+      <div id="tm-authors-empty" class="tm-filter-empty" hidden>
+        Nenhum autor encontrado para esta busca.
+      </div>
+    </article>
+  ) : (
+    <section class="tm-autores-page" data-pagefind-ignore="all">
+      <div class="tm-filter-empty">
+        <p>O índice de autores de <em>Teologia Moral</em> não está disponível neste ambiente.</p>
+        <a href={withBase('/')} class="tm-back-link">
+          <Icon name="arrow-left" size={14} /> Voltar à Biblioteca
+        </a>
+      </div>
+    </section>
+  )}
+</ReaderLayout>
+
+<script>
+  const input = document.getElementById('tm-authors-filter-input') as HTMLInputElement | null;
+  const content = document.getElementById('tm-authors-content');
+  const countEl = document.getElementById('tm-authors-filter-count');
+  const emptyEl = document.getElementById('tm-authors-empty');
+
+  if (input && content) {
+    const normalize = (value: string) =>
+      value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    const tables = Array.from(content.querySelectorAll('table'));
+    const tableWrappers = tables.map((table) => table.closest('.table-scroll') as HTMLElement | null);
+
+    const applyFilter = () => {
+      const q = normalize(input.value.trim());
+      let matches = 0;
+
+      tables.forEach((table, idx) => {
+        const rows = Array.from(table.querySelectorAll('tbody tr')) as HTMLElement[];
+        let visibleInTable = 0;
+
+        rows.forEach((row) => {
+          const hit = !q || normalize(row.textContent || '').includes(q);
+          row.style.display = hit ? '' : 'none';
+          if (hit) visibleInTable++;
+        });
+
+        const wrapper = tableWrappers[idx];
+        if (wrapper) {
+          wrapper.style.display = !q || visibleInTable > 0 ? '' : 'none';
+        } else {
+          table.style.display = !q || visibleInTable > 0 ? '' : 'none';
+        }
+        matches += visibleInTable;
+      });
+
+      if (emptyEl) {
+        emptyEl.hidden = !q || matches > 0;
+      }
+
+      if (countEl) {
+        if (!q) {
+          countEl.hidden = true;
+          countEl.textContent = '';
+        } else {
+          countEl.hidden = false;
+          countEl.textContent =
+            matches === 0
+              ? 'Nenhum autor encontrado.'
+              : matches === 1
+                ? '1 autor encontrado'
+                : `${matches} autores encontrados`;
+        }
+      }
+    };
+
+    input.addEventListener('input', applyFilter);
+    input.addEventListener('search', applyFilter);
+  }
+</script>
+
+<style>
+  .tm-autores-page {
+    max-width: 82ch;
+    margin: 0 auto;
+    padding: 2.25rem 0 4rem;
+  }
+
+  .tm-autores-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .tm-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+  }
+
+  .tm-back-link:hover {
+    color: var(--accent);
+  }
+
+  .tm-autores-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tm-autores-title {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .tm-filter-box {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+  }
+
+  .tm-filter-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 1rem; /* 16px evita auto-zoom no iOS Safari */
+    outline: none;
+  }
+
+  .tm-filter-count {
+    margin: 0.65rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .tm-autores-page :global(.atom-prose.tm-autores-prose) {
+    max-width: 100%;
+  }
+
+  .tm-filter-empty {
+    margin: 1rem 0 1.75rem;
+    padding: 1.25rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .tm-filter-empty p {
+    margin: 0 0 0.75rem;
+  }
+
+  @media (max-width: 768px) {
+    .tm-autores-page {
+      padding: 1.5rem 0 3.25rem;
+    }
+  }
+</style>

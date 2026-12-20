@@ -338,6 +338,7 @@ async function buildCorpus(): Promise<ParsedCorpus> {
           latinTitle: page.latinTitle,
           href: pagePath,
           part: partInfo.code,
+          bookId: 'suma-teologica',
         });
       }
     }
@@ -463,6 +464,7 @@ async function buildCorpus(): Promise<ParsedCorpus> {
             latinTitle: page.latinTitle,
             href: pagePath,
             part: partInfo.code,
+            bookId: 'suma-teologica',
           });
         }
 
@@ -596,6 +598,15 @@ async function buildCorpus(): Promise<ParsedCorpus> {
     cur.bookTotalPages = totalBookPages;
   }
 
+  refIndex.push({
+    ref: 'Glossário Tomista',
+    norm: 'glossario tomista termos latinos dicionario',
+    title: 'Glossário Técnico Filosófico-Teológico Tomista',
+    href: '/suma-teologica/glossario',
+    part: 'Glossário',
+    bookId: 'suma-teologica',
+  });
+
   return { tree, pages, refIndex };
 }
 
@@ -642,6 +653,19 @@ export const sumaTeologicaMeta: BookMeta = {
     { label: 'Artigos', value: '3.125' },
   ],
   entryPath: '/suma-teologica',
+  glossaryPath: '/suma-teologica/glossario',
+  glossaryLabel: 'Glossário Tomista',
+  glossaryTooltip: 'Glossário Técnico Tomista',
+  searchFilters: [
+    { label: 'ST I', part: 'ST I' },
+    { label: 'ST I-II', part: 'ST I-II' },
+    { label: 'ST II-II', part: 'ST II-II' },
+    { label: 'ST III', part: 'ST III' },
+    { label: 'ST Suppl.', part: 'ST Suppl.' },
+  ],
+  navUnitLabel: 'Artigo',
+  tocHeading: 'Estrutura do Artigo',
+  latinEditionLabel: 'Edição Leonina (Latim)',
 };
 
 export const sumaTeologicaAdapter: BookAdapter = {

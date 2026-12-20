@@ -1,0 +1,437 @@
+---
+import Badge from '@atoms/Badge.astro';
+import Icon from '@atoms/Icon.astro';
+import Prose from '@atoms/Prose.astro';
+import ReaderLayout from '@templates/ReaderLayout.astro';
+import {
+  getTeologiaMoralGlossary,
+  hasTeologiaMoralCorpus,
+  teologiaMoralAdapter,
+  teologiaMoralMeta,
+} from '@lib/books/adapters/teologia-moral';
+import type { TreeNode } from '@lib/books/types';
+import { withBase } from '@lib/url';
+
+interface LetterNavItem {
+  key: string;
+  label: string;
+  count: number;
+}
+
+interface LetterEntry extends LetterNavItem {
+  html: string;
+}
+
+export async function getStaticPaths() {
+  if (!hasTeologiaMoralCorpus()) return [];
+
+  const [tree, glossary] = await Promise.all([
+    teologiaMoralAdapter.getTree(),
+    getTeologiaMoralGlossary(),
+  ]);
+
+  const allLetters: LetterNavItem[] = glossary.letters.map(({ key, label, count }) => ({
+    key,
+    label,
+    count,
+  }));
+
+  return glossary.letters.map((letter) => ({
+    params: { letra: letter.key.toLowerCase() },
+    props: {
+      tree,
+      letter,
+      allLetters,
+    },
+  }));
+}
+
+interface Props {
+  tree: TreeNode[];
+  letter: LetterEntry;
+  allLetters: LetterNavItem[];
+}
+
+const { tree, letter, allLetters } = Astro.props;
+
+function wrapTables(html: string): string {
+  if (!html || html.includes('table-scroll')) return html;
+  return html.replace(/<table\b[\s\S]*?<\/table>/gi, '<div class="table-scroll">$&</div>');
+}
+
+const tableHtml = wrapTables(letter.html);
+const currentKey = letter.key.toLowerCase();
+const currentIndex = allLetters.findIndex((item) => item.key.toLowerCase() === currentKey);
+const prevLetter = currentIndex > 0 ? allLetters[currentIndex - 1] : undefined;
+const nextLetter =
+  currentIndex >= 0 && currentIndex < allLetters.length - 1
+    ? allLetters[currentIndex + 1]
+    : undefined;
+const glossaryHub = teologiaMoralMeta.glossaryPath || '/teologia-moral-santo-afonso/glossario';
+---
+
+<ReaderLayout
+  title={`Letra ${letter.label} — ${teologiaMoralMeta.glossaryLabel || 'Glossário Afonsiano'}`}
+  description={`Verbetes iniciados pela letra ${letter.label} no Glossário Técnico da Theologia Moralis (${letter.count} termos).`}
+  breadcrumbs={[
+    { label: 'Biblioteca', href: '/' },
+    { label: teologiaMoralMeta.title, href: teologiaMoralMeta.entryPath },
+    { label: 'Glossário', href: glossaryHub },
+    { label: `Letra ${letter.label}` },
+  ]}
+  mobileLabel={`Glossário · ${letter.label}`}
+  tree={tree}
+  currentPath={`${glossaryHub}/${currentKey}`}
+  edition={teologiaMoralMeta.baseEdition}
+  bookId={teologiaMoralMeta.id}
+  bookTitle={teologiaMoralMeta.title}
+  bookEntryPath={teologiaMoralMeta.entryPath}
+  glossaryPath={teologiaMoralMeta.glossaryPath}
+  glossaryLabel={teologiaMoralMeta.glossaryLabel}
+  glossaryTooltip={teologiaMoralMeta.glossaryTooltip}
+  latinEditionLabel={teologiaMoralMeta.latinEditionLabel}
+  navUnitLabel={teologiaMoralMeta.navUnitLabel}
+  tocHeading={teologiaMoralMeta.tocHeading}
+>
+  <article class="tm-letra-page" data-pagefind-ignore="all">
+    <header class="tm-letra-header">
+      <a href={withBase(glossaryHub)} class="tm-back-link">
+        <Icon name="arrow-left" size={14} /> Glossário Afonsiano
+      </a>
+
+      <div class="tm-letra-badges">
+        <Badge variant="accent">Letra {letter.label}</Badge>
+        <Badge variant="default">
+          {`${letter.count} ${letter.count === 1 ? 'termo' : 'termos'}`}
+        </Badge>
+      </div>
+
+      <h1 class="tm-letra-title">Vocabulário — Letra {letter.label}</h1>
+
+      <nav class="tm-alpha-nav" aria-label="Navegação alfabética do glossário">
+        {allLetters.map((item) => {
+          const itemKey = item.key.toLowerCase();
+          const isActive = itemKey === currentKey;
+          return (
+            <a
+              href={withBase(`${glossaryHub}/${itemKey}`)}
+              class:list={['tm-alpha-pill', { 'is-active': isActive }]}
+              aria-current={isActive ? 'page' : undefined}
+              title={`${item.label} (${item.count})`}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
+
+      <div class="tm-filter-box">
+        <Icon name="search" size={16} />
+        <input
+          id="tm-letter-filter-input"
+          type="search"
+          placeholder={`Filtrar termos na letra ${letter.label}...`}
+          autocomplete="off"
+          aria-label={`Filtrar termos na letra ${letter.label}`}
+        />
+      </div>
+      <p
+        id="tm-letter-filter-count"
+        class="tm-filter-count"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></p>
+    </header>
+
+    <Prose variant="glossary" class="tm-letra-prose">
+      <div id="tm-letter-content">
+        <Fragment set:html={tableHtml} />
+      </div>
+    </Prose>
+
+    <div id="tm-letter-empty" class="tm-filter-empty" hidden>
+      Nenhum termo encontrado para esta busca na letra {letter.label}.
+    </div>
+
+    {(prevLetter || nextLetter) && (
+      <nav class="tm-letra-pager" aria-label="Letras adjacentes">
+        {prevLetter ? (
+          <a
+            href={withBase(`${glossaryHub}/${prevLetter.key.toLowerCase()}`)}
+            class="tm-pager-link"
+          >
+            <Icon name="arrow-left" size={14} />
+            <span>
+              <span class="tm-pager-eyebrow">Anterior</span>
+              <span class="tm-pager-label">
+                Letra {prevLetter.label} ({prevLetter.count})
+              </span>
+            </span>
+          </a>
+        ) : (
+          <span />
+        )}
+        {nextLetter && (
+          <a
+            href={withBase(`${glossaryHub}/${nextLetter.key.toLowerCase()}`)}
+            class="tm-pager-link tm-pager-link--next"
+          >
+            <span>
+              <span class="tm-pager-eyebrow">Próxima</span>
+              <span class="tm-pager-label">
+                Letra {nextLetter.label} ({nextLetter.count})
+              </span>
+            </span>
+            <Icon name="arrow-right" size={14} />
+          </a>
+        )}
+      </nav>
+    )}
+  </article>
+</ReaderLayout>
+
+<script>
+  const input = document.getElementById('tm-letter-filter-input') as HTMLInputElement | null;
+  const content = document.getElementById('tm-letter-content');
+  const countEl = document.getElementById('tm-letter-filter-count');
+  const emptyEl = document.getElementById('tm-letter-empty');
+
+  if (input && content) {
+    const normalize = (value: string) =>
+      value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    const tables = Array.from(content.querySelectorAll('table'));
+    const tableWrappers = tables.map((table) => table.closest('.table-scroll') as HTMLElement | null);
+
+    const applyFilter = () => {
+      const q = normalize(input.value.trim());
+      let matches = 0;
+
+      tables.forEach((table, idx) => {
+        const rows = Array.from(table.querySelectorAll('tbody tr')) as HTMLElement[];
+        let visibleInTable = 0;
+
+        rows.forEach((row) => {
+          const hit = !q || normalize(row.textContent || '').includes(q);
+          row.style.display = hit ? '' : 'none';
+          if (hit) visibleInTable++;
+        });
+
+        const wrapper = tableWrappers[idx];
+        if (wrapper) {
+          wrapper.style.display = !q || visibleInTable > 0 ? '' : 'none';
+        } else {
+          table.style.display = !q || visibleInTable > 0 ? '' : 'none';
+        }
+        matches += visibleInTable;
+      });
+
+      if (emptyEl) {
+        emptyEl.hidden = !q || matches > 0;
+      }
+
+      if (countEl) {
+        if (!q) {
+          countEl.hidden = true;
+          countEl.textContent = '';
+        } else {
+          countEl.hidden = false;
+          countEl.textContent =
+            matches === 0
+              ? 'Nenhum termo encontrado.'
+              : matches === 1
+                ? '1 termo encontrado'
+                : `${matches} termos encontrados`;
+        }
+      }
+    };
+
+    input.addEventListener('input', applyFilter);
+    input.addEventListener('search', applyFilter);
+  }
+</script>
+
+<style>
+  .tm-letra-page {
+    max-width: 82ch;
+    margin: 0 auto;
+    padding: 2.25rem 0 4rem;
+  }
+
+  .tm-letra-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .tm-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+  }
+
+  .tm-back-link:hover {
+    color: var(--accent);
+  }
+
+  .tm-letra-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tm-letra-title {
+    margin: 0 0 1rem;
+    font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .tm-alpha-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .tm-alpha-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .tm-alpha-pill:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .tm-alpha-pill.is-active {
+    background-color: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .tm-filter-box {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+  }
+
+  .tm-filter-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 1rem; /* 16px evita auto-zoom no iOS Safari */
+    outline: none;
+  }
+
+  .tm-filter-count {
+    margin: 0.65rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .tm-letra-page :global(.atom-prose.tm-letra-prose) {
+    max-width: 100%;
+  }
+
+  .tm-filter-empty {
+    margin: 1rem 0 1.75rem;
+    padding: 1.25rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .tm-letra-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .tm-pager-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 0.95rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .tm-pager-link:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-strong);
+  }
+
+  .tm-pager-link--next {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .tm-pager-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .tm-pager-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .tm-letra-page {
+      padding: 1.5rem 0 3.25rem;
+    }
+
+    .tm-alpha-pill {
+      min-width: 36px;
+      height: 36px;
+    }
+
+    .tm-letra-pager {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

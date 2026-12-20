@@ -6,11 +6,13 @@ import type { NavLink } from '@lib/books/types';
 import { withBase } from '@lib/url';
 
 export interface Props {
+  bookId?: string;
   reference: string;
   partTitle?: string;
   treatyTitle?: string;
   questionTitle?: string;
   edition?: string;
+  latinEditionLabel?: string;
   hasLatin?: boolean;
   prev?: NavLink;
   next?: NavLink;
@@ -20,11 +22,13 @@ export interface Props {
 }
 
 const {
+  bookId = '',
   reference,
   partTitle = '',
   treatyTitle = '',
   questionTitle = '',
-  edition = 'Edição Leonina (1888)',
+  edition = '',
+  latinEditionLabel,
   hasLatin = false,
   prev,
   next,
@@ -33,13 +37,15 @@ const {
   bookTotalPages = 0,
 } = Astro.props;
 
-const leftRunning = [partTitle, treatyTitle].filter(Boolean).join(' · ') || 'Suma Teológica';
+const leftRunning = [partTitle, treatyTitle].filter(Boolean).join(' · ') || 'Biblioteca';
 const rightRunning = questionTitle || reference;
 ---
 
 <section
   class="org-book-stage"
   data-book-stage
+  data-book-id={bookId || undefined}
+  data-latin-edition={latinEditionLabel || undefined}
   data-prev-href={prev ? withBase(prev.href) : ''}
   data-next-href={next ? withBase(next.href) : ''}
   data-prev-title={prev?.title || ''}
@@ -112,7 +118,7 @@ const rightRunning = questionTitle || reference;
     <Icon name="chevron-right" size={22} />
   </button>
 
-  <LatinMarginalia />
+  <LatinMarginalia editionLabel={latinEditionLabel} />
   <BookHud hasLatin={hasLatin} />
 </section>
 
@@ -165,6 +171,7 @@ const rightRunning = questionTitle || reference;
     leftRunning: string;
     rightRunning: string;
     edition: string;
+    latinEdition: string;
     bookPageStart: number;
     bookPageEnd: number;
     bookTotalPages: number;
@@ -197,6 +204,8 @@ const rightRunning = questionTitle || reference;
     const margBackdrop = stage.querySelector<HTMLElement>('.marg-backdrop');
     const margTabsEl = stage.querySelector<HTMLElement>('[data-marginalia-tabs]');
     const margBodyEl = stage.querySelector<HTMLElement>('[data-marginalia-body]');
+    const margEditionEl = stage.querySelector<HTMLElement>('[data-marginalia-edition]');
+    const currentBookId = stage.dataset.bookId || articleEl.dataset.bookId || '';
 
     let prevHref = stage.dataset.prevHref || '';
     let nextHref = stage.dataset.nextHref || '';
@@ -204,7 +213,7 @@ const rightRunning = questionTitle || reference;
     let nextTitle = stage.dataset.nextTitle || '';
     let leftRunning = stage.dataset.leftRunning || '';
     let rightRunning = stage.dataset.rightRunning || '';
-    let edition = stage.dataset.edition || 'Edição Leonina (1888)';
+    let edition = stage.dataset.edition || '';
     let bookPageStart = Number(stage.dataset.bookPageStart || '0');
     let bookPageEnd = Number(stage.dataset.bookPageEnd || '0');
     let bookTotalPages = Number(stage.dataset.bookTotalPages || '0');
@@ -416,14 +425,14 @@ const rightRunning = questionTitle || reference;
       if (globalRange) {
         const mobFolio = document.createElement('div');
         mobFolio.className = 'bk-mobile-folio';
-        mobFolio.textContent = `${navMeta.edition} · ${globalRange}`;
+        mobFolio.textContent = [navMeta.edition, globalRange].filter(Boolean).join(' · ');
         targetTrack.appendChild(mobFolio);
       }
 
       if (navMeta.prevHref || navMeta.nextHref) {
         const mobNav = document.createElement('nav');
         mobNav.className = 'bk-mobile-nav';
-        mobNav.setAttribute('aria-label', 'Navegação entre artigos');
+        mobNav.setAttribute('aria-label', 'Navegação de leitura');
         mobNav.innerHTML = `
           ${navMeta.prevHref ? `<a href="${escapeHtml(navMeta.prevHref)}" class="bk-mobile-nav__link">← ${escapeHtml(navMeta.prevTitle || 'Anterior')}</a>` : '<span></span>'}
           ${navMeta.nextHref ? `<a href="${escapeHtml(navMeta.nextHref)}" class="bk-mobile-nav__link bk-mobile-nav__link--next">${escapeHtml(navMeta.nextTitle || 'Próximo')} →</a>` : '<span></span>'}
@@ -561,7 +570,7 @@ const rightRunning = questionTitle || reference;
       const trackLeft = targetTrack.getBoundingClientRect().left;
       let maxRight = 0;
       const measureEls = targetTrack.querySelectorAll<HTMLElement>(
-        'p, h1, h2, h3, h4, .bk-sec-head, .bk-art-head, li, blockquote, table, pre'
+        'p, h1, h2, h3, h4, .bk-sec-head, .bk-art-head, .tm-footnotes, li, blockquote, table, pre'
       );
       measureEls.forEach((el) => {
         const rects = el.getClientRects();
@@ -700,7 +709,7 @@ const rightRunning = questionTitle || reference;
           currentLeaf > 0
             ? 'Folha anterior (←)'
             : prevTitle
-              ? `Artigo anterior: ${prevTitle} (←)`
+              ? `Anterior: ${prevTitle} (←)`
               : 'Início da obra';
       }
       if (nextBtn) {
@@ -709,7 +718,7 @@ const rightRunning = questionTitle || reference;
           currentLeaf < totalSpreads - 1
             ? 'Próxima folha (→)'
             : nextTitle
-              ? `Próximo artigo: ${nextTitle} (→)`
+              ? `Próximo: ${nextTitle} (→)`
               : 'Fim da obra';
       }
       if (mobPrevBtn) mobPrevBtn.disabled = prevDisabled;
@@ -968,7 +977,8 @@ const rightRunning = questionTitle || reference;
             nextTitle: fetchedStage.dataset.nextTitle || '',
             leftRunning: fetchedStage.dataset.leftRunning || '',
             rightRunning: fetchedStage.dataset.rightRunning || '',
-            edition: fetchedStage.dataset.edition || 'Edição Leonina (1888)',
+            edition: fetchedStage.dataset.edition || '',
+            latinEdition: fetchedStage.dataset.latinEdition || '',
             bookPageStart: Number(fetchedStage.dataset.bookPageStart || '0'),
             bookPageEnd: Number(fetchedStage.dataset.bookPageEnd || '0'),
             bookTotalPages: Number(fetchedStage.dataset.bookTotalPages || '0'),
@@ -1135,6 +1145,11 @@ const rightRunning = questionTitle || reference;
 
       if (runningLeftEl) runningLeftEl.textContent = leftRunning;
       if (runningRightEl) runningRightEl.textContent = rightRunning;
+      const folioEditionEl = stage!.querySelector<HTMLElement>('.book-folio-edition');
+      if (folioEditionEl) folioEditionEl.textContent = edition;
+      if (margEditionEl && doc.latinEdition) {
+        margEditionEl.textContent = doc.latinEdition;
+      }
 
       sectionsData = doc.content.sections;
       if (track) track.innerHTML = newTrackHtml;
@@ -1173,6 +1188,13 @@ const rightRunning = questionTitle || reference;
               sessionStorage.setItem('livros:book-land-last', '1');
             } catch {}
           }
+          window.location.href = targetHref;
+          return;
+        }
+
+        const nextBookId = doc.articleEl.dataset.bookId || '';
+        if (currentBookId && nextBookId && nextBookId !== currentBookId) {
+          isFlipping = false;
           window.location.href = targetHref;
           return;
         }
@@ -1517,6 +1539,11 @@ const rightRunning = questionTitle || reference;
       void (async () => {
         const doc = await fetchArticleDoc(window.location.href);
         if (!doc || !track) {
+          window.location.reload();
+          return;
+        }
+        const nextBookId = doc.articleEl.dataset.bookId || '';
+        if (currentBookId && nextBookId && nextBookId !== currentBookId) {
           window.location.reload();
           return;
         }
@@ -1911,12 +1938,117 @@ const rightRunning = questionTitle || reference;
     padding-left: 1.35em;
   }
 
+  .book-spread :global(blockquote.tm-glosa),
+  .book-spread :global(.tm-glosa) {
+    margin: 0.85em 0;
+    padding: 0.3em 0 0.3em 0.9em;
+    border-left: 2px solid var(--book-rubric);
+    color: var(--book-ink-sec);
+    font-style: italic;
+    font-size: 0.92em;
+    line-height: 1.56;
+    text-align: left;
+    text-indent: 0 !important;
+    break-inside: avoid;
+  }
+
+  .book-spread :global(.tm-glosa p) {
+    text-indent: 0 !important;
+    margin: 0 0 0.35em;
+  }
+
+  .book-spread :global(.tm-glosa p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .book-spread :global(.tm-glosa strong) {
+    font-style: normal;
+    color: var(--book-ink);
+  }
+
+  .book-spread :global(.tm-fn-ref) {
+    font-family: var(--font-ui);
+    font-size: 0.68em;
+    line-height: 0;
+    vertical-align: super;
+    font-variant-numeric: lining-nums tabular-nums;
+    margin-left: 0.06em;
+  }
+
+  .book-spread :global(.tm-fn-ref a) {
+    color: var(--book-rubric);
+    text-decoration: none;
+  }
+
+  .book-spread :global(.tm-footnotes) {
+    margin-top: 1.15em;
+    padding-top: 0.65em;
+    border-top: 1px solid var(--book-rule);
+    font-size: 0.78em;
+    line-height: 1.52;
+    color: var(--book-ink-sec);
+    text-align: left;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .book-spread :global(.tm-footnotes ol),
+  .book-spread :global(.tm-fn-list) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .book-spread :global(.tm-footnotes li) {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 0.38em;
+    break-inside: avoid;
+  }
+
+  .book-spread :global(.tm-footnotes li:last-child) {
+    margin-bottom: 0;
+  }
+
+  .book-spread :global(.tm-fn-label) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.35rem;
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--book-rubric);
+  }
+
+  .book-spread :global(.tm-fn-label::after) {
+    content: '.';
+  }
+
+  .book-spread :global(.tm-footnotes p) {
+    text-indent: 0 !important;
+    margin: 0;
+  }
+
+  .book-spread :global(.tm-footnotes p + p) {
+    margin-top: 0.25em;
+  }
+
+  .book-spread :global(.tm-footnotes a) {
+    color: var(--book-rubric);
+    text-decoration: none;
+  }
+
+  .book-spread :global(.tm-fn-backref) {
+    margin-left: 0.2rem;
+    white-space: nowrap;
+  }
+
   .book-spread :global(.bk-drop-cap::first-letter) {
     float: left;
-    font-size: 3.5em;
+    font-size: 3.25em;
     line-height: 0.82;
-    padding-right: 0.12em;
-    padding-top: 0.06em;
+    padding-right: 0.05em;
+    padding-top: 0.05em;
     color: var(--book-rubric);
     font-weight: 600;
   }

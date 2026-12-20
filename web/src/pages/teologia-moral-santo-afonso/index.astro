@@ -1,0 +1,437 @@
+---
+import Badge from '@atoms/Badge.astro';
+import Icon from '@atoms/Icon.astro';
+import Kbd from '@atoms/Kbd.astro';
+import ContinueReadingBanner from '@molecules/ContinueReadingBanner.astro';
+import ReaderLayout from '@templates/ReaderLayout.astro';
+import {
+  hasTeologiaMoralCorpus,
+  teologiaMoralAdapter,
+  teologiaMoralMeta,
+} from '@lib/books/adapters/teologia-moral';
+import type { TreeNode } from '@lib/books/types';
+import { withBase } from '@lib/url';
+
+const corpusAvailable = hasTeologiaMoralCorpus();
+const tree: TreeNode[] = corpusAvailable ? await teologiaMoralAdapter.getTree() : [];
+
+function findFirstReadablePath(nodes: TreeNode[]): string | undefined {
+  for (const node of nodes) {
+    if (!node.children || node.children.length === 0) {
+      return node.path;
+    }
+    const nested = findFirstReadablePath(node.children);
+    if (nested) return nested;
+  }
+  return undefined;
+}
+
+function describePartChildren(node: TreeNode): string {
+  const children = node.children || [];
+  if (children.length === 0) return '';
+
+  const treaties = children.filter((c) => c.kind === 'treaty').length;
+  const appendices = children.filter((c) => c.kind === 'appendix').length;
+  const chapters = children.filter((c) => c.kind === 'chapter').length;
+
+  const parts: string[] = [];
+  if (treaties > 0) parts.push(`${treaties} ${treaties === 1 ? 'tratado' : 'tratados'}`);
+  if (appendices > 0) parts.push(`${appendices} ${appendices === 1 ? 'apêndice' : 'apêndices'}`);
+  if (chapters > 0) parts.push(`${chapters} ${chapters === 1 ? 'capítulo' : 'capítulos'}`);
+
+  if (parts.length > 0) return parts.join(' · ');
+
+  const count = children.length;
+  if (node.kind === 'prolegomena' || node.code === 'Prol.') {
+    return `${count} ${count === 1 ? 'documento' : 'documentos'}`;
+  }
+  return `${count} ${count === 1 ? 'seção' : 'seções'}`;
+}
+
+const firstReadablePath = findFirstReadablePath(tree) || teologiaMoralMeta.entryPath;
+---
+
+<ReaderLayout
+  title={`${teologiaMoralMeta.title} — ${teologiaMoralMeta.author}`}
+  description={teologiaMoralMeta.description}
+  breadcrumbs={[
+    { label: 'Biblioteca', href: '/' },
+    { label: teologiaMoralMeta.title },
+  ]}
+  mobileLabel={teologiaMoralMeta.title}
+  tree={tree}
+  currentPath={teologiaMoralMeta.entryPath}
+  edition={teologiaMoralMeta.baseEdition}
+  bookId={teologiaMoralMeta.id}
+  bookTitle={teologiaMoralMeta.title}
+  bookEntryPath={teologiaMoralMeta.entryPath}
+  glossaryPath={corpusAvailable ? teologiaMoralMeta.glossaryPath : undefined}
+  glossaryLabel={teologiaMoralMeta.glossaryLabel}
+  glossaryTooltip={teologiaMoralMeta.glossaryTooltip}
+  latinEditionLabel={teologiaMoralMeta.latinEditionLabel}
+  navUnitLabel={teologiaMoralMeta.navUnitLabel}
+  tocHeading={teologiaMoralMeta.tocHeading}
+>
+  <section class="tm-home" data-pagefind-ignore>
+    <header class="tm-home__header">
+      <div class="tm-home__badges">
+        <Badge variant="accent">Edição Gaudé (1905–1912)</Badge>
+        <Badge variant="default">Tomos I–IV · 4.051 seções traduzidas</Badge>
+      </div>
+      <h1 class="tm-home__title">{teologiaMoralMeta.title}</h1>
+      <p class="tm-home__subtitle">
+        {teologiaMoralMeta.originalTitle && (
+          <>
+            <span lang="la">{teologiaMoralMeta.originalTitle}</span> —{' '}
+          </>
+        )}
+        {teologiaMoralMeta.author}
+      </p>
+      <p class="tm-home__desc">{teologiaMoralMeta.description}</p>
+
+      {corpusAvailable && (
+        <div class="tm-home__actions">
+          <a href={withBase(firstReadablePath)} class="tm-btn tm-btn--primary">
+            Prolegômenos <Icon name="arrow-right" size={14} />
+          </a>
+          {teologiaMoralMeta.glossaryPath && (
+            <a href={withBase(teologiaMoralMeta.glossaryPath)} class="tm-btn tm-btn--secondary">
+              <Icon name="glossary" size={14} /> {teologiaMoralMeta.glossaryLabel || 'Glossário'}
+            </a>
+          )}
+          <button type="button" class="tm-btn tm-btn--secondary" data-cmd-open>
+            <Icon name="search" size={14} /> Referência <Kbd>⌘K</Kbd>
+          </button>
+        </div>
+      )}
+    </header>
+
+    {corpusAvailable ? (
+      <>
+        <ContinueReadingBanner bookId={teologiaMoralMeta.id} />
+
+        <aside class="tm-editorial-note" aria-label="Nota editorial">
+          <div class="tm-editorial-note__head">
+            <Icon name="book-open" size={14} />
+            <span>Nota Editorial — Obra Completa</span>
+          </div>
+          <p>
+            Esta edição apresenta a tradução integral dos <strong>Tomos I–IV</strong> da edição crítica do
+            P. Leonardo Gaudé, C.SS.R. (Roma, 1905–1912), abrangendo os Prolegômenos, os Livros I–VII,
+            a <em>Prática do Confessor</em>, o <em>Exame dos Ordenandos</em> e os <em>Índices Gerais</em>
+            com errata, acompanhados de consulta sob demanda ao texto crítico latino e notas de rodapé originais.
+          </p>
+        </aside>
+
+        {teologiaMoralMeta.stats.length > 0 && (
+          <dl class="tm-stats">
+            {teologiaMoralMeta.stats.map((stat) => (
+              <div class="tm-stats__item">
+                <dt class="tm-stats__label">{stat.label}</dt>
+                <dd class="tm-stats__value">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <h2 class="tm-home__section-title">Estrutura da Obra</h2>
+
+        <div class="tm-parts">
+          {tree.map((part) => {
+            const countLabel = describePartChildren(part);
+            return (
+              <a href={withBase(part.path)} class="tm-part-card">
+                <div class="tm-part-card__top">
+                  <span class="tm-part-card__code">{part.code || part.title}</span>
+                  {countLabel && <span class="tm-part-card__count">{countLabel}</span>}
+                </div>
+                <h3 class="tm-part-card__title">{part.title}</h3>
+                {part.latinTitle && (
+                  <p class="tm-part-card__latin" lang="la">{part.latinTitle}</p>
+                )}
+              </a>
+            );
+          })}
+        </div>
+
+        {teologiaMoralMeta.glossaryPath && (
+          <div class="tm-apparatus">
+            <h2 class="tm-home__section-title">Aparato Crítico</h2>
+            <a href={withBase(teologiaMoralMeta.glossaryPath)} class="tm-part-card tm-part-card--glossary">
+              <div class="tm-part-card__top">
+                <span class="tm-part-card__code">
+                  <Icon name="glossary" size={13} /> Glossário
+                </span>
+                <span class="tm-part-card__count">A–Z · Autores · Conectivos · Abreviaturas</span>
+              </div>
+              <h3 class="tm-part-card__title">{teologiaMoralMeta.glossaryLabel || 'Glossário Afonsiano'}</h3>
+              <p class="tm-part-card__latin">
+                Vocabulário escolástico-moral latino–português, locuções técnicas e índice de autoridades citadas.
+              </p>
+            </a>
+          </div>
+        )}
+      </>
+    ) : (
+      <div class="tm-empty-state">
+        <p>O corpus de <em>Teologia Moral</em> não está disponível neste ambiente de compilação.</p>
+        <a href={withBase('/')} class="tm-btn tm-btn--secondary">
+          <Icon name="arrow-left" size={14} /> Voltar à Biblioteca
+        </a>
+      </div>
+    )}
+  </section>
+</ReaderLayout>
+
+<style>
+  .tm-home {
+    max-width: var(--reading-measure);
+    margin: 0 auto;
+    padding: 2.25rem 0 4rem;
+  }
+
+  .tm-home__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .tm-home__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  .tm-home__subtitle {
+    margin: 0.3rem 0 1rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+  }
+
+  .tm-home__desc {
+    margin: 0 0 1.5rem;
+    font-size: 0.96875rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .tm-home__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 2rem;
+  }
+
+  .tm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 38px;
+    padding: 0 0.95rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .tm-btn--primary {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .tm-btn--primary:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .tm-btn--secondary {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+  }
+
+  .tm-btn--secondary:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-strong);
+  }
+
+  .tm-editorial-note {
+    margin-bottom: 1.5rem;
+    padding: 0.95rem 1.1rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-md);
+  }
+
+  .tm-editorial-note__head {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+
+  .tm-editorial-note p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .tm-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin: 0 0 2rem;
+  }
+
+  .tm-stats__item {
+    padding: 0.8rem 0.95rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .tm-stats__label {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .tm-stats__value {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tm-home__section-title {
+    margin: 0 0 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .tm-parts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .tm-part-card {
+    display: block;
+    padding: 1rem 1.15rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .tm-part-card:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-hover);
+  }
+
+  .tm-part-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .tm-part-card__code {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .tm-part-card__count {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: right;
+  }
+
+  .tm-part-card__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .tm-part-card__latin {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .tm-part-card--glossary .tm-part-card__latin {
+    font-family: var(--font-ui);
+    font-style: normal;
+  }
+
+  .tm-apparatus {
+    margin-top: 2rem;
+  }
+
+  .tm-empty-state {
+    padding: 1.5rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+  }
+
+  .tm-empty-state p {
+    margin: 0 0 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .tm-home {
+      padding: 1.5rem 0 3.25rem;
+    }
+
+    .tm-btn {
+      min-height: 42px;
+    }
+
+    .tm-btn :global(.atom-kbd) {
+      display: none;
+    }
+
+    .tm-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .tm-part-card__top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+    }
+
+    .tm-part-card__count {
+      text-align: left;
+    }
+  }
+</style>

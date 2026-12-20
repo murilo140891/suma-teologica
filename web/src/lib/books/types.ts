@@ -15,6 +15,13 @@ export interface BookMeta {
   baseEdition?: string;
   stats: BookStats[];
   entryPath: string;
+  glossaryPath?: string;
+  glossaryLabel?: string;
+  glossaryTooltip?: string;
+  searchFilters?: { label: string; part: string }[];
+  navUnitLabel?: string;
+  tocHeading?: string;
+  latinEditionLabel?: string;
 }
 
 export type TreeNodeKind =
@@ -26,7 +33,12 @@ export type TreeNodeKind =
   | 'prooemium'
   | 'prologue'
   | 'editorial'
-  | 'glossary';
+  | 'glossary'
+  | 'appendix'
+  | 'chapter'
+  | 'prolegomena'
+  | 'monitum'
+  | 'section';
 
 export interface TreeNode {
   id: string;
@@ -106,6 +118,7 @@ export interface ReferenceIndexEntry {
   latinTitle?: string;
   href: string;
   part?: string;
+  bookId?: string;
 }
 
 export interface BookAdapter {

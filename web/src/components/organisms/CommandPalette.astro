@@ -1,10 +1,36 @@
 ---
 import Icon from '@atoms/Icon.astro';
 import Kbd from '@atoms/Kbd.astro';
+import { getAllBookMetas } from '@lib/books/registry';
+import type { BookMeta } from '@lib/books/types';
 import { withBase } from '@lib/url';
 
 const refIndexUrl = withBase('/ref-index.json');
 const pagefindUrl = withBase('/pagefind/pagefind.js');
+
+const books = getAllBookMetas();
+const isMultiBook = books.length > 1;
+
+function getBookBadge(book: BookMeta): string {
+  const firstPart = book.searchFilters?.[0]?.part || '';
+  const prefix = firstPart.split(/\s+/)[0];
+  if (prefix && prefix.length <= 4) return prefix.toUpperCase();
+  return (
+    book.title
+      .split(/\s+/)
+      .filter((w) => w.length > 2)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase() || '')
+      .join('') || book.id.slice(0, 2).toUpperCase()
+  );
+}
+
+const bookClientMeta = books.map((b) => ({
+  id: b.id,
+  title: b.title,
+  badge: getBookBadge(b),
+  searchFilters: b.searchFilters || [],
+}));
 ---
 
 <dialog
@@ -14,6 +40,7 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
   data-ref-index-url={refIndexUrl}
   data-pagefind-url={pagefindUrl}
   data-base-url={withBase('/')}
+  data-books={JSON.stringify(bookClientMeta)}
 >
   <div class="org-cmd__box">
     <div class="org-cmd__input-row">
@@ -22,7 +49,7 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
         id="cmd-input"
         type="text"
         class="org-cmd__input"
-        placeholder="Referência (I q2 a3) ou texto em PT / Latim..."
+        placeholder="Referência (I q2 a3 · TM I n 1) ou texto em PT / Latim..."
         autocomplete="off"
         spellcheck="false"
         enterkeyhint="go"
@@ -33,16 +60,95 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
       </button>
     </div>
 
-    <div class="org-cmd__filters-wrap">
-      <div class="org-cmd__filters" role="tablist" aria-label="Filtrar por parte">
-        <button type="button" class="cmd-filter is-active" role="tab" aria-selected="true" data-part="">Todas</button>
-        <button type="button" class="cmd-filter" role="tab" aria-selected="false" data-part="ST I">ST I</button>
-        <button type="button" class="cmd-filter" role="tab" aria-selected="false" data-part="ST I-II">ST I-II</button>
-        <button type="button" class="cmd-filter" role="tab" aria-selected="false" data-part="ST II-II">ST II-II</button>
-        <button type="button" class="cmd-filter" role="tab" aria-selected="false" data-part="ST III">ST III</button>
-        <button type="button" class="cmd-filter" role="tab" aria-selected="false" data-part="ST Suppl.">Suplemento</button>
+    {isMultiBook ? (
+      <div class="org-cmd__filters-wrap">
+        <div class="org-cmd__filters" role="tablist" aria-label="Filtrar por obra">
+          <button
+            type="button"
+            class="cmd-filter is-active"
+            role="tab"
+            aria-selected="true"
+            data-book-filter=""
+          >
+            Tudo
+          </button>
+          {books.map((book) => (
+            <button
+              type="button"
+              class="cmd-filter"
+              role="tab"
+              aria-selected="false"
+              data-book-filter={book.id}
+            >
+              {book.title}
+            </button>
+          ))}
+        </div>
+
+        {books.map((book) =>
+          book.searchFilters && book.searchFilters.length > 0 ? (
+            <div
+              class="org-cmd__filters org-cmd__filters--parts"
+              role="tablist"
+              aria-label={`Filtrar partes de ${book.title}`}
+              data-part-group={book.id}
+              hidden
+            >
+              <button
+                type="button"
+                class="cmd-filter cmd-filter--sub is-active"
+                role="tab"
+                aria-selected="true"
+                data-part=""
+              >
+                Todas
+              </button>
+              {book.searchFilters.map((f) => (
+                <button
+                  type="button"
+                  class="cmd-filter cmd-filter--sub"
+                  role="tab"
+                  aria-selected="false"
+                  data-part={f.part}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          ) : null
+        )}
       </div>
-    </div>
+    ) : books[0]?.searchFilters && books[0].searchFilters.length > 0 ? (
+      <div class="org-cmd__filters-wrap">
+        <div
+          class="org-cmd__filters"
+          role="tablist"
+          aria-label="Filtrar por parte"
+          data-part-group={books[0].id}
+        >
+          <button
+            type="button"
+            class="cmd-filter is-active"
+            role="tab"
+            aria-selected="true"
+            data-part=""
+          >
+            Todas
+          </button>
+          {books[0].searchFilters.map((f) => (
+            <button
+              type="button"
+              class="cmd-filter"
+              role="tab"
+              aria-selected="false"
+              data-part={f.part}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    ) : null}
 
     <div id="cmd-results" class="org-cmd__results" role="listbox"></div>
 
@@ -58,7 +164,7 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
   import {
     escapeHtml,
     getAllBookmarks,
-    getFavorites,
+    getAllFavorites,
     scheduleScrollRestore,
   } from '@lib/reading-state';
 
@@ -69,6 +175,14 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
     latinTitle?: string;
     href: string;
     part?: string;
+    bookId?: string;
+  }
+
+  interface ClientBookMeta {
+    id: string;
+    title: string;
+    badge: string;
+    searchFilters: { label: string; part: string }[];
   }
 
   const dialog = document.getElementById('cmd-palette') as HTMLDialogElement | null;
@@ -80,9 +194,19 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
     const pagefindUrl = dialog.dataset.pagefindUrl || '/pagefind/pagefind.js';
     const baseUrl = (dialog.dataset.baseUrl || '/').replace(/\/$/, '');
 
+    let booksMeta: ClientBookMeta[] = [];
+    try {
+      const parsed = JSON.parse(dialog.dataset.books || '[]');
+      if (Array.isArray(parsed)) booksMeta = parsed;
+    } catch {}
+
+    const isMultiBook = booksMeta.length > 1;
+    const badgeByBookId = new Map<string, string>(booksMeta.map((b) => [b.id, b.badge]));
+
     let refIndex: RefEntry[] | null = null;
     let pagefind: any = null;
     let pagefindFailed = false;
+    let activeBook = '';
     let activePart = '';
     let selectedIdx = 0;
     let debounceTimer: number | undefined;
@@ -106,6 +230,45 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
         .replace(/[.,;:*()]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
+
+    const REF_STRIP_RE =
+      /(?:\b(?:st|tm|theologia|moralis|questao|artigo|liber|livro|tractatus|tratado|caput|capitulo|cap|dubium|duvida|articulus|appendix|apendice|tr|app|elenchus)\b|\b[qalcdn](?=\d)|\b[qalcdn]\b)/g;
+
+    const compactRef = (normalized: string) =>
+      normalized
+        .replace(REF_STRIP_RE, ' ')
+        .replace(/\bpraxis\b/g, 'prax')
+        .replace(/\bexamen\b/g, 'exam')
+        .replace(/\bindices\b/g, 'ind')
+        .replace(/\bprolegomena\b/g, 'prol')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    const detectBookHint = (normalized: string): string => {
+      if (/\b(?:tm|theologia|moralis|gaude|prolegomena|dubium|duvida|appendix|apendice|liber|caput|capitulo|cap|tr|prax|praxis|exam|examen|elenchus|indices|corrigenda|n)\b|\bn\d/.test(normalized)) {
+        return 'teologia-moral-santo-afonso';
+      }
+      if (/\b(?:st|suma|leonina|suppl|questao|artigo|i-ii|ii-ii|q)\b|\b[qa]\d/.test(normalized)) {
+        return 'suma-teologica';
+      }
+      return '';
+    };
+
+    const inferBookIdFromUrl = (rawUrl: string): string => {
+      for (const b of booksMeta) {
+        if (rawUrl.includes(`/${b.id}/`) || rawUrl.endsWith(`/${b.id}`)) {
+          return b.id;
+        }
+      }
+      return '';
+    };
+
+    const renderBookBadge = (bookId?: string): string => {
+      if (!isMultiBook || !bookId) return '';
+      const badge = badgeByBookId.get(bookId);
+      if (!badge) return '';
+      return `<span class="cmd-item__book">${escapeHtml(badge)}</span>`;
+    };
 
     async function ensureRefIndex() {
       if (refIndex) return refIndex;
@@ -134,35 +297,127 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
       if (!norm) return [];
 
       const tokens = norm.split(' ').filter(Boolean);
-      const compactQuery = norm
-        .replace(/(?:\b(?:st|questao|artigo)\b|\bq(?=\d)|\ba(?=\d)|\bq\b|\ba\b)/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
+      const compactQuery = compactRef(norm);
+      const bookHint = !activeBook ? detectBookHint(norm) : '';
+      const explicitNMatch = norm.match(/\bn\s*0*(\d+)\b/);
+      const explicitPQuery = /\bp\s+\d+/.test(norm);
+      const queryHasApp = /\bapp(?:endix|endice)?\b/.test(norm);
+      const shortTmMatch = norm.match(
+        /^(?:(tm|l|liber|livro)\s+)?(i|ii|iii|iv|v|vi|vii|prax|praxis|exam|examen)\s+(?:(n)\s*)?0*(\d+)$/
+      );
+      const normalizedShortPart = shortTmMatch
+        ? shortTmMatch[2] === 'praxis'
+          ? 'prax'
+          : shortTmMatch[2] === 'examen'
+            ? 'exam'
+            : shortTmMatch[2]
+        : '';
+      const hasExplicitTmOrN = Boolean(
+        shortTmMatch &&
+          (shortTmMatch[1] ||
+            shortTmMatch[3] ||
+            normalizedShortPart === 'prax' ||
+            normalizedShortPart === 'exam' ||
+            Number(shortTmMatch[4]) > 119)
+      );
+      const normWithoutExplicitN = explicitNMatch
+        ? norm.replace(/\bn\s*0*\d+\b/, ' ').replace(/\s+/g, ' ').trim()
+        : '';
+      const remTokens = normWithoutExplicitN ? normWithoutExplicitN.split(' ').filter(Boolean) : [];
+      const remCompact = normWithoutExplicitN ? compactRef(normWithoutExplicitN) : '';
 
-      const scored: { entry: RefEntry; score: number }[] = [];
+      const scored: { entry: RefEntry; score: number; isApp: boolean }[] = [];
 
       for (const entry of entries) {
+        if (activeBook && entry.bookId !== activeBook) continue;
         if (activePart && entry.part !== activePart) continue;
-        const entryCompact = entry.norm
-          .replace(/(?:\b(?:st|questao|artigo)\b|\bq(?=\d)|\ba(?=\d)|\bq\b|\ba\b)/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim();
+
+        const entryNorm = entry.norm || '';
+        const entryRefNorm = normalizeQuery(entry.ref || '');
+        const entryPartNorm = normalizeQuery(entry.part || '');
+        const entryCompact = compactRef(entryRefNorm || entryNorm);
+        const entryHasApp = /\bapp\b/.test(entryRefNorm);
+        const entryNumMatch =
+          entryRefNorm.match(/\bn\s+0*(\d+)\b/) ||
+          entryRefNorm.match(/\bprol\s+0*(\d+)\b/) ||
+          entryRefNorm.match(/\bind\s+0*(\d+)\b/);
+        const entryNum = entryNumMatch ? entryNumMatch[1] : '';
+        const entryNormNoPage = entryNorm.replace(/\bp\s+\d+(?:\s+\d+)*$/g, '').trim();
 
         const titleNorm = normalizeQuery(entry.title + ' ' + (entry.latinTitle || ''));
+        const entryRefWords = new Set(entryRefNorm.split(' ').filter(Boolean));
+        const entryWordsNoPage = new Set(
+          (entryRefNorm + ' ' + entryNormNoPage).split(' ').filter(Boolean)
+        );
+        const entryWordsAll = new Set((entryRefNorm + ' ' + entryNorm).split(' ').filter(Boolean));
+        const titleWords = new Set(titleNorm.split(' ').filter(Boolean));
+        const bookMatchesHint = !bookHint || !entry.bookId || entry.bookId === bookHint;
 
         let score = 0;
-        if (entry.norm === norm || entryCompact === compactQuery) {
-          score = 100;
-        } else if (compactQuery && entryCompact.startsWith(compactQuery)) {
-          score = 80;
-        } else if (tokens.every((t) => entry.norm.includes(t) || titleNorm.includes(t))) {
-          score = 50;
+        if (entryRefNorm === norm || entryNorm === norm) {
+          score = 140;
+        } else if (bookMatchesHint && compactQuery && entryCompact === compactQuery) {
+          score = 125;
+        } else if (
+          hasExplicitTmOrN &&
+          shortTmMatch &&
+          entry.bookId === 'teologia-moral-santo-afonso' &&
+          entryPartNorm === `tm ${normalizedShortPart}` &&
+          entryNum === shortTmMatch[4]
+        ) {
+          score = entryHasApp && !queryHasApp ? 112 : 118;
+        } else if (
+          explicitNMatch &&
+          bookMatchesHint &&
+          entryNum === explicitNMatch[1] &&
+          remTokens.every((t) => entryRefWords.has(t) || entryWordsNoPage.has(t))
+        ) {
+          const remMatchesPrefix =
+            !remCompact ||
+            entryCompact === remCompact ||
+            entryCompact.startsWith(`${remCompact} `);
+          score = remMatchesPrefix
+            ? entryHasApp && !queryHasApp
+              ? 108
+              : 114
+            : 102;
+        } else if (
+          !explicitNMatch &&
+          !hasExplicitTmOrN &&
+          bookMatchesHint &&
+          compactQuery &&
+          entryCompact.startsWith(`${compactQuery} `)
+        ) {
+          score = 90;
+        } else if (tokens.every((t) => entryWordsNoPage.has(t) || titleWords.has(t))) {
+          score = 72;
+        } else if (tokens.every((t) => entryWordsAll.has(t) || titleWords.has(t))) {
+          score = 52;
+        } else if (
+          tokens.every(
+            (t) =>
+              entryRefNorm.includes(t) ||
+              (explicitPQuery ? entryNorm : entryNormNoPage).includes(t) ||
+              titleNorm.includes(t)
+          )
+        ) {
+          score = 40;
         }
 
-        if (score > 0) scored.push({ entry, score });
+        if (score > 0) {
+          if (bookHint && entry.bookId === bookHint) {
+            score += 12;
+          }
+          scored.push({ entry, score, isApp: entryHasApp });
+        }
       }
 
-      scored.sort((a, b) => b.score - a.score);
+      scored.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (!queryHasApp && a.isApp !== b.isApp) return a.isApp ? 1 : -1;
+        if (a.entry.ref.length !== b.entry.ref.length) return a.entry.ref.length - b.entry.ref.length;
+        return a.entry.ref.localeCompare(b.entry.ref);
+      });
       return scored.slice(0, 6).map((s) => s.entry);
     }
 
@@ -187,6 +442,7 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
               data-restore-leaf="${typeof bm.bookLeaf === 'number' ? bm.bookLeaf : ''}"
             >
               <div class="cmd-item__top">
+                ${renderBookBadge(bm.bookId)}
                 <span class="cmd-item__ref">${escapeHtml(bm.reference)}</span>
                 <span class="cmd-item__title">${escapeHtml(bm.title)}</span>
               </div>
@@ -196,13 +452,14 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
         }
       }
 
-      const favs = getFavorites('suma-teologica').slice(0, 5);
+      const favs = getAllFavorites().slice(0, 6);
       if (favs.length > 0) {
         html += `<div class="cmd-group-label">Favoritos salvos</div>`;
         for (const fav of favs) {
           html += `
             <a href="${escapeHtml(fav.href)}" class="cmd-item" role="option">
               <div class="cmd-item__top">
+                ${renderBookBadge(fav.bookId)}
                 <span class="cmd-item__ref">${escapeHtml(fav.reference)}</span>
                 <span class="cmd-item__title">${escapeHtml(fav.title)}</span>
               </div>
@@ -213,8 +470,8 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
 
       html += `
         <div class="cmd-empty">
-          <p>Exemplos de salto rápido: <code>I q2 a3</code> · <code>I-II 90 1</code> · <code>II-II 23 1</code> · <code>suppl 1 1</code></p>
-          <p>Ou busque por qualquer termo em português ou latim (ex.: <em>cinco vias</em>, <em>habitus</em>, <em>caridade</em>).</p>
+          <p>Exemplos de salto rápido: <code>I q2 a3</code> · <code>I-II 90 1</code> · <code>TM I n 1</code> · <code>TM III 547</code></p>
+          <p>Ou busque por qualquer termo em português ou latim (ex.: <em>cinco vias</em>, <em>consciência</em>, <em>habitus</em>, <em>probabilismo</em>).</p>
         </div>
       `;
 
@@ -231,9 +488,10 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
             path: link.dataset.restorePath || '',
             sectionId: link.dataset.restoreSection || undefined,
             scrollPct: Number(link.dataset.restorePct || '0'),
-            bookLeaf: link.dataset.restoreLeaf !== '' && link.dataset.restoreLeaf !== undefined
-              ? Number(link.dataset.restoreLeaf)
-              : undefined,
+            bookLeaf:
+              link.dataset.restoreLeaf !== '' && link.dataset.restoreLeaf !== undefined
+                ? Number(link.dataset.restoreLeaf)
+                : undefined,
           });
         });
       });
@@ -254,6 +512,7 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
           html += `
             <a href="${escapeHtml(withBasePath(item.href))}" class="cmd-item" role="option">
               <div class="cmd-item__top">
+                ${renderBookBadge(item.bookId)}
                 <span class="cmd-item__ref">${escapeHtml(item.ref)}</span>
                 <span class="cmd-item__title">${escapeHtml(item.title)}</span>
               </div>
@@ -266,11 +525,16 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
       if (pfResults.length > 0) {
         html += `<div class="cmd-group-label">Resultados no texto (PT &amp; Latim)</div>`;
         for (const r of pfResults) {
+          const url = r.url || '#';
+          const resultBookId =
+            (Array.isArray(r.filters?.livro) ? r.filters.livro[0] : r.filters?.livro) ||
+            inferBookIdFromUrl(url);
           html += `
-            <a href="${escapeHtml(r.url || '#')}" class="cmd-item" role="option">
+            <a href="${escapeHtml(url)}" class="cmd-item" role="option">
               <div class="cmd-item__top">
+                ${renderBookBadge(resultBookId)}
                 ${r.meta?.ref ? `<span class="cmd-item__ref">${escapeHtml(r.meta.ref)}</span>` : ''}
-                <span class="cmd-item__title">${escapeHtml(r.meta?.title || 'Artigo')}</span>
+                <span class="cmd-item__title">${escapeHtml(r.meta?.title || 'Seção')}</span>
               </div>
               <div class="cmd-item__excerpt">${sanitizeExcerpt(r.excerpt || '')}</div>
             </a>
@@ -295,6 +559,21 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
       active?.scrollIntoView({ block: 'nearest' });
     }
 
+    function syncPartGroups() {
+      if (!isMultiBook) return;
+      dialog!.querySelectorAll<HTMLElement>('[data-part-group]').forEach((group) => {
+        const show = Boolean(activeBook && group.dataset.partGroup === activeBook);
+        group.hidden = !show;
+        if (show) {
+          group.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((btn) => {
+            const isActive = (btn.dataset.part || '') === activePart;
+            btn.classList.toggle('is-active', isActive);
+            btn.setAttribute('aria-selected', String(isActive));
+          });
+        }
+      });
+    }
+
     async function runSearch() {
       const query = input!.value.trim();
       const entries = await ensureRefIndex();
@@ -310,8 +589,11 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
       const pf = await ensurePagefind();
       if (pf && query.length >= 2) {
         const searchOpts: any = {};
-        if (activePart) {
-          searchOpts.filters = { parte: activePart };
+        const filters: Record<string, string> = {};
+        if (activeBook) filters.livro = activeBook;
+        if (activePart) filters.parte = activePart;
+        if (Object.keys(filters).length > 0) {
+          searchOpts.filters = filters;
         }
         const search = await pf.search(query, searchOpts);
         const top = await Promise.all(search.results.slice(0, 8).map((r: any) => r.data()));
@@ -347,15 +629,32 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
       if (e.target === dialog) closePalette();
     });
 
-    dialog.querySelectorAll('.cmd-filter').forEach((btn) => {
+    dialog.querySelectorAll<HTMLButtonElement>('[data-book-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        dialog.querySelectorAll('.cmd-filter').forEach((b) => {
+        dialog.querySelectorAll('[data-book-filter]').forEach((b) => {
           b.classList.remove('is-active');
           b.setAttribute('aria-selected', 'false');
         });
         btn.classList.add('is-active');
         btn.setAttribute('aria-selected', 'true');
-        activePart = (btn as HTMLElement).dataset.part || '';
+        activeBook = btn.dataset.bookFilter || '';
+        activePart = '';
+        syncPartGroups();
+        runSearch();
+        input.focus();
+      });
+    });
+
+    dialog.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.closest('[data-part-group]') || dialog;
+        group.querySelectorAll('[data-part]').forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+        activePart = btn.dataset.part || '';
         runSearch();
         input.focus();
       });
@@ -395,9 +694,10 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
               path: target.dataset.restorePath || '',
               sectionId: target.dataset.restoreSection || undefined,
               scrollPct: Number(target.dataset.restorePct || '0'),
-              bookLeaf: target.dataset.restoreLeaf !== '' && target.dataset.restoreLeaf !== undefined
-                ? Number(target.dataset.restoreLeaf)
-                : undefined,
+              bookLeaf:
+                target.dataset.restoreLeaf !== '' && target.dataset.restoreLeaf !== undefined
+                  ? Number(target.dataset.restoreLeaf)
+                  : undefined,
             });
           }
           window.location.href = target.href;
@@ -519,6 +819,17 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
     display: none;
   }
 
+  .org-cmd__filters[hidden] {
+    display: none;
+  }
+
+  .org-cmd__filters--parts {
+    padding-top: 0.35rem;
+    padding-bottom: 0.45rem;
+    border-top: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+  }
+
   .cmd-filter {
     flex-shrink: 0;
     padding: 0.25rem 0.65rem;
@@ -529,6 +840,12 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
     color: var(--text-muted);
     white-space: nowrap;
     transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .cmd-filter--sub {
+    min-height: 26px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.74rem;
   }
 
   .cmd-filter:hover {
@@ -577,6 +894,20 @@ const pagefindUrl = withBase('/pagefind/pagefind.js');
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.35rem 0.5rem;
+  }
+
+  :global(.cmd-item__book) {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    padding: 0.06rem 0.32rem;
+    border-radius: var(--radius-xs);
+    flex-shrink: 0;
   }
 
   :global(.cmd-item__ref) {

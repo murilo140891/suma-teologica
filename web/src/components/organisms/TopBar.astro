@@ -17,6 +17,9 @@ export interface Props {
   hasLatin?: boolean;
   showSidebarToggle?: boolean;
   showBookmark?: boolean;
+  glossaryPath?: string;
+  glossaryLabel?: string;
+  glossaryTooltip?: string;
 }
 
 const {
@@ -25,6 +28,9 @@ const {
   hasLatin = false,
   showSidebarToggle = true,
   showBookmark = false,
+  glossaryPath,
+  glossaryLabel,
+  glossaryTooltip,
 } = Astro.props;
 ---
 
@@ -75,21 +81,28 @@ const {
         </Button>
       )}
 
-      <a
-        href={withBase('/suma-teologica/glossario')}
-        class="org-topbar__glossary"
-        title="Glossário Técnico Tomista"
-      >
-        <Icon name="glossary" size={15} />
-        <span class="glossary-label">Glossário</span>
-      </a>
+      {glossaryPath && (
+        <a
+          href={withBase(glossaryPath)}
+          class="org-topbar__glossary"
+          title={glossaryTooltip || glossaryLabel || 'Glossário'}
+        >
+          <Icon name="glossary" size={15} />
+          <span class="glossary-label">Glossário</span>
+        </a>
+      )}
 
       <div class="org-topbar__divider" />
       <FontToggle />
       <ThemeToggle />
     </div>
 
-    <ReaderSettingsMenu hasLatin={hasLatin} showBookMode={showBookmark} />
+    <ReaderSettingsMenu
+      hasLatin={hasLatin}
+      showBookMode={showBookmark}
+      glossaryPath={glossaryPath}
+      glossaryLabel={glossaryLabel}
+    />
   </div>
 </header>
 

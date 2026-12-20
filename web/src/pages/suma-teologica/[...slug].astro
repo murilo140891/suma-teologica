@@ -26,7 +26,7 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
 ---
 
 <ReaderLayout
-  title={`${page.title} (${page.reference}) — Suma Teológica`}
+  title={`${page.title} (${page.reference}) — ${sumaTeologicaMeta.title}`}
   description={`${page.reference} — ${page.title}${page.latinTitle ? ` (${page.latinTitle})` : ''}`}
   breadcrumbs={page.breadcrumbs}
   mobileLabel={page.reference}
@@ -47,6 +47,13 @@ const isDirectory = page.sections.length === 0 && page.childItems && page.childI
   edition={page.edition || sumaTeologicaMeta.baseEdition}
   bookId={page.bookId}
   bookTitle={sumaTeologicaMeta.title}
+  bookEntryPath={sumaTeologicaMeta.entryPath}
+  glossaryPath={sumaTeologicaMeta.glossaryPath}
+  glossaryLabel={sumaTeologicaMeta.glossaryLabel}
+  glossaryTooltip={sumaTeologicaMeta.glossaryTooltip}
+  latinEditionLabel={sumaTeologicaMeta.latinEditionLabel}
+  navUnitLabel={sumaTeologicaMeta.navUnitLabel}
+  tocHeading={sumaTeologicaMeta.tocHeading}
 >
   <ArticleReader page={page} />
 </ReaderLayout>

@@ -119,4 +119,120 @@ const { variant = 'reading', class: className = '' } = Astro.props;
     background-color: var(--border-subtle);
     margin: 1.75rem 0;
   }
+
+  /* Glossas editoriais e aparato de notas (Teologia Moral) */
+  .atom-prose :global(blockquote.tm-glosa),
+  .atom-prose :global(.tm-glosa) {
+    margin: 1.25em 0;
+    padding: 0.55rem 0.9rem 0.55rem 1rem;
+    border-left: 2px solid var(--accent-border);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    font-style: italic;
+    font-size: 0.94em;
+    line-height: 1.6;
+  }
+
+  .atom-prose :global(.tm-glosa p) {
+    margin: 0 0 0.5em;
+  }
+
+  .atom-prose :global(.tm-glosa p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .atom-prose :global(.tm-glosa strong) {
+    font-style: normal;
+    color: var(--text-primary);
+  }
+
+  .atom-prose :global(.tm-fn-ref) {
+    font-family: var(--font-ui);
+    font-size: 0.72em;
+    line-height: 0;
+    vertical-align: super;
+    font-variant-numeric: lining-nums tabular-nums;
+    margin-left: 0.08em;
+    scroll-margin-top: calc(var(--topbar-height) + 1rem);
+  }
+
+  .atom-prose :global(.tm-fn-ref a) {
+    color: var(--accent);
+    text-decoration: none;
+    padding: 0 0.1em;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  .atom-prose :global(.tm-fn-ref a:hover) {
+    text-decoration: underline;
+    background-color: var(--accent-bg);
+  }
+
+  .atom-prose :global(.tm-footnotes) {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    line-height: 1.58;
+    color: var(--text-muted);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .atom-prose :global(.tm-footnotes ol),
+  .atom-prose :global(.tm-fn-list) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .atom-prose :global(.tm-footnotes li) {
+    position: relative;
+    padding-left: 1.9rem;
+    margin-bottom: 0.55rem;
+    scroll-margin-top: calc(var(--topbar-height) + 1rem);
+  }
+
+  .atom-prose :global(.tm-footnotes li:last-child) {
+    margin-bottom: 0;
+  }
+
+  .atom-prose :global(.tm-fn-label) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.5rem;
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--text-secondary);
+  }
+
+  .atom-prose :global(.tm-fn-label::after) {
+    content: '.';
+  }
+
+  .atom-prose :global(.tm-footnotes p) {
+    margin: 0 0 0.35em;
+  }
+
+  .atom-prose :global(.tm-footnotes p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .atom-prose :global(.tm-footnotes a) {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .atom-prose :global(.tm-footnotes a:hover) {
+    text-decoration: underline;
+  }
+
+  .atom-prose :global(.tm-fn-backref) {
+    margin-left: 0.25rem;
+    white-space: nowrap;
+  }
 </style>

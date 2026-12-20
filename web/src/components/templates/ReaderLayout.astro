@@ -28,6 +28,13 @@ export interface Props {
   edition?: string;
   bookId?: string;
   bookTitle?: string;
+  bookEntryPath?: string;
+  glossaryPath?: string;
+  glossaryLabel?: string;
+  glossaryTooltip?: string;
+  latinEditionLabel?: string;
+  navUnitLabel?: string;
+  tocHeading?: string;
 }
 
 const {
@@ -50,8 +57,15 @@ const {
   bookPageEnd = 0,
   bookTotalPages = 0,
   edition,
-  bookId = 'suma-teologica',
+  bookId = '',
   bookTitle,
+  bookEntryPath,
+  glossaryPath,
+  glossaryLabel,
+  glossaryTooltip,
+  latinEditionLabel,
+  navUnitLabel,
+  tocHeading,
 } = Astro.props;
 ---
 
@@ -61,24 +75,44 @@ const {
     mobileLabel={mobileLabel}
     hasLatin={hasLatin}
     showBookmark={showBookmark}
+    glossaryPath={glossaryPath}
+    glossaryLabel={glossaryLabel}
+    glossaryTooltip={glossaryTooltip}
   />
 
   <div class="tpl-reader">
-    <SidebarTree tree={tree} currentPath={currentPath} bookId={bookId} bookTitle={bookTitle} />
+    <SidebarTree
+      tree={tree}
+      currentPath={currentPath}
+      bookId={bookId}
+      bookTitle={bookTitle}
+      bookEntryPath={bookEntryPath}
+    />
 
     <main class="tpl-reader__main">
       <slot />
     </main>
 
-    <TableOfContents sections={sections} hasLatin={hasLatin} edition={edition} bookId={bookId} />
+    <TableOfContents
+      sections={sections}
+      hasLatin={hasLatin}
+      edition={edition}
+      bookId={bookId}
+      glossaryPath={glossaryPath}
+      glossaryLabel={glossaryLabel}
+      navUnitLabel={navUnitLabel}
+      tocHeading={tocHeading}
+    />
 
     {showBookmark && (
       <BookReaderView
+        bookId={bookId}
         reference={reference}
         partTitle={partTitle}
         treatyTitle={treatyTitle}
         questionTitle={questionTitle}
         edition={edition}
+        latinEditionLabel={latinEditionLabel}
         hasLatin={hasLatin}
         prev={prev}
         next={next}

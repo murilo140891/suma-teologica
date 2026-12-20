@@ -1,0 +1,65 @@
+---
+import ArticleReader from '@organisms/ArticleReader.astro';
+import ReaderLayout from '@templates/ReaderLayout.astro';
+import {
+  hasTeologiaMoralCorpus,
+  teologiaMoralAdapter,
+  teologiaMoralMeta,
+} from '@lib/books/adapters/teologia-moral';
+import type { BookPageData, TreeNode } from '@lib/books/types';
+
+export async function getStaticPaths() {
+  if (!hasTeologiaMoralCorpus()) return [];
+
+  const [pages, tree] = await Promise.all([
+    teologiaMoralAdapter.getAllPages(),
+    teologiaMoralAdapter.getTree(),
+  ]);
+
+  return pages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page, tree },
+  }));
+}
+
+interface Props {
+  page: BookPageData;
+  tree: TreeNode[];
+}
+
+const { page, tree } = Astro.props;
+const isDirectory = page.sections.length === 0 && page.childItems && page.childItems.length > 0;
+---
+
+<ReaderLayout
+  title={`${page.title} (${page.reference}) — ${teologiaMoralMeta.title}`}
+  description={`${page.reference} — ${page.title}${page.latinTitle ? ` (${page.latinTitle})` : ''}`}
+  breadcrumbs={page.breadcrumbs}
+  mobileLabel={page.reference}
+  tree={tree}
+  currentPath={page.path}
+  sections={page.sections}
+  hasLatin={page.hasLatin}
+  showBookmark={!isDirectory}
+  reference={page.reference}
+  partTitle={page.partTitle}
+  treatyTitle={page.treatyTitle}
+  questionTitle={page.questionTitle}
+  prev={page.prev}
+  next={page.next}
+  bookPageStart={page.bookPageStart}
+  bookPageEnd={page.bookPageEnd}
+  bookTotalPages={page.bookTotalPages}
+  edition={page.edition || teologiaMoralMeta.baseEdition}
+  bookId={page.bookId}
+  bookTitle={teologiaMoralMeta.title}
+  bookEntryPath={teologiaMoralMeta.entryPath}
+  glossaryPath={teologiaMoralMeta.glossaryPath}
+  glossaryLabel={teologiaMoralMeta.glossaryLabel}
+  glossaryTooltip={teologiaMoralMeta.glossaryTooltip}
+  latinEditionLabel={teologiaMoralMeta.latinEditionLabel}
+  navUnitLabel={teologiaMoralMeta.navUnitLabel}
+  tocHeading={teologiaMoralMeta.tocHeading}
+>
+  <ArticleReader page={page} />
+</ReaderLayout>

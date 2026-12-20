@@ -10,14 +10,21 @@ export interface Props {
   currentPath: string;
   bookId?: string;
   bookTitle?: string;
+  bookEntryPath?: string;
 }
 
 const {
   tree,
   currentPath,
-  bookId = 'suma-teologica',
-  bookTitle = 'Suma Teológica',
+  bookId = '',
+  bookTitle = 'Biblioteca',
+  bookEntryPath,
 } = Astro.props;
+
+const resolvedEntryPath = bookEntryPath ?? (bookId ? `/${bookId}` : '/');
+const basePrefix = withBase('/').replace(/\/$/, '');
+const treeUrl = bookId ? withBase(`/sidebar-tree/${bookId}.json`) : '';
+const spriteHref = withBase('/icons.svg#icon-chevron-down');
 
 function isAncestorOrSelf(nodePath: string, activePath: string): boolean {
   return activePath === nodePath || activePath.startsWith(`${nodePath}/`);
@@ -34,7 +41,7 @@ function isAncestorOrSelf(nodePath: string, activePath: string): boolean {
   data-pagefind-ignore
 >
   <div class="org-sidebar__header">
-    <a href={withBase('/suma-teologica')} class="org-sidebar__brand">
+    <a href={withBase(resolvedEntryPath)} class="org-sidebar__brand">
       <Icon name="book" size={16} class="org-sidebar__brand-icon" />
       <span>{bookTitle}</span>
     </a>
@@ -57,91 +64,143 @@ function isAncestorOrSelf(nodePath: string, activePath: string): boolean {
     <ul class="org-sidebar__fav-list" data-sidebar-fav-list></ul>
   </div>
 
-  <nav class="org-sidebar__nav" aria-label="Sumário da obra">
+  <nav
+    class="org-sidebar__nav"
+    aria-label="Sumário da obra"
+    data-sidebar-tree-url={treeUrl}
+    data-current-path={currentPath}
+    data-base-url={basePrefix}
+    data-sprite-href={spriteHref}
+  >
     {tree.map((part) => {
       const partOpen = isAncestorOrSelf(part.path, currentPath);
       return (
-        <details class="tree-part" open={partOpen}>
-          <summary class="tree-part__summary">
-            <span class="tree-part__title-wrap">
-              <span class="tree-code">{part.code}</span>
-              <span class="tree-part__title">{part.title}</span>
-            </span>
-            <Icon name="chevron-down" size={13} class="tree-chevron" />
-          </summary>
-
-          <ul class="tree-list">
-            {part.children?.map((treaty) => {
-              const treatyActive = isAncestorOrSelf(treaty.path, currentPath);
-              const isLeaf = !treaty.children || treaty.children.length === 0;
-
-              if (isLeaf) {
-                return (
-                  <li>
-                    <a
-                      href={withBase(treaty.path)}
-                      class:list={['tree-link', { 'is-active': currentPath === treaty.path }]}
-                    >
-                      {treaty.title}
-                    </a>
-                  </li>
-                );
-              }
-
-              return (
-                <li>
-                  <a
-                    href={withBase(treaty.path)}
-                    class:list={['tree-treaty-link', { 'is-active': currentPath === treaty.path, 'is-open': treatyActive }]}
-                  >
-                    <span>{treaty.title}</span>
-                  </a>
-
-                  {treatyActive && treaty.children && (
-                    <ul class="tree-sublist">
-                      {treaty.children.map((question) => {
-                        const qActive = isAncestorOrSelf(question.path, currentPath);
-                        return (
-                          <li>
-                            <details class="tree-question" open={qActive}>
-                              <summary class="tree-question__summary">
-                                <a
-                                  href={withBase(question.path)}
-                                  class:list={['tree-question__link', { 'is-active': currentPath === question.path }]}
-                                >
-                                  <span class="tree-q-code">{question.code}</span>
-                                  <span class="tree-q-title">{question.title}</span>
-                                </a>
-                              </summary>
-
-                              <ul class="tree-articles">
-                                {question.children?.map((art) => (
-                                  <li>
-                                    <a
-                                      href={withBase(art.path)}
-                                      class:list={['tree-article-link', { 'is-active': currentPath === art.path }]}
-                                      aria-current={currentPath === art.path ? 'page' : undefined}
-                                    >
-                                      {art.title}
-                                    </a>
-                                  </li>
-                                ))}
-                              </ul>
-                            </details>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </details>
+        <a
+          href={withBase(part.path)}
+          class:list={['tree-part__summary', 'tree-part__fallback', { 'is-active': partOpen }]}
+        >
+          <span class="tree-part__title-wrap">
+            {part.code && <span class="tree-code">{part.code}</span>}
+            <span class="tree-part__title">{part.title}</span>
+          </span>
+          <Icon name="chevron-down" size={13} class="tree-chevron" />
+        </a>
       );
     })}
   </nav>
 </aside>
+
+<script>
+  interface CompactNode {
+    t: string;
+    p: string;
+    c?: string;
+    k?: CompactNode[];
+  }
+
+  function escapeHtml(value: string): string {
+    return value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function isAncestorOrSelf(nodePath: string, activePath: string): boolean {
+    return activePath === nodePath || activePath.startsWith(`${nodePath}/`);
+  }
+
+  function hrefWithBase(basePrefix: string, route: string): string {
+    const clean = route.startsWith('/') ? route : `/${route}`;
+    return `${basePrefix}${clean}`;
+  }
+
+  function renderNested(
+    nodes: CompactNode[],
+    depth: number,
+    currentPath: string,
+    basePrefix: string
+  ): string {
+    let html = '';
+    for (const node of nodes) {
+      const active = isAncestorOrSelf(node.p, currentPath);
+      const isExact = currentPath === node.p;
+      const ariaCurrent = isExact ? ' aria-current="page"' : '';
+      const hasChildren = Array.isArray(node.k) && node.k.length > 0;
+      const href = escapeHtml(hrefWithBase(basePrefix, node.p));
+      const title = escapeHtml(node.t);
+
+      if (depth === 1) {
+        if (!hasChildren) {
+          html += `<li><a href="${href}" class="tree-link${isExact ? ' is-active' : ''}"${ariaCurrent}>${title}</a></li>`;
+        } else {
+          html += `<li><a href="${href}" class="tree-treaty-link${isExact ? ' is-active' : ''}${active ? ' is-open' : ''}"${ariaCurrent}><span>${title}</span></a>`;
+          if (active) {
+            html += `<ul class="tree-sublist">${renderNested(node.k!, 2, currentPath, basePrefix)}</ul>`;
+          }
+          html += `</li>`;
+        }
+        continue;
+      }
+
+      if (!hasChildren) {
+        html += `<li><a href="${href}" class="tree-article-link${isExact ? ' is-active' : ''}"${ariaCurrent}>${title}</a></li>`;
+        continue;
+      }
+
+      const codeHtml = node.c ? `<span class="tree-q-code">${escapeHtml(node.c)}</span>` : '';
+      if (!active || depth >= 4) {
+        html += `<li><a href="${href}" class="tree-question__link${isExact ? ' is-active' : ''}"${ariaCurrent}>${codeHtml}<span class="tree-q-title">${title}</span></a></li>`;
+      } else {
+        html += `<li><details class="tree-question" open><summary class="tree-question__summary"><a href="${href}" class="tree-question__link${isExact ? ' is-active' : ''}"${ariaCurrent}>${codeHtml}<span class="tree-q-title">${title}</span></a></summary><ul class="tree-articles">${renderNested(node.k!, depth + 1, currentPath, basePrefix)}</ul></details></li>`;
+      }
+    }
+    return html;
+  }
+
+  function renderTree(
+    parts: CompactNode[],
+    currentPath: string,
+    basePrefix: string,
+    spriteHref: string
+  ): string {
+    const safeSprite = escapeHtml(spriteHref);
+    return parts
+      .map((part) => {
+        const partOpen = isAncestorOrSelf(part.p, currentPath);
+        const codeHtml = part.c ? `<span class="tree-code">${escapeHtml(part.c)}</span>` : '';
+        const childrenHtml =
+          part.k && part.k.length > 0
+            ? `<ul class="tree-list">${renderNested(part.k, 1, currentPath, basePrefix)}</ul>`
+            : '';
+        return `<details class="tree-part"${partOpen ? ' open' : ''}><summary class="tree-part__summary"><span class="tree-part__title-wrap">${codeHtml}<span class="tree-part__title">${escapeHtml(part.t)}</span></span><svg class="atom-icon tree-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="${safeSprite}"></use></svg></summary>${childrenHtml}</details>`;
+      })
+      .join('');
+  }
+
+  const navEl = document.querySelector<HTMLElement>('.org-sidebar__nav[data-sidebar-tree-url]');
+  const treeUrl = navEl?.dataset.sidebarTreeUrl || '';
+  if (navEl && treeUrl) {
+    const currentPath = navEl.dataset.currentPath || '';
+    const basePrefix = navEl.dataset.baseUrl || '';
+    const spriteHref = navEl.dataset.spriteHref || `${basePrefix}/icons.svg#icon-chevron-down`;
+
+    fetch(treeUrl, { cache: 'default' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: CompactNode[] | null) => {
+        if (!Array.isArray(data) || !navEl.isConnected) return;
+        navEl.innerHTML = renderTree(data, currentPath, basePrefix, spriteHref);
+        const activeLink = navEl.querySelector<HTMLElement>('[aria-current="page"]');
+        if (activeLink) {
+          activeLink.scrollIntoView({ block: 'center' });
+        }
+      })
+      .catch(() => {
+        // Mantém os links de primeiro nível como fallback
+      });
+  }
+</script>
 
 <style>
   .sidebar-backdrop {
@@ -286,11 +345,11 @@ function isAncestorOrSelf(nodePath: string, activePath: string): boolean {
     overscroll-behavior: contain;
   }
 
-  .tree-part {
+  .org-sidebar__nav :global(.tree-part) {
     margin-bottom: 0.25rem;
   }
 
-  .tree-part__summary {
+  .org-sidebar__nav :global(.tree-part__summary) {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -304,29 +363,33 @@ function isAncestorOrSelf(nodePath: string, activePath: string): boolean {
     font-size: 0.8rem;
   }
 
-  .tree-part__summary::-webkit-details-marker,
-  .tree-question__summary::-webkit-details-marker {
+  .org-sidebar__nav :global(.tree-part__fallback) {
+    margin-bottom: 0.25rem;
+  }
+
+  .org-sidebar__nav :global(.tree-part__summary::-webkit-details-marker),
+  .org-sidebar__nav :global(.tree-question__summary::-webkit-details-marker) {
     display: none;
   }
 
-  .tree-part__summary:hover {
+  .org-sidebar__nav :global(.tree-part__summary:hover) {
     background-color: var(--bg-hover);
   }
 
-  .tree-part__title-wrap {
+  .org-sidebar__nav :global(.tree-part__title-wrap) {
     display: flex;
     align-items: center;
     gap: 0.45rem;
     min-width: 0;
   }
 
-  .tree-part__title {
+  .org-sidebar__nav :global(.tree-part__title) {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .tree-code {
+  .org-sidebar__nav :global(.tree-code) {
     font-family: var(--font-mono);
     font-size: 0.68rem;
     color: var(--accent);
@@ -336,38 +399,39 @@ function isAncestorOrSelf(nodePath: string, activePath: string): boolean {
     flex-shrink: 0;
   }
 
-  .tree-chevron {
+  .org-sidebar__nav :global(.tree-chevron) {
     color: var(--text-muted);
+    flex-shrink: 0;
     transition: transform var(--transition-fast);
   }
 
-  .tree-part[open] > .tree-part__summary .tree-chevron {
+  .org-sidebar__nav :global(.tree-part[open] > .tree-part__summary .tree-chevron) {
     transform: rotate(180deg);
   }
 
-  .tree-list,
-  .tree-sublist,
-  .tree-articles {
+  .org-sidebar__nav :global(.tree-list),
+  .org-sidebar__nav :global(.tree-sublist),
+  .org-sidebar__nav :global(.tree-articles) {
     list-style: none;
     margin: 0.15rem 0 0;
     padding: 0 0 0 0.65rem;
   }
 
-  .tree-sublist {
+  .org-sidebar__nav :global(.tree-sublist) {
     border-left: 1px solid var(--border-subtle);
     margin-left: 0.45rem;
     padding-left: 0.5rem;
   }
 
-  .tree-articles {
+  .org-sidebar__nav :global(.tree-articles) {
     border-left: 1px solid var(--border-subtle);
     margin-left: 0.35rem;
     padding-left: 0.5rem;
   }
 
-  .tree-link,
-  .tree-treaty-link,
-  .tree-article-link {
+  .org-sidebar__nav :global(.tree-link),
+  .org-sidebar__nav :global(.tree-treaty-link),
+  .org-sidebar__nav :global(.tree-article-link) {
     display: block;
     padding: 0.35rem 0.5rem;
     border-radius: var(--radius-sm);
@@ -376,23 +440,23 @@ function isAncestorOrSelf(nodePath: string, activePath: string): boolean {
     transition: background-color var(--transition-fast), color var(--transition-fast);
   }
 
-  .tree-link:hover,
-  .tree-treaty-link:hover,
-  .tree-article-link:hover {
+  .org-sidebar__nav :global(.tree-link:hover),
+  .org-sidebar__nav :global(.tree-treaty-link:hover),
+  .org-sidebar__nav :global(.tree-article-link:hover) {
     background-color: var(--bg-hover);
     color: var(--text-primary);
   }
 
-  .tree-treaty-link.is-open {
+  .org-sidebar__nav :global(.tree-treaty-link.is-open) {
     color: var(--text-primary);
     font-weight: 500;
   }
 
-  .tree-question__summary {
+  .org-sidebar__nav :global(.tree-question__summary) {
     list-style: none;
   }
 
-  .tree-question__link {
+  .org-sidebar__nav :global(.tree-question__link) {
     display: flex;
     align-items: baseline;
     gap: 0.4rem;
@@ -402,25 +466,25 @@ function isAncestorOrSelf(nodePath: string, activePath: string): boolean {
     line-height: 1.35;
   }
 
-  .tree-question__link:hover {
+  .org-sidebar__nav :global(.tree-question__link:hover) {
     background-color: var(--bg-hover);
     color: var(--text-primary);
   }
 
-  .tree-q-code {
+  .org-sidebar__nav :global(.tree-q-code) {
     font-family: var(--font-mono);
     font-size: 0.72rem;
     color: var(--text-muted);
     flex-shrink: 0;
   }
 
-  .tree-q-title {
+  .org-sidebar__nav :global(.tree-q-title) {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .is-active {
+  .org-sidebar__nav :global(.is-active) {
     background-color: var(--accent-bg) !important;
     color: var(--accent) !important;
     font-weight: 500;
@@ -450,10 +514,10 @@ function isAncestorOrSelf(nodePath: string, activePath: string): boolean {
       display: block;
     }
 
-    .tree-link,
-    .tree-treaty-link,
-    .tree-article-link,
-    .tree-question__link {
+    .org-sidebar__nav :global(.tree-link),
+    .org-sidebar__nav :global(.tree-treaty-link),
+    .org-sidebar__nav :global(.tree-article-link),
+    .org-sidebar__nav :global(.tree-question__link) {
       min-height: 38px;
       display: flex;
       align-items: center;

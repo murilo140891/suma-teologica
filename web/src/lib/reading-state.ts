@@ -124,6 +124,24 @@ export function getAllBookmarks(): BookmarkEntry[] {
   return results.sort((a, b) => b.updatedAt - a.updatedAt);
 }
 
+export function getAllFavorites(): BookmarkEntry[] {
+  const results: BookmarkEntry[] = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('livros:favorites:')) {
+        const parsed = safeParse<BookmarkEntry[]>(localStorage.getItem(k), []);
+        if (Array.isArray(parsed)) {
+          for (const item of parsed) {
+            if (item && item.href) results.push(item);
+          }
+        }
+      }
+    }
+  } catch {}
+  return results.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+}
+
 export function scheduleScrollRestore(payload: RestoreScrollPayload): void {
   try {
     sessionStorage.setItem(RESTORE_KEY, JSON.stringify(payload));
