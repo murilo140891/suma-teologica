@@ -13,6 +13,10 @@ sources:
     resource: https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/Cursus%20theologicus%20in%20Summam%20theologicam%20d.%20Thomae%20(t.%202)%20(8953)/
     title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus II (ed. Ludovicus Vivès, Parisiis, 1883)"
     author: "person:joao-de-santo-tomas"
+  - id: vives-ct-vol3
+    resource: https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/Cursus%20theologicus%20in%20Summam%20theologicam%20d.%20Thomae%20(t.%203)%20(8954)/
+    title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus III (ed. Ludovicus Vivès, Parisiis, 1883)"
+    author: "person:joao-de-santo-tomas"
 x-ct-lingua: "la"
 x-ct-tomo: 1
 x-ct-par: "../pt/index.md"
@@ -32,6 +36,12 @@ Textus criticus latinus **Cursus Theologicus in Summam Theologicam D. Thomae** I
 
 * [*In Primam Partem*](prima-pars/index.md) *(75 unitates, pp. 1–797 — **100% completa**)* — [*QQ. VIII–XIV*](prima-pars/q-14-de-scientia-dei/index.md) *(completae)* atque [*Tractatus de Opere Sex Dierum*](prima-pars/de-opere-sex-dierum/index.md) *(Prooemium et QQ. LXV–LXXIV, pp. 685–797)*.
 * [*Indices Generales*](indices-generales/index.md) *(pp. 799–802, 1 unitas)* — [*Index Tomi II*](indices-generales/02-index-tomi-2.md).
+
+## Tomus III (Parisiis, 1883) — **100% completus** *(Marci 26–38: 71 unitates, pp. 1–924)*
+
+* [*Prolegomena*](prolegomena/04-catholico-lectori-t3.md) *(pp. 1–2, 1 unitas)* — *Catholico Lectori*.
+* [*In Primam Partem*](prima-pars/index.md) *(69 unitates, pp. 3–919 — **100% completa**)* — [*QQ. XV–XXVI*](prima-pars/q-26-de-dei-beatitudine/index.md) *(incl. sig. 13 & 21 in Q. XIX recuperatae et Disp. XI de omnipotentia Dei, Finis Tomi Tertii)*.
+* [*Indices Generales*](indices-generales/index.md) *(pp. 921–924, 1 unitas)* — [*Index Tomi III*](indices-generales/03-index-tomi-3.md).
 
 ---
 

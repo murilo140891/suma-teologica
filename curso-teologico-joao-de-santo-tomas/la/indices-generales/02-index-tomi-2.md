@@ -288,4 +288,4 @@ x-ct-par: "../../pt/indices-generales/02-index-tomi-2.md"
 
 ---
 
-[← De opere sex dierum: Q. LXXIV](../prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) · [Index](index.md) · [Versão em Português](../../pt/indices-generales/02-index-tomi-2.md)
+[← De opere sex dierum: Q. LXXIV](../prima-pars/de-opere-sex-dierum/q-74-de-septem-diebus-in-communi.md) · [Index](index.md) · [Tomus III: Catholico Lectori →](../prolegomena/04-catholico-lectori-t3.md) · [Versão em Português](../../pt/indices-generales/02-index-tomi-2.md)

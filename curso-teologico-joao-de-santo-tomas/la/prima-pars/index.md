@@ -13,6 +13,10 @@ sources:
     resource: https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/Cursus%20theologicus%20in%20Summam%20theologicam%20d.%20Thomae%20(t.%202)%20(8953)/
     title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus II (ed. Ludovicus Vivès, Parisiis, 1883)"
     author: "person:joao-de-santo-tomas"
+  - id: vives-ct-vol3
+    resource: https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/Cursus%20theologicus%20in%20Summam%20theologicam%20d.%20Thomae%20(t.%203)%20(8954)/
+    title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus III (ed. Ludovicus Vivès, Parisiis, 1883)"
+    author: "person:joao-de-santo-tomas"
 x-ct-lingua: "la"
 x-ct-tomo: 1
 x-ct-pars: "Prima Pars"
@@ -43,6 +47,21 @@ Disputationes et explicationes Ioannis a Sancto Thoma, O.P., in *Primam Partem* 
 * [Quaestio XIII — *De nominibus Dei*](q-13-de-nominibus-dei/index.md) *(t. II, p. 417, 1 unitas — **100% completa**)* — *Explicatio Litterae (Admonitio)*.
 * [Quaestio XIV — *De scientia Dei*](q-14-de-scientia-dei/index.md) *(t. II, pp. 417–684, 21 unitates — **100% completa**)* — *Explicatio Litterae* et *Disp. XVI–XX*.
 * [*Tractatus de Opere Sex Dierum*](de-opere-sex-dierum/index.md) *(t. II, pp. 685–797, 11 unitates — **100% completus**)* — *Prooemium* et *QQ. LXV–LXXIV (Finis Tomi Secundi)*.
+
+## Quaestiones Tomi III *(100% completae)*
+
+* [Quaestio XV — *De ideis*](q-15-de-ideis/index.md) *(t. III, pp. 3–69, 5 unitates — **100% completa**)* — *Explicatio Litterae* et *Disp. I (aa. 1–4)*.
+* [Quaestio XVI — *De veritate*](q-16-de-veritate/index.md) *(t. III, pp. 70–71, 1 unitas — **100% completa**)* — *Explicatio Litterae*.
+* [Quaestio XVII — *De falsitate*](q-17-de-falsitate/index.md) *(t. III, pp. 71–72, 1 unitas — **100% completa**)* — *Explicatio Litterae*.
+* [Quaestio XVIII — *De vita Dei*](q-18-de-vita-dei/index.md) *(t. III, pp. 72–139, 5 unitates — **100% completa**)* — *Explicatio Litterae* et *Disp. II (De veritate, aa. 1–4)*.
+* [Quaestio XIX — *De voluntate Dei*](q-19-de-voluntate-dei/index.md) *(t. III, pp. 140–500, 21 unitates — **100% completa**)* — *Explicatio Litterae* et *Disp. III–V (incl. sig. 13 & 21 recuperatae)*.
+* [Quaestio XX — *De amore Dei*](q-20-de-amore-dei/index.md) *(t. III, p. 501, 1 unitas — **100% completa**)* — *Explicatio Litterae*.
+* [Quaestio XXI — *De justitia et misericordia Dei*](q-21-de-justitia-et-misericordia/index.md) *(t. III, pp. 502–563, 6 unitates — **100% completa**)* — *Explicatio Litterae* et *Disp. VI (aa. 1–5)*.
+* [Quaestio XXII — *De providentia Dei*](q-22-de-providentia-dei/index.md) *(t. III, pp. 564–565, 1 unitas — **100% completa**)* — *Explicatio Litterae*.
+* [Quaestio XXIII — *De praedestinatione*](q-23-de-praedestinatione/index.md) *(t. III, pp. 565–566, 1 unitas — **100% completa**)* — *Explicatio Litterae*.
+* [Quaestio XXIV — *De libro vitae*](q-24-de-libro-vitae/index.md) *(t. III, pp. 566–887, 22 unitates — **100% completa**)* — *Explicatio Litterae* et *Disp. VII–X*.
+* [Quaestio XXV — *De divina potentia*](q-25-de-divina-potentia/index.md) *(t. III, p. 888, 1 unitas — **100% completa**)* — *Explicatio Litterae*.
+* [Quaestio XXVI — *De Dei beatitudine*](q-26-de-dei-beatitudine/index.md) *(t. III, pp. 889–919, 4 unitates — **100% completa**)* — *Explicatio Litterae* et *Disp. XI (De omnipotentia Dei, aa. 1–3, Finis Tomi Tertii)*.
 
 ---
 

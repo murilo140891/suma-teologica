@@ -9,15 +9,19 @@ sources:
     resource: https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/Cursus%20theologicus%20in%20Summam%20theologicam%20d.%20Thomae%20(t.%201)%20(8947)/
     title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus I (ed. Ludovicus Vivès, Parisiis, 1883)"
     author: "person:joao-de-santo-tomas"
+  - id: vives-ct-vol3
+    resource: https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/Cursus%20theologicus%20in%20Summam%20theologicam%20d.%20Thomae%20(t.%203)%20(8954)/
+    title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus III (ed. Ludovicus Vivès, Parisiis, 1883)"
+    author: "person:joao-de-santo-tomas"
 x-ct-lingua: "pt"
 x-ct-tomo: 1
 x-ct-pars: "Prolegomena"
 x-ct-par: "../../la/prolegomena/index.md"
 ---
 
-# Prolegômenos do Tomo I (*Prolegomena*)
+# Prolegômenos do Tomo I (e Prefácio do Tomo III)
 
-*Prolegômenos* integrais do Tomo I do *Cursus Theologicus in Summam Theologicam D. Thomae* de João de Santo Tomás, O.P. (ed. Vivès, Paris, 1883; **34 unidades**, pp. 1–387 — **100% concluídos** nos Marcos 1–7): *Advertência ao Leitor*, *Notícia Histórico-Literária* (segundo Échard), *Três Tratados* e *Nota*, *Suma do Texto dos IV Livros das Sentenças*, *Isagoge* e *Tratado da Aprovação da Doutrina de Santo Tomás*. Retornar ao [Índice da Edição em Português](../index.md) ou ao [Índice Geral](../../index.md).
+*Prolegômenos* integrais do Tomo I do *Cursus Theologicus in Summam Theologicam D. Thomae* de João de Santo Tomás, O.P. (ed. Vivès, Paris, 1883; **34 unidades**, pp. 1–387 — **100% concluídos** nos Marcos 1–7) e prefácio *Ao Leitor Católico* do Tomo III (pp. 1–2, Marco 26). Retornar ao [Índice da Edição em Português](../index.md) ou ao [Índice Geral](../../index.md).
 
 ## Estrutura dos Prolegômenos (Marcos 1–7 — pp. 1–387, **100% concluídos**)
 
@@ -27,6 +31,10 @@ x-ct-par: "../../la/prolegomena/index.md"
 * [Suma do Texto dos Livros I–IV das Sentenças (*Summa Textus Sententiarum*)](summa-sententiarum/index.md) *(pp. 9–187, 12 fascículos — **100% concluída**)* — Epítome integral dos IV Livros do *Mestre das Sentenças*: Liv. I (*Pról. e dd. I–XLVIII*), Liv. II (*dd. I–XLIII*), Liv. III (*dd. I–XL*) e Liv. IV (*dd. I–L*).
 * [Isagoge à Teologia de Santo Tomás (*Isagoge ad D. Thomae Theologiam*)](isagoge/index.md) *(pp. 188–287, 8 fascículos — **100% concluída**)* — *Explicação da conexão*, *Ordenação da Ia*, *Ia-IIae*, *IIa-IIae* e *IIIa Parte*.
 * [Tratado da Aprovação e Autoridade da Doutrina Angélica de Santo Tomás](de-approbatione/index.md) *(pp. 288–387, 11 unidades — **100% concluído**)* — *Proêmio*, *Disputação I (aa. 1–5)* e *Disputação II (aa. 1–5)*.
+
+## Prefácios dos Tomos Seguintes
+
+* [04. Ao Leitor Católico (*Catholico Lectori*, Tomo III)](04-catholico-lectori-t3.md) *(t. III, pp. 1–2, Marco 26)* — Prefácio ao leitor na abertura do Tomo III.
 
 ---
 

@@ -13,6 +13,10 @@ sources:
     resource: https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/Cursus%20theologicus%20in%20Summam%20theologicam%20d.%20Thomae%20(t.%202)%20(8953)/
     title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus II (ed. Ludovicus Vivès, Parisiis, 1883)"
     author: "person:joao-de-santo-tomas"
+  - id: vives-ct-vol3
+    resource: https://isidore.co/CalibreLibrary/Poinsot,%20Joao%20(John%20of%20St.%20Thomas,%20O.P.),%201589-1644/Cursus%20theologicus%20in%20Summam%20theologicam%20d.%20Thomae%20(t.%203)%20(8954)/
+    title: "Joannis a Sancto Thoma, O.P. — Cursus Theologicus in Summam Theologicam D. Thomae, Tomus III (ed. Ludovicus Vivès, Parisiis, 1883)"
+    author: "person:joao-de-santo-tomas"
 x-ct-lingua: "pt"
 x-ct-tomo: 1
 x-ct-pars: "Prima Pars"
@@ -43,6 +47,21 @@ Disputações e explicações de João de Santo Tomás, O.P., sobre a *Primeira 
 * [Questão XIII — Dos nomes de Deus (*De nominibus Dei*)](q-13-de-nominibus-dei/index.md) *(t. II, p. 417, 1 unidade — **100% concluída**)* — *Explicação da Letra (Advertência)*.
 * [Questão XIV — Da ciência de Deus (*De scientia Dei*)](q-14-de-scientia-dei/index.md) *(t. II, pp. 417–684, 21 unidades — **100% concluída**)* — *Explicação da Letra* e *Disp. XVI–XX*.
 * [Tratado da Obra dos Seis Dias (*Tractatus de Opere Sex Dierum*)](de-opere-sex-dierum/index.md) *(t. II, pp. 685–797, 11 unidades — **100% concluído**)* — *Proêmio* e *QQ. LXV–LXXIV (Fim do Tomo Segundo)*.
+
+## Questões do Tomo III *(100% concluídas)*
+
+* [Questão XV — Das ideias (*De ideis*)](q-15-de-ideis/index.md) *(t. III, pp. 3–69, 5 unidades — **100% concluída**)* — *Explicação da Letra* e *Disp. I (aa. 1–4)*.
+* [Questão XVI — Da verdade (*De veritate*)](q-16-de-veritate/index.md) *(t. III, pp. 70–71, 1 unidade — **100% concluída**)* — *Explicação da Letra*.
+* [Questão XVII — Da falsidade (*De falsitate*)](q-17-de-falsitate/index.md) *(t. III, pp. 71–72, 1 unidade — **100% concluída**)* — *Explicação da Letra*.
+* [Questão XVIII — Da vida de Deus (*De vita Dei*)](q-18-de-vita-dei/index.md) *(t. III, pp. 72–139, 5 unidades — **100% concluída**)* — *Explicação da Letra* e *Disp. II (De veritate, aa. 1–4)*.
+* [Questão XIX — Da vontade de Deus (*De voluntate Dei*)](q-19-de-voluntate-dei/index.md) *(t. III, pp. 140–500, 21 unidades — **100% concluída**)* — *Explicação da Letra* e *Disp. III–V (incl. sig. 13 & 21 recuperadas)*.
+* [Questão XX — Do amor de Deus (*De amore Dei*)](q-20-de-amore-dei/index.md) *(t. III, p. 501, 1 unidade — **100% concluída**)* — *Explicação da Letra*.
+* [Questão XXI — Da justiça e misericórdia de Deus (*De justitia et misericordia Dei*)](q-21-de-justitia-et-misericordia/index.md) *(t. III, pp. 502–563, 6 unidades — **100% concluída**)* — *Explicação da Letra* e *Disp. VI (aa. 1–5)*.
+* [Questão XXII — Da providência de Deus (*De providentia Dei*)](q-22-de-providentia-dei/index.md) *(t. III, pp. 564–565, 1 unidade — **100% concluída**)* — *Explicação da Letra*.
+* [Questão XXIII — Da predestinação (*De praedestinatione*)](q-23-de-praedestinatione/index.md) *(t. III, pp. 565–566, 1 unidade — **100% concluída**)* — *Explicação da Letra*.
+* [Questão XXIV — Do livro da vida (*De libro vitae*)](q-24-de-libro-vitae/index.md) *(t. III, pp. 566–887, 22 unidades — **100% concluída**)* — *Explicação da Letra* e *Disp. VII–X*.
+* [Questão XXV — Da potência divina (*De divina potentia*)](q-25-de-divina-potentia/index.md) *(t. III, p. 888, 1 unidade — **100% concluída**)* — *Explicação da Letra*.
+* [Questão XXVI — Da beatitude de Deus (*De Dei beatitudine*)](q-26-de-dei-beatitudine/index.md) *(t. III, pp. 889–919, 4 unidades — **100% concluída**)* — *Explicação da Letra* e *Disp. XI (Da onipotência de Deus, aa. 1–3, Fim do Tomo III)*.
 
 ---
 
